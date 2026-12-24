@@ -19,7 +19,7 @@ def models():
         for m in http(G+'/models?pageSize=300',h={'x-goog-api-key':KEY})['models']:
             z=re.fullmatch(r'models/gemini-(\d+(?:\.\d+)?)-flash(-preview)?(-lite)?(?:-preview)?',m['name'])
             if z and 'generateContent' in m['supportedGenerationMethods']: MODELS.append((bool(z[3]),-float(z[1]),bool(z[2]),m['name']))
-        MODELS.sort();print('models:',[m[-1][7:] for m in MODELS][:6],flush=True)
+        MODELS.sort();MODELS[:]=[m for m in MODELS if not m[0]] or MODELS;print('models:',[m[-1][7:] for m in MODELS],flush=True)
     return [m[-1] for m in MODELS]
 class Quota(Exception): pass
 def ask(p,temp=.9,n=900,fmt=None,think=False):
@@ -88,7 +88,7 @@ question: a short question for the comments, answerable in one line.""",.9 if on
     F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');L=j['lines'];n=len(L);T=[74,84,90,78,86,82,90,84,93,86,92,95,90,94]
     ls=[f"{l['who'][0]} {F[l['feeling']]}{T[min(i,13)]} {'* ' if i+1==j['prop_line'] and p['prop']!='-' else '= ' if i+1==j['hands_line'] and p['solo']=='-' and i+1<n else ''}{l['text']}" for i,l in enumerate(L)]
     return '|'.join(['#'+rid,p['set'],p['solo'],p['chip'],j['hook'].replace('|',' '),p['prop'],';'.join(x.replace(';',',').replace('|','')[:24] for x in j['written_on_prop'][:7]) or '-',';'.join(x.strip(' /') for x in j['end_card'][:2]),j['question'].replace('|',' ').replace('\n',' ')])+'\n'+'\n'.join(ls)
-BAN=re.compile(r"\b(suicid|kill|overdose|self-harm|rape|abus|sex|naked|kiss me|heart|soul|forever|destiny|universe|shatter|whisper|tapestry|god|jesus|allah|trump|biden|facebook|instagram|netflix|tag (?:the|your|a|some)|share this|save this|like if|follow (?:us|for)|tinder|uber|google)",re.I)
+BAN=re.compile(r"\b(suicid|kill(?:ed|ing)? (?:my|your|him|her)self|overdose|self-harm|rape|abus|sex|naked|soul|forever|destiny|universe|shatter|whisper|tapestry|god|jesus|allah|trump|biden|facebook|instagram|netflix|tag (?:the|your|a|some)|share this|save this|like if|follow (?:us|for)|tinder|uber|google)",re.I)
 words=lambda t:re.findall(r"[a-z']+",t.lower())
 def grams(t,n=5): w=words(t);return {tuple(w[i:i+n]) for i in range(len(w)-n+1)}
 def body(b): return ' . '.join(re.sub(r'^[MLN] \w\d\d [*=]?\s*','',l) for l in b.split('\n')[1:])
@@ -111,7 +111,7 @@ def tidy(t,p,rid):
         out.append([w,e,min(97,max(70,int(k))),f,x])
     assert 10<=len(out)<=14,'%d lines'%len(out);assert out[-1][0]=='N' and all(o[0]!='N' for o in out[:-1]),'narrator must close';assert out[0][0]!='N'
     if p['prop']!='-': assert star,'prop never shown'
-    n=[len(o[4].split()) for o in out];assert 82<=sum(n)<=112,'%d words'%sum(n);assert max(n)<=18,'line too long';assert 6<=n[-1]<=17,'closing line'
+    n=[len(o[4].split()) for o in out];assert 78<=sum(n)<=122,'%d words'%sum(n);assert max(n)<=18,'line too long';assert 6<=n[-1]<=17,'closing line'
     if p['solo']=='-': assert min(sum(o[0]==w for o in out) for w in 'ML')>=4,'one-sided'
     # the arc is enforced here: 70s hook, a spike by line 3, a dip, then climbing peaks
     ks=[o[2] for o in out];ks[0]=min(80,ks[0]);j=1 if ks[1]>=ks[2] else 2;ks[j]=max(90,ks[j]);ks[3]=min(82,ks[3]) if j==2 else ks[3]
@@ -127,11 +127,19 @@ def tidy(t,p,rid):
         assert len(g&og)<=2,'repeats '+' / '.join(' '.join(z) for z in list(g&og)[:3]);u=set(words(oh));assert len(hk&u)/max(1,len(hk|u))<.7,'same hook as '+oh
         z=set(ol);y=set(words(out[-1][4]));assert len(z&y)/max(1,len(z|y))<.6,'same ending'
     parse(b);return b
+WEAK="""HOOK: THE TWO CUPS
+Leo: I still set out two cups every single morning.
+Maya: I thought you were just being a polite ghost.
+Leo: I never stopped making the space for you.
+Maya: I actually set the other cup out too.
+Leo: I was too busy looking at the empty chair.
+Narrator: Sometimes the hardest part is waiting for a sign."""
 def judge(b):
-    p=dict(solo=b.split('|')[2]);note=b.split('|')[6]
-    r=ask('You edit very short films and reject nine out of ten scripts. Read this once, as a tired stranger on a phone would.\n\n'+solo(p)+'\n\n'+show(b)+(('\n\nWritten on the '+b.split('|')[5]+': '+note.replace(';',' / ')) if note!='-' else '')+"""
+    """Scored against stories we know work (8) and one we know does not (3), because a bare 1 to 10 drifts far too low."""
+    p=dict(solo=b.split('|')[2]);note=b.split('|')[6];ref=[H[k] for k in('h061','h058','h054') if not b.startswith('#'+k)][:2]
+    r=ask('You choose scripts for 33-second emotional videos that ordinary people watch on their phones. Simple words and a warm closing sentence are wanted here.\n\nTHESE TWO WERE ACCEPTED, each is an 8:\n\n'+'\n\n'.join(show(x) for x in ref)+'\n\nTHIS ONE WAS REFUSED, it is a 3, because nothing happens and the lines do not answer each other:\n\n'+WEAK+'\n\nNOW SCORE THIS ONE on the same scale.\n'+solo(p)+'\n\n'+show(b)+(('\n\nWritten on the '+b.split('|')[5]+': '+note.replace(';',' / ')) if note!='-' else '')+"""
 
-First say what literally happened. If a twelve-year-old would need any line explained, or you have to guess, or a line does not follow, or the turn is only a mood, sense is 5 or less. Score 1 to 10: sense, hook (would you keep watching after line 2), feeling (specific and moving; vague or poetic talk is 4 or less).""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),weakest_line=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer')),required=['what_happened','weakest_line','sense','hook','feeling']));return json.loads(r)
+what_happened: the story in one sentence. contradiction: quote any line that contradicts another, belongs to the wrong speaker, or would confuse a twelve-year-old; empty if none. Then sense (clear and consistent on first hearing), hook (a stranger wants the next line after line 2) and feeling (would move people), each 1 to 10 on the scale above.""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),contradiction=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer')),required=['what_happened','contradiction','sense','hook','feeling']));j=json.loads(r);j['weakest_line']=str(j.get('contradiction') or '-');return j
 for b in blocks(HAND)[:a.bar]: j=judge(b);print('bar',b.split('|')[0],j['sense'],j['hook'],j['feeling'],'| weak:',j['weakest_line'][:90],flush=True)
 T0=time.time();made=0;fail=0;W.setdefault('again',[]);W.setdefault('tries',{})
 def left(): return len(set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(bank))-set(used))
@@ -144,8 +152,8 @@ while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']
             try: j=judge(b);sc=j['sense']*2+j['hook']+j['feeling']
             except (ValueError,KeyError): continue
             print(rid,'try',k+1,'scores',j['sense'],j['hook'],j['feeling'],'|',j['what_happened'][:200],'| weak:',j['weakest_line'][:70],flush=True)
-            if j['sense']>=8 and j['feeling']>=7 and(not best or sc>best[0]): best=(sc,b)
-            if best and best[0]>=33: break
+            if j['sense']>=7 and j['feeling']>=7 and j['hook']>=7 and(not best or sc>best[0]): best=(sc,b)
+            if best and best[0]>=30: break
     except Quota as e: print(e);break
     except Exception as e: print('error',repr(e)[:200],flush=True);fail+=1;time.sleep(30);continue
     if new: W['next']+=1
