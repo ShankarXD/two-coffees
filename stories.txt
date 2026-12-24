@@ -90,3 +90,57 @@ L s86 I stayed away so I would not hurt you.
 M r92 = Reach out your hand, Leo.
 L r95 I am so sorry I believed her.
 N r96 The person you love should tell you their own truth.
+#s0009|kitchen|-|SEPARATED 6 MONTHS|HE LEFT HER WITHOUT A WORD|phone|> I don't care.;> Come home Leo.;> We can fix this.|FORGIVE HIM;TONIGHT|Would you take him back?
+M a74 You walked out six months ago without saying a word, Leo.
+L s84 I know.
+M a90 You left your clothes, your ring, everything.
+L s78 I could not look at you anymore.
+M s86 Did you stop loving me?
+L s82 I loved you too much to stay.
+M a90 That makes no sense.
+L s84 I got fired, Maya. I lost everything.
+M u93 You ran away because of a job?
+L s86 I was ashamed. I felt like a total failure.
+M s92 * Read my phone. I sent these every single night.
+L r95 = I read every single one, Maya.
+N r96 A real partner wants your hard days, not just your good ones.
+#s0010|park|-|MARRIED 8 YEARS|HE FOUND HER SECRET DIARY|-|-|GO HOME;EARLY|When was the last time you left work early for family?
+L a74 I read your notebook. It was on the table.
+M a84 You had no right to touch that.
+L s90 It says I do not live here anymore.
+M s78 Those were not my words, Leo.
+L s86 It is your handwriting. You said I am never here.
+M s82 I wrote down what Sam told me.
+L u90 Our son thinks I moved out?
+M s84 He asked me where your new house is.
+L s93 I am here every single night.
+M s86 He is asleep when you get home.
+L r92 = I am coming home early today.
+M r95 Go tell him. He is right there.
+N r96 Your children do not need your money. They just need you.
+#s0014|rooftop|-|BANKRUPT TOGETHER|HE EMPTIED OUR BANK ACCOUNT|phone|> Room paid;> Doctor called;> Thanks son|HOLD;THEM|Would you empty your savings for a parent?
+M a74 Every coin we saved for five years is gone.
+L s84 I had to do it.
+M a90 You gambled it. Or hid another life.
+L s78 * Look at this phone.
+M u86 Your father's doctor? These bills are huge.
+L s82 He hid his cancer so we could buy our home.
+M u90 You paid for his private room every single week?
+L s84 I visited him alone because he begged me not to worry you.
+M r93 And you let me scream at you for days.
+L r86 We can earn the money back. I only have one father.
+M r92 = Give me your hand, Leo. We start from zero.
+N r96 Some debts are paid with money. The best ones are paid with love.
+#s0017|beach|-|PARENTS|SHE SAYS OUR DAUGHTER IS AFRAID OF HIM|phone|> DR. ADAMS;TESTS CONFIRMED;VISION FAILING;MONTHS LEFT|HOLD THEM;CLOSE|What would you do if you were losing your sight?
+M a74 Our daughter is afraid of you, Leo.
+L s84 She runs when I walk into the room.
+M a90 You scream at shadows. She thinks you hate her.
+L s78 I am not screaming at shadows.
+M a86 Then why does she hide under the bed?
+L s82 * Look at my phone. Read the messages from the doctor.
+M u90 What is this? Three months left?
+L s84 I am losing my sight, Maya. Everything is dark.
+M u93 That is why you bump into the walls.
+L s86 I was trying to hide it so she would not cry.
+M r92 = She thought you were angry. Come here.
+N r96 Some walls we build to protect the ones we love.
