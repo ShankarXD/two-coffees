@@ -1,6 +1,6 @@
 """One-time connect for the Two Coffees page. You copy, it stores the keys in GitHub's secret store. Nothing is shown or saved here."""
 import getpass,json,subprocess,sys,time,urllib.parse
-R='ShankarXD/two-coffees';A='https://graph.facebook.com/v25.0';NAME='Two Coffees';PID='PAGE_ID_HERE'
+R='ShankarXD/two-coffees';A='https://graph.facebook.com/v25.0';NAME='Two Coffees'
 def api(m,p,d=None):
     cfg=f'url = "{A}/{p}"\nrequest = {m}\n'+('get\n' if m=='GET' else '')+''.join(f'data = "{k}={urllib.parse.quote(str(v),safe="")}"\n' for k,v in(d or {}).items())
     r=subprocess.run(['curl','-sS','-m','90','-K','-'],input=cfg,capture_output=True,text=True)
@@ -33,7 +33,7 @@ info=api('GET','debug_token',{'input_token':t,'access_token':t}).get('data',{})
 if info.get('expires_at',1)!=0 and info.get('expires_at',1)-time.time()<5*86400:
     subprocess.run(['pbcopy'],input=t,text=True);opened('https://developers.facebook.com/tools/debug/accesstoken/')
     t=copied('\nSTEP 3 of 3: make it last. In the page that opened paste (Cmd+V), press Debug, scroll down,\npress "Extend Access Token", then copy the NEW long token.',lambda v:tok(v) and v!=t)
-P=[p for p in api('GET','me/accounts',{'limit':100,'fields':'id,name,access_token,instagram_business_account{username}','access_token':t}).get('data',[]) if p['id']==PID or p['name']==NAME]
+P=[p for p in api('GET','me/accounts',{'limit':100,'fields':'id,name,access_token,instagram_business_account{username}','access_token':t}).get('data',[]) if p['name']==NAME]
 if not P: sys.exit(f'{NAME} was not ticked. In Explorer press Generate Access Token, choose "Edit settings", tick {NAME}, then re-run this.')
 p=P[0];secret('FB_PAGE_ID',p['id']);secret('FB_PAGE_TOKEN',p['access_token']);print('\nPage connected.')
 ig=(p.get('instagram_business_account') or {}).get('username');print('Instagram:','@'+ig+' is linked, reels go there too.' if ig else 'not linked yet, Facebook only for now.')
