@@ -1,0 +1,21 @@
+name: Key check
+on:
+  schedule: [{cron: '50 6 * * 1'}]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: {T: '${{ secrets.FB_PAGE_TOKEN }}'}
+        run: |
+          [ -z "$T" ] && echo "Not connected yet." && exit 0
+          printf 'url = "https://graph.facebook.com/v25.0/debug_token"\nget\ndata = "input_token=%s"\ndata = "access_token=%s"\n' "$T" "$T" | curl -sS -K - > r.json
+          python3 - <<'P'
+          import json,sys,time
+          d=json.load(open('r.json')).get('data',{});e=d.get('expires_at');a=d.get('data_access_expires_at') or 0
+          print('valid:',d.get('is_valid'),'| expires:','never' if e==0 else e and time.strftime('%Y-%m-%d',time.gmtime(e)),'| data access until:',time.strftime('%Y-%m-%d',time.gmtime(a)) if a else 'n/a')
+          if not d.get('is_valid') or (e and e-time.time()<10*86400): sys.exit('The Facebook key needs renewing: run Connect Two Coffees again.')
+          if a and a-time.time()<10*86400: sys.exit('Facebook data access is about to lapse: run Connect Two Coffees again.')
+          P

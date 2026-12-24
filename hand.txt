@@ -1,0 +1,690 @@
+#h001|rooftop|-|MARRIED 6 YEARS|SHE CAME TO LEAVE HIM|book|Mar 3:;said "I'm fine";(she wasn't);;Mar 9: quiet;at dinner;May 11: cried;in the car;;Jun 6: asked;for a walk.;I was busy.|WHO NEEDS;TO HEAR THIS?|Would you stay for number forty-two?
+M a70 I'm leaving you, Leo. Tonight.
+L s90 I know. You warned me forty-one times.
+M u92 You... counted?
+L r75 I wrote down every single one.
+M s82 * March third. She said I'm fine. She wasn't.
+M s88 If you noticed, why didn't you say anything?
+L s72 I thought fixing it quietly counted.
+M s95 Silence feels exactly like not caring.
+L r78 Then here's number forty-two, out loud. I miss you.
+M h85 Say it again.
+L h90 = Every day. If you stay.
+N h96 Loud fights don't end love. Quiet ones do.
+#h002|rain|L|WIDOWED AT 33|HE STILL BOOKS FOR TWO|phone|>Table by the window;>like you wanted;>Wore the ugly tie;;Delivered 7:02|CALL THEM;TONIGHT|Who would you text if you had one more message?
+L s72 Table for two. Every Friday. She hasn't come in a year.
+L s90 Because she died, and I keep saving her seat.
+M r84 Leo, if you're hearing this, I'm late again. Start without me.
+L s88 That was her last voicemail. She was on her way here.
+L s76 * So I text her. Table by the window, like you wanted.
+L u93 And last week, somebody answered.
+L s80 A stranger got her old number. He said, I read all of them.
+L s90 He said, last night I called my wife back.
+M r85 I love you. Save me the window seat.
+L r88 Always.
+N r96 Somebody is one phone call away. Not always.
+#h003|station|-|TOGETHER 5 YEARS|FOUR MINUTES TO STOP HER|letter|One way.;Platform 4.;11:40 pm;;(I bought two.)|WOULD YOU;GET ON?|Would you get on that train?
+M s72 My train leaves in four minutes. Don't make a speech.
+L s88 I won't. I'm not here to stop you.
+M u90 Then why did you run eleven blocks in the snow?
+L r76 To carry your bag. You hate that bag.
+M s84 You had five years to choose me over that office.
+L s93 I know. I quit this morning.
+M u95 You did what?
+L r78 * One way. Platform four. I bought two.
+M s86 And if I say no?
+L r90 Then I'll carry the bag, and go home alone, and still be sorry.
+M h88 = It's really heavy, Leo.
+N h96 Don't beg someone to stay. Show them you moved.
+#h004|kitchen|-|MARRIED 9 YEARS|DINNER HAS BEEN COLD SINCE 8|book|Mon: 9:40 pm;Tue: 10:15;Wed: 9:55;Thu: 11:20;;Fri: she stopped;setting my plate|TAG THE ONE;WHO WAITS|Who waited for you today?
+M a70 Don't warm it up. I threw it away.
+L s84 I said I was sorry I'm late.
+M a92 You're not late, Leo. You're gone.
+L s76 I'm doing all of this for us.
+M s90 There is no us at eleven at night.
+L s80 * Friday. She stopped setting my plate.
+M u86 You wrote that down?
+L s88 It scared me more than getting fired would.
+M s78 I don't need a bigger house. I need someone in this one.
+L r84 Then move over. I'm cooking.
+M h86 It's midnight.
+L h90 = Then it's breakfast.
+N r96 Nobody remembers the overtime. They remember the empty chair.
+#h005|beach|-|ENGAGED, THEN NOT|HE KEPT THE RING FOR 3 YEARS|ring|-|WAS SHE RIGHT;TO MAKE HIM WAIT?|Was she right to say no the first time?
+M u70 You still have it. After three years.
+L r84 * I never found a better place to put it.
+M s88 I said no, Leo. On this exact beach.
+L s80 You said, ask me when you know who you are.
+M s76 That was a cruel thing to say.
+L r93 It was the kindest thing anyone ever said to me.
+M u86 So? Who are you?
+L r78 Someone who goes to therapy on Tuesdays. Someone who calls his dad.
+L r84 Someone who stopped needing you to fix him.
+M s92 Then why are you here?
+L h90 Because now I'm not asking for help. I'm asking for you.
+M h94 = Ask me again.
+N h96 Sometimes no means, not this version of you.
+#h006|park|-|DIVORCED 2 YEARS|HE STILL TEXTS HER GOODNIGHT|phone|Goodnight, Maya.;>Goodnight, Leo.;Goodnight, Maya.;>Goodnight, Leo.;Did you eat?|SECOND CHANCE?;YES OR NO|Second chances: yes or no?
+M r72 We're divorced. You can't keep texting me goodnight.
+L r85 You keep answering.
+M s88 It's a habit.
+L r78 * Seven hundred and thirty goodnights is not a habit.
+M a84 You forgot my birthday three years in a row.
+L s90 And I've remembered every day since.
+M s86 Why couldn't you be like this when I was yours?
+L s95 Because I thought you couldn't leave.
+M s80 I didn't want to leave. I wanted you to notice me packing.
+L r84 I notice now. You're wearing the green one. You're nervous.
+M h88 I'm not nervous.
+L h92 = Coffee. Just one.
+N h96 Love doesn't always end. Sometimes it just learns.
+#h007|rooftop|-|MARRIED 3 YEARS|SHE READ THE MESSAGE. IT WASN'T WHAT SHE THOUGHT.|phone|Is she suspicious?;>No. She thinks I'm;>working late.;Good. Saturday, 8pm.|DID YOU;THINK SO TOO?|Be honest, what did you think it was?
+M a72 Who is Sofia?
+L u86 You read my phone?
+M a94 * Is she suspicious? No, she thinks I'm working late.
+L s82 Maya, wait. Read the next one.
+M a90 I don't need to. I already packed.
+L r84 Sofia is a dance teacher.
+M u88 A what?
+L s80 Our wedding. You asked me to dance. I said, I don't dance.
+M s86 You said it in front of everybody.
+L r92 So I've been learning. Eleven weeks. I'm terrible.
+M s90 Saturday, eight. That's our anniversary.
+L h88 = Dance with me. Please don't look at my feet.
+N h96 Ask before you break. The story might be beautiful.
+#h008|kitchen|M|WIDOWED AT 35|HE LEFT HER 52 LETTERS|letter|Week 52.;;Now stop reading.;Go outside.;Let someone;make you laugh.;- Leo|WHAT WOULD;YOURS SAY?|What would your last letter say?
+M s74 He was sick for one year. He wrote for fifty-two weeks.
+M s88 One letter for every Sunday I'd be without him.
+L r80 Week one. Did you eat? Toast doesn't count.
+M s84 I laughed so hard I had to sit on the floor.
+L r82 Week twenty. Give away my shoes, Maya. Somebody's cold.
+M s86 I kept one pair. He knew I would.
+L r84 Week twenty-one. Fine. One pair.
+M u92 Today is the last one.
+M s88 * Week fifty-two. Now stop reading. Go outside.
+M s95 Let someone make you laugh.
+M r90 I'm going, Leo. I'm going.
+N r96 Real love doesn't ask you to stay sad.
+#h009|rain|-|TOGETHER 4 YEARS|SHE STOPPED ARGUING. THAT WAS THE SIGN.|-|-|READ THAT;TWICE|Have you ever gone quiet like that?
+L r70 See? We haven't fought in two months. We're good.
+M s90 I stopped fighting because I stopped hoping, Leo.
+L u92 What does that mean?
+M s78 I used to argue so you'd understand me.
+M s86 Now I say it's fine, and I plan my life without you.
+L s93 Since when?
+M s84 Since the hospital. You sent flowers. I needed your hand.
+L s88 I was scared. I didn't know what to say.
+M s90 You could have said that.
+L s86 I'm scared right now. I don't know what to say.
+M s82 There he is.
+L r92 = Fight with me. Please. I'll stay in the room.
+N s96 When they stop complaining, start worrying.
+#h010|station|-|EX, 6 YEARS AGO|HE FOUND HER ON THE SAME PLATFORM|letter|I waited until 9.;I thought you;changed your mind.;- M.|FATE OR;TOO LATE?|Would you take six years back?
+M u72 You never came, Leo. I waited until nine.
+L u90 I came at nine-ten. The train was gone.
+M s88 You could have called.
+L s84 I dropped my phone running. I had your number in my head, and I got one digit wrong.
+M u93 One digit?
+L r80 I texted a man named Gary for two weeks.
+M h84 You're lying.
+L r86 * I found this under the bench. I thought you changed your mind.
+M s92 You kept my note for six years?
+L r84 I pass this platform every day. I always look.
+M s90 I moved back last month.
+L h94 = It's nine-ten, Maya.
+N h96 Ten minutes can cost six years. Go now.
+#h011|kitchen|-|MARRIED 7 YEARS|SHE EARNS MORE. HE STOPPED TALKING.|-|-|TEAM MAYA;OR TEAM LEO?|Team Maya or team Leo?
+M a72 I got promoted, and you did the dishes louder.
+L a86 Congratulations. I said congratulations.
+M s90 You said it to the sink.
+L s80 I don't know what I'm for anymore.
+M u88 What you're for?
+L s92 I used to be the one who took care of us.
+M s84 Leo, who sat with me at four a.m. before every interview?
+L r78 That's not money.
+M r90 No. That's why I got the money.
+L s86 I was jealous of my own wife.
+M h84 I know. You vacuumed at midnight.
+L h90 = I'm proud of you. I should have said it to your face.
+N h96 It was never you against them. It was you two against the bills.
+#h012|beach|-|MARRIED 1 DAY|SHE CRIED ON HER WEDDING NIGHT|letter|To my girl,;Don't pick the one;who gives you;butterflies. Pick;the one who;brings you soup.;- Dad|CALL YOUR DAD;TODAY|What advice did your dad give you?
+L u74 You're crying. We've been married nine hours.
+M s88 My dad should have been here.
+L r82 He was. Look under your plate.
+M u92 What is this?
+L r80 He gave it to me in the hospital. He said, only if she says yes.
+M s88 * Don't pick the one who gives you butterflies.
+M s95 Pick the one who brings you soup.
+L r84 That's when I knew he liked me. I'd brought him soup.
+M h86 You brought him terrible soup.
+L h88 He finished it. He said, she'll need a man who tries.
+M s92 = He knew before I did.
+N r96 The people we lose still show up. In the ones who stayed.
+#h013|rooftop|-|TOGETHER 8 YEARS|8 YEARS. NO RING. SHE'S DONE.|ring|-|HOW LONG IS;TOO LONG?|How long is too long to wait?
+M a74 Eight years. My sister met hers in March. She's married.
+L s86 I know what you're going to say.
+M a92 No you don't. I'm not asking anymore. I'm leaving.
+L s80 My parents were married thirty years. They hated twenty-nine.
+M s88 I'm not your mother, Leo.
+L s84 I thought if we never got married, we could never get divorced.
+M s94 So you made me feel single for eight years.
+L s86 * I bought this in our second year.
+M u93 Six years ago?
+L s82 I was so afraid of losing you that I started to.
+M s90 I don't need a perfect marriage. I need a brave one.
+L r92 = Then be patient. My hands are shaking.
+N r96 Fear doesn't protect love. It just spends the time.
+#h014|park|-|MARRIED 11 YEARS|HE FORGOT WHO SHE WAS|book|Her name is Maya.;She's your wife.;She likes the;window seat.;;If you're lost,;hold her hand.|LOVE IS;A DECISION|Would you introduce yourself every day?
+L r74 Excuse me. Is this seat taken?
+M s88 No. I was saving it for you.
+L u84 Have we met?
+M s90 Eleven years ago, on this bench. You asked me the same thing.
+L s80 I'm sorry. The accident. Some mornings I lose the page.
+M r86 That's why you wrote it down.
+L s88 * Her name is Maya. She's your wife.
+L s93 If you're lost, hold her hand.
+M s86 You don't have to.
+L r84 I don't remember you. But my hand does.
+M h92 = Hi. I'm Maya.
+L h90 Leo. You have a lovely laugh.
+N r96 Some people fall in love once. Some choose it every morning.
+#h015|rain|-|TOGETHER 3 YEARS|SHE GAVE HIM ONE SENTENCE TO FIX IT|-|-|WHAT WOULD;YOU SAY?|One sentence. What would you say?
+M a78 You get one sentence, Leo. Make it a good one.
+L s84 Only one?
+M a90 That was it.
+L s80 Wait. Please.
+M s86 Everybody's sorry when the suitcase comes out.
+L s92 I'm not sorry you're leaving. I'm sorry you had to pack to be heard.
+M u94 That's two sentences.
+L s82 You told me you were lonely. I told you I was tired.
+M s88 I was lying next to you when I said it.
+L s90 And I turned over.
+M s84 Yes. You did.
+L r92 = I'm facing you now.
+N s96 The loneliest place on earth is next to someone who turned over.
+#h016|kitchen|-|MARRIED 5 YEARS|THE BABY'S ROOM STAYED EMPTY|book|Things to paint;yellow:;the crib;the shelf;the little chair;;(not yet);(okay. today.)|FOR ANYONE;WHO KNOWS|Send a yellow heart if you know this one.
+M s76 Please close that door.
+L s86 It's been a year, Maya. We never talk about it.
+M s92 Because you never cried.
+L s84 I cried in the car. Every day. For a month.
+M u90 Why didn't you tell me?
+L s86 You were barely standing. I thought one of us had to.
+M s95 I thought I was the only one who lost her.
+L s80 I had a list. All the things I was going to paint.
+L s90 * The crib. The shelf. The little chair.
+M s84 What color?
+L s88 Yellow.
+M s92 = Let's paint the chair.
+N r96 Grief is lighter when two people carry it.
+#h017|station|-|LONG DISTANCE, 2 YEARS|SHE CAME TO END IT IN PERSON|phone|Landed?;>Yes;I'm at platform 4;>We need to talk;I know.|DISTANCE:;WORTH IT?|Long distance: worth it or not?
+M s74 I flew nine hours to break up with you.
+L s88 I know. You used a full stop. You never use a full stop.
+M s90 I can't love a phone anymore, Leo.
+L s82 * I know. We need to talk. Full stop.
+M s86 I eat dinner with a screen. I fall asleep with a screen.
+L s80 What if I said I moved?
+M u94 Moved where?
+L r84 Four streets from your office. I got the keys on Monday.
+M u90 Your job? Your friends?
+L r92 I can find another job. I looked for another you. There isn't one.
+M h88 You let me fly nine hours?
+L h92 = I wanted to carry your bags home.
+N h96 Distance doesn't kill love. Having no end date does.
+#h018|rooftop|M|HER LAST VOICEMAIL|SHE HUNG UP ON HIM. IT WAS THE LAST TIME.|phone|Leo (3 missed calls);;Voicemail 0:19|END THE;FIGHT TODAY|Who do you need to call back today?
+M s76 We fought about a parking space. A parking space.
+M s88 He called three times. I watched it ring.
+L r82 Hey. It's me. I moved the car. You were right.
+M s90 That's how it starts. His voicemail.
+L r84 I got the bread you like. I'll be home in ten.
+M s94 He wasn't home in ten.
+M s86 * Nineteen seconds. I've heard it four hundred times.
+L r88 And Maya? I love you more than being right.
+M s95 I never got to say it back.
+M s84 So now I never hang up angry. On anybody.
+M r90 I love you too. I moved the car.
+N s96 You can be right tomorrow. Call them back today.
+#h019|beach|-|TOGETHER 2 YEARS|HER FRIENDS HATE HIM. THEY HAVE A POINT.|-|-|GREEN FLAG;OR RED FLAG?|Green flag or red flag?
+M s72 My friends asked me to list five good things about you.
+L h82 Easy. My eyes.
+M s90 I got stuck at three.
+L u92 Three?
+M s80 You're funny. You're funny when I'm sad. You're funny instead of sorry.
+L s86 I joke when I'm scared.
+M s88 I know. But I needed a man, and I got a comedian.
+L s92 Okay. No joke. I'm scared you'll figure out I'm ordinary.
+M r84 That's number four.
+L u86 What is?
+M r90 You told the truth, and you didn't smile.
+L r92 = Can I work on number five?
+N h96 They don't need you perfect. They need you present.
+#h020|park|-|MARRIED 40 DAYS|HE MARRIED HER TO MAKE SOMEONE JEALOUS|letter|Reasons to marry;Maya:;1. Sofia will see.;;2. Her laugh.;3. Her laugh.;4. Her laugh.|WOULD YOU;FORGIVE THIS?|Could you forgive number one?
+M a78 I found your list, Leo.
+L u88 Which list?
+M a94 * Reasons to marry Maya. Number one. Sofia will see.
+L s86 I wrote that a year ago. I was angry. I was stupid.
+M s90 I was a revenge?
+L s84 For about four hours. Then you laughed at that waiter.
+M a86 Don't be sweet right now.
+L s80 Read the rest. Please.
+M s88 Two. Her laugh. Three. Her laugh.
+L s92 I forgot Sofia's number that night. I still know your order by heart.
+M s90 I need time. And the truth. All of it.
+L r88 Then I'll start at the beginning. No jokes.
+N s96 How it started can be ugly. What you do next is the love story.
+#h021|rain|-|TOGETHER 6 YEARS|SHE TESTED HIM. HE FAILED ON PURPOSE.|-|-|TESTS IN LOVE:;YES OR NO?|Tests in a relationship: yes or no?
+M a74 I told you not to come tonight. It was a test.
+L r86 I know.
+M a90 You were supposed to come anyway!
+L s80 I know that too.
+M u92 Then why didn't you?
+L s86 Because last time I guessed, I guessed wrong, and you cried for two days.
+M s82 I want you to just know me.
+L r93 I do know you. I know you test people because someone left without warning.
+M s95 That's not fair.
+L r84 I'm not him. You don't have to test the ice. You can ask if it holds.
+M s88 Does it hold?
+L r92 = It holds.
+N r96 Don't test the people who love you. Tell them.
+#h022|kitchen|-|MARRIED 12 YEARS|SHE FOUND A SECOND PHONE|phone|Mom: Is it Tuesday?;>Yes Mom;Mom: Does Leo know;you have a wife?;>He's lucky;Mom: Tell her hi|DID YOU;SEE IT COMING?|Did you see that coming?
+M a76 Twelve years. And you have a second phone.
+L s88 Maya, it's not what you think.
+M a93 That's what they all say. Unlock it.
+L s80 One, two, zero, four.
+M u90 That's our wedding day.
+M s86 * Is it Tuesday? Yes, Mom.
+L s84 She calls forty times a day now. She forgets she called.
+M s92 You told me she was doing better.
+L s88 You had just buried yours. I didn't want to hand you mine.
+M s95 Leo. You've been carrying this alone?
+L s84 I answer as different people. Sometimes I'm the doctor.
+M r92 = Give me the phone. Tonight I'm the nurse.
+N r96 Some secrets are betrayal. Some are just too heavy to say.
+#h023|beach|-|BEST FRIENDS, 10 YEARS|SHE GETS MARRIED TOMORROW. NOT TO HIM.|letter|Speech for Maya:;;I have loved;(crossed out);known the bride;for ten years.|TELL HER;OR LET HER GO?|Should he have told her?
+M h72 You wrote my wedding speech! Read it to me.
+L s88 It's not finished.
+M h80 Leo, the wedding's tomorrow.
+L s84 * I have known the bride for ten years.
+M u92 There's a word crossed out.
+L s86 It's a typo.
+M s90 It says loved.
+L s94 Yeah. It does.
+M s86 Ten years. And you tell me tonight?
+L s82 I'm not telling you to change anything. He's good to you. I checked.
+M s92 You checked?
+L r90 I want you happy. Even if I'm only in the photos.
+N s96 The saddest love stories never had an argument. Just a silence.
+#h024|station|-|MARRIED 10 YEARS|HE CAME HOME A STRANGER|-|-|THANK SOMEONE;WHO WAITED|Tag someone who waited for someone.
+M u74 I practiced this for a year. I forgot all of it.
+L s86 You cut your hair.
+M s84 You got thinner.
+L s90 I don't know how to come home, Maya.
+M u88 You're standing in it.
+L s86 The noise. The dreams. I'm not the man who left.
+M r92 Good. I'm not the woman who waited.
+L u84 What do you mean?
+M r80 I fixed the roof. I learned the truck. I got brave.
+L s88 So you don't need me.
+M s95 No, Leo. I don't need you. I want you. That's better.
+L r92 = Then teach me the truck.
+N r96 Coming home isn't a place. It's a person who makes room.
+#h025|rooftop|-|DATING 3 MONTHS|SHE SAID "I'M TOO MUCH"|-|-|SEND THIS TO;SOMEONE "TOO MUCH"|Who told you that you were too much?
+M s74 You should run now. Everyone says I'm too much.
+L r84 Too much what?
+M s88 I talk too much. I feel too much. I text three times in a row.
+L h80 Four. Yesterday was four.
+M s86 See?
+L r93 Maya, I grew up in a house where nobody said good morning.
+M u84 Nobody?
+L s88 You sent me a picture of a dog in a hat. At six a.m.
+M s82 That was embarrassing.
+L r92 I looked at it nine times. Nobody ever thought of me before breakfast.
+M s90 So I'm not too much?
+L h94 = You're finally enough.
+N h96 You were never too much. You were asking the wrong person.
+#h026|park|-|MARRIED 4 YEARS|HE APOLOGIZED WRONG FOR 4 YEARS|-|-|SAVE THIS FOR;YOUR NEXT FIGHT|Save this for your next fight.
+L a72 I said I'm sorry! What else do you want?
+M a88 You said, I'm sorry you feel that way.
+L a84 That's the same thing.
+M s93 No, Leo. That one blames me for bleeding.
+L u86 Okay. Then teach me.
+M s80 Say what you did.
+L s84 I laughed at you in front of my friends.
+M s86 Say what it did.
+L s92 It made you feel small. Next to the person who should make you feel tall.
+M s95 Four years I waited for that sentence.
+L r88 I won't do it again. And if I do, squeeze my hand.
+M h92 = Like this?
+N r96 Sorry isn't a word. It's a list. What I did. What it did. What changes.
+#h027|kitchen|L|DIVORCED DAD, 36|HIS DAUGHTER DREW THE FAMILY|letter|My Family;by Ella, age 6;;Mommy. Me. The cat.;;Daddy's phone.|PUT THE PHONE;DOWN TONIGHT|What would your kid draw?
+L s76 My daughter drew our family at school.
+L s86 Mommy. Her. The cat.
+L s94 * And where I should be, she drew my phone.
+M s84 She said that's what you look like, Leo.
+L s88 Maya didn't yell. That was worse.
+L s82 I thought I lost my marriage because we fought.
+M s90 We didn't fight. You weren't there to fight with.
+L s86 So on Saturday I left the phone in a drawer.
+L r80 We built a castle out of spoons. It took three hours.
+L u90 Today she gave me a new drawing.
+L r94 It's just a man with very big hands. Holding spoons.
+N r96 They don't draw what you bought. They draw who was there.
+#h028|beach|M|SHE SAID YES ALONE|THE RING ARRIVED AFTER HE DIED|ring|-|LOVE THEM;OUT LOUD|If you love someone, tell them right now.
+M s76 A package came today. Addressed to me. From Leo.
+M s92 Leo died in the spring.
+L r80 If the jeweler's late again, I'm going to look so stupid.
+M s86 He recorded it on his phone. He was practicing.
+L r84 Okay. Maya. I'm not good at speeches.
+L h86 You make every room feel like somebody opened a window.
+M s94 * It fits. He measured my finger while I slept.
+L r90 So. Will you? Please say yes. My knee hurts.
+M s88 He never got to ask me.
+M s92 So I came to our beach. And I answered.
+M r95 Yes, you idiot. Yes.
+N s96 Don't wait for the perfect moment. It might arrive without you.
+#h029|station|L|ONE YEAR LATER|HE BUYS HER A TICKET EVERY MONTH|letter|Dear Leo,;Take the 6:15.;Get off where it;smells like salt.;Bring a coat.;- Maya|WHERE WOULD;YOU GO?|Where would you go if they asked you?
+L s74 Two tickets, please. One of them won't be used.
+L s90 My wife planned twelve trips for us. Then she died in January.
+M h84 Trip one. It's freezing, and you're complaining.
+L s86 I was complaining.
+L r82 Trip four, I burned an omelette in front of nine strangers.
+M h86 Trip nine. Talk to someone. Not the ticket machine, Leo.
+L u92 That's when I understood. These were never her trips.
+L s88 She was teaching me to leave the house.
+L s93 * Today is number twelve. Get off where it smells like salt.
+M r88 If you made it here, you can make it anywhere.
+L r90 I brought the coat.
+N r96 Sometimes they plan your whole way back.
+#h030|kitchen|-|MARRIED 2 YEARS|SHE HEARD WHAT HE SAID TO HIS MOTHER|phone|Mom: She's cold.;Mom: She never helps.;>Mom, stop.;>Say it to me again;>and I'm hanging up.|WOULD YOU;DO THIS?|Would you defend your partner like this?
+M a72 Your mother called me cold. You were in the room.
+L s86 I know.
+M a92 You looked at your plate, Leo. You just looked at your plate.
+L s80 I froze. I've been freezing at that table since I was nine.
+M s88 I drove home thinking, he agrees with her.
+L u84 I called her that night.
+M a86 To apologise for me?
+L r93 * Say it to me again, and I'm hanging up.
+M u90 You hung up on your mother?
+L s84 Twice. She called back. I hung up again.
+M s88 Why didn't you tell me?
+L r92 = Because I should have said it at the table.
+N s96 Defending them in private is not defending them.
+#h031|park|-|SEPARATED 5 MONTHS|HE ASKED FOR ONE LAST WALK|-|-|STAY OR GO?;TELL US|Stay or go? Be honest.
+M a72 One walk. Then you sign the papers.
+L s86 I already signed them.
+M u92 You what?
+L s78 This morning. They're in your bag. You're free, Maya.
+M s88 Then why am I here?
+L s82 Because I never once walked at your speed. I was always ahead.
+M s86 I spent six years looking at your back.
+L s93 I know. I timed it. I was eleven steps in front of you.
+M u84 You counted?
+L r86 I wanted to know how far away I was. Today I wanted to be here.
+M s92 You're going slower than me.
+L r88 = I'm not in a hurry anymore.
+N r96 Love isn't about keeping up. It's about slowing down.
+#h032|rain|M|WIDOWED AT 36|A STRANGER PAID FOR HER COFFEE|letter|To the lady;at table six:;your husband;paid for the;next 100.;(He made us swear.)|PAY FOR;SOMEONE TODAY|What small thing would you leave behind?
+M s74 I came here to cancel his coffee account. That's all.
+M s86 The girl at the counter started crying.
+L h80 Hi. It's Leo. If she's here, she's finally left the house.
+M u92 He left them a recording. For me.
+L r84 I paid for one hundred coffees. She hates wasting money.
+M s88 He knew I'd come back until they were gone.
+M r82 That was ninety-nine mornings ago.
+M s90 I know everyone here now. I know their kids' names.
+L r86 By the last one, Maya, you won't need me to buy it.
+M s94 * To the lady at table six. This is number one hundred.
+M r90 So I paid for the next hundred. For her.
+N r96 He couldn't stay. So he left her a room full of friends.
+#h033|rooftop|-|ENGAGED|HE DELETED HER WEDDING PLAYLIST|-|-|WHICH SONG;IS YOURS?|What's your song?
+M a74 You deleted my wedding playlist. Two hundred songs, Leo.
+L s84 Not all of them.
+M a91 There's one left! One! We get married on Saturday!
+L u80 Do you know what song it is?
+M a86 I don't care what song it is.
+L s82 It was playing in the pharmacy. The day we met.
+M u88 You remember the song in the pharmacy?
+L r90 You were buying cough syrup. You were singing it wrong.
+M h84 I was not singing it wrong.
+L s93 I had a ring on layaway for someone else. I went back and cancelled it.
+M u95 You never told me that.
+L r90 = That song cost me a deposit. Play it once. Then play all two hundred.
+N h96 Some songs aren't your favorite. They're just where it started.
+#h034|kitchen|-|MARRIED 6 YEARS|SHE PUT A PRICE ON EVERYTHING SHE DOES|book|School runs: 212;Dinners: 340;Doctor calls: 19;His mother: 52;Thank yous: 3|COUNT YOUR;THANK YOUS|How many thank yous did you say today?
+M a73 I made you an invoice.
+L u82 An invoice? For what?
+M a92 * Three hundred and forty dinners. Three thank yous.
+L a80 I work all day, Maya.
+M s88 So do I. Then I come home and work here.
+L s84 Why didn't you just ask me for help?
+M s93 Because asking is a job too.
+L s86 Two hundred school runs. I thought it was like, fifty.
+M s82 You thought it just happened.
+L r88 Who books the dentist?
+M s86 Who do you think books the dentist?
+L r92 = Tomorrow I do. And I want to pay this bill. Thank you. That's four.
+N s96 If you never notice it, they're doing it perfectly.
+#h035|beach|-|EX-HUSBAND, 1 YEAR|HE LEFT HER. THEN HE GOT SICK.|-|-|FORGIVE HIM?;YES OR NO|Would you forgive him?
+M u74 You divorced me by email, Leo. And now you want lunch?
+L s84 I wanted you to hear it from me. I'm okay now.
+M u90 Okay from what?
+L s88 They found something. The week before I sent that email.
+M s94 You were ill. And you left me?
+L s80 You'd just spent two years nursing your dad. I saw what it did to you.
+M a93 So you decided for me?
+L s84 I thought I was saving you.
+M a90 I would have sat in that room every single day!
+L s92 I know. That's why I couldn't let you.
+M s88 You didn't protect me. You left me alone with the wrong story.
+L r86 I'm sorry. I'm not asking for anything.
+N s96 Never make someone's hardest choice for them, and call it love.
+#h036|park|-|FIRST DATE, AGE 32|SHE BROUGHT HER DAUGHTER'S QUESTIONS|book|1. Do you shout?;2. Do you like cats?;3. Will you leave?;4. Can you make;pancakes?|WHAT WOULD;SHE ASK YOU?|Which question would you fail?
+M h72 Before we order, I have a list. It's not mine.
+L h80 A list?
+M s90 My daughter is six. Her dad left on a Tuesday. She wrote this for you.
+L u82 She knows about me?
+M r84 She knows I put on lipstick. Question one. Do you shout?
+L r82 Only at football.
+M s93 * Question three. Will you leave?
+L s88 What does she want me to say?
+M s84 She said, if he says never, he's lying.
+L s86 Then tell her this. If I ever have to go, I'll say goodbye to her face.
+M s95 Nobody ever answered it like that.
+L h90 And tell her I make terrible pancakes. She'll have to help.
+N r96 Kids don't need promises. They need people who tell the truth.
+#h037|station|-|TOGETHER 7 YEARS|SHE SAID GO. SHE WANTED HIM TO STAY.|-|-|DID YOU;SAY GO TOO?|Have you ever said go and meant stay?
+L h73 I got the job! Berlin! And you said go. You're amazing.
+M s88 I lied.
+L u91 What?
+M s80 When I said go. I practiced it in the shower for a week.
+L s84 Maya, the train is in ten minutes.
+M s90 I know. I wanted you to have it without my face attached.
+L s86 I asked you three times if you were sure.
+M s88 And I said yes three times, and went and cried in the garage.
+L u84 I thought you were relieved. I thought you wanted me gone.
+M s95 Seven years, Leo. You thought I wanted you gone?
+L r86 I said yes to Berlin because you didn't ask me to stay.
+M r92 = I'm asking now. Or I'm coming with you. I packed.
+N r96 Say the true sentence. The brave one costs you years.
+#h038|rooftop|-|MARRIED 13 YEARS|HE FORGOT THEIR ANNIVERSARY. ON PURPOSE.|phone|Bank: Payment 156;of 156 received.;Balance: 0.00;Thank you, Leo.|WORTH A;13 YEAR WAIT?|Best surprise you ever got?
+M a73 Thirteen years, and you forgot our anniversary.
+L r84 I didn't forget it. I moved it.
+M a92 You can't move an anniversary, Leo!
+L s78 Remember the house by the river? The one we lost?
+M s88 I don't talk about that house.
+L s84 You painted the kitchen green. Then the bank took it.
+M s86 You said it was only bricks.
+L s93 I cried in that driveway. I went to the owner every year. Every single year.
+M u88 What did you do?
+L r82 I drove nights. You thought I was seeing friends.
+M u94 * Payment one hundred fifty-six. Balance, zero.
+L h92 = The kitchen's still green. Happy anniversary. Let's go home.
+N h96 Some people forget the date and remember the dream.
+#h039|kitchen|M|HER HUSBAND, 38|HE LABELED EVERY SWITCH IN THE HOUSE|letter|Boiler: kick it;twice.;Garden tap: left.;Garage: ask Tom.;You: be nice to her.|WHO FIXES;YOUR HOUSE?|What did they leave you?
+M s74 The boiler broke last night. So I finally opened the cupboard.
+M s88 Six months I've been avoiding that cupboard. It's his handwriting.
+L h82 Okay, Maya. The boiler. Kick it twice. Lower. No, lower.
+M s84 He filmed it. He was in his hospital socks.
+M u90 There are labels on everything. Forty-one labels.
+L r84 The fuse box is not scary. You are scarier than the fuse box.
+M h86 I laughed. Out loud. In a cold house.
+M s88 And then I found the last one. It was on the mirror.
+M s95 * You. Be nice to her.
+M s88 I hadn't looked in that mirror since the funeral.
+L r88 See? It works. I knew you could do it.
+N r96 The people who love you leave the lights on.
+#h040|rain|-|DATING 1 YEAR|HE CHECKED HIS PHONE 9 TIMES AT DINNER|phone|Nurse: Stable now.;Nurse: He's asleep.;Nurse: Asking for;Maya, not you!|ASK FIRST;ALWAYS|What did you think he was hiding?
+M a74 Nine times, Leo. You've checked it nine times since the bread came.
+L s84 It's work.
+M a91 It's not work. You smiled at it.
+L s82 Can we just have a nice dinner?
+M s88 I'm wearing the dress. You didn't even see the dress.
+L s86 It's blue. You wore it when you met my grandfather.
+M u82 What's he got to do with it?
+L s93 He fell on Monday. I didn't want to ruin your birthday.
+M s90 Leo. Where is he?
+L s84 Four streets away. The nurse texts me.
+M u92 * He's asking for Maya. Not you.
+L h84 He likes you better. Everyone does.
+M r93 = Get the bill. We're bringing him cake.
+N r96 Before you say who is she, ask are you okay.
+#h041|beach|-|MARRIED 4 YEARS|SHE THREW HER RING IN THE SEA|ring|-|FIGHTS OR;FAIRYTALES?|Dumbest fight you ever had?
+M a75 I threw my ring in the sea, Leo. There. It's done.
+L u86 I saw. Good arm.
+M a91 This isn't funny! You called our marriage a mistake!
+L s88 I said the trip was a mistake. The trip, Maya.
+M u93 The trip?
+L s80 You walked out before the end of the sentence.
+M s86 Oh no. Oh no, no, no.
+L s82 So I went in after it. For two hours. With a snorkel.
+M u88 Did you find it?
+L h84 I found a fork, a sandal, and somebody else's ring.
+M s90 I'm so sorry. That was your grandmother's ring.
+L r94 * No. That was a copy. You lose things. I love you. Here's the real one.
+N h96 Always let them finish the sentence.
+#h042|park|-|TOGETHER 9 YEARS|HE ASKED FOR A BREAK. SHE SAID THANK YOU.|-|-|BREAKS: REST;OR GOODBYE?|Is a break the same as a breakup?
+L s73 I think we need a break.
+M h88 Thank you.
+L u92 Thank you? That's what you say?
+M s80 I've been wanting to say it since the spring. I was too scared.
+L s86 So you want to leave me.
+M s84 No. I want to sleep, Leo. I want to miss you.
+L s82 We work together. We live together. We share a toothbrush cup.
+M s92 I don't know where you stop and I start.
+L s88 I thought if we stopped for a minute, we'd fall over.
+M r84 My sister has a spare room. Two weeks.
+L u86 And then?
+M r94 = Then you pick me up. Seven o'clock. Like the first time.
+N r96 You can't miss someone who never leaves the room.
+#h043|station|L|AGE 37, SECOND CHANCE|THE WOMAN WHO SAVED HIM NEVER KNEW HIS NAME|letter|To whoever gets it:;take the stairs.;See the sea.;Dance badly.;- Maya|TELL YOUR;FAMILY|Would you want to know who saved you?
+L s74 I'm alive because of a woman I never met.
+L u91 Two years ago, Maya died. And I got her kidney.
+M h84 Hi. If you're hearing this, something of mine still works.
+L s86 Her sister sent me that. It took me a year to press play.
+M r82 I was a runner. Sorry about the early mornings.
+L h84 I never woke up at five. Now I do.
+M r86 I only want one thing. Don't be careful with it.
+L s92 I'd been so careful. I hadn't climbed a stair in months.
+L s94 * Take the stairs. See the sea. Dance badly.
+L r88 This train goes to the coast. I ran here.
+M h90 Go on, then.
+N r96 Some people keep saving us long after goodbye.
+#h044|rooftop|-|MARRIED 1 YEAR|SHE WAITED FOR HIM TO NOTICE HER HAIR|-|-|TAG HIM.;HE'LL KNOW|What did you wait for them to notice?
+M a72 Notice anything?
+L u84 Is this a trap?
+M a91 I cut off ten inches of hair, Leo. On Tuesday. Today is Friday.
+L s80 I noticed on Tuesday.
+M a88 Then why didn't you say something?
+L s84 Because you cut it like that when your mum died.
+M s94 You remember that?
+L s86 You cut it, and you didn't get out of bed for a week.
+M s88 So you noticed, and you were scared.
+L s90 I hid the scissors. I cancelled my trip. I bought soup.
+M u86 That's why there's so much soup.
+L r92 = Are you okay? I should have started with that.
+M h92 I just wanted a haircut. But don't stop.
+N h96 Noticing isn't enough. Say it before they decide you're blind.
+#h045|kitchen|-|MARRIED 15 YEARS|HE LEARNED TO COOK IN SECRET|book|Lesson 1: burned;Lesson 9: salty;Lesson 20: edible;Lesson 31: she;closed her eyes.|WHO COOKS;FOR YOU?|Who should cook for you tonight?
+M u73 Who made this?
+L u82 The restaurant.
+M s90 Don't lie to me. Nobody makes this. My grandmother made this. She's gone.
+L s84 Is it wrong? Is it the salt?
+M s92 It's exactly right. Leo, who made this?
+L r80 I called your aunt. In secret. Every Thursday since March.
+M u86 You told me you had football on Thursdays.
+L h82 I hate football.
+M u88 * Lesson thirty-one. She closed her eyes.
+L s86 You said once you'd forgotten the taste. You said it like it was nothing.
+M s95 It wasn't nothing.
+L r92 = I know. I heard you.
+N r96 Love is remembering what they said while they were washing up.
+#h046|rain|-|ENGAGED|SHE FOUND HIS LIST OF HER FLAWS|book|Steals blankets;Sings at 6 am;Cries at adverts;Late, always;;Things I'd miss.|WHAT'S ON;YOUR LIST?|What annoying thing would you miss most?
+M a74 I found your list, Leo. Steals the blankets. Late, always.
+L u86 Oh no.
+M a92 Cries at adverts? You wrote down my faults? A month before the wedding?
+L s80 Did you read the title?
+M a86 I read enough.
+L s84 Remember in October, when your flight went quiet?
+M s82 The storm. You couldn't reach me for six hours.
+L s93 They said on the news, no contact. I sat on the bathroom floor and I wrote that.
+M s88 Wrote what?
+L s90 Turn to the last line.
+M s95 * Things I'd miss.
+L r92 = You're late, Maya. You're always late. That night I waited for late.
+N r96 One day the annoying things are the whole list.
+#h047|beach|-|DIVORCED, STILL FRIENDS|THEY DANCED AT THEIR DAUGHTER'S WEDDING|-|-|CAN EXES;BE FRIENDS?|Can exes be real friends?
+M h73 Our daughter just got married, and you're hiding on a beach.
+L s84 I don't know where to stand. We're not a we.
+M s90 We are for four more minutes. They're playing our song.
+L s86 They don't know it's our song.
+M u82 She knows. She picked it.
+L s88 I ruined it, didn't I? Us.
+M s84 You worked. I nagged. We both kept score.
+L s93 I was better at being divorced from you than married to you.
+M h86 You were. You finally learned to call back.
+L s88 Do you ever wish we'd stayed?
+M r94 No. I wish we'd been this kind the first time.
+L r92 = Then dance with your ex-husband. Be kind. My knees are bad.
+N r96 Not every love story ends together. Some just end well.
+#h048|station|-|OLD FRIENDS, 30|HE HAD ONE SENTENCE. IT TOOK TEN YEARS.|phone|Draft, 2016:;I like you;Draft, 2019:;Don't marry him;Draft, 2026:;I'm at platform 4|SEND THE;TEXT|What's in your drafts?
+M u72 Leo? What are you doing here? You don't even like trains.
+L s84 I'm bad at this. Give me a second.
+M h82 You're sweating. It's snowing.
+L s91 Ten years ago I wrote you a text. I never sent it.
+M u88 What text?
+L s80 I wrote it again when you got engaged. And again when you didn't.
+M s86 Leo.
+L s88 They're still in my drafts. Look.
+M s94 * Draft. I like you. That's from the week we met.
+L s86 I kept waiting for the right moment. There were about four thousand.
+M s88 I wrote you one too. I deleted mine.
+L u92 What did it say?
+M h93 = Same as yours.
+N h96 The right moment is usually the one you're wasting.
+#h049|rooftop|M|HIS WIFE, 34|EVERY YEAR HE CALLS ON HER BIRTHDAY|phone|Scheduled call:;April 9, 8:00;April 9, 8:00;April 9, 8:00;(35 left)|LOVE THAT;PLANS AHEAD|What would you say to them in 10 years?
+M s74 It's my birthday. In one minute my husband will call.
+M s90 He's been gone for two years.
+L h86 * Happy birthday! You're thirty-four! Did you buy the boots? Buy the boots.
+M s84 He recorded one for every year. Until I'm seventy.
+L r80 I'm guessing now. Is your hair short? Don't tell me.
+M s88 It's short.
+L s86 If there's somebody there with you, turn this off. Go be with him.
+M s93 I've never told anyone. But this year, there was somebody there.
+M s86 He heard the phone. He said, answer it. I'll wait outside.
+L r90 And if he let you answer it, Maya, keep him.
+M s95 How did you know?
+N r96 Love that lets you go is still love.
+#h050|park|-|MARRIED 8 YEARS|SHE ASKED HIM ONE QUESTION EVERY NIGHT|-|-|ASK IT;TONIGHT|What was the hardest part of your day?
+M s72 We're strangers with a mortgage, Leo.
+L a82 That's dramatic.
+M s91 What's my boss's name?
+L s86 It's... Karen?
+M s88 I quit that job in June.
+L u92 You quit your job? Why didn't you tell me?
+M s84 I did. You said, nice, and asked where the charger was.
+L s93 I don't even remember that.
+M r80 One question. Every night. Not how was your day.
+L u84 Then what?
+M r86 What was the hardest part?
+L s90 Today? Hearing my wife say June.
+M s92 = And mine was saying it.
+N r96 You don't grow apart in a day. You grow apart one nice at a time.

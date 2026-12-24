@@ -1,0 +1,19 @@
+{
+  "name": "two-coffees",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@pixiv/three-vrm": "^3.7.0",
+    "playwright-core": "^1.66.1",
+    "three": "^0.180.0"
+  }
+}

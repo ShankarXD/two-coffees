@@ -1,0 +1,154 @@
+"""Writes new stories for the bank (stories.txt) from plan.json with an open model running locally (Ollama). Each story is checked
+for shape, length, sense and similarity to every earlier story; weak ones are thrown away.   python3 write.py --keep 40 --max 12 --minutes 300"""
+import json,re,sys,time,random,urllib.request,urllib.error,os,argparse
+from parse import parse
+A=argparse.ArgumentParser();A.add_argument('--keep',type=int,default=60);A.add_argument('--max',type=int,default=12);A.add_argument('--minutes',type=float,default=300);A.add_argument('--model',default=os.environ.get('MODEL','gemma4:12b'));A.add_argument('--show',action='store_true');a=A.parse_args()
+HAND=open('hand.txt').read();BANK='stories.txt';bank=open(BANK).read() if os.path.exists(BANK) else '';PL=json.load(open('plan.json'))
+W=json.load(open('writer.json')) if os.path.exists('writer.json') else dict(next=0)
+used=json.load(open('state.json'))['used'] if os.path.exists('state.json') else []
+WHERE=dict(rooftop='a rooftop cafe at dusk',beach='a beach table at sunset',rain='a cafe window on a rainy night',park='an autumn park',kitchen='their kitchen at midnight',station='a snowy train platform')
+CAT={'tragedy':'h002 h008 h018 h028 h027 h014'.split(),'winback':'h001 h003 h005 h015 h009'.split(),'fix':'h026 h021 h011 h004'.split(),'sweet':'h007 h025 h010 h022'.split()}
+blocks=lambda t:[b.strip() for b in re.split(r'\n(?=#)','\n'+t.strip()) if b.strip()]
+H={b[1:5]:b for b in blocks(HAND)}
+KEY=os.environ.get('GEMINI_API_KEY','');G='https://generativelanguage.googleapis.com/v1beta';MODELS=[];REST={}
+def http(u,d=None,h={}):
+    r=urllib.request.Request(u,json.dumps(d).encode() if d else None,{'Content-Type':'application/json',**h});return json.load(urllib.request.urlopen(r,timeout=2400))
+def models():
+    """Newest full-size Flash model first, then older ones, so a retired model never stops the writer."""
+    if not MODELS:
+        for m in http(G+'/models?pageSize=300',h={'x-goog-api-key':KEY})['models']:
+            z=re.fullmatch(r'models/gemini-(\d+(?:\.\d+)?)-flash(-preview)?(-lite)?(?:-preview)?',m['name'])
+            if z and 'generateContent' in m['supportedGenerationMethods']: MODELS.append((bool(z[3]),-float(z[1]),bool(z[2]),m['name']))
+        MODELS.sort();print('models:',[m[-1][7:] for m in MODELS][:6],flush=True)
+    return [m[-1] for m in MODELS]
+class Quota(Exception): pass
+def ask(p,temp=.9,n=900,fmt=None,think=False):
+    if KEY:
+        if fmt: p+='\n\nAnswer only with JSON that follows this schema: '+json.dumps(fmt)
+        for go in range(2):
+            for m in models():
+                if REST.get(m,0)>time.time(): continue
+                try:
+                    r=http(f'{G}/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p)])],generationConfig=dict(temperature=temp,maxOutputTokens=16000,**(dict(responseMimeType='application/json') if fmt else {}))),{'x-goog-api-key':KEY})
+                    t=''.join(q.get('text','') for q in r['candidates'][0]['content'].get('parts',[]) if not q.get('thought'))
+                    if t.strip(): time.sleep(5);return t
+                except urllib.error.HTTPError as e:
+                    b=e.read().decode()[:200].replace(KEY,'***');print('  ',m,e.code,b.replace('\n',' ')[:120],flush=True)
+                    if e.code in(400,401,403) and 'key' in b.lower(): raise SystemExit('Google did not accept the Gemini key. Run the connect tool again.')
+                    REST[m]=time.time()+(70 if e.code in(429,500,503) else 9e9)
+                except (KeyError,IndexError): pass
+            time.sleep(75)
+        raise Quota('every model is busy')
+    d=dict(model=a.model,prompt=p,stream=False,think=think,keep_alive='30m',options=dict(temperature=temp,top_p=.95,num_predict=n,num_ctx=8192,seed=random.randrange(1<<30)))
+    if fmt: d['format']=fmt
+    return http(os.environ.get('OLLAMA','http://127.0.0.1:11434')+'/api/generate',d)['response']
+RULES="""You write 33-second spoken stories about two adults, Maya and Leo, for a video that must make strangers stop scrolling and then cry, smile, or call someone.
+HOW THE GOOD ONES WORK
+- One concrete event, not a general mood. Something was done, hidden, kept, counted or bought. A viewer hearing it once, with no context, understands exactly what happened.
+- Line 1 starts mid-crisis with a fact or an accusation. Line 2 or 3 hits harder: a confession, a contradiction or one exact number.
+- The middle makes us believe the wrong thing. Around line 8 one plain sentence turns it over, and the early lines suddenly make sense.
+- People answer the line before. They use short, ordinary words. They hide feelings behind small practical things, then crack once.
+- The final line is the narrator: one plain truth of 7 to 14 words that a person would send to someone. Not a summary.
+WHAT RUINS THEM
+- Vague talk: being seen, being a ghost, a team, looking at each other, safe, silence, space, noise, the past, waiting for a sign.
+- A clever line that does not follow from the one before. A turn nobody can follow. Explaining the feeling.
+- Poetry words, stage directions, quotation marks, brands, religion, politics, sex, abuse, suicide or self-harm.
+- Winning someone back by begging or pressure. It works only by owning the mistake and having changed something real."""
+def solo(p): return {'-':'Both sit at the table and talk to each other.','L':'Maya has died. Only Leo is there, talking to us. Every Maya line is a real recording, message or note of hers that Leo plays or reads: it must sound like her, alive, not knowing. Leo has at least 6 lines, Maya 3 or 4.','M':'Leo has died. Only Maya is there, talking to us. Every Leo line is a real recording, message or note of his that Maya plays or reads: it must sound like him, alive, not knowing. Maya has at least 6 lines, Leo 3 or 4.'}[p['solo']]
+def show(b):
+    h,*l=b.split('\n');return 'HOOK: '+h.split('|')[4]+'\n'+'\n'.join({'M':'Maya: ','L':'Leo: ','N':'Narrator: '}[x[0]]+re.sub(r'^[*=]\s*','',x[6:]) for x in l)
+def draft(p):
+    ex=random.sample(CAT[p['cat']],3)
+    pr={'-':'','ring':' A ring in a small box appears.','book':' A small notebook appears, and we can read one page of it.','letter':' A handwritten note appears, and we can read it.','phone':' A phone with messages appears, and we can read it.'}[p['prop']]
+    return ask(RULES+'\n\nTHREE GOOD ONES (learn the craft, never reuse their events, numbers or lines)\n\n'+'\n\n'.join(show(H[e]) for e in ex)+f"""
+
+YOUR TASK
+Seed: {p['sit']}. Turn: {p['turn']}.
+Place: {WHERE[p['set']]}. {solo(p)}{pr}
+Possible detail, only if it truly fits: {p['obj']}; one of them is {p['job']}. You may swap he and she, and bend the seed until it is one simple, believable event.
+First think it through: what exactly happened, in order? What do we wrongly believe at first? Which plain sentence turns it? Could a tired person understand it on first hearing? Then answer with:
+EVENT: what really happened, in two plain sentences.
+Then the 11 or 12 lines as Maya:/Leo:, then Narrator:. 88 to 104 spoken words in total, each line at most 15 words.""",.85,6000,think=True)
+SCH=dict(type='object',properties=dict(hook=dict(type='string'),lines=dict(type='array',items=dict(type='object',properties=dict(who=dict(type='string',enum=['Maya','Leo','Narrator']),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')),required=['who','feeling','text'])),prop_line=dict(type='integer'),hands_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),end_card=dict(type='array',items=dict(type='string')),question=dict(type='string')),required=['hook','lines','prop_line','hands_line','written_on_prop','end_card','question'])
+def cast(d,p,rid):
+    pr={'-':'There is no prop: prop_line 0, written_on_prop empty.','ring':'prop_line = the line number where the ring box is shown. written_on_prop empty.','book':'prop_line = the line number where we look at the notebook. written_on_prop = 3 to 6 very short lines of that page.','letter':'prop_line = the line number where we look at the note. written_on_prop = the note itself in 3 to 6 very short lines.','phone':'prop_line = the line number where we look at the phone. written_on_prop = 3 to 5 very short messages; put > before messages sent by the person holding the phone.'}[p['prop']]
+    j=json.loads(ask(f"""Turn this story into JSON. Keep the lines as they are, but fix any line that is vague, unclear or does not follow, and cut until the whole is 88 to 104 spoken words, each line at most 15 words, 11 or 12 lines plus the last one by the Narrator.
+
+{d[-2600:]}
+
+hook: 4 to 8 words that raise a question without giving away the turn, like SHE CAME TO LEAVE HIM or HE KEPT THE RING FOR 3 YEARS.
+{pr} Each written line has at most 20 characters and matches the story.
+hands_line: the line number near the end where they take each other's hands, or 0 if they do not{'' if p['solo']=='-' else ' (0 here)'}.
+end_card: two parts of 1 to 3 words each that together make one short call to the viewer, like CALL THEM / TONIGHT or TEAM MAYA / OR TEAM LEO?
+question: a short question for the comments, answerable in one line.""",.4,1200,SCH))
+    F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');L=j['lines'];n=len(L);T=[74,84,90,78,86,82,90,84,93,86,92,95,90,94]
+    ls=[f"{l['who'][0]} {F[l['feeling']]}{T[min(i,13)]} {'* ' if i+1==j['prop_line'] and p['prop']!='-' else '= ' if i+1==j['hands_line'] and p['solo']=='-' and i+1<n else ''}{l['text']}" for i,l in enumerate(L)]
+    return '|'.join(['#'+rid,p['set'],p['solo'],p['chip'],j['hook'].replace('|',' '),p['prop'],';'.join(x.replace(';',',').replace('|','')[:24] for x in j['written_on_prop'][:7]) or '-',';'.join(x.strip(' /') for x in j['end_card'][:2]),j['question'].replace('|',' ').replace('\n',' ')])+'\n'+'\n'.join(ls)
+BAN=re.compile(r"\b(suicid|kill|overdose|self-harm|rape|abus|sex|naked|kiss me|heart|soul|forever|destiny|universe|shatter|whisper|tapestry|god|jesus|allah|trump|biden|facebook|instagram|netflix|tinder|uber|google)",re.I)
+words=lambda t:re.findall(r"[a-z']+",t.lower())
+def grams(t,n=5): w=words(t);return {tuple(w[i:i+n]) for i in range(len(w)-n+1)}
+def body(b): return ' . '.join(re.sub(r'^[MLN] \w\d\d [*=]?\s*','',l) for l in b.split('\n')[1:])
+OLD=[];
+def remember(b): OLD.append((b.split('|')[4],grams(body(b)),words(b.split('\n')[-1][6:])))
+for b in blocks(HAND)+blocks(bank): remember(b)
+def tidy(t,p,rid):
+    t=t.replace('’',"'").replace('“','').replace('”','').replace('"','').replace('—',', ').replace('–',', ').replace('…','...').replace('**','');
+    ls=[l.strip() for l in t.split('\n') if l.strip() and not l.startswith('```')];h=ls[0].split('|');assert len(h)==9,'header has %d parts'%len(h)
+    h[0]='#'+rid;h[1]=p['set'];h[2]=p['solo'];h[3]=p['chip'];h[4]=h[4].strip().upper().rstrip('.');h[5]=p['prop'];h[7]=h[7].upper()
+    note=[x.strip() for x in h[6].split(';')]
+    if p['prop'] in('-','ring'): h[6]='-'
+    else: assert 2<=len(note)<=8 and max(map(len,note))<=24,'note';h[6]=';'.join(note[:7])
+    e=[x.strip() for x in h[7].split(';')][:2];assert len(e)==2 and max(map(len,e))<=19,'end card';h[7]=';'.join(e);assert 2<=len(h[4].split())<=11 and len(h[4])<=58,'hook'
+    out=[];star=hand=False
+    for l in ls[1:]:
+        m=re.match(r'^([MLN])\s*:?\s*([asurh])\s*(\d\d)\s*([*=]?)\s*(.+)$',l);assert m,'line: '+l[:50];w,e,k,f,x=m.groups();x=re.sub(r'\s+,',',',re.sub(r'\s+',' ',re.sub(r'\([^)]*\)','',x))).strip(' *=')
+        assert re.match(r"^[A-Za-z0-9 ,.?!'\-:;&$%]+$",x),'odd characters: '+x;f='' if(f=='*' and(star or p['prop']=='-')) or(f=='=' and(hand or p['solo']!='-')) else f;star|=f=='*';hand|=f=='='
+        if x[-1] not in '.?!': x+='.'
+        out.append([w,e,min(97,max(70,int(k))),f,x])
+    assert 10<=len(out)<=14,'%d lines'%len(out);assert out[-1][0]=='N' and all(o[0]!='N' for o in out[:-1]),'narrator must close';assert out[0][0]!='N'
+    if p['prop']!='-': assert star,'prop never shown'
+    n=[len(o[4].split()) for o in out];assert 82<=sum(n)<=112,'%d words'%sum(n);assert max(n)<=18,'line too long';assert 6<=n[-1]<=17,'closing line'
+    if p['solo']=='-': assert min(sum(o[0]==w for o in out) for w in 'ML')>=4,'one-sided'
+    # the arc is enforced here: 70s hook, a spike by line 3, a dip, then climbing peaks
+    ks=[o[2] for o in out];ks[0]=min(80,ks[0]);j=1 if ks[1]>=ks[2] else 2;ks[j]=max(90,ks[j]);ks[3]=min(82,ks[3]) if j==2 else ks[3]
+    if j==1: ks[2]=min(82,ks[2])
+    for i in range(1,len(ks)-1):
+        if ks[i]<80 and ks[i-1]<80 and i>1: ks[i]=86
+    if max(ks[6:-1])<93: q=6+max(range(len(ks[6:-1])),key=lambda z:ks[6+z]);ks[q]=95
+    ks[-1]=96
+    for o,k in zip(out,ks): o[2]=k
+    b='|'.join(h)+'\n'+'\n'.join(f"{w} {e}{k} {f+' ' if f else ''}{x}" for w,e,k,f,x in out)
+    m=BAN.search(b);assert not m,'word: '+(m and m.group(0) or '');g=grams(body(b));hk=set(words(h[4]))
+    for oh,og,ol in OLD:
+        assert len(g&og)<=2,'repeats '+' / '.join(' '.join(z) for z in list(g&og)[:3]);u=set(words(oh));assert len(hk&u)/max(1,len(hk|u))<.7,'same hook as '+oh
+        z=set(ol);y=set(words(out[-1][4]));assert len(z&y)/max(1,len(z|y))<.6,'same ending'
+    parse(b);return b
+def judge(b):
+    p=dict(solo=b.split('|')[2]);note=b.split('|')[6]
+    r=ask('You edit very short films and reject nine out of ten scripts. Read this once, as a tired stranger on a phone would.\n\n'+solo(p)+'\n\n'+show(b)+(('\n\nWritten on the '+b.split('|')[5]+': '+note.replace(';',' / ')) if note!='-' else '')+"""
+
+First say what literally happened. If you have to guess, or a line does not follow, or the turn is only a mood, sense is 5 or less. Score 1 to 10: sense, hook (would you keep watching after line 2), feeling (specific and moving; vague or poetic talk is 4 or less).""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),weakest_line=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer')),required=['what_happened','weakest_line','sense','hook','feeling']));return json.loads(r)
+T0=time.time();made=0;fail=0;W.setdefault('again',[]);W.setdefault('tries',{})
+def left(): return len(set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(bank))-set(used))
+while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['again']) and fail<4:
+    new=W['next']<len(PL);p=PL[W['next']] if new else PL[W['again'][0]-1];rid='s%04d'%p['n'];best=None
+    try:
+        for k in range(4):
+            try: b=tidy(cast(draft(p),p,rid),p,rid)
+            except (AssertionError,ValueError,KeyError,json.JSONDecodeError) as e: print(rid,'try',k+1,'rejected:',str(e)[:110],flush=True);continue
+            try: j=judge(b);sc=j['sense']*2+j['hook']+j['feeling']
+            except (ValueError,KeyError): continue
+            print(rid,'try',k+1,'scores',j['sense'],j['hook'],j['feeling'],'|',j['what_happened'][:200],'| weak:',j['weakest_line'][:70],flush=True)
+            if j['sense']>=8 and j['feeling']>=7 and(not best or sc>best[0]): best=(sc,b)
+            if best and best[0]>=33: break
+    except Quota as e: print(e);break
+    except Exception as e: print('error',repr(e)[:200],flush=True);fail+=1;time.sleep(30);continue
+    if new: W['next']+=1
+    else: W['again'].pop(0)
+    if best: bank+=best[1]+'\n';remember(best[1]);made+=1;open(BANK,'w').write(bank);a.show and print(best[1],'\n',flush=True)
+    else:
+        W['tries'][rid]=W['tries'].get(rid,0)+1
+        if W['tries'][rid]<4: W['again'].append(p['n'])
+    json.dump(W,open('writer.json','w'))
+n=left();print('wrote',made,'| ready to post:',n,'| next idea',W['next']+1,'| %.1f min'%((time.time()-T0)/60))
+if n<8: sys.exit(f'Only {n} stories are left. Check the Gemini key.')

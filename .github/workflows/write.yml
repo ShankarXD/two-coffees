@@ -1,0 +1,21 @@
+name: Write stories
+on:
+  schedule: [{cron: '17 3,15 * * *'}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: write, cancel-in-progress: false}
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "No Gemini key yet."; exit 0; fi
+          code=0; python3 write.py --keep 60 --max 12 --minutes 100 --show || code=$?
+          git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
+          git add stories.txt writer.json || true; git commit -qm "New stories" || exit $code
+          for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done
+          exit $code
+        shell: bash
