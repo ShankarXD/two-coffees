@@ -73,13 +73,14 @@ Bend both parts freely, swap he and she, or change them, until it is ONE simple,
 Plan silently: what happened, in order? What do we wrongly believe at first, and which plain sentence turns it? Does line 1 make a stranger ask why?
 Then answer with 11 or 12 lines as Maya:/Leo:, then one line as Narrator:. 88 to 104 spoken words in total, each line at most 15 words.""")
     return q if KEY else ask(q,.85,6000,think=True)
-SCH=dict(type='object',properties=dict(hook=dict(type='string'),lines=dict(type='array',items=dict(type='object',properties=dict(who=dict(type='string',enum=['Maya','Leo','Narrator']),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')),required=['who','feeling','text'])),prop_line=dict(type='integer'),hands_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),end_card=dict(type='array',items=dict(type='string')),question=dict(type='string')),required=['hook','lines','prop_line','hands_line','written_on_prop','end_card','question'])
+SCH=dict(type='object',properties=dict(chip=dict(type='string'),hook=dict(type='string'),lines=dict(type='array',items=dict(type='object',properties=dict(who=dict(type='string',enum=['Maya','Leo','Narrator']),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')),required=['who','feeling','text'])),prop_line=dict(type='integer'),hands_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),end_card=dict(type='array',items=dict(type='string')),question=dict(type='string')),required=['chip','hook','lines','prop_line','hands_line','written_on_prop','end_card','question'])
 def cast(d,p,rid,once=False):
     pr={'-':'There is no prop: prop_line 0, written_on_prop empty.','ring':'prop_line = the line number where the ring box is shown. written_on_prop empty.','book':'prop_line = the line number where we look at the notebook. written_on_prop = 3 to 6 very short lines of that page.','letter':'prop_line = the line number where we look at the note. written_on_prop = the note itself in 3 to 6 very short lines.','phone':'prop_line = the line number where we look at the phone. written_on_prop = 3 to 5 very short messages; put > before messages sent by the person holding the phone.'}[p['prop']]
     fix='Keep the lines as they are, but fix any line that is vague, unclear or does not follow, and cut until the whole is 88 to 104 spoken words, each line at most 15 words, 11 or 12 lines plus the last one by the Narrator.'
     head=d+'\n\nGive only the finished story, as JSON.' if once else 'Turn this story into JSON. '+fix+'\n\n'+d[-2600:]
     j=json.loads(ask(head+f"""
 
+chip: 2 to 4 words that say who they are to each other at this moment, and must match the story, like MARRIED 6 YEARS, WIDOWED AT 34, ENGAGED, EX, 3 YEARS AGO.
 hook: 4 to 8 words that raise a question without giving away the turn, like SHE CAME TO LEAVE HIM or HE KEPT THE RING FOR 3 YEARS.
 {pr} Each written line has at most 20 characters and matches the story.
 hands_line: the line number near the end where they take each other's hands, or 0 if they do not{'' if p['solo']=='-' else ' (0 here)'}.
@@ -87,7 +88,7 @@ end_card: two parts of 1 to 3 words each that together make one short call to th
 question: a short question for the comments, answerable in one line.""",.9 if once else .4,1200,SCH))
     F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');L=j['lines'];n=len(L);T=[74,84,90,78,86,82,90,84,93,86,92,95,90,94]
     ls=[f"{l['who'][0]} {F[l['feeling']]}{T[min(i,13)]} {'* ' if i+1==j['prop_line'] and p['prop']!='-' else '= ' if i+1==j['hands_line'] and p['solo']=='-' and i+1<n else ''}{l['text']}" for i,l in enumerate(L)]
-    return '|'.join(['#'+rid,p['set'],p['solo'],p['chip'],j['hook'].replace('|',' '),p['prop'],';'.join(x.replace(';',',').replace('|','')[:24] for x in j['written_on_prop'][:7]) or '-',';'.join(x.strip(' /') for x in j['end_card'][:2]),j['question'].replace('|',' ').replace('\n',' ')])+'\n'+'\n'.join(ls)
+    return '|'.join(['#'+rid,p['set'],p['solo'],re.sub(r'[^A-Z0-9 ,]','',j['chip'].upper()).strip()[:26] or p['chip'],j['hook'].replace('|',' '),p['prop'],';'.join(x.replace(';',',').replace('|','')[:24] for x in j['written_on_prop'][:7]) or '-',';'.join(x.strip(' /') for x in j['end_card'][:2]),j['question'].replace('|',' ').replace('\n',' ')])+'\n'+'\n'.join(ls)
 BAN=re.compile(r"\b(suicid|kill(?:ed|ing)? (?:my|your|him|her)self|overdose|self-harm|rape|abus|sex|naked|soul|forever|destiny|universe|shatter|whisper|tapestry|god|jesus|allah|trump|biden|facebook|instagram|netflix|tag (?:the|your|a|some)|share this|save this|like if|follow (?:us|for)|tinder|uber|google)",re.I)
 words=lambda t:re.findall(r"[a-z']+",t.lower())
 def grams(t,n=5): w=words(t);return {tuple(w[i:i+n]) for i in range(len(w)-n+1)}
@@ -98,7 +99,7 @@ for b in blocks(HAND)+blocks(bank): remember(b)
 def tidy(t,p,rid):
     t=t.replace('’',"'").replace('“','').replace('”','').replace('"','').replace('—',', ').replace('–',', ').replace('…','...').replace('**','');
     ls=[l.strip() for l in t.split('\n') if l.strip() and not l.startswith('```')];h=ls[0].split('|');assert len(h)==9,'header has %d parts'%len(h)
-    h[0]='#'+rid;h[1]=p['set'];h[2]=p['solo'];h[3]=p['chip'];h[4]=h[4].strip().upper().rstrip('.');h[5]=p['prop'];h[7]=h[7].upper()
+    h[0]='#'+rid;h[1]=p['set'];h[2]=p['solo'];h[3]=h[3].strip().upper()[:26] or p['chip'];h[4]=h[4].strip().upper().rstrip('.');h[5]=p['prop'];h[7]=h[7].upper()
     note=[x.strip() for x in h[6].split(';')]
     if p['prop'] in('-','ring'): h[6]='-'
     else: assert 2<=len(note)<=8 and max(map(len,note))<=24,'note';h[6]=';'.join(note[:7])
@@ -141,9 +142,9 @@ def judge(b):
 
 what_happened: the story in one sentence. contradiction: quote any line that contradicts another, belongs to the wrong speaker, or would confuse a twelve-year-old; empty if none. Then sense (clear and consistent on first hearing), hook (a stranger wants the next line after line 2) and feeling (would move people), each 1 to 10 on the scale above.""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),contradiction=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer')),required=['what_happened','contradiction','sense','hook','feeling']));j=json.loads(r);j['weakest_line']=str(j.get('contradiction') or '-');return j
 for b in blocks(HAND)[:a.bar]: j=judge(b);print('bar',b.split('|')[0],j['sense'],j['hook'],j['feeling'],'| weak:',j['weakest_line'][:90],flush=True)
-T0=time.time();made=0;fail=0;W.setdefault('again',[]);W.setdefault('tries',{})
+T0=time.time();made=0;fail=0;dry=0;W.setdefault('again',[]);W.setdefault('tries',{})
 def left(): return len(set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(bank))-set(used))
-while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['again']) and fail<4:
+while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['again']) and fail<4 and dry<8:
     new=W['next']<len(PL);p=PL[W['next']] if new else PL[W['again'][0]-1];rid='s%04d'%p['n'];best=None
     try:
         for k in range(4):
@@ -158,9 +159,9 @@ while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']
     except Exception as e: print('error',repr(e)[:200],flush=True);fail+=1;time.sleep(30);continue
     if new: W['next']+=1
     else: W['again'].pop(0)
-    if best: bank+=best[1]+'\n';remember(best[1]);made+=1;open(BANK,'w').write(bank);a.show and print(best[1],'\n',flush=True)
+    if best: bank+=best[1]+'\n';remember(best[1]);made+=1;dry=0;open(BANK,'w').write(bank);a.show and print(best[1],'\n',flush=True)
     else:
-        W['tries'][rid]=W['tries'].get(rid,0)+1
+        dry+=1;W['tries'][rid]=W['tries'].get(rid,0)+1
         if W['tries'][rid]<4: W['again'].append(p['n'])
     json.dump(W,open('writer.json','w'))
 n=left();print('wrote',made,'| ready to post:',n,'| next idea',W['next']+1,'| %.1f min'%((time.time()-T0)/60))

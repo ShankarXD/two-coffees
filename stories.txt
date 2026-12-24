@@ -1,0 +1,52 @@
+#s0001|kitchen|M|WIDOWED AT 36|THE MAN WHO KILLED HER HUSBAND|letter|If something;happens to me,;don't be angry.;- Leo|COULD YOU;FORGIVE HIM?|Could you forgive a stranger?
+M s74 The man who killed my husband is here.
+M s84 He is shaking. He cannot live with what he did.
+L r90 Leaving now, Maya. The rain is very heavy.
+M a78 I wanted him to feel my pain.
+L r86 People are rushing. It is easy to make mistakes.
+M u82 Then I saw the note on the table.
+M s90 Leo wrote it before he drove into the storm.
+L r84 * If something happens to me, don't be angry.
+L r93 Everyone is just trying to get home.
+M s86 He forgave a stranger before he even met him.
+M r92 I opened the door and gave him the note.
+N r96 It is okay to let the anger go now.
+#s0002|beach|-|LAST DAY MARRIED|SHE SIGNED THE DIVORCE PAPERS|-|-|WAS HE;WRONG TO HIDE IT?|Would you forgive him for keeping a secret?
+M s74 I am signing the divorce papers now, Leo.
+L s84 You said I was never home. Now you're free.
+M a90 I was alone while you worked three jobs.
+L s78 I had to pay for the hospital, Maya.
+M u86 We are healthy. What hospital?
+L s82 It was for your mother.
+M u90 She told me she won the lottery.
+L s84 There was no lottery.
+M u93 You paid for her heart surgery in secret?
+L s86 She was dying. I didn't want you to worry.
+M s92 = Why did you let me hate you for a year?
+L r95 I just wanted to save her for you.
+N r96 Sometimes the one who is never home is fighting for it.
+#s0003|rain|-|NEWLY MARRIED|SHE SLEPT OUTSIDE HIS DOOR|-|-|TELL THEM;EVERYTHING|Would you hide a secret to protect someone?
+M a74 You moved to the guest room a month ago.
+L s84 I needed to be alone.
+M s90 You didn't say why. I thought you were leaving.
+L r78 I will never leave you.
+M a86 Then why do you lock the door every night?
+L s82 I did not want you to hear me.
+M a90 I thought you were hiding another woman.
+L s84 I have been coughing up blood for six weeks.
+M u93 Leo! Why did you hide this?
+L s86 I thought if I was sick, you wouldn't want me.
+M r92 = I slept on the floor outside your door every night.
+L s95 I am so sorry.
+N r96 Love is staying through the parts they are afraid to show.
+#s0004|rooftop|M|ONE YEAR LATER|HE WENT BACK IN ONE LAST TIME|book|Maya built this.;She is the best.;So proud of her.;My brilliant girl.|TELL THEM;TODAY|What is something you wish you had told someone?
+M a74 My husband was a firefighter. He went back in one last time.
+M s84 Everyone said he was brave. I said he was a fool.
+L r90 Maya thinks I hate her work. I just worry.
+M u78 That was his voice, on a tape from three years ago.
+L r86 She built this business all by herself. I am so proud.
+M s82 He never told me. Not once to my face.
+L r90 Don't tell her I said that.
+M u84 * Then I opened his old notebook.
+M h93 Every page had my name on it. Every single one.
+N r96 Tell them you are proud before they have to find out.
