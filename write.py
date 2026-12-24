@@ -2,7 +2,7 @@
 for shape, length, sense and similarity to every earlier story; weak ones are thrown away.   python3 write.py --keep 40 --max 12 --minutes 300"""
 import json,re,sys,time,random,urllib.request,urllib.error,os,argparse
 from parse import parse
-A=argparse.ArgumentParser();A.add_argument('--keep',type=int,default=60);A.add_argument('--max',type=int,default=12);A.add_argument('--minutes',type=float,default=300);A.add_argument('--model',default=os.environ.get('MODEL','gemma4:12b'));A.add_argument('--show',action='store_true');a=A.parse_args()
+A=argparse.ArgumentParser();A.add_argument('--keep',type=int,default=60);A.add_argument('--max',type=int,default=12);A.add_argument('--minutes',type=float,default=300);A.add_argument('--model',default=os.environ.get('MODEL','gemma4:12b'));A.add_argument('--show',action='store_true');A.add_argument('--bar',type=int,default=0);a=A.parse_args()
 HAND=open('hand.txt').read();BANK='stories.txt';bank=open(BANK).read() if os.path.exists(BANK) else '';PL=json.load(open('plan.json'))
 W=json.load(open('writer.json')) if os.path.exists('writer.json') else dict(next=0)
 used=json.load(open('state.json'))['used'] if os.path.exists('state.json') else []
@@ -12,7 +12,7 @@ blocks=lambda t:[b.strip() for b in re.split(r'\n(?=#)','\n'+t.strip()) if b.str
 H={b[1:5]:b for b in blocks(HAND)}
 KEY=os.environ.get('GEMINI_API_KEY','');G='https://generativelanguage.googleapis.com/v1beta';MODELS=[];REST={}
 def http(u,d=None,h={}):
-    r=urllib.request.Request(u,json.dumps(d).encode() if d else None,{'Content-Type':'application/json',**h});return json.load(urllib.request.urlopen(r,timeout=2400))
+    r=urllib.request.Request(u,json.dumps(d).encode() if d else None,{'Content-Type':'application/json',**h});return json.load(urllib.request.urlopen(r,timeout=150 if KEY else 2400))
 def models():
     """Newest full-size Flash model first, then older ones, so a retired model never stops the writer."""
     if not MODELS:
@@ -25,7 +25,7 @@ class Quota(Exception): pass
 def ask(p,temp=.9,n=900,fmt=None,think=False):
     if KEY:
         if fmt: p+='\n\nAnswer only with JSON that follows this schema: '+json.dumps(fmt)
-        for go in range(2):
+        for go in range(4):
             for m in models():
                 if REST.get(m,0)>time.time(): continue
                 try:
@@ -35,8 +35,9 @@ def ask(p,temp=.9,n=900,fmt=None,think=False):
                 except urllib.error.HTTPError as e:
                     b=e.read().decode()[:200].replace(KEY,'***');print('  ',m,e.code,b.replace('\n',' ')[:120],flush=True)
                     if e.code in(400,401,403) and 'key' in b.lower(): raise SystemExit('Google did not accept the Gemini key. Run the connect tool again.')
-                    REST[m]=time.time()+(70 if e.code in(429,500,503) else 9e9)
-                except (KeyError,IndexError): pass
+                    REST[m]=time.time()+(240 if e.code in(429,500,503) else 9e9)
+                except (KeyError,IndexError): print('  ',m,'empty answer',flush=True)
+                except (OSError,ValueError) as e: print('  ',m,'no answer:',repr(e)[:80],flush=True);REST[m]=time.time()+240
             time.sleep(75)
         raise Quota('every model is busy')
     d=dict(model=a.model,prompt=p,stream=False,think=think,keep_alive='30m',options=dict(temperature=temp,top_p=.95,num_predict=n,num_ctx=8192,seed=random.randrange(1<<30)))
@@ -62,27 +63,28 @@ def show(b):
 def draft(p):
     ex=random.sample(CAT[p['cat']],3)
     pr={'-':'','ring':' A ring in a small box appears.','book':' A small notebook appears, and we can read one page of it.','letter':' A handwritten note appears, and we can read it.','phone':' A phone with messages appears, and we can read it.'}[p['prop']]
-    return ask(RULES+'\n\nTHREE GOOD ONES (learn the craft, never reuse their events, numbers or lines)\n\n'+'\n\n'.join(show(H[e]) for e in ex)+f"""
+    q=(RULES+'\n\nTHREE GOOD ONES (learn the craft, never reuse their events, numbers or lines)\n\n'+'\n\n'.join(show(H[e]) for e in ex)+f"""
 
 YOUR TASK
-Seed: {p['sit']}. Turn: {p['turn']}.
+What it starts from: {p['sit']}.
+What turns out to be true: {p['turn']}.
 Place: {WHERE[p['set']]}. {solo(p)}{pr}
-Possible detail, only if it truly fits: {p['obj']}; one of them is {p['job']}. You may swap he and she, and bend the seed until it is one simple, believable event.
-First think it through: what exactly happened, in order? What do we wrongly believe at first? Which plain sentence turns it? Could a tired person understand it on first hearing? Then answer with:
-EVENT: what really happened, in two plain sentences.
-Then the 11 or 12 lines as Maya:/Leo:, then Narrator:. 88 to 104 spoken words in total, each line at most 15 words.""",.85,6000,think=True)
+Bend both parts freely, swap he and she, or change them, until it is ONE simple, believable, high-stakes event that a tired person understands on first hearing. If the two parts do not fit together, keep the first and invent a better truth. No habits, no cups of coffee or tea, no counting.
+Plan silently: what happened, in order? What do we wrongly believe at first, and which plain sentence turns it? Does line 1 make a stranger ask why?
+Then answer with 11 or 12 lines as Maya:/Leo:, then one line as Narrator:. 88 to 104 spoken words in total, each line at most 15 words.""")
+    return q if KEY else ask(q,.85,6000,think=True)
 SCH=dict(type='object',properties=dict(hook=dict(type='string'),lines=dict(type='array',items=dict(type='object',properties=dict(who=dict(type='string',enum=['Maya','Leo','Narrator']),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')),required=['who','feeling','text'])),prop_line=dict(type='integer'),hands_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),end_card=dict(type='array',items=dict(type='string')),question=dict(type='string')),required=['hook','lines','prop_line','hands_line','written_on_prop','end_card','question'])
-def cast(d,p,rid):
+def cast(d,p,rid,once=False):
     pr={'-':'There is no prop: prop_line 0, written_on_prop empty.','ring':'prop_line = the line number where the ring box is shown. written_on_prop empty.','book':'prop_line = the line number where we look at the notebook. written_on_prop = 3 to 6 very short lines of that page.','letter':'prop_line = the line number where we look at the note. written_on_prop = the note itself in 3 to 6 very short lines.','phone':'prop_line = the line number where we look at the phone. written_on_prop = 3 to 5 very short messages; put > before messages sent by the person holding the phone.'}[p['prop']]
-    j=json.loads(ask(f"""Turn this story into JSON. Keep the lines as they are, but fix any line that is vague, unclear or does not follow, and cut until the whole is 88 to 104 spoken words, each line at most 15 words, 11 or 12 lines plus the last one by the Narrator.
-
-{d[-2600:]}
+    fix='Keep the lines as they are, but fix any line that is vague, unclear or does not follow, and cut until the whole is 88 to 104 spoken words, each line at most 15 words, 11 or 12 lines plus the last one by the Narrator.'
+    head=d+'\n\nGive only the finished story, as JSON.' if once else 'Turn this story into JSON. '+fix+'\n\n'+d[-2600:]
+    j=json.loads(ask(head+f"""
 
 hook: 4 to 8 words that raise a question without giving away the turn, like SHE CAME TO LEAVE HIM or HE KEPT THE RING FOR 3 YEARS.
 {pr} Each written line has at most 20 characters and matches the story.
 hands_line: the line number near the end where they take each other's hands, or 0 if they do not{'' if p['solo']=='-' else ' (0 here)'}.
 end_card: two parts of 1 to 3 words each that together make one short call to the viewer, like CALL THEM / TONIGHT or WOULD YOU / FORGIVE HIM? Never ask for tags, likes, shares, saves, follows or votes
-question: a short question for the comments, answerable in one line.""",.4,1200,SCH))
+question: a short question for the comments, answerable in one line.""",.9 if once else .4,1200,SCH))
     F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');L=j['lines'];n=len(L);T=[74,84,90,78,86,82,90,84,93,86,92,95,90,94]
     ls=[f"{l['who'][0]} {F[l['feeling']]}{T[min(i,13)]} {'* ' if i+1==j['prop_line'] and p['prop']!='-' else '= ' if i+1==j['hands_line'] and p['solo']=='-' and i+1<n else ''}{l['text']}" for i,l in enumerate(L)]
     return '|'.join(['#'+rid,p['set'],p['solo'],p['chip'],j['hook'].replace('|',' '),p['prop'],';'.join(x.replace(';',',').replace('|','')[:24] for x in j['written_on_prop'][:7]) or '-',';'.join(x.strip(' /') for x in j['end_card'][:2]),j['question'].replace('|',' ').replace('\n',' ')])+'\n'+'\n'.join(ls)
@@ -130,13 +132,14 @@ def judge(b):
     r=ask('You edit very short films and reject nine out of ten scripts. Read this once, as a tired stranger on a phone would.\n\n'+solo(p)+'\n\n'+show(b)+(('\n\nWritten on the '+b.split('|')[5]+': '+note.replace(';',' / ')) if note!='-' else '')+"""
 
 First say what literally happened. If a twelve-year-old would need any line explained, or you have to guess, or a line does not follow, or the turn is only a mood, sense is 5 or less. Score 1 to 10: sense, hook (would you keep watching after line 2), feeling (specific and moving; vague or poetic talk is 4 or less).""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),weakest_line=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer')),required=['what_happened','weakest_line','sense','hook','feeling']));return json.loads(r)
+for b in blocks(HAND)[:a.bar]: j=judge(b);print('bar',b.split('|')[0],j['sense'],j['hook'],j['feeling'],'| weak:',j['weakest_line'][:90],flush=True)
 T0=time.time();made=0;fail=0;W.setdefault('again',[]);W.setdefault('tries',{})
 def left(): return len(set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(bank))-set(used))
 while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['again']) and fail<4:
     new=W['next']<len(PL);p=PL[W['next']] if new else PL[W['again'][0]-1];rid='s%04d'%p['n'];best=None
     try:
         for k in range(4):
-            try: b=tidy(cast(draft(p),p,rid),p,rid)
+            try: b=tidy(cast(draft(p),p,rid,once=bool(KEY)),p,rid)
             except (AssertionError,ValueError,KeyError,json.JSONDecodeError) as e: print(rid,'try',k+1,'rejected:',str(e)[:110],flush=True);continue
             try: j=judge(b);sc=j['sense']*2+j['hook']+j['feeling']
             except (ValueError,KeyError): continue

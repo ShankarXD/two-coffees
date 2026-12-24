@@ -2,6 +2,8 @@ name: Write stories
 on:
   schedule: [{cron: '17 3,15 * * *'}]
   workflow_dispatch:
+    inputs:
+      bar: {description: 'Also score this many hand-written stories, to compare', default: '0'}
 permissions: {contents: write}
 concurrency: {group: write, cancel-in-progress: false}
 jobs:
@@ -11,10 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
-      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1'}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "No Gemini key yet."; exit 0; fi
-          code=0; python3 write.py --keep 60 --max 12 --minutes 100 --show || code=$?
+          code=0; python3 write.py --keep 60 --max 12 --minutes 100 --show --bar ${{ inputs.bar || 0 }} || code=$?
           git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
           git add stories.txt writer.json || true; git commit -qm "New stories" || exit $code
           for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done
