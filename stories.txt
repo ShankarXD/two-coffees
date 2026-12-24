@@ -90,15 +90,3 @@ L s86 I stayed away so I would not hurt you.
 M r92 = Reach out your hand, Leo.
 L r95 I am so sorry I believed her.
 N r96 The person you love should tell you their own truth.
-#s0008|rain|M|SHE BROUGHT HIS CHILD|A WOMAN ARRIVED WITH A BOY WHO HAD HIS EYES|letter|LOOK INSIDE;THE BLUE BOOK;YOU ARE SAFE|LOVE THEM;DEEPLY|Who has loved you silently like this?
-M s74 A stranger walked into my shop with a little boy.
-M u84 The boy had Leo's eyes. Exactly Leo's eyes.
-L r90 Maya, if I am not around, look in the blue book.
-M s78 He died three years ago. I thought I knew everything.
-L r86 I paid the rent for five years. She will never worry.
-M u82 He knew he was sick. He hid it from me.
-M s90 He didn't leave me. He made sure we were safe.
-L r84 I love you too much to let the world hurt you.
-M r93 * I opened the blue book. There was a letter.
-M h86 He gave us a future while he had no time left.
-N s96 Some people love you quietly, even after they are gone.
