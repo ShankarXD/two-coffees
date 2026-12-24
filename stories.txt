@@ -50,3 +50,55 @@ L r90 Don't tell her I said that.
 M u84 * Then I opened his old notebook.
 M h93 Every page had my name on it. Every single one.
 N r96 Tell them you are proud before they have to find out.
+#s0005|rain|-|EXES FOR FIVE YEARS|SHE WAS MARRYING ANOTHER MAN TOMORROW|ring|-|CALL THEM;TONIGHT|Would you forgive a five-year mistake for love?
+M a74 I am marrying another man tomorrow, Leo.
+L s84 Why did you leave me waiting five years ago?
+M a90 I waited in the rain! You never showed up.
+L u78 I sat inside the cafe on North Street all night.
+M u86 North Street? My note said Main Street.
+L s82 Rain ruined your note. I picked the wrong cafe.
+M s90 You waited for me until morning?
+L s84 I thought you changed your mind.
+M s93 I thought you did not care enough to come.
+L r86 * I bought this ring that night. I kept it.
+M r92 = Take my hand. I am coming home with you.
+N r96 The wrong place cannot stop the right love.
+#s0006|rooftop|-|STRANGERS YET|HE WAS TALKING TO HER CAT|-|-|SAY;HELLO|Would you wait a year for someone?
+M a74 Why were you talking to my cat about marriage, Leo?
+L u84 You heard that?
+M a90 We just met an hour ago on this roof.
+L s78 I know.
+M a86 And you are asking my cat if I will take your last name?
+L r82 I had to ask someone who knows you.
+M u90 What do you mean?
+L h84 I knew you the second you walked into my bakery last year.
+M u93 You never said a word.
+L r86 You dropped your keys. I waited twelve months for you to come back.
+M h92 = Ask me then. Not the cat.
+N r96 Some people wait a whole year just to say hello.
+#s0007|park|-|MARRIED 5 YEARS|WHY HE STOPPED TOUCHING HER|-|-|TALK TO;THEM|Has a friend ever lied to you?
+M a74 It has been a year since you held my hand.
+L s84 I thought that was what you wanted.
+M s90 Why would I want to be a stranger?
+L s78 Sarah told me what you said at her wedding.
+M u86 I barely spoke to her.
+L s82 She said my touch makes you feel trapped.
+M a90 I never said that. Not once.
+L s84 She told me you were afraid to tell me.
+M s93 She lied. I have been waiting for you.
+L s86 I stayed away so I would not hurt you.
+M r92 = Reach out your hand, Leo.
+L r95 I am so sorry I believed her.
+N r96 The person you love should tell you their own truth.
+#s0008|rain|M|SHE BROUGHT HIS CHILD|A WOMAN ARRIVED WITH A BOY WHO HAD HIS EYES|letter|LOOK INSIDE;THE BLUE BOOK;YOU ARE SAFE|LOVE THEM;DEEPLY|Who has loved you silently like this?
+M s74 A stranger walked into my shop with a little boy.
+M u84 The boy had Leo's eyes. Exactly Leo's eyes.
+L r90 Maya, if I am not around, look in the blue book.
+M s78 He died three years ago. I thought I knew everything.
+L r86 I paid the rent for five years. She will never worry.
+M u82 He knew he was sick. He hid it from me.
+M s90 He didn't leave me. He made sure we were safe.
+L r84 I love you too much to let the world hurt you.
+M r93 * I opened the blue book. There was a letter.
+M h86 He gave us a future while he had no time left.
+N s96 Some people love you quietly, even after they are gone.
