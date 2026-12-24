@@ -6,8 +6,12 @@ from zoneinfo import ZoneInfo
 from parse import parse
 CFG=json.load(open('config.json'));API=f"https://graph.facebook.com/{CFG['graph_version']}";TZ=ZoneInfo(CFG['timezone']);ST='state.json'
 PAGE,TOK=os.environ.get('FB_PAGE_ID',''),os.environ.get('FB_PAGE_TOKEN','')
+USER=os.environ.get('FB_USER_TOKEN','')
 state=json.load(open(ST)) if os.path.exists(ST) else dict(start=None,used=[],posted={})
-def clean(s): return str(s).replace(TOK,'***') if TOK else str(s)
+def clean(s):
+    s=str(s)
+    for k in(TOK,USER): s=s.replace(k,'***') if k else s
+    return s
 def call(method,url,data=None,headers=(),file=None,t=300):
     cmd=['curl','-sS','-m',str(t),'-X',method,url]
     for h in headers: cmd+=['-H',h]
@@ -31,12 +35,12 @@ def facebook(mp4,c):
         s=call('POST',f'{API}/{PAGE}/video_reels',dict(upload_phase='start',access_token=TOK))
         call('POST',f"https://rupload.facebook.com/video-upload/{CFG['graph_version']}/{s['video_id']}",headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {size}','Content-Type: application/octet-stream'],file=mp4);return s['video_id']
     v=retry(up)                      # publishing is retried on the same upload, so a hiccup cannot double-post
-    retry(lambda:call('POST',f'{API}/{PAGE}/video_reels',dict(upload_phase='finish',video_id=v,video_state='PUBLISHED',title=c['title'],description=c['text']+'\n\n'+c['tags'],access_token=TOK)));return v
+    retry(lambda:call('POST',f'{API}/{PAGE}/video_reels',dict(upload_phase='finish',video_id=v,video_state='PUBLISHED',title=c['title'],description=c['text']+'\n\n'+c['tags'],is_ai_generated='true',access_token=TOK)));return v
 def ig_id(): return call('GET',f'{API}/{PAGE}?fields=instagram_business_account&access_token={urllib.parse.quote(TOK)}').get('instagram_business_account',{}).get('id')
 def instagram(mp4,c,ig,thumb):
     size=os.path.getsize(mp4)
     def up():
-        m=call('POST',f'{API}/{ig}/media',dict(media_type='REELS',upload_type='resumable',caption=(c['text']+'\n\n'+c['tags'])[:2150],share_to_feed='true',thumb_offset=thumb,access_token=TOK))
+        m=call('POST',f'{API}/{ig}/media',dict(media_type='REELS',is_ai_generated='true',upload_type='resumable',caption=(c['text']+'\n\n'+c['tags'])[:2150],share_to_feed='true',thumb_offset=thumb,access_token=TOK))
         call('POST',m.get('uri') or f"https://rupload.facebook.com/ig-api-upload/{CFG['graph_version']}/{m['id']}",headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {size}','Content-Type: application/octet-stream'],file=mp4)
         for _ in range(60):
             s=call('GET',f"{API}/{m['id']}?fields=status_code,status&access_token={urllib.parse.quote(TOK)}")
@@ -61,18 +65,13 @@ def cover(v,jpg):
 def queue():
     t=open('hand.txt').read()+'\n'+(open('stories.txt').read() if os.path.exists('stories.txt') else '')
     return [b.strip() for b in re.split(r'\n(?=#)','\n'+t) if b.strip() and b.strip()[1:].split('|')[0] not in state['used']]
-TAGS=dict(core='#lovestory #relationship #couplegoals #shortstory #animation'.split(),
-  sad='#sadstory #heartbreak #griefjourney #missingyou #emotional #neverforget'.split(),
-  warm='#marriage #secondchance #loveadvice #marriagegoals #reallove #communication'.split(),
-  more='#storytime #couple #husbandandwife #relationshipadvice #lovequotes #viralreels #reelsfb #datenight #truelove #animatedstory'.split(),
-  sets=dict(rooftop='#citylights',beach='#sunset',rain='#rainynight',park='#autumn',kitchen='#homelife',station='#snow'))
-CTA=['Send this to someone who needs to hear it.','Tag the person you thought of.','Save this for a day you need it.','Share it with the one who waits for you.','Send it before you go to sleep.','Tag someone who would answer honestly.','If this found you today, share it.']
+TAGS=dict(sad='#sadstory #heartbreak #grief #missingyou'.split(),warm='#marriage #secondchance #loveadvice #reallove'.split(),more='#shortstory #animatedstory #storytime #couple'.split())
 def caption(s):
     r=random.Random(s['id']);h=s['hook'].strip().rstrip('.');h=h[0]+h[1:].lower() if h.isupper() else h
     h=re.sub(r"\b(maya|leo|sofia)\b",lambda m:m[0].title(),h);h=re.sub(r"(?<=[.?!] )[a-z]",lambda m:m[0].upper(),h);h=re.sub(r"\bi('m|'ll|)\b",lambda m:'I'+m[1],h)
     if h[-1] not in '?!': h+='.'
-    sad=bool(s['solo']);tg=TAGS['core']+r.sample(TAGS['sad' if sad else 'warm'],3)+r.sample(TAGS['more'],3)+[TAGS['sets'][s['set']]]
-    return dict(title=h.rstrip('.')[:90],text=f"{h}\n\n{s['ask']} 👇\n{r.choice(CTA)}\n\nFollow Two Coffees for new stories every day.\n(Original animated fiction, voiced with AI.)",tags=' '.join(dict.fromkeys(tg)))
+    sad=bool(s['solo']);tg=['#lovestory','#relationships']+r.sample(TAGS['sad' if sad else 'warm'],1)+r.sample(TAGS['more'],2)
+    return dict(title=h.rstrip('.')[:90],text=f"{h}\n\n{s['ask']}\n\nAn original animated story by Two Coffees, with AI voices.",tags=' '.join(dict.fromkeys(tg)))
 def make(want=None):
     pathlib.Path('out').mkdir(exist_ok=True);pathlib.Path('stories').mkdir(exist_ok=True)
     for b in queue()[:4] if not want else [x for x in queue() if x[1:].startswith(want+'|')]:
@@ -97,11 +96,19 @@ def due(now):
         hh,mm=map(int,h.split(':'));at=now.replace(hour=hh,minute=mm,second=0,microsecond=0)
         if at-datetime.timedelta(minutes=CFG['lead_minutes'])<=now and f'{d}-{i}' not in state['posted']: o.append((d,i))
     return o
+def connect():
+    """No Page key saved: take the Page's key from the owner's long-lived one, fresh each run."""
+    global PAGE,TOK
+    if (PAGE and TOK) or not USER: return
+    for p in retry(lambda:call('GET',f'{API}/me/accounts?limit=100&fields=id,name,access_token&access_token='+urllib.parse.quote(USER))).get('data',[]):
+        if p['name']==CFG['page']: PAGE,TOK=p['id'],p['access_token']
+    if not TOK: raise SystemExit(CFG['page']+' is not ticked in the saved key.')
 def main():
     if '--dry' in sys.argv:
         idn,s,f,_=make(sys.argv[sys.argv.index('--dry')+1]);c=caption(s);print(c['title'],'\n---\n'+c['text']+'\n\n'+c['tags']);return
     if '--check' in sys.argv:
-        n=len(due(datetime.datetime.now(TZ))) if state['start'] else 1;go=int(bool(PAGE and TOK and n));print('due',n,'ready',bool(PAGE and TOK));open(os.environ.get('GITHUB_OUTPUT','/dev/null'),'a').write(f'go={go}\n');return
+        n=len(due(datetime.datetime.now(TZ))) if state['start'] else 1;ok=bool(PAGE and TOK or USER);go=int(ok and n>0);print('due',n,'ready',ok);open(os.environ.get('GITHUB_OUTPUT','/dev/null'),'a').write(f'go={go}\n');return
+    connect()
     if not(PAGE and TOK): print('Waiting for FB_PAGE_ID and FB_PAGE_TOKEN secrets.');return
     now=datetime.datetime.now(TZ)
     if not state['start']:

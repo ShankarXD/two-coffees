@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - env: {T: '${{ secrets.FB_PAGE_TOKEN }}'}
+      - env: {T: '${{ secrets.FB_PAGE_TOKEN || secrets.FB_USER_TOKEN }}'}
         run: |
           [ -z "$T" ] && echo "Not connected yet." && exit 0
           printf 'url = "https://graph.facebook.com/v25.0/debug_token"\nget\ndata = "input_token=%s"\ndata = "access_token=%s"\n' "$T" "$T" | curl -sS -K - > r.json

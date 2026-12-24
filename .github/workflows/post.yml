@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: check
-        env: {FB_PAGE_ID: '${{ secrets.FB_PAGE_ID }}', FB_PAGE_TOKEN: '${{ secrets.FB_PAGE_TOKEN }}'}
+        env: {FB_PAGE_ID: '${{ secrets.FB_PAGE_ID }}', FB_PAGE_TOKEN: '${{ secrets.FB_PAGE_TOKEN }}', FB_USER_TOKEN: '${{ secrets.FB_USER_TOKEN }}'}
         run: |
           python3 run.py --check
           if [ -n "${{ inputs.dry && 'x' || '' }}" ]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
@@ -37,6 +37,7 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
           DRY: ${{ inputs.dry }}
           CHROME: /usr/bin/google-chrome
         run: if [[ "$DRY" =~ ^[hs][0-9]+$ ]]; then python3 run.py --dry "$DRY"; else python3 run.py; fi

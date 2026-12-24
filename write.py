@@ -79,12 +79,12 @@ def cast(d,p,rid):
 hook: 4 to 8 words that raise a question without giving away the turn, like SHE CAME TO LEAVE HIM or HE KEPT THE RING FOR 3 YEARS.
 {pr} Each written line has at most 20 characters and matches the story.
 hands_line: the line number near the end where they take each other's hands, or 0 if they do not{'' if p['solo']=='-' else ' (0 here)'}.
-end_card: two parts of 1 to 3 words each that together make one short call to the viewer, like CALL THEM / TONIGHT or TEAM MAYA / OR TEAM LEO?
+end_card: two parts of 1 to 3 words each that together make one short call to the viewer, like CALL THEM / TONIGHT or WOULD YOU / FORGIVE HIM? Never ask for tags, likes, shares, saves, follows or votes
 question: a short question for the comments, answerable in one line.""",.4,1200,SCH))
     F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');L=j['lines'];n=len(L);T=[74,84,90,78,86,82,90,84,93,86,92,95,90,94]
     ls=[f"{l['who'][0]} {F[l['feeling']]}{T[min(i,13)]} {'* ' if i+1==j['prop_line'] and p['prop']!='-' else '= ' if i+1==j['hands_line'] and p['solo']=='-' and i+1<n else ''}{l['text']}" for i,l in enumerate(L)]
     return '|'.join(['#'+rid,p['set'],p['solo'],p['chip'],j['hook'].replace('|',' '),p['prop'],';'.join(x.replace(';',',').replace('|','')[:24] for x in j['written_on_prop'][:7]) or '-',';'.join(x.strip(' /') for x in j['end_card'][:2]),j['question'].replace('|',' ').replace('\n',' ')])+'\n'+'\n'.join(ls)
-BAN=re.compile(r"\b(suicid|kill|overdose|self-harm|rape|abus|sex|naked|kiss me|heart|soul|forever|destiny|universe|shatter|whisper|tapestry|god|jesus|allah|trump|biden|facebook|instagram|netflix|tinder|uber|google)",re.I)
+BAN=re.compile(r"\b(suicid|kill|overdose|self-harm|rape|abus|sex|naked|kiss me|heart|soul|forever|destiny|universe|shatter|whisper|tapestry|god|jesus|allah|trump|biden|facebook|instagram|netflix|tag (?:the|your|a|some)|share this|save this|like if|follow (?:us|for)|tinder|uber|google)",re.I)
 words=lambda t:re.findall(r"[a-z']+",t.lower())
 def grams(t,n=5): w=words(t);return {tuple(w[i:i+n]) for i in range(len(w)-n+1)}
 def body(b): return ' . '.join(re.sub(r'^[MLN] \w\d\d [*=]?\s*','',l) for l in b.split('\n')[1:])

@@ -36,7 +36,7 @@ M s86 And if I say no?
 L r90 Then I'll carry the bag, and go home alone, and still be sorry.
 M h88 = It's really heavy, Leo.
 N h96 Don't beg someone to stay. Show them you moved.
-#h004|kitchen|-|MARRIED 9 YEARS|DINNER HAS BEEN COLD SINCE 8|book|Mon: 9:40 pm;Tue: 10:15;Wed: 9:55;Thu: 11:20;;Fri: she stopped;setting my plate|TAG THE ONE;WHO WAITS|Who waited for you today?
+#h004|kitchen|-|MARRIED 9 YEARS|DINNER HAS BEEN COLD SINCE 8|book|Mon: 9:40 pm;Tue: 10:15;Wed: 9:55;Thu: 11:20;;Fri: she stopped;setting my plate|WHO IS;WAITING?|Who waited for you today?
 M a70 Don't warm it up. I threw it away.
 L s84 I said I was sorry I'm late.
 M a92 You're not late, Leo. You're gone.
@@ -133,7 +133,7 @@ L r84 I pass this platform every day. I always look.
 M s90 I moved back last month.
 L h94 = It's nine-ten, Maya.
 N h96 Ten minutes can cost six years. Go now.
-#h011|kitchen|-|MARRIED 7 YEARS|SHE EARNS MORE. HE STOPPED TALKING.|-|-|TEAM MAYA;OR TEAM LEO?|Team Maya or team Leo?
+#h011|kitchen|-|MARRIED 7 YEARS|SHE EARNS MORE. HE STOPPED TALKING.|-|-|WHO WAS;WRONG HERE?|Who do you think was wrong here?
 M a72 I got promoted, and you did the dishes louder.
 L a86 Congratulations. I said congratulations.
 M s90 You said it to the sink.
@@ -202,7 +202,7 @@ L s90 And I turned over.
 M s84 Yes. You did.
 L r92 = I'm facing you now.
 N s96 The loneliest place on earth is next to someone who turned over.
-#h016|kitchen|-|MARRIED 5 YEARS|THE BABY'S ROOM STAYED EMPTY|book|Things to paint;yellow:;the crib;the shelf;the little chair;;(not yet);(okay. today.)|FOR ANYONE;WHO KNOWS|Send a yellow heart if you know this one.
+#h016|kitchen|-|MARRIED 5 YEARS|THE BABY'S ROOM STAYED EMPTY|book|Things to paint;yellow:;the crib;the shelf;the little chair;;(not yet);(okay. today.)|FOR ANYONE;WHO KNOWS|Has silence ever felt louder than crying?
 M s76 Please close that door.
 L s86 It's been a year, Maya. We never talk about it.
 M s92 Because you never cried.
@@ -313,7 +313,7 @@ L s82 I'm not telling you to change anything. He's good to you. I checked.
 M s92 You checked?
 L r90 I want you happy. Even if I'm only in the photos.
 N s96 The saddest love stories never had an argument. Just a silence.
-#h024|station|-|MARRIED 10 YEARS|HE CAME HOME A STRANGER|-|-|THANK SOMEONE;WHO WAITED|Tag someone who waited for someone.
+#h024|station|-|MARRIED 10 YEARS|HE CAME HOME A STRANGER|-|-|COMING HOME;IS HARD|What is the hardest part of coming home?
 M u74 I practiced this for a year. I forgot all of it.
 L s86 You cut your hair.
 M s84 You got thinner.
@@ -327,7 +327,7 @@ L s88 So you don't need me.
 M s95 No, Leo. I don't need you. I want you. That's better.
 L r92 = Then teach me the truck.
 N r96 Coming home isn't a place. It's a person who makes room.
-#h025|rooftop|-|DATING 3 MONTHS|SHE SAID "I'M TOO MUCH"|-|-|SEND THIS TO;SOMEONE "TOO MUCH"|Who told you that you were too much?
+#h025|rooftop|-|DATING 3 MONTHS|SHE SAID "I'M TOO MUCH"|-|-|TOO MUCH;FOR WHO?|Who told you that you were too much?
 M s74 You should run now. Everyone says I'm too much.
 L r84 Too much what?
 M s88 I talk too much. I feel too much. I text three times in a row.
@@ -341,7 +341,7 @@ L r92 I looked at it nine times. Nobody ever thought of me before breakfast.
 M s90 So I'm not too much?
 L h94 = You're finally enough.
 N h96 You were never too much. You were asking the wrong person.
-#h026|park|-|MARRIED 4 YEARS|HE APOLOGIZED WRONG FOR 4 YEARS|-|-|SAVE THIS FOR;YOUR NEXT FIGHT|Save this for your next fight.
+#h026|park|-|MARRIED 4 YEARS|HE APOLOGIZED WRONG FOR 4 YEARS|-|-|WHICH ONE;DO YOU SAY?|Which kind of sorry did you grow up with?
 L a72 I said I'm sorry! What else do you want?
 M a88 You said, I'm sorry you feel that way.
 L a84 That's the same thing.
@@ -588,7 +588,7 @@ L s94 * Take the stairs. See the sea. Dance badly.
 L r88 This train goes to the coast. I ran here.
 M h90 Go on, then.
 N r96 Some people keep saving us long after goodbye.
-#h044|rooftop|-|MARRIED 1 YEAR|SHE WAITED FOR HIM TO NOTICE HER HAIR|-|-|TAG HIM.;HE'LL KNOW|What did you wait for them to notice?
+#h044|rooftop|-|MARRIED 1 YEAR|SHE WAITED FOR HIM TO NOTICE HER HAIR|-|-|DID HE;NOTICE?|What did you wait for them to notice?
 M a72 Notice anything?
 L u84 Is this a trap?
 M a91 I cut off ten inches of hair, Leo. On Tuesday. Today is Friday.
@@ -645,7 +645,7 @@ L s88 Do you ever wish we'd stayed?
 M r94 No. I wish we'd been this kind the first time.
 L r92 = Then dance with your ex-husband. Be kind. My knees are bad.
 N r96 Not every love story ends together. Some just end well.
-#h048|station|-|OLD FRIENDS, 30|HE HAD ONE SENTENCE. IT TOOK TEN YEARS.|phone|Draft, 2016:;I like you;Draft, 2019:;Don't marry him;Draft, 2026:;I'm at platform 4|SEND THE;TEXT|What's in your drafts?
+#h048|station|-|OLD FRIENDS, 30|HE HAD ONE SENTENCE. IT TOOK TEN YEARS.|phone|Draft, 2016:;I like you;Draft, 2019:;Don't marry him;Draft, 2026:;I'm at platform 4|WHAT'S IN;YOUR DRAFTS?|What's still in your drafts?
 M u72 Leo? What are you doing here? You don't even like trains.
 L s84 I'm bad at this. Give me a second.
 M h82 You're sweating. It's snowing.
