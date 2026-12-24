@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}  # a queued run must see what earlier runs posted
       - id: check
         env: {FB_PAGE_ID: '${{ secrets.FB_PAGE_ID }}', FB_PAGE_TOKEN: '${{ secrets.FB_PAGE_TOKEN }}', FB_USER_TOKEN: '${{ secrets.FB_USER_TOKEN }}'}
         run: |

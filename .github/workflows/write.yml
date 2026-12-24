@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
       - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "No Gemini key yet."; exit 0; fi
