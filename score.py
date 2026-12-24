@@ -51,4 +51,4 @@ for l in L: # a voice from a phone, letter or memory sounds far away
     if l.get('remote'): i,j=int(max(0,l['t0']-.05)*SR),int((l['t1']+.08)*SR);q=flt(flt(v[i:j],380,'high'),3000,'low');v[i:j]=np.tanh(q*2.2)*.62
 v=flt(v,85,'high');lv=np.abs(v);cg=1/np.maximum(1,(np.convolve(lv,np.ones(900)/900,'same')/.16)**.45);v=v*cg;room=fftconvolve(v,h[:,0])[:n]
 env=np.convolve(np.abs(v)>.012,np.ones(int(.28*SR))/int(.28*SR),'same');duck=1-.55*np.clip(env*1.6,0,1)
-mu/=np.abs(mu).max();out=mu*.42*duck[:,None]+fx*.5+(v*1.0+room*.045)[:,None]*.95;f=int(.7*SR);out[-f:]*=np.linspace(1,0,f)[:,None];out=np.tanh(out*1.25);out*=.89/np.abs(out).max();sf.write(sys.argv[1].replace('.json','.wav'),out,SR)
+mu/=np.abs(mu).max();out=mu*.42*duck[:,None]+fx*.5+(v*1.0+room*.045)[:,None]*.95;f=int(.7*SR);out[-f:]*=np.linspace(1,0,f)[:,None];out=np.tanh(out*.95);out*=.8/np.abs(out).max();sf.write(sys.argv[1].replace('.json','.wav'),out,SR)
