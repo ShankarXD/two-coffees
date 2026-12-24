@@ -7,7 +7,7 @@ HAND=open('hand.txt').read();BANK='stories.txt';bank=open(BANK).read() if os.pat
 W=json.load(open('writer.json')) if os.path.exists('writer.json') else dict(next=0)
 used=json.load(open('state.json'))['used'] if os.path.exists('state.json') else []
 WHERE=dict(rooftop='a rooftop cafe at dusk',beach='a beach table at sunset',rain='a cafe window on a rainy night',park='an autumn park',kitchen='their kitchen at midnight',station='a snowy train platform')
-CAT={'tragedy':'h002 h008 h018 h028 h027 h014'.split(),'winback':'h001 h003 h005 h015 h009'.split(),'fix':'h026 h021 h011 h004'.split(),'sweet':'h007 h025 h010 h022'.split()}
+CAT={'tragedy':'h058 h053 h008 h018 h028'.split(),'winback':'h055 h054 h059 h062 h057'.split(),'fix':'h063 h061 h030 h026'.split(),'sweet':'h051 h060 h007 h040'.split()}
 blocks=lambda t:[b.strip() for b in re.split(r'\n(?=#)','\n'+t.strip()) if b.strip()]
 H={b[1:5]:b for b in blocks(HAND)}
 KEY=os.environ.get('GEMINI_API_KEY','');G='https://generativelanguage.googleapis.com/v1beta';MODELS=[];REST={}
@@ -44,15 +44,17 @@ def ask(p,temp=.9,n=900,fmt=None,think=False):
     return http(os.environ.get('OLLAMA','http://127.0.0.1:11434')+'/api/generate',d)['response']
 RULES="""You write 33-second spoken stories about two adults, Maya and Leo, for a video that must make strangers stop scrolling and then cry, smile, or call someone.
 HOW THE GOOD ONES WORK
+- Very simple English. A twelve-year-old, or someone whose English is basic, understands every line the first time they hear it. Short sentences, common words.
+- One BIG event with high stakes: a wedding, a secret, a hospital, a lie, a goodbye, a second chance. Never a small habit and never a counting puzzle.
 - One concrete event, not a general mood. Something was done, hidden, kept, counted or bought. A viewer hearing it once, with no context, understands exactly what happened.
-- Line 1 starts mid-crisis with a fact or an accusation. Line 2 or 3 hits harder: a confession, a contradiction or one exact number.
+- Line 1 starts mid-crisis with a fact or an accusation. Line 2 or 3 hits harder: a confession or a shocking fact that makes us ask why.
 - The middle makes us believe the wrong thing. Around line 8 one plain sentence turns it over, and the early lines suddenly make sense.
 - People answer the line before. They use short, ordinary words. They hide feelings behind small practical things, then crack once.
 - The final line is the narrator: one plain truth of 7 to 14 words that a person would send to someone. Not a summary.
 WHAT RUINS THEM
 - Vague talk: being seen, being a ghost, a team, looking at each other, safe, silence, space, noise, the past, waiting for a sign.
 - A clever line that does not follow from the one before. A turn nobody can follow. Explaining the feeling.
-- Poetry words, stage directions, quotation marks, brands, religion, politics, sex, abuse, suicide or self-harm.
+- Numbers that need explaining, inside jokes, metaphors. Poetry words, stage directions, quotation marks, brands, religion, politics, sex, abuse, suicide or self-harm.
 - Winning someone back by begging or pressure. It works only by owning the mistake and having changed something real."""
 def solo(p): return {'-':'Both sit at the table and talk to each other.','L':'Maya has died. Only Leo is there, talking to us. Every Maya line is a real recording, message or note of hers that Leo plays or reads: it must sound like her, alive, not knowing. Leo has at least 6 lines, Maya 3 or 4.','M':'Leo has died. Only Maya is there, talking to us. Every Leo line is a real recording, message or note of his that Maya plays or reads: it must sound like him, alive, not knowing. Maya has at least 6 lines, Leo 3 or 4.'}[p['solo']]
 def show(b):
@@ -127,7 +129,7 @@ def judge(b):
     p=dict(solo=b.split('|')[2]);note=b.split('|')[6]
     r=ask('You edit very short films and reject nine out of ten scripts. Read this once, as a tired stranger on a phone would.\n\n'+solo(p)+'\n\n'+show(b)+(('\n\nWritten on the '+b.split('|')[5]+': '+note.replace(';',' / ')) if note!='-' else '')+"""
 
-First say what literally happened. If you have to guess, or a line does not follow, or the turn is only a mood, sense is 5 or less. Score 1 to 10: sense, hook (would you keep watching after line 2), feeling (specific and moving; vague or poetic talk is 4 or less).""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),weakest_line=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer')),required=['what_happened','weakest_line','sense','hook','feeling']));return json.loads(r)
+First say what literally happened. If a twelve-year-old would need any line explained, or you have to guess, or a line does not follow, or the turn is only a mood, sense is 5 or less. Score 1 to 10: sense, hook (would you keep watching after line 2), feeling (specific and moving; vague or poetic talk is 4 or less).""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),weakest_line=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer')),required=['what_happened','weakest_line','sense','hook','feeling']));return json.loads(r)
 T0=time.time();made=0;fail=0;W.setdefault('again',[]);W.setdefault('tries',{})
 def left(): return len(set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(bank))-set(used))
 while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['again']) and fail<4:
