@@ -7,7 +7,7 @@ HAND=open('hand.txt').read();BANK='stories.txt';bank=open(BANK).read() if os.pat
 W=json.load(open('writer.json')) if os.path.exists('writer.json') else dict(next=0)
 used=json.load(open('state.json'))['used'] if os.path.exists('state.json') else []
 WHERE=dict(rooftop='a rooftop cafe at dusk',beach='a beach table at sunset',rain='a cafe window on a rainy night',park='an autumn park',kitchen='their kitchen at midnight',station='a snowy train platform')
-CAT={'tragedy':'h058 h053 h008 h018 h028'.split(),'winback':'h055 h054 h059 h062 h057'.split(),'fix':'h063 h061 h030 h026'.split(),'sweet':'h051 h060 h007 h040'.split()}
+CAT={'tragedy':'h071 h078 h080 h077'.split(),'winback':'h074 h059 h057 h081'.split(),'fix':'h072 h073 h082 h063'.split(),'sweet':'h070 h079 h076 h051'.split()}
 blocks=lambda t:[b.strip() for b in re.split(r'\n(?=#)','\n'+t.strip()) if b.strip()]
 H={b[1:5]:b for b in blocks(HAND)}
 KEY=os.environ.get('GEMINI_API_KEY','');G='https://generativelanguage.googleapis.com/v1beta';MODELS=[];REST={}
@@ -49,10 +49,9 @@ HOW THE GOOD ONES WORK
 - One BIG event with high stakes: a wedding, a secret, a hospital, a lie, a goodbye, a second chance. Never a small habit and never a counting puzzle.
 - One concrete event, not a general mood. Something was done, hidden, kept, counted or bought. A viewer hearing it once, with no context, understands exactly what happened.
 - Line 1 starts mid-crisis with a fact or an accusation. Line 2 or 3 hits harder: a confession or a shocking fact that makes us ask why.
-- The middle makes us believe the wrong thing. Around line 8 one plain sentence turns it over, and the early lines suddenly make sense.
-- Every question raised by the title or the first three lines is answered before the end, in plain words. If a child has his eyes, we learn why.
+- It gets more intense with every line: each answer raises a worse question. Around line 7 one plain sentence turns the story over. Then the LAST line that Maya or Leo speaks is the biggest shock of all: one short, simple sentence nobody saw coming, that changes everything before it and makes perfect sense. Nothing after it explains it.
 - People answer the line before. They use short, ordinary words. They hide feelings behind small practical things, then crack once.
-- The final line is the narrator: one plain truth of 7 to 14 words that a person would send to someone. Not a summary.
+- The Narrator closes with 5 to 10 words that let the shock land, like: And every Thursday, he does. Never a lesson that repeats the story.
 WHAT RUINS THEM
 - Vague talk: being seen, being a ghost, a team, looking at each other, safe, silence, space, noise, the past, waiting for a sign.
 - A clever line that does not follow from the one before. A turn nobody can follow. Explaining the feeling.
@@ -113,7 +112,7 @@ def tidy(t,p,rid):
         out.append([w,e,min(97,max(70,int(k))),f,x])
     assert 10<=len(out)<=14,'%d lines'%len(out);assert out[-1][0]=='N' and all(o[0]!='N' for o in out[:-1]),'narrator must close';assert out[0][0]!='N'
     if p['prop']!='-': assert star,'prop never shown'
-    n=[len(o[4].split()) for o in out];assert 78<=sum(n)<=122,'%d words'%sum(n);assert max(n)<=18,'line too long';assert 6<=n[-1]<=17,'closing line'
+    n=[len(o[4].split()) for o in out];assert 78<=sum(n)<=122,'%d words'%sum(n);assert max(n)<=18,'line too long';assert 4<=n[-1]<=15,'closing line'
     if p['solo']=='-': assert min(sum(o[0]==w for o in out) for w in 'ML')>=4,'one-sided'
     # the arc is enforced here: 70s hook, a spike by line 3, a dip, then climbing peaks
     ks=[o[2] for o in out];ks[0]=min(80,ks[0]);j=1 if ks[1]>=ks[2] else 2;ks[j]=max(90,ks[j]);ks[3]=min(82,ks[3]) if j==2 else ks[3]
@@ -138,11 +137,11 @@ Leo: I was too busy looking at the empty chair.
 Narrator: Sometimes the hardest part is waiting for a sign."""
 def judge(b):
     """Scored against stories we know work (8) and one we know does not (3), because a bare 1 to 10 drifts far too low."""
-    p=dict(solo=b.split('|')[2]);note=b.split('|')[6];ref=[H[k] for k in('h061','h058','h054') if not b.startswith('#'+k)][:2]
+    p=dict(solo=b.split('|')[2]);note=b.split('|')[6];ref=[H[k] for k in('h073','h082','h072') if not b.startswith('#'+k)][:2]
     r=ask('You choose scripts for 33-second emotional videos that ordinary people watch on their phones. Simple words and a warm closing sentence are wanted here.\n\nTHESE TWO WERE ACCEPTED, each is an 8:\n\n'+'\n\n'.join(show(x) for x in ref)+'\n\nTHIS ONE WAS REFUSED, it is a 3, because nothing happens and the lines do not answer each other:\n\n'+WEAK+'\n\nNOW SCORE THIS ONE on the same scale.\n'+solo(p)+'\n\n'+show(b)+(('\n\nWritten on the '+b.split('|')[5]+': '+note.replace(';',' / ')) if note!='-' else '')+"""
 
-what_happened: the story in one sentence. contradiction: quote any line that contradicts another, belongs to the wrong speaker, or would confuse a twelve-year-old, and any question the title or opening raises that the story never answers (then sense is 5 or less); empty if none. Then sense (clear and consistent on first hearing), hook (a stranger wants the next line after line 2) and feeling (would move people), each 1 to 10 on the scale above.""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),contradiction=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer')),required=['what_happened','contradiction','sense','hook','feeling']));j=json.loads(r);j['weakest_line']=str(j.get('contradiction') or '-');return j
-for b in blocks(HAND)[:a.bar]: j=judge(b);print('bar',b.split('|')[0],j['sense'],j['hook'],j['feeling'],'| weak:',j['weakest_line'][:90],flush=True)
+what_happened: the story in one sentence. contradiction: quote any line that contradicts another, belongs to the wrong speaker, or would confuse a twelve-year-old; empty if none. Then sense (clear and consistent on first hearing), hook (a stranger wants the next line after line 2) feeling (would move people) and ending (the last line spoken by Maya or Leo is a real surprise that changes the story: 8 or more only if you did not expect it; 4 if it is just a kind sentence), each 1 to 10 on the scale above.""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),contradiction=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer'),ending=dict(type='integer')),required=['what_happened','contradiction','sense','hook','feeling','ending']));j=json.loads(r);j['weakest_line']=str(j.get('contradiction') or '-');return j
+for b in blocks(HAND)[:a.bar]: j=judge(b);print('bar',b.split('|')[0],j['sense'],j['hook'],j['feeling'],j['ending'],'| weak:',j['weakest_line'][:90],flush=True)
 T0=time.time();made=0;fail=0;dry=0;W.setdefault('again',[]);W.setdefault('tries',{})
 def left(): return len(set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(bank))-set(used))
 while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['again']) and fail<4 and dry<8:
@@ -151,10 +150,10 @@ while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']
         for k in range(4):
             try: b=tidy(cast(draft(p),p,rid,once=bool(KEY)),p,rid)
             except (AssertionError,ValueError,KeyError,json.JSONDecodeError) as e: print(rid,'try',k+1,'rejected:',str(e)[:110],flush=True);continue
-            try: j=judge(b);sc=j['sense']*2+j['hook']+j['feeling']
+            try: j=judge(b);sc=j['sense']+j['ending']+j['hook']+j['feeling']
             except (ValueError,KeyError): continue
-            print(rid,'try',k+1,'scores',j['sense'],j['hook'],j['feeling'],'|',j['what_happened'][:200],'| weak:',j['weakest_line'][:70],flush=True)
-            if j['sense']>=7 and j['feeling']>=7 and j['hook']>=7 and(not best or sc>best[0]): best=(sc,b)
+            print(rid,'try',k+1,'scores',j['sense'],j['hook'],j['feeling'],j['ending'],'|',j['what_happened'][:200],'| weak:',j['weakest_line'][:70],flush=True)
+            if j['sense']>=7 and j['feeling']>=7 and j['hook']>=7 and j['ending']>=8 and(not best or sc>best[0]): best=(sc,b)
             if best and best[0]>=30: break
     except Quota as e: print(e);break
     except Exception as e: print('error',repr(e)[:200],flush=True);fail+=1;time.sleep(30);continue

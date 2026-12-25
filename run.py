@@ -4,6 +4,7 @@ python3 run.py --dry ID   make one story without posting"""
 import datetime,json,os,random,re,subprocess,sys,time,urllib.parse,pathlib
 from zoneinfo import ZoneInfo
 from parse import parse
+import cast as CAST
 CFG=json.load(open('config.json'));API=f"https://graph.facebook.com/{CFG['graph_version']}";TZ=ZoneInfo(CFG['timezone']);ST='state.json'
 PAGE,TOK=os.environ.get('FB_PAGE_ID',''),os.environ.get('FB_PAGE_TOKEN','')
 USER=os.environ.get('FB_USER_TOKEN','')
@@ -68,7 +69,7 @@ def queue():
 TAGS=dict(sad='#sadstory #heartbreak #grief #missingyou'.split(),warm='#marriage #secondchance #loveadvice #reallove'.split(),more='#shortstory #animatedstory #storytime #couple'.split())
 def caption(s):
     r=random.Random(s['id']);h=s['hook'].strip().rstrip('.');h=h[0]+h[1:].lower() if h.isupper() else h
-    h=re.sub(r"\b(maya|leo|sofia)\b",lambda m:m[0].title(),h);h=re.sub(r"(?<=[.?!] )[a-z]",lambda m:m[0].upper(),h);h=re.sub(r"\bi('m|'ll|)\b",lambda m:'I'+m[1],h)
+    h=re.sub(r"\b(maya|leo|sofia|ella|"+'|'.join(c['name'].lower() for c in s['cast'].values() if c.get('name'))+r")\b",lambda m:m[0].title(),h);h=re.sub(r"(?<=[.?!] )[a-z]",lambda m:m[0].upper(),h);h=re.sub(r"\bi('m|'ll|)\b",lambda m:'I'+m[1],h)
     if h[-1] not in '?!': h+='.'
     sad=bool(s['solo']);tg=['#lovestory','#relationships']+r.sample(TAGS['sad' if sad else 'warm'],1)+r.sample(TAGS['more'],2)
     return dict(title=h.rstrip('.')[:90],text=f"{h}\n\n{s['ask']}\n\nAn original animated story by Two Coffees, with AI voices.",tags=' '.join(dict.fromkeys(tg)))
@@ -77,7 +78,7 @@ def make(want=None):
     for b in queue()[:4] if not want else [x for x in queue() if x[1:].startswith(want+'|')]:
         idn=b[1:].split('|')[0]
         try:
-            s=parse(b)[0];json.dump(s,open(f'stories/{idn}.json','w'),ensure_ascii=False)
+            s=parse(b)[0];k=CAST.cast(s,state.get('looks',[]));CAST.apply(s,k);s['castrec']=k;json.dump(s,open(f'stories/{idn}.json','w'),ensure_ascii=False)
             subprocess.run([sys.executable,'voice.py',f'stories/{idn}.json'],check=True,timeout=600)
             d=json.load(open(f'out/{idn}.json'))['dur']
             if not 27<=d<=43: raise RuntimeError(f'{d}s long')
@@ -125,7 +126,7 @@ def main():
         for k in range(4):
             time.sleep(20*k)
             if cover(rec['facebook'],jpg): rec['cover']=1;break
-    if rec.get('facebook') or rec.get('instagram'): state['posted'][f'{d}-{i}']=rec;state['used'].append(idn)
+    if rec.get('facebook') or rec.get('instagram'): state['posted'][f'{d}-{i}']=rec;state['used'].append(idn);k=s['castrec'];state['looks']=(state.get('looks',[])+[{w:{q:k[w][q] for q in('key','h','hc','s','n','v')} for w in'ML'}])[-30:];rec['cast']=k['M']['n']+' + '+k['L']['n']
     if err: state['last_error']=err
     save(f"Day {d} reel {i}: {idn} {s['hook'][:60]}")
     if err: raise SystemExit('\n'.join(err))

@@ -6,4 +6,4 @@ Makes and posts five animated short love stories a day to the Two Coffees Page, 
 - Workflows: **Post reels** (`dry` = a story id makes a test video without posting), **Write stories** (twice a day), **Clock** (20 minute timer), **Key check** (weekly)
 - Times and number per day: `config.json`. What was posted: `state.json`
 
-Characters: AvatarSample_A and HairSample_Male, official VRoid sample models, downloaded at run time from madjin/vrm-samples under their own terms. Voices: Kokoro-82M (Apache-2.0). Rendering: three.js and three-vrm (MIT). Fonts: Poppins (OFL). Stories, score and code are original.
+Characters: cast per story by `cast.py` from official VRoid sample models (CC0, or free for commercial use), downloaded at run time from madjin/vrm-samples under their own terms. Voices: Gemini speech (`speech.py`, timing measured with faster-whisper), Kokoro-82M (Apache-2.0) as backup. Rendering: three.js and three-vrm (MIT). Fonts: Poppins (OFL). Stories, score and code are original.

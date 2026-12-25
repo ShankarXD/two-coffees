@@ -46,6 +46,10 @@ for i,l in enumerate(L):
     if l.get('act')=='book' and (not i or L[i-1].get('act')!='book' or l['s']=='book'): z=tt(.3);put(fx,l['t0']-.22,flt(R.normal(size=len(z)),[2200,9000],'band')*np.sin(np.pi*z/.3)**2*(1+.8*np.sin(z*90)),.13,.65)
 z=tt(1.2);put(fx,L[-1]['t1']+.35,sum(np.sin(2*np.pi*mid(key+24+q)*z)*np.exp(-z*4.2) for q in(3,10,15))*.2,.5)
 h=R.normal(size=(int(2.2*SR),2))*np.exp(-np.arange(int(2.2*SR))/SR*2.7)[:,None];h=np.stack([flt(h[:,0],3800,'low'),flt(h[:,1],3800,'low')],1);h/=np.sqrt((h**2).sum(0));wet=np.stack([fftconvolve(mu[:,c],h[:,c])[:n] for c in(0,1)],1);mu=mu*.72+wet*.5
+rv=next((i for i,l in enumerate(L) if l.get('reveal')),None)
+if rv:
+    a0,a1,a2=L[rv-1]['t1'],L[rv]['t0'],L[rv]['t1'];T_=np.arange(n)/SR;hush=np.interp(T_,[0,a0-.1,a1-.12,a2-.15,a2+.5,D],[1,1,.05,.12,1.25,1.25]);mu*=hush[:,None];fx*=np.interp(T_,[0,a0,a1,a2,a2+.2,D],[1,1,.35,.35,1,1])[:,None]
+    z=tt(2.6);put(fx,a2+.02,np.sin(2*np.pi*(36*z+4*(1-np.exp(-z*7))))*np.exp(-z*1.5),.75);put(mu,a2+.05,piano(key-12,1.1,4),.4,.45);put(mu,a2+.05,piano(key+7,1,4),.3,.6);put(fx,a1-.05,np.sin(2*np.pi*(48*tt(.5)))*np.exp(-tt(.5)*9),.45)
 v,_=sf.read(sys.argv[1].replace('.json','.voice.wav'));v=resample_poly(v,147,80)[:n];v=np.pad(v,(0,n-len(v)));
 for l in L: # a voice from a phone, letter or memory sounds far away
     if l.get('remote'): i,j=int(max(0,l['t0']-.05)*SR),int((l['t1']+.08)*SR);q=flt(flt(v[i:j],380,'high'),3000,'low');v[i:j]=np.tanh(q*2.2)*.62

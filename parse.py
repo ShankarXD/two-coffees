@@ -13,7 +13,7 @@ def parse(txt,seed=0):
         h,*ls=blk.split('\n');h=h[1:].split('|');idn,st,solo,chip,hook,prop,note,end,ask=[x.strip() for x in h];L=[];prev='';hands=False;seen=False;stand=False
         ls=[l.strip() for l in ls if l.strip()]
         for i,l in enumerate(ls):
-            m=re.match(r'^([MLN]) ([asurh])(\d\d) ([*=]?)\s*(.+)$',l)
+            m=re.match(r'^([MLN]) ([asurh])(\d\d) ([*=]?)\s*(.+)$',l);reveal=i==len(ls)-2
             if not m: raise ValueError(idn+': '+l)
             w,e,k,f,t=m.groups();k=int(k);last=i==len(ls)-1
             if f=='*' and prop!='-': seen=True
@@ -23,7 +23,7 @@ def parse(txt,seed=0):
             if f=='*': s='book'
             elif w=='N': s='chair' if solo!='-' and prev!='chair' else 'wide' if last else 'two'
             elif absent: s=('chair' if prev!='chair' else 'cu'+solo)
-            elif k>=92 and prev!='push'+w: s='push'+w
+            elif (k>=92 and prev!='push'+w) or(reveal and not absent): s='push'+w
             elif i%4==3 and prev not in('two','wide') and not stand: s='two'
             elif w=='L' and e in'rh' and prev!='osL': s='osL'
             else: s='cu'+w
@@ -31,6 +31,7 @@ def parse(txt,seed=0):
             p={'a':'handbag' if w=='M' else 'offer','s':['table','heart'][i%2],'u':'heart','r':'table','h':['offer','heart'][i%2]}[e]
             if f=='*' and w!='N': p='read'
             d=dict(w=w,t=t,e=E[e],p=p,s=s,k=k,gap=.12 if e in'a' else .3 if e=='s' else .2);
+            if reveal: d['reveal']=1;d['k']=k=98
             if stand: d['stand']=1
             if hands: d['act']='hands'
             elif seen: d['act']='book'

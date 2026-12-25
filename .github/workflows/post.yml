@@ -5,14 +5,14 @@ on:
     inputs:
       dry: {description: 'Test only, no posting: story id, e.g. h002', default: ''}
 permissions: {contents: write}
-concurrency: {group: post, cancel-in-progress: false}
+concurrency: {group: "post${{ inputs.dry && '-test' || '' }}", cancel-in-progress: false}
 jobs:
   post:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main}  # a queued run must see what earlier runs posted
+        with: {ref: "${{ inputs.dry && github.ref || 'main' }}"}  # a queued run must see what earlier runs posted
       - id: check
         env: {FB_PAGE_ID: '${{ secrets.FB_PAGE_ID }}', FB_PAGE_TOKEN: '${{ secrets.FB_PAGE_TOKEN }}', FB_USER_TOKEN: '${{ secrets.FB_USER_TOKEN }}'}
         run: |
@@ -26,7 +26,7 @@ jobs:
         with: {python-version: '3.12', cache: pip, cache-dependency-path: requirements.txt}
       - if: steps.check.outputs.go == '1'
         uses: actions/cache@v4
-        with: {path: "vrm\n*.onnx\n*.bin", key: models-v1}
+        with: {path: "vrm\n*.onnx\n*.bin\n~/.cache/huggingface", key: models-v2}
       - if: steps.check.outputs.go == '1'
         run: |
           npm ci --no-audit --no-fund
@@ -39,9 +39,10 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY: ${{ inputs.dry }}
           CHROME: /usr/bin/google-chrome
         run: if [[ "$DRY" =~ ^[hs][0-9]+$ ]]; then python3 run.py --dry "$DRY"; else python3 run.py; fi
       - if: ${{ inputs.dry != '' }}
         uses: actions/upload-artifact@v4
-        with: {name: reel, path: "out/*.mp4\nout/*.jpg", retention-days: 5}
+        with: {name: reel, path: "out/*.mp4\nout/*.jpg\nout/*.voice.wav\nout/*.json", retention-days: 5}
