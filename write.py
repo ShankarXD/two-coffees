@@ -10,7 +10,7 @@ WHERE=dict(rooftop='a rooftop cafe at dusk',beach='a beach table at sunset',rain
 CAT={'tragedy':'h071 h078 h080 h077'.split(),'winback':'h074 h059 h057 h081'.split(),'fix':'h072 h073 h082 h063'.split(),'sweet':'h070 h079 h076 h051'.split()}
 blocks=lambda t:[b.strip() for b in re.split(r'\n(?=#)','\n'+t.strip()) if b.strip()]
 H={b[1:5]:b for b in blocks(HAND)}
-KEY=os.environ.get('GEMINI_API_KEY','');G='https://generativelanguage.googleapis.com/v1beta';MODELS=[];REST={}
+KEY=os.environ.get('GEMINI_API_KEY','');G='https://generativelanguage.googleapis.com/v1beta';MODELS=[];REST={};PLAIN=set()
 def http(u,d=None,h={}):
     r=urllib.request.Request(u,json.dumps(d).encode() if d else None,{'Content-Type':'application/json',**h});return json.load(urllib.request.urlopen(r,timeout=150 if KEY else 2400))
 def models():
@@ -29,12 +29,14 @@ def ask(p,temp=.9,n=900,fmt=None,think=False):
             for m in models():
                 if REST.get(m,0)>time.time(): continue
                 try:
-                    r=http(f'{G}/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p)])],generationConfig=dict(temperature=temp,maxOutputTokens=16000,**(dict(responseMimeType='application/json') if fmt else {}))),{'x-goog-api-key':KEY})
+                    r=http(f'{G}/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p)])],generationConfig=dict(temperature=temp,maxOutputTokens=24000,**(dict(responseMimeType='application/json',**(dict(responseJsonSchema=fmt) if m not in PLAIN else {})) if fmt else {}))),{'x-goog-api-key':KEY})
                     t=''.join(q.get('text','') for q in r['candidates'][0]['content'].get('parts',[]) if not q.get('thought'))
                     if t.strip(): time.sleep(5);return t
                 except urllib.error.HTTPError as e:
                     b=e.read().decode()[:200].replace(KEY,'***');print('  ',m,e.code,b.replace('\n',' ')[:120],flush=True)
                     if e.code in(400,401,403) and 'key' in b.lower(): raise SystemExit('Google did not accept the Gemini key. Run the connect tool again.')
+                    
+                    if e.code==400 and fmt and m not in PLAIN: PLAIN.add(m);continue
                     REST[m]=time.time()+(240 if e.code in(429,500,503) else 9e9)
                 except (KeyError,IndexError): print('  ',m,'empty answer',flush=True)
                 except (OSError,ValueError) as e: print('  ',m,'no answer:',repr(e)[:80],flush=True);REST[m]=time.time()+240
@@ -151,8 +153,9 @@ def names(sp): d=dict(q.split(':',1) for q in sp.split(';') if ':' in q);return 
 def showp(b):
     h=b.split('\n')[0].split('|');n=names(h[9].replace('+',''));m={'M':n[0],'L':n[1],'N':'Narrator','T':next((x for x in n if x in('Tara','Tom')),''),'P':n[-1]};return f"HOOK: {h[4]}\n"+'\n'.join(m[x[0]]+': '+re.sub(r'^[*=]\s*','',x[6:]) for x in b.split('\n')[1:])
 def pairs(t): B={b[1:].split('|')[0]:b for b in blocks(t)};return [(B[k],B[k[:-1]+'b']) for k in B if k[0] in'pq' and k[-1]=='a' and k[:-1]+'b' in B]
-PSCH=lambda nm:dict(type='object',required=['timeline','first_belief','cliffhanger','final_surprise','chip','part1','part2'],properties=dict(timeline=dict(type='array',items=dict(type='string')),first_belief=dict(type='string'),cliffhanger=dict(type='string'),final_surprise=dict(type='string'),chip=dict(type='string'),**{f'part{k}':dict(type='object',required=['hook','lines','prop_line','written_on_prop','question']+(['end_card'] if k==2 else []),properties=dict(hook=dict(type='string'),lines=dict(type='array',items=dict(type='object',required=['who','feeling','text'],properties=dict(who=dict(type='string',enum=nm+['Narrator']),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')))),prop_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),question=dict(type='string'),end_card=dict(type='array',items=dict(type='string')))) for k in(1,2)}))
+PSCH=lambda nm:dict(type='object',required=['timeline','first_belief','cliffhanger','final_surprise','chip','part1','part2'],properties=dict(timeline=dict(type='array',items=dict(type='string')),first_belief=dict(type='string'),cliffhanger=dict(type='string'),final_surprise=dict(type='string'),chip=dict(type='string'),**{f'part{k}':dict(type='object',required=['hook','lines','prop_line','written_on_prop','question']+(['end_card','narrator_recap','narrator_close'] if k==2 else []),properties=dict(hook=dict(type='string'),**({'narrator_recap':dict(type='string')} if k==2 else {}),lines=dict(type='array',items=dict(type='object',required=['who','feeling','text'],properties=dict(who=dict(type='string',enum=nm),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')))),prop_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),question=dict(type='string'),end_card=dict(type='array',items=dict(type='string')),**({'narrator_close':dict(type='string')} if k==2 else {}))) for k in(1,2)}))
 NO=re.compile(r"\b(murder|gun|knife|stab|shot|brakes|poison|kidnap|stole a child|police|prison|jail|drunk|drugs?|casket|coffin|blackmail|hostage|affair|killed|bomb|explod|statute)",re.I)
+LASTJ=['']
 def pair(p,sp,who,rid,why=''):
     nm=names(sp);ex=random.sample(pairs(SERIES),3);pr='letter' if p['prop']=='book' else p['prop']
     q=(RULES.replace('You write 33-second spoken stories about two adults, Maya and Leo,','You write spoken stories in TWO PARTS of about 35 seconds each, about adults,').replace(' They hide feelings',' They hide feelings')+'\n\nTWO GOOD ONES (learn the craft, never reuse their events or lines)\n\n'+'\n\n'.join('PART 1\n'+showp(x)+'\nPART 2\n'+showp(y) for x,y in ex)+f"""
@@ -172,20 +175,15 @@ first_belief: what the viewer wrongly believes during part 1. cliffhanger: the l
 chip: 2 to 4 words that say who they are to each other, like BROTHER AND SISTER, MARRIED 7 YEARS, BEST FRIENDS.
 hook, for each part: 4 to 8 words. Part 1 raises a question without giving away the turn. Part 2 promises the answer without telling it.
 {'prop_line: 0 and written_on_prop: empty, in both parts.' if pr in('-',) else 'prop_line: in one part, the line number where we look at the '+pr+'; 0 in the other part. '+('written_on_prop empty.' if pr=='ring' else 'written_on_prop, for that part = 3 to 5 lines of at most 20 characters.')}
-lines: part 1 has no Narrator at all. Part 2 has exactly two Narrator lines, the first and the last.
+lines: only the characters, never the Narrator. In part 2 the Narrator's first sentence goes in narrator_recap and his closing sentence in narrator_close.
 end_card (part 2 only): two parts of 1 to 3 words that together ask or tell the viewer one thing, like WOULD YOU / FORGIVE HIM?
-question, for each part: one short question for the comments. For part 1, let people guess. Never ask for tags, likes, shares, saves, follows or votes."""+(f'\n\nYour last attempt was refused: {why}. Write a better one.' if why else ''))
-    j=json.loads(ask(q,.9,2400,PSCH(nm)));F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');out=[];chip=re.sub(r'[^A-Z0-9 ,]','',j['chip'].upper()).strip()[:26]
+question, for each part: one short question for the comments. For part 1, let people guess. Never ask for tags, likes, shares, saves, follows or votes."""+(f'\n\nYour last attempt was refused: {why}. '+(f'Here is that draft:\n{LASTJ[0][:7000]}\n\nKeep what works, repair the problem everywhere it shows, check every line against the timeline, and give the full JSON again.' if LASTJ[0] else 'Write a better one.') if why else ''))
+    t=ask(q,.7 if why and LASTJ[0] else .9,2400,PSCH(nm));LASTJ[0]='';j=json.loads(t);LASTJ[0]=json.dumps(j);F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');out=[];chip=re.sub(r'[^A-Z0-9 ,]','',j['chip'].upper()).strip()[:26]
     cl=lambda x,n=99:re.sub(r'\s+',' ',x.replace('|',' ').replace(';',',').replace('’',"'").replace('“','').replace('”','').replace('"','').replace('—',', ').replace('–',', ').replace(' ,',',')).strip()[:n]
     code={n:c for n,c in zip(nm,'ML')};code.update({n:('T' if n in('Tara','Tom') else 'P') for n in nm[2:]});code['Narrator']='N';late=False
     for k in(1,2):
-        x=j[f'part{k}'];L=[l for l in x['lines'] if l.get('text','').strip()];isn=lambda l:l['who']=='Narrator'
-        if k==1: L=[l for l in L if not isn(l)]
-        else: # two sentences by the narrator at either end become one line; strays in the middle go
-            a=0;z=len(L)
-            while a<z and isn(L[a]): a+=1
-            while z>a and isn(L[z-1]): z-=1
-            jn=lambda q:[dict(q[0],text=' '.join(l['text'].strip() for l in q))] if q else [];L=jn(L[:a])+[l for l in L[a:z] if not isn(l)]+jn(L[z:])
+        x=j[f'part{k}'];L=[l for l in x['lines'] if l.get('text','').strip() and l['who'] in nm]
+        if k==2: L=[dict(who='Narrator',feeling='sad',text=x['narrator_recap'])]+L+[dict(who='Narrator',feeling='warm',text=x['narrator_close'])]
         if x['prop_line']: tl=x['lines'][min(len(x['lines']),max(1,x['prop_line']))-1];x['prop_line']=L.index(tl)+1 if tl in L else 0
         note=[cl(z,24) for z in x['written_on_prop'] if z.strip()][:6];pl=x['prop_line'] if pr=='ring' or (pr!='-' and 2<=len(note)) else 0;pl=pl if 1<=pl<=len(L) and L[pl-1]['who']!='Narrator' else 0;ls=[]
         for i,l in enumerate(L):
@@ -220,15 +218,15 @@ while made<a.max and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['aga
         while W['next']<len(PL) and PL[W['next']]['solo']!='-': W['again'].append(PL[W['next']]['n']);W['next']+=1
     new=W['next']<len(PL) and(two or not W['again']);p=PL[W['next']] if new else PL[W['again'][0]-1];rid=('q%04d' if two else 's%04d')%p['n'];sp,who=WHO[W['who']%len(WHO)]
     if two and p['solo']!='-': break
-    why=''
+    why='';LASTJ[0]=''
     try:
-        for k in range(3 if two else 4):
+        for k in range(5 if two else 4):
             try: b=pair(p,sp,who,rid,why) if two else tidy(cast(draft(p),p,rid,once=bool(KEY)),p,rid)
             except (AssertionError,ValueError,KeyError,IndexError,TypeError,json.JSONDecodeError) as e: print(rid,'try',k+1,'rejected:',str(e)[:110],flush=True);why=str(e)[:160] if isinstance(e,AssertionError) else '';continue
             try: j=judge2(b) if two else judge(b);hk=j['cliffhanger'] if two else j['hook'];sc=j['sense']+j['ending']+hk+j['feeling']
             except (ValueError,KeyError): continue
             print(rid,'try',k+1,'scores',j['sense'],hk,j['feeling'],j['ending'],'|',j['what_happened'][:200],'| weak:',(j['contradiction'] if two else j['weakest_line'])[:70],flush=True)
-            if two: why=(j['contradiction'] or 'the ending was easy to guess')[:260]
+            if two: why=(j['contradiction'] or 'the last surprise was easy to guess, or the cliffhanger was weak')[:600]
             if j['sense']>=(8 if two else 7) and j['feeling']>=(8 if two else 7) and hk>=(8 if two else 7) and j['ending']>=8 and not(two and len(j['contradiction'])>12) and(not best or sc>best[0]): best=(sc,b)
             if best and best[0]>=(32 if two else 30): break
     except Quota as e: print(e);break
