@@ -24,6 +24,7 @@ def string(m,d,v=1):
 bpm=J.get('bpm',72);B=60/bpm;key=J.get('key',57+J['seed']*5%7)
 # minor feeling while it hurts, lifts to major once they turn towards each other
 lift=next((l['t0'] for l in L if l['e'] in('happy','relaxed') and l['t0']>D*.5),D*.62)
+lift=D*2 if J.get('part')==1 else lift # part 1 never resolves
 sad=[[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]];hope=[[3,7,10],[-2,2,5],[0,3,7],[-4,0,3]]
 ten=lambda t:np.interp(t,[l['t0'] for l in L],[l['k']/100 for l in L])
 b=0;bar=0
