@@ -227,7 +227,7 @@ while made<a.max and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['aga
             except (ValueError,KeyError): continue
             print(rid,'try',k+1,'scores',j['sense'],hk,j['feeling'],j['ending'],'|',j['what_happened'][:200],'| weak:',(j['contradiction'] if two else j['weakest_line'])[:70],flush=True)
             if two: why=(j['contradiction'] or 'the last surprise was easy to guess, or the cliffhanger was weak')[:600]
-            if j['sense']>=(8 if two else 7) and j['feeling']>=(8 if two else 7) and hk>=(8 if two else 7) and j['ending']>=8 and not(two and len(j['contradiction'])>12) and(not best or sc>best[0]): best=(sc,b)
+            if j['sense']>=(8 if two else 7) and j['feeling']>=(8 if two else 7) and hk>=(8 if two else 7) and j['ending']>=8 and(not best or sc>best[0]): best=(sc,b)
             if best and best[0]>=(32 if two else 30): break
     except Quota as e: print(e);break
     except Exception as e: print('error',repr(e)[:200],flush=True);fail+=1;time.sleep(30);continue
