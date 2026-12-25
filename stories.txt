@@ -1,0 +1,52 @@
+#s0002|beach|-|DIVORCING TODAY|SHE IS SIGNING THEIR DIVORCE PAPERS|-|-|HOLD ON;TOGETHER|Would you stay for your child?
+M a74 Sign the papers, Leo. We are done.
+L s84 Ten years, Maya. Just like that?
+M a90 You walked out on our family.
+L u78 I left because you stopped talking to me.
+M s86 Our son died. What was left to say?
+L u82 I didn't walk away from him. I walked away from the blame.
+M u90 You sent these papers to my office yourself.
+L u84 I never saw these papers before today.
+M u93 Then who put them on my desk?
+L r86 Look at the name on the return address.
+M u92 It's our son's school. He's nine.
+L h95 = He stole my pen and wrote divorce so we would sit together.
+N r96 Some children will do anything to keep their parents.
+#s0003|rain|-|MARRIED 10 YEARS|SHE SLEPT APART FOR A MONTH|-|-|HOLD THEM;TIGHT|What is the hardest thing you ever assumed about someone you love?
+L a74 You slept in the spare room for a month, Maya.
+M a84 You snore every night. I needed sleep.
+L s90 That was not the real reason.
+M u78 What are you talking about?
+L s86 You wanted a divorce. You just did not know how to say it.
+M u82 I never wanted that!
+L s90 I heard you talking on the phone about leaving.
+M u84 I was planning our tenth anniversary trip!
+L s93 I thought you were leaving because my hands shake now.
+M s86 Why would I leave you for being sick?
+L s92 My father got sick, and my mother walked away.
+N r96 She moved back into their bed that same night.
+#s0004|rooftop|M|WIDOWED ON MONDAY|HE WENT BACK INSIDE THE FIRE|book|She wrote three songs.;She is a real artist.;My brilliant wife.|CALL THEM;TODAY|What is something you wish you had told someone?
+M a74 Leo went back in to save the boy, and he never came out.
+M s84 They gave me his heavy coat at the station.
+L r90 Maya, if you find this note, the kitchen sink is fixed.
+M u78 I found his old pocket notebook inside the lining.
+L r86 She wrote three songs today. She does not know how good she is.
+M s82 * Every page had my name on it.
+L r90 I told the chief again today. My wife is the brave one.
+M u84 He told every stranger at the station about my music.
+L r93 She thinks I am the hero. She is wrong.
+N s96 He bragged about her to everyone except her.
+#s0006|rooftop|-|TOGETHER 5 YEARS|SHE CAUGHT HIM TALKING ABOUT MARRIAGE|-|-|CALL YOUR;PARENTS TONIGHT|When was the last time you called your parents?
+M a74 I caught you talking to my cat about marriage, Leo.
+L u84 You were standing by the door?
+M a90 You told him you are marrying someone else next month!
+L s78 Maya, let me explain.
+M a86 Five years together and you tell my cat first?
+L r82 I was not talking about myself.
+M u90 Then who is getting married next month?
+L r84 Your father. He asked me to buy the ring.
+M u93 My father? He has not spoken in years!
+L r86 He spoke today. He asked for your mother hand again.
+M h92 = He remembers her?
+L r95 He told me he never forgot.
+N r96 Love returns when you least expect it.
