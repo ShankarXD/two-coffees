@@ -18,9 +18,9 @@ def cast(s,recent=()):
     r=random.Random('cast'+s['id']);old=list(recent)[-25:];near=old[-6:];C={}
     for who,B,H,T,N,V,K in(('M',F,FH,FT,FN,FV,FK),('L',M,MH,MT,MN,MV,MK)):
         for _ in range(60):
-            b,mode=r.choice(B);h=r.choice(H);hc=r.choice(list(HC));top=r.choice(T[mode]);key=f'{b}/{h}/{hc}'
+            b,mode=r.choice(B);h=r.choice(H);hc=r.choice([z for z in HC if not(who=='L' and C['M']['hc']==z)]);top=r.choice(T[mode]);key=f'{b}/{h}/{hc}'
             if all(o[who]['key']!=key and(o[who]['h'],o[who]['hc'])!=(h,hc) for o in old) and all(o[who]['hc']!=hc or o[who]['h']!=h for o in near) and(not old or(old[-1][who]['h']!=h and old[-1][who]['hc']!=hc)): break
-        skin=pick(r,range(len(SK)),[o[who]['s'] for o in old[-1:]]);name=pick(r,N,[o[who]['n'] for o in old]+re.findall(r'\b[A-Z][a-z]+\b',' '.join(l['t'] for l in s['lines'])));gl=int(r.random()<(.2 if who=='M' else .35))
+        skin=pick(r,range(4 if hc in('blonde','honey','auburn') else len(SK)),[o[who]['s'] for o in old[-1:]]);name=pick(r,N,[o[who]['n'] for o in old]+re.findall(r'\b[A-Z][a-z]+\b',' '.join(l['t'] for l in s['lines'])));gl=int(r.random()<(.2 if who=='M' else .35))
         C[who]=dict(key=key,h=h,hc=hc,s=skin,n=name,v=pick(r,V,[o[who]['v'] for o in old[-3:]]),k=r.choice(K),look=dict(body=b,hair=h,hc=HC[hc],eye=r.choice(EY),skin=SK[skin],top=top,mode=mode,neck=0,glasses=gl,frame=r.choice(['#20181c','#5a3a28','#8a7a5a'])))
     C['N']=dict(v=NV[r.randrange(4)]);return C
 def apply(s,C):

@@ -1,6 +1,6 @@
 // animated couple stories. Any frame can be drawn alone: draw(f)
 import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';import {VRMLoaderPlugin,VRMUtils} from '@pixiv/three-vrm';
-const W=1080,H=1920,FPS=30,J=await (await fetch('out/'+new URLSearchParams(location.search).get('t')+'.json')).json(),o=document.getElementById('o'),x=o.getContext('2d');
+const W=1080,H=1920,FPS=24,J=await (await fetch('out/'+new URLSearchParams(location.search).get('t')+'.json')).json(),o=document.getElementById('o'),x=o.getContext('2d');
 await Promise.all([document.fonts.load('800 80px Poppins'),document.fonts.load('80px Anton'),document.fonts.load('700 40px Poppins'),document.fonts.load('italic 700 40px Poppins')]);
 let _s=J.seed*7919+13;const R=()=>{_s=(_s*1664525+1013904223)>>>0;return _s/2**32};
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,k)=>a+(b-a)*k;
