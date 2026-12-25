@@ -214,3 +214,29 @@ M a93 And you thought I would leave you to die alone?
 L u86 I was afraid to watch you break.
 M r92 I stayed through worse than death.
 N r96 Some vows are stronger than time.
+#q0048a|beach|-|ENGAGED FOUR YEARS|HE CANCELED THEIR WEDDING AND SENT THEIR SAVINGS AWAY|phone|INCOMING CALL;MOM;00:03|-|Why do you think her mom had to sell the house ten years ago?|P:f:Mom
+M a78 You canceled our wedding venue today, Leo!
+L s84 Maya, please listen to me for one minute.
+M a90 We saved for four years for that beach party!
+L s84 I know. But this could not wait.
+M a92 Where is our money? Who did you send it to?
+P r86 * Maya? Is that you, sweetheart?
+M u90 Mom? Why are you calling from Leo's phone?
+P h88 He bought the mortgage from the bank today. My house is safe.
+M u92 What house? You live in a small apartment!
+L s93 She had to sell it to the bank ten years ago.
+M u92 You bought this house on the beach?
+L r94 Look behind you, Maya. That key is yours.
+#q0048b|beach|-|ENGAGED FOUR YEARS|WHY HE BOUGHT HER CHILDHOOD HOME BACK|-|-|WOULD YOU;FORGIVE HIM?|Would you trade a big wedding for your childhood home?|P:f:Mom
+N s80 Leo spent their wedding savings to buy back Maya's childhood beach house.
+M s88 Mom, why did you sell our house for my college?
+P r90 A mother does not count what she gives her child.
+M s84 But you lived in a tiny room for ten years!
+L r92 She never complained once, Maya.
+M u86 Leo, how did you afford to buy a beach house?
+L r90 Our savings were not enough. I had help.
+M u84 Who else could possibly give you that much money?
+P h92 Look at the envelope on the table, Maya.
+M u90 This is my father's handwriting. He died five years ago!
+L h94 He gave me his savings the day I asked to marry you.
+N r92 At sunset, she walked into her home again.
