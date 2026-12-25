@@ -8,7 +8,8 @@
 "h062",
 "p001a",
 "p001b",
-"h070"
+"h070",
+"p002a"
 ],
 "posted": {
 "1-1": {
@@ -69,9 +70,72 @@
 "instagram": null,
 "cover": 1,
 "cast": "Ava + Evan"
+},
+"2-4": {
+"story": "p002a",
+"at": "2026-12-25T17:47-05:00",
+"facebook": "4614103348835283",
+"instagram": null,
+"cover": 1,
+"cast": "Grace + George"
 }
 },
-"series": {},
+"series": {
+"p002": {
+"cast": {
+"M": {
+"key": "HairSample_Female/Vivi/black",
+"h": "Vivi",
+"hc": "black",
+"s": 5,
+"n": "Grace",
+"v": "Vindemiatrix",
+"k": "af_heart",
+"look": {
+"body": "HairSample_Female",
+"hair": "Vivi",
+"hc": "#2b2630",
+"eye": "#4a4a5c",
+"skin": "#b58468",
+"top": "#3f7a63",
+"mode": "dye",
+"neck": 0,
+"glasses": 0,
+"frame": "#8a7a5a"
+}
+},
+"L": {
+"key": "AvatarSample_C/AvatarSample_C/dark",
+"h": "AvatarSample_C",
+"hc": "dark",
+"s": 5,
+"n": "George",
+"v": "Orus",
+"k": "am_fenrir",
+"look": {
+"body": "AvatarSample_C",
+"hair": "AvatarSample_C",
+"hc": "#3a2a2c",
+"eye": "#3f6f8f",
+"skin": "#b58468",
+"top": "#33404f",
+"mode": "dye",
+"neck": 0,
+"glasses": 0,
+"frame": "#8a7a5a"
+}
+},
+"P": {
+"v": "Sulafat"
+},
+"N": {
+"v": "Gacrux"
+}
+},
+"video": "4614103348835283",
+"text": "Her mother paid him to leave her. Part 1 of 2.\n\nWhat would you do with that money?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #relationships #marriage #animatedstory #storytime"
+}
+},
 "looks": [
 {
 "M": {
@@ -107,6 +171,24 @@
 "s": 4,
 "n": "Evan",
 "v": "Umbriel"
+}
+},
+{
+"M": {
+"key": "HairSample_Female/Vivi/black",
+"h": "Vivi",
+"hc": "black",
+"s": 5,
+"n": "Grace",
+"v": "Vindemiatrix"
+},
+"L": {
+"key": "AvatarSample_C/AvatarSample_C/dark",
+"h": "AvatarSample_C",
+"hc": "dark",
+"s": 5,
+"n": "George",
+"v": "Orus"
 }
 }
 ]
