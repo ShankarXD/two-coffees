@@ -144,3 +144,17 @@ M u93 That is why you bump into the walls.
 L s86 I was trying to hide it so she would not cry.
 M r92 = She thought you were angry. Come here.
 N r96 Some walls we build to protect the ones we love.
+#s0018|station|M|WIDOWED 3 YEARS|A STRANGER CRIED AT HIS GRAVE|ring|-|FORGIVE;YOURSELF|Could you forgive yourself after this?
+M s74 A stranger cried at Leo's grave yesterday.
+M u84 She said, Your husband saved my children.
+M s90 For three years, I thought I killed him.
+M a78 We fought. I told him to drive home.
+L r86 The snow is bad, but I'm coming home.
+L r82 I have the ring in a velvet box.
+L r90 Don't be mad. I love you, Maya.
+M s84 He crashed. I thought my anger killed him.
+M u93 But the stranger said her car spun out.
+M r86 Leo swerved into the wall to save them.
+M s92 * On this snowy train platform, I open his ring box.
+M r95 You didn't die angry. You died a hero.
+N r96 Forgive yourself. You did not cause the storm.
