@@ -50,3 +50,167 @@ L r86 He spoke today. He asked for your mother hand again.
 M h92 = He remembers her?
 L r95 He told me he never forgot.
 N r96 Love returns when you least expect it.
+#s0007|park|-|TOGETHER 2 YEARS|HE REFUSED TO TOUCH HER HAND|-|-|HOLD THEM;CLOSE|What would you do if a lie kept you apart?
+M a74 You haven't touched my hand for a year, Leo.
+L s84 I wanted to every day, Maya.
+M a90 Then why pull away when I sit near you?
+L s78 Because your brother made me promise.
+M u86 My brother? What did he say?
+L s82 He said your ex-husband would take your son if we were together.
+M u90 My ex-husband died three years ago!
+L u84 Your brother showed me a court paper.
+M r93 He lied to force me back home.
+L s86 So I stayed away for a fake paper?
+M h92 = You stayed to protect my son, and today he called you Dad.
+N r96 Some hands only let go to guard what they love.
+#s0009|kitchen|-|HE LEFT WITHOUT A WORD|HE CAME BACK AFTER TWO YEARS|phone|> I miss her;> I am a coward;> I love her still|DROP;THE PRIDE|Would you take him back after two years?
+M a74 You left our home two years ago and never called once.
+L s84 I lost my job. I had no money left.
+M u90 You left me because of money?
+L s78 I was too proud to tell you I failed.
+M a86 I would have worked two jobs for you.
+L s82 I watched you through that window every single night.
+M u90 You were outside our house?
+L r84 I wanted to be sure you were safe.
+M u93 Then why did your phone say you blocked me?
+L s86 * Look at my phone. Read the messages.
+M u92 You never blocked me. You only sent texts to yourself.
+N s96 Shame is a prison with no doors.
+#s0010|park|-|SEPARATED 1 YEAR|HE FOUND HIS NAME IN HER DIARY|-|-|WOULD YOU;FORGIVE HIM?|Would you forgive him for staying away to pay the bills?
+L a74 I read your diary, Maya. My name was on today's page.
+M u84 You were inside my house?
+L s90 You wrote: Today I sign the divorce.
+M a78 You left a year ago. What did you expect?
+L a86 I work two jobs to pay for Lily's medicine!
+M s82 You never came home. You never called.
+L s90 I was ashamed I couldn't provide for you.
+M r84 Lily knew the whole time.
+L u93 How could she know that?
+M r86 She wrote under my words this morning.
+L s92 What did she write?
+M r95 = Dad kisses my forehead through the window while you sleep.
+N r96 Tonight, the front door was unlocked for him.
+#s0011|rain|L|WIDOWED AT 29|HE IGNORED HER LAST CALL|phone|Pick up please;>Leave me alone;A truck hit us;Car is on fire|CALL YOUR;PARENTS|Could you forgive a father who did this?
+L a74 I didn't answer because she was with my father.
+M s84 Pick up, Leo. He came to see you.
+L a90 I told her I would never forgive him.
+M u78 A truck hit us, Leo. We rolled over.
+L s86 * I saw her text and turned my phone over.
+M s82 I'm pinned inside. The car is on fire.
+L s90 I thought she lied to bring me home.
+L s84 She called again while I sat right here.
+L s93 The police told me she didn't die alone.
+L r86 A man shielded her until the sirens came.
+M r92 He's holding my hand. He says, tell my boy I stayed.
+N s96 That night, Leo went to his father.
+#s0012|beach|-|APART 3 YEARS|HE RETURNED HER KEY AFTER THREE YEARS|ring|-|WOULD YOU;FORGIVE HIM?|Would you forgive someone who vanished to protect your family?
+M a74 You put my key down and left three years ago.
+L s84 I had to leave, Maya.
+M a90 You left right after my brother crashed that car!
+L s78 He was drunk. He faced ten years in prison.
+M u86 The driver ran away that night.
+L s82 I told the police I was driving. I went to jail.
+M u90 You went to prison for my brother?
+L r84 He had a newborn baby. You needed him home.
+M s93 But I needed you.
+L r86 * Your brother gave me back this small box today.
+M u92 Is that an engagement ring?
+L h95 = I bought it the morning before I went away.
+N r96 Love does not count the years lost.
+#s0013|park|-|10 YEARS LATER|HE STOLE HER DIARY AT SCHOOL|book|MY LIFE;1. BIG GARDEN;2. A DOG;3. ROSCOE|FORGIVE;HIM?|Would you forgive a bully who was actually protecting you?
+M a74 Why are you here? You ruined my life.
+L s84 I came to return this notebook.
+M a90 You stole that ten years ago.
+L s78 I took it so the others wouldn't find it.
+M a86 You were the meanest bully there.
+L s82 I was the loudest so they stayed away.
+M u90 You were protecting me?
+L r84 I couldn't let them hurt you.
+M u93 * You wrote a new list in the back.
+L r86 I am sorry. Roscoe and I should go.
+M u92 Who is Roscoe? Your son?
+L r95 = No. That is the dog you wanted.
+N r96 Some villains are just shields in disguise.
+#s0015|rain|M|MARRIED 8 YEARS|HE DIED ON THEIR DIVORCE DAY|ring|-|WOULD YOU;FORGIVE?|Can one act of mercy change a life?
+M s74 Leo died today. We were supposed to divorce.
+M a84 I thought he was hiding from me.
+L u90 Maya, I'm at the bridge. Someone jumped.
+M s78 He died pulling a man from the water.
+M a86 It was the drunk driver who killed our son.
+L r82 I can't just watch him drown, Maya.
+M a90 I had prayed for that man to die.
+M u84 * I found this box in Leo's pocket.
+L r93 I bought a new ring. I'm coming home.
+M u86 That man is sitting with me now.
+M r92 He says he will never touch alcohol again.
+M s95 He said, Leo's last words were I forgive you.
+N s96 They sat in the quiet for a long time.
+#s0016|station|-|ENGAGED|HE VANISHED BEFORE THE WEDDING|book|I AM SORRY;I WAS WRONG;COME HOME|CALL;YOUR FATHER|Would you forgive him after ten years?
+M a74 You disappeared for three days. I thought you left.
+L r84 I went to find your father.
+M u90 My father? He has not spoken to me in years.
+L r78 I know. I sat on his porch for three nights.
+M s86 He is a hard man. He will not change.
+L r82 He did not have to change. I did.
+M u90 What did you do?
+L r84 I told him I was sorry for taking you away.
+M s93 But it was my choice to leave.
+L r86 * Read this notebook. He wrote it today.
+M u92 It says I am sorry on every page.
+L h95 = He is waiting for us in the car.
+N r96 He waited ten years for that word.
+#s0017|beach|-|MARRIED 10 YEARS|SHE THOUGHT HE WAS LEAVING|phone|Tests are back;You are a match;>I am ready|TELL THEM;TODAY|Would you risk your life for your child?
+M a74 Lily is scared of you, Leo.
+L s84 Why? I haven't spoken to her all day.
+M a90 She saw the suitcase. She thinks you're leaving.
+L s78 I had to pack it.
+M s86 So it is true? You are walking out?
+L s82 I am not walking out, Maya.
+M s90 Then why are you crying in the dark?
+L s84 Look at the message from the hospital.
+M u93 * The tests are back. You are a match.
+L s86 I go into surgery in two hours.
+M u92 = Why was this a secret?
+L s95 Because the doctor said I might not wake up.
+N s96 He was already saying goodbye.
+#s0018|station|M|WIDOWED FOR 10 YEARS|SHE THOUGHT IT WAS HER FAULT|ring|-|FORGIVE;YOURSELF|Would you want to know the truth?
+M s74 I killed you on this platform, Leo.
+L h84 Maya, I am at the station. Almost home.
+M s90 I finally fixed your old phone today.
+L r78 I have the ring. It is in a box.
+M s86 I thought you ran because I was angry.
+L u82 Wait. There is a child on the rails.
+M s90 I have hated myself for ten years.
+L s84 She cannot see the train coming.
+M u93 The police said you were alone.
+L r86 I am going to get her.
+M u92 * A woman gave me this box today.
+M r95 She is the child you saved.
+N r96 She waited ten years to say thank you.
+#s0019|park|-|MARRIED 5 YEARS|HE LIED ABOUT HIS JOB|book|ROOM 402;BED A: MAYA;BED B: LEO|WOULD YOU;FORGIVE HIM?|Would you want to know the truth?
+M a74 You lied about your job for a year.
+L s84 I wanted you to focus on getting better.
+M a90 You said you were working double shifts.
+L s78 I needed an excuse for why I was gone.
+M u86 I went to the warehouse. It is closed.
+L s82 I was right there with you the whole time.
+M u90 I don't understand. I was alone there.
+L r84 * Open the notebook. Read the first page.
+M u93 It is a hospital log. Patient: Leo.
+M u86 You were in the bed next to mine?
+L r92 = I made the nurses promise not to tell you.
+L r95 I woke up every night to hear you breathe.
+N r96 He never left her side once.
+#s0021|rooftop|-|MARRIED 4 YEARS|SHE KISSED ANOTHER MAN|-|-|STAY WITH;THEM|Would you stay through the end?
+M a74 I kissed another man, Leo.
+L s84 I know.
+M u90 You knew? Who told you?
+L s78 I paid him to do it.
+M a86 Why would you pay someone to kiss your wife?
+L s82 So you would finally walk away.
+M u90 Why on earth would I want to walk away?
+L s84 The doctors say I only have one month left.
+M a93 And you thought I would leave you to die alone?
+L u86 I was afraid to watch you break.
+M r92 I stayed through worse than death.
+N r96 Some vows are stronger than time.
