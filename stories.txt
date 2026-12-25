@@ -214,3 +214,82 @@ M a93 And you thought I would leave you to die alone?
 L u86 I was afraid to watch you break.
 M r92 I stayed through worse than death.
 N r96 Some vows are stronger than time.
+#q0022a|rain|-|MARRIED TEN YEARS|HE CAME BACK FROM THE DEAD|-|-|-|Where is the money?|-
+M a78 Put the phone down, Leo. You're shaking.
+L u84 It's a woman. She keeps calling for me.
+M s90 You died in that river. I buried an empty casket.
+L u84 She doesn't know I'm dead. She found my old ID.
+M a92 You left me for three years because of that money?
+L s86 I didn't steal it for me, Maya.
+M a90 I never saw a cent.
+L s88 I hid it in our old house.
+M u92 A new family lives there now.
+L u93 She found the bag in the wall.
+M u92 What does she want?
+L u94 She found a recorder inside the bag.
+#q0022b|rain|-|MARRIED TEN YEARS|THE RECORDING IN THE WALL|-|-|WOULD YOU;RUN AWAY?|Would you run away?|-
+N s80 Leo returned after three years, but the woman who found his money knows everything.
+M u88 Why did she call you instead of the police?
+L u90 She listened to the recorder first.
+M u84 A recorder? From the night you disappeared?
+L s92 I turned it on before the car hit the water.
+M s86 I was there. I watched the river take you.
+L s90 I heard you screaming from the shore.
+M s84 I told you I loved you. I said goodbye.
+L s92 I heard the recorder, Maya. I heard your goodbye.
+M u90 What did it say?
+L s94 I heard your voice clearly.
+M a92 Tell me what I said.
+L s95 You said I cut the brakes, now die.
+N s95 He left the cafe and he never went home.
+#q0025a|park|-|MARRIED 5 YEARS|SHE THOUGHT HE ABANDONED HER BROTHER|phone|SAVED MESSAGES;FROM: MARK;THANK YOU LEO|-|Why do you think Leo stayed away for five years?|T:f
+M a78 Five years ago, you walked out and never returned.
+L s84 I had to leave, Maya.
+M a90 On the night my brother died in this park?
+L s84 He did not die that night.
+M u92 What are you talking about?
+T r86 He is telling the truth, Maya.
+M u90 Who are you?
+T r88 I was the driver who crashed into his car.
+M a92 You killed my brother?
+T s93 No. Leo pulled me out before it exploded.
+M u92 You saved a stranger instead of coming home?
+T s94 * He did not save a stranger. Look at my phone.
+#q0025b|park|-|MARRIED 5 YEARS|THE TRUTH ABOUT THAT NIGHT REVEALED|-|-|WOULD YOU;FORGIVE HIM?|Could you forgive someone who took the blame for your family?|T+:f
+N r80 Leo left five years ago after a crash. Now a stranger holds his biggest secret.
+M a88 Why does a stranger have my brother's phone?
+T r90 I am not a stranger, Maya. I am your brother's wife.
+M u84 Mark was married? He never told me.
+L s92 He was afraid you would hate him.
+M a86 Why would I hate my own brother?
+T s90 Because he was driving drunk that night.
+M u84 Mark caused the crash?
+L s92 He was going to prison, Maya.
+M s90 So you took the blame for him?
+L s94 I went to jail so your family stayed whole.
+T r92 And yesterday, Mark woke up and asked for you.
+N r95 He lost five years. He saved a brother twice.
+#q0032a|park|-|MARRIED FIVE YEARS|SHE BROUGHT A CHILD TO HIS BENCH|-|-|-|Whose child is he really?|T:m
+M a78 Put that down, Leo. Who is this little boy?
+L u84 He just walked up to me, Maya. I don't know him.
+M a90 He has your eyes. Exactly your eyes.
+L s84 Every child looks like someone else at five years old.
+T u92 Leo? Is that really you after all this time?
+M a86 Tom? Why are you talking to my husband?
+T s90 Your husband? Maya, this is my son.
+M u88 Your son? But Leo bought him that jacket yesterday.
+L a92 Stop talking, Tom. Just walk away.
+T s93 I can't walk away. Not when he found the man who took him.
+#q0032b|park|-|MARRIED FIVE YEARS|THE BOY HE SAVED CAME BACK|-|-|WOULD YOU;WAIT FOR HIM?|Would you wait three years?|T+:m
+N s80 A stranger brought a child to an autumn park, and a five year old secret cracked open.
+M a88 You stole a child, Leo? You told me you were at work.
+L s90 I didn't steal him. His mother left him in a locked car.
+T u84 He pulled my boy out of the fire three years ago.
+M u92 The fire on Maple Street? You said you weren't there.
+L s86 I was inside. The police thought I started it.
+T h90 He saved my son's life and took the blame to keep us safe.
+M s84 You hid from the police for three whole years?
+L r92 I only hid until the statute ran out today.
+M u90 Today? But the police car just pulled up behind us.
+L r94 I called them myself. It's time to go home.
+N r92 He paid his debt, and she opened the door.
