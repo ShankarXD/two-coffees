@@ -47,9 +47,18 @@ def spoken():
         cut.append((a,W))
     return cut
 C=acted();S['voiced']='gemini' if C else 'kokoro';C=C or spoken()
+# long silences inside a line are shortened, the way an editor would
+def tighten(a,W,most=.34):
+    out=[];n=[];p=0;off=0
+    for k,(w,s,e) in enumerate(W):
+        if k and s-W[k-1][2]>most+.06:
+            x=W[k-1][2];cut=s-x-most;i=int((x+most*.55)*SR);j=i+int(cut*SR);f=min(160,(j-i)//2,i,max(1,len(a)-j));seg=a[p:i].copy();seg[-f:]*=np.linspace(1,0,f);out.append(seg);p=j;off+=(j-i)/SR
+        n.append((w,s-off,e-off))
+    out.append(a[p:]);return np.concatenate(out),n
+if S['voiced']=='gemini': C=[tighten(a,W) for a,W in C]
 # natural gaps, a held breath before the last reveal, and never longer than a reel should be
 last=max(i for i,l in enumerate(L) if l['w']!='N');gaps=[.12+l.get('gap',.25)+(.55 if i==last else .3 if i==last+1 else 0) for i,l in enumerate(L)]
-tot=sum(len(a) for a,_ in C)/SR+sum(gaps);sp=min(1.14,max(1,tot/37.5))
+sound=sum(len(a) for a,_ in C)/SR;gaps=[g*(.8 if sound+sum(gaps)>38 and g<.6 else 1) for g in gaps];sp=min(1.2,max(1,sound/max(20,37.6-sum(gaps))))
 if sp>1.01:
     for i,(a,W) in enumerate(C):
         sf.write('out/_a.wav',a,SR);subprocess.run(['ffmpeg','-y','-v','error','-i','out/_a.wav','-af',f'atempo={sp:.4f}','out/_b.wav'],check=True);b,_=sf.read('out/_b.wav');C[i]=(b,[(w,s/sp,e/sp) for w,s,e in W])

@@ -81,10 +81,10 @@ def make(want=None):
             s=parse(b)[0];k=CAST.cast(s,state.get('looks',[]));CAST.apply(s,k);s['castrec']=k;json.dump(s,open(f'stories/{idn}.json','w'),ensure_ascii=False)
             subprocess.run([sys.executable,'voice.py',f'stories/{idn}.json'],check=True,timeout=600)
             d=json.load(open(f'out/{idn}.json'))['dur']
-            if not 27<=d<=43: raise RuntimeError(f'{d}s long')
+            if not 27<=d<=45: raise RuntimeError(f'{d}s long')
             subprocess.run(['node','render.mjs',idn],check=True,timeout=5400)
             d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'out/{idn}.mp4'],capture_output=True,text=True).stdout)
-            if not 27<=d<=43.5 or os.path.getsize(f'out/{idn}.mp4')<2e6: raise RuntimeError(f'bad video {d}s')
+            if not 27<=d<=45.5 or os.path.getsize(f'out/{idn}.mp4')<2e6: raise RuntimeError(f'bad video {d}s')
             return idn,s,f'out/{idn}.mp4',f'out/{idn}.jpg'
         except Exception as e:
             print('story skipped:',idn,clean(repr(e))[:300],flush=True)

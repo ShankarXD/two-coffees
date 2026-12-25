@@ -3,6 +3,15 @@ import sys,json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,fftconvolve,resample_poly
 J=json.load(open(sys.argv[1]));SR=44100;D=J['dur'];n=int(D*SR);R=np.random.default_rng(J['seed']);L=J['lines']
 mu=np.zeros((n,2));fx=np.zeros((n,2));tt=lambda d:np.arange(int(d*SR))/SR;mid=lambda m:440*2**((m-69)/12)
+def fader(spans,n,low,SR=44100,down=.32,up=.75,hold=.55):
+    """music level: glides down just before a voice starts, stays down through short pauses, rises gently after it"""
+    S=[]
+    for a,b in sorted(spans):
+        if S and a-S[-1][1]<hold+up*.5: S[-1][1]=max(b,S[-1][1])
+        else: S.append([a,b])
+    t=np.arange(n)/SR;g=np.ones(n);sm=lambda u:(lambda v:v*v*(3-2*v))(np.clip(u,0,1))
+    for a,b in S: g=np.minimum(g,1-(1-low)*sm((t-(a-down))/down)*(1-sm((t-b-.12)/up)))
+    return g
 def flt(x,f,k):return sosfilt(butter(2,f,k,fs=SR,output='sos'),x)
 def put(b,at,x,g=1,p=.5):
     i=int(at*SR)
@@ -54,5 +63,5 @@ v,_=sf.read(sys.argv[1].replace('.json','.voice.wav'));v=resample_poly(v,147,80)
 for l in L: # a voice from a phone, letter or memory sounds far away
     if l.get('remote'): i,j=int(max(0,l['t0']-.05)*SR),int((l['t1']+.08)*SR);q=flt(flt(v[i:j],380,'high'),3000,'low');v[i:j]=np.tanh(q*2.2)*.62
 v=flt(v,85,'high');lv=np.abs(v);cg=1/np.maximum(1,(np.convolve(lv,np.ones(900)/900,'same')/.16)**.45);v=v*cg;room=fftconvolve(v,h[:,0])[:n]
-env=np.convolve(np.abs(v)>.012,np.ones(int(.28*SR))/int(.28*SR),'same');duck=1-.55*np.clip(env*1.6,0,1)
-mu/=np.abs(mu).max();out=mu*.42*duck[:,None]+fx*.5+(v*1.0+room*.045)[:,None]*.95;f=int(.7*SR);out[-f:]*=np.linspace(1,0,f)[:,None];out=np.tanh(out*.95);out*=.8/np.abs(out).max();sf.write(sys.argv[1].replace('.json','.wav'),out,SR)
+sp=[(l['t0'],l['t1']) for l in L];duck=fader(sp,n,.30);fd=fader(sp,n,.6)
+mu/=np.abs(mu).max();out=mu*.46*duck[:,None]+fx*.5*fd[:,None]+(v*1.0+room*.045)[:,None]*.95;f=int(.7*SR);out[-f:]*=np.linspace(1,0,f)[:,None];out=np.tanh(out*.95);out*=.8/np.abs(out).max();sf.write(sys.argv[1].replace('.json','.wav'),out,SR)
