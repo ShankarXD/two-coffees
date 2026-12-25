@@ -240,3 +240,181 @@ P h92 Look at the envelope on the table, Maya.
 M u90 This is my father's handwriting. He died five years ago!
 L h94 He gave me his savings the day I asked to marry you.
 N r92 At sunset, she walked into her home again.
+#q0050a|park|-|BEST FRIENDS|WHY HER BEST FRIEND BROKE THEIR PROMISE|phone|Art College London;Maya Vance;Full Scholarship;Status: Accepted|-|Why do you think Lea canceled the lease?|L:f
+M a78 You didn't show up to sign the lease, Lea.
+L s84 I know. I told the landlord we aren't taking it.
+M a90 We saved for eight years for that shop!
+L s84 I couldn't let you waste your life in a kitchen.
+M a92 It's our dream. We worked every night shift together.
+L s86 It was my dream, Maya. Not yours.
+M r90 I love baking with you.
+L r88 You love painting. You haven't touched a brush in years.
+M a92 Because we needed the money for the shop!
+L r93 * Look at your phone. Read the email.
+M u92 A scholarship? To the art college in London?
+L r94 I sent your paintings to them six months ago.
+#q0050b|park|-|BEST FRIENDS|WHERE THEIR BAKERY IS REALLY OPENING|-|-|WOULD YOU;GO WITH HER?|Would you move for your best friend?|L:f
+N s80 Her best friend secretly applied to art school for her and canceled their bakery lease.
+M u88 Why would you do this without telling me?
+L r90 You gave up everything eight years ago to help me.
+M s84 Your parents left you with nothing. I couldn't let you starve.
+L r92 And I won't let you stay here because of me.
+M s86 But I can't go to London, Lea.
+L r90 You have a full scholarship. It's all paid for.
+M s84 I'm not leaving you behind in this town.
+L r92 Who said you were leaving me behind?
+M s90 We have no shop and no money now.
+L h94 I used our savings for a different deposit this morning.
+M u92 Where, Lea?
+L h95 Two blocks from your new school in London.
+N r95 She never planned to let her best friend go alone.
+#q0052a|rain|-|BROTHER AND SISTER|HE LIED ABOUT EVERY SUNDAY|-|-|-|Would you lie to your sister to save her childhood home?|T:f
+M a78 You told me you were working at the bakery every Sunday.
+L s84 Maya, please just listen to me.
+M a90 I went there today. The bakery has been closed for a year!
+T u84 Excuse me, are you looking for the owner of this house?
+M u92 Who are you? Why are you in this old house?
+T r86 I sold it this morning. To him.
+M u90 To Leo? With what money did you buy this?
+L s88 I worked three extra jobs every week for five years.
+M u92 All that work just to buy a house?
+L r93 I bought this house back for you.
+#q0052b|rain|-|BROTHER AND SISTER|WHY HE LIED ABOUT SUNDAYS|-|-|KEEP;THE KEY|What would you sacrifice for family?|T+:f
+N s80 He lied about where he went on Sundays to buy back their childhood home.
+M u88 You bought our old house back? How is that possible?
+L s90 I took three jobs after dad lost it.
+M s84 For five years? You gave up everything for this?
+L r92 You cried every time we drove past this street.
+M u86 Tara, did he really pay you in full?
+T r90 Every single month. Down to the last coin.
+M s84 I thought you were hiding a secret life from me.
+L r92 You are my only life, Maya.
+M h90 I saved the key from the day we left.
+N r94 And today, they finally unlock the front door.
+#q0055a|park|-|BROTHER AND SISTER|HE SOLD HIS FATHER'S ONLY POSSESSION|-|-|-|Why would he sell the watch now?|P:m:Dad
+M a78 You sold Dad's watch today, Leo. I saw you.
+L u84 I needed the cash. It was just an old watch.
+M s90 It was all he had left! How could you?
+L r84 Watches don't matter. People do.
+M a92 You left us for ten years. You didn't care then.
+P r86 Leo? Did you sign the papers yet?
+M u90 Dad? Why are you calling him?
+L s88 He knows where I was, Maya.
+P r92 Tell her why you really left, Leo.
+M a93 You left to get away from us.
+L s92 I left to save us.
+M u94 With what? You have nothing.
+L r95 I just bought back the house we lost.
+#q0055b|park|-|BROTHER AND SISTER|WHY HE BOUGHT THE HOUSE BACK|letter|SURGERY BILL;PAID IN FULL;LEO SMITH|FAMILY;FIRST|What would you do for your family?|P:m:Dad
+N s80 Leo stayed away for ten years to buy back the family home.
+M u88 You bought the house back? The one on the hill?
+L h90 I signed the papers this morning. It is ours again.
+M s84 You never called. I thought you hated us.
+P r92 He sent me his money, Maya. Every single month.
+L s86 I didn't want to come home with nothing.
+M r90 We didn't need a house. We needed you.
+L s84 I know. I missed so much.
+M u92 Then why sell Dad's watch today?
+L r90 * Look at this paper. I didn't sell it for the house.
+P r94 He sold it to pay for my heart surgery.
+L h92 I didn't want a house without a father in it.
+N r95 That night, they all slept under the same roof.
+#q0056a|beach|-|BROTHERS|HE BOUGHT THEIR CHILDHOOD BEACH HOUSE|-|-|-|Why would Leo use Max's money to buy the house?|M:m
+M a78 Five years, Leo. You wait five years just to wave a deed in my face?
+L s84 It is not about the deed, Max.
+M a90 Then why bring me to this stupid table at sunset?
+L r84 Look at the water. We used to swim here.
+M s92 Before you started sending me checks I never asked for.
+L s86 You needed help with the rent.
+M a90 I needed pride! You treated me like a charity case!
+L r88 I treated you like a brother.
+M u92 And now you own the whole block?
+L h93 I bought this house with the money you sent me.
+#q0056b|beach|-|BROTHERS|THE MONEY HE SENT BACK HOME|-|-|KEEP;THEM|Would you keep your sibling's letters for a decade?|M:m
+N s80 Max refused his brother's help for years. Then Leo revealed the truth about the money.
+M u88 My money? I was broke when I left town!
+L r90 You mailed twenty dollars every month for college.
+M s84 That was for groceries. You were supposed to eat.
+L s92 I put every envelope in a drawer.
+M u86 All of them? For ten years?
+L h90 Every single one. I never touched a dime.
+M s84 Why didn't you just spend it on food?
+L r92 Because it was yours, and you earned it.
+M u90 So this house actually belongs to both of us?
+L h94 Your name was on the deed before I signed it.
+N r92 Some debts are paid in silent love.
+#q0059a|kitchen|-|MARRIED THREE YEARS|SHE FOUND THE HIDDEN BANK NOTICE|letter|PAST DUE NOTICE;FOUR MONTHS RENT;FINAL WARNING|-|Would you keep a secret like this from your spouse?|-
+M a78 The rent is gone, Leo. Where is our money?
+L s84 I can explain everything if you just sit down.
+M a90 * Four months of missed rent is sitting on this table!
+L s84 I had to choose between the landlord and your future.
+M u92 What are you talking about? My classes are paid.
+L s86 Your account bounced six months ago when your hours were cut.
+M u90 You knew about my hours before I checked the portal?
+L r88 I took a night shift at the warehouse downtown.
+M a92 That warehouse work doesn't pay enough for this massive debt!
+L s93 I sold my father's watch and our second car.
+M a92 You had no right to sell our things behind my back.
+L r94 Every single dollar went to pay your nursing tuition.
+#q0059b|kitchen|-|MARRIED THREE YEARS|WHERE THE RENT MONEY ACTUALLY WENT|-|-|TRUE;LOVE|What sacrifice has someone made for you?|-
+N s80 Leo hid the eviction notices to pay for his wife's secret tuition.
+M s88 You sold your family heirlooms so I could study?
+L r90 Your nursing diploma means more than any old watch.
+M s84 Now we are going to lose our home because of me.
+L r92 We can always find another apartment, my love.
+M a86 You should have told me the truth on day one.
+L s90 You would have given up your classes to save the rent.
+M s84 Of course I would have! We are a team.
+L r92 I promised myself I would protect your biggest dream.
+M u90 When did you even decide to do this?
+L r94 The very first day you got your acceptance letter.
+M h92 I knew you would quit school if you found out.
+N r95 Some debts are paid with more than money.
+#q0062a|kitchen|-|BROTHER AND SISTER|HE BUILT A HOUSE ON HER LAND|-|-|-|Whose money was it really?|T:m
+M a78 Get out of my kitchen, Leo. This house is on our old family land.
+L s84 It was just empty dirt when I found it, Maya.
+M a90 You had no right to build here without asking me first!
+T u84 She really didn't know? He spent three years on those walls.
+M u92 Tom? What are you doing here in the middle of the night?
+T r86 I helped him carry the stones every single weekend.
+M a90 Why would you help him take this property?
+L s88 I didn't take anything that wasn't ours, Maya.
+M a92 Then whose money paid for all these heavy materials?
+L r93 I bought the land with the money you sent me every month.
+#q0062b|kitchen|-|BROTHER AND SISTER|THE MONEY CAME FROM HER POCKET|-|-|BUILT;TOGETHER|Would you forgive him?|T+:m
+N s80 Maya sent money home for years, believing she was paying an old bank debt.
+M u88 I sent that money to pay off our father's bank debt.
+T s90 Your father paid that bank loan off before he passed away.
+M u84 Then where did every single dollar actually go?
+L r92 Into a savings account with both our names on it.
+M s86 You saved my earnings just to buy this dirt back?
+L r90 You said you wanted to come home and never leave again.
+T r84 He didn't sleep for months getting the roof finished.
+M u92 You did all of this just for me?
+L h90 Look at the front door handle, Maya.
+M h94 You built it for us.
+N r92 And the front door was never locked again.
+#q0063a|station|-|MARRIED FIVE YEARS|HE LOST ALL THEIR SAVINGS|-|-|-|What is inside the envelope?|L:f;T:m
+M a78 Get off this train platform right now, Tom.
+T s84 I am not letting you leave without a word.
+M a90 You spent every dime we saved for the house.
+T s84 It was the only way to fix my mistake.
+M a92 You have nothing to say that I want to hear.
+L u86 Maya! Stop right there. Look at me.
+M u90 Lea? What are you doing here?
+T u88 She was on the morning train with me.
+M a92 You two planned this behind my back?
+L r93 Open the yellow envelope in your coat pocket, Maya.
+#q0063b|station|-|MARRIED FIVE YEARS|THE SECRET BEHIND THE LOST MONEY|-|-|WOULD YOU;STAY?|Would you stay or leave?|L:f;T+:m
+N s80 Tom gave away their savings, but her sister brought proof.
+M u88 There are bank papers in my pocket.
+L r90 Read the name at the top of the page.
+M u84 It says Dad's old workshop on Main Street.
+T s92 The bank was going to tear it down last week.
+M s86 You used our house money to buy it back?
+T r90 You said you lost the only place he felt alive.
+M u84 You did this without telling me a word?
+L h92 He made me promise not to spoil the surprise.
+M r90 We do not have enough for the house now.
+T h94 He kept the workshop open so our father's name stays on the door.
+N r92 He traded their future to save her past.
