@@ -5,7 +5,8 @@
 "h055",
 "h054",
 "h058",
-"h062"
+"h062",
+"p001a"
 ],
 "posted": {
 "1-1": {
@@ -42,6 +43,108 @@
 "facebook": "4696950800524560",
 "instagram": null,
 "cover": 1
+},
+"2-1": {
+"story": "p001a",
+"at": "2026-12-25T07:40-05:00",
+"facebook": "1495558566118477",
+"instagram": null,
+"cover": 1,
+"cast": "Layla + Lucas"
+}
+},
+"series": {
+"p001": {
+"cast": {
+"M": {
+"key": "HairSample_Female/Vivi/brown",
+"h": "Vivi",
+"hc": "brown",
+"s": 3,
+"n": "Layla",
+"v": "Sulafat",
+"k": "af_heart",
+"look": {
+"body": "HairSample_Female",
+"hair": "Vivi",
+"hc": "#5b3a2b",
+"eye": "#8a6a3c",
+"skin": "#f6d9c0",
+"top": "#fbf6ee",
+"mode": "dye",
+"neck": 0,
+"glasses": 0,
+"frame": "#5a3a28"
+}
+},
+"L": {
+"key": "AvatarSample_C/AvatarSample_C/chestnut",
+"h": "AvatarSample_C",
+"hc": "chestnut",
+"s": 5,
+"n": "Lucas",
+"v": "Algenib",
+"k": "bm_fable",
+"look": {
+"body": "AvatarSample_C",
+"hair": "AvatarSample_C",
+"hc": "#8a4a2c",
+"eye": "#6b4a34",
+"skin": "#b58468",
+"top": "#b9b2a6",
+"mode": "dye",
+"neck": 0,
+"glasses": 0,
+"frame": "#20181c"
+}
+},
+"T": {
+"key": "Darkness_Shibu/Sendagaya_Shino/coffee",
+"h": "Sendagaya_Shino",
+"hc": "coffee",
+"s": 4,
+"n": "Diana",
+"v": "Vindemiatrix",
+"k": "af_nova",
+"look": {
+"body": "Darkness_Shibu",
+"hair": "Sendagaya_Shino",
+"hc": "#6f4a35",
+"eye": "#4f7a52",
+"skin": "#dcb092",
+"top": 0,
+"mode": "hue",
+"neck": 0,
+"glasses": 0,
+"frame": "#20181c"
+}
+},
+"N": {
+"v": "Gacrux"
+}
+},
+"video": "1495558566118477",
+"text": "Her sister stopped the wedding. Part 1 of 2.\n\nWhat do you think the letter says?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #relationships #marriage #storytime #animatedstory"
+}
+},
+"looks": [
+{
+"M": {
+"key": "HairSample_Female/Vivi/brown",
+"h": "Vivi",
+"hc": "brown",
+"s": 3,
+"n": "Layla",
+"v": "Sulafat"
+},
+"L": {
+"key": "AvatarSample_C/AvatarSample_C/chestnut",
+"h": "AvatarSample_C",
+"hc": "chestnut",
+"s": 5,
+"n": "Lucas",
+"v": "Algenib"
 }
 }
+]
 }
