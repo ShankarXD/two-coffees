@@ -5,7 +5,7 @@ on:
     inputs:
       dry: {description: 'Test only, no posting: story id, e.g. h002', default: ''}
 permissions: {contents: write}
-concurrency: {group: "post${{ inputs.dry && '-test' || '' }}", cancel-in-progress: false}
+concurrency: {group: "post${{ inputs.dry && format('-test-{0}', inputs.dry) || '' }}", cancel-in-progress: false}
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -42,7 +42,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY: ${{ inputs.dry }}
           CHROME: /usr/bin/google-chrome
-        run: if [[ "$DRY" =~ ^[hs][0-9]+$ ]]; then python3 run.py --dry "$DRY"; else python3 run.py; fi
+        run: if [[ "$DRY" =~ ^[hspq][0-9]+[ab]?$ ]]; then python3 run.py --dry "$DRY"; else python3 run.py; fi
       - if: ${{ inputs.dry != '' }}
         uses: actions/upload-artifact@v4
         with: {name: reel, path: "out/*.mp4\nout/*.jpg\nout/*.voice.wav\nout/*.json", retention-days: 5}

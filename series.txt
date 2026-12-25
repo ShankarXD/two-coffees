@@ -1,0 +1,194 @@
+#p001a|park|-|WEDDING DAY|HER SISTER STOPPED THE WEDDING|letter|City Hospital;Test result;Name: Maya;Please call us;today.|-|What do you think the letter says?|T:f
+M u78 Everyone is waiting for us, Leo. Why did you stop the wedding?
+L s86 I didn't stop it. Your sister did.
+M u90 Tara? Why?
+T s88 You can't marry him today, Maya. Not before you know.
+M a92 Are you in love with him? Is that it?
+T s84 No! I saw him at the hospital last night.
+M u88 What hospital? Leo, what is she talking about?
+L s90 I asked her not to tell you.
+T a92 She has to know before she says yes.
+M a94 Know what? One of you, talk to me!
+L s90 There's a letter in my pocket. Please, don't read it here.
+M s98 * It's from the hospital. Why does it have my name on it?
+#p001b|park|-|WEDDING DAY|WHAT THE GROOM WAS HIDING|-|-|WOULD YOU;TELL HER?|Should he have told her sooner?|T+:f
+N r80 Her sister stopped the wedding. Now the bride is holding a letter from the hospital.
+M u88 It says I'm sick. Leo, why does it say I'm sick?
+L s90 They called last week. You were so happy. I answered your phone.
+M a92 You knew for a week, and you said nothing?
+L s84 I wanted you to have this one day first.
+T s86 And I said it's your life. You should choose.
+M s90 Then go home, Leo. You don't have to marry this.
+L r84 I went back to the hospital last night. I signed something.
+M u92 What did you sign?
+T s90 He made me promise not to cry when he told you.
+M a93 Told me what?
+L s98 = You need a kidney, Maya. On Friday, you're getting mine.
+N r96 He gave her the ring at four. The rest, he gave her on Friday.
+#p002a|rain|-|3 YEARS APART|HER MOTHER PAID HIM TO LEAVE HER|phone|Money received;$20,000;From: her mother;"Leave my daughter."|-|What would you do with that money?|P:f:Mom
+M a78 Three years ago, you left me with one text message.
+L s84 I know. I don't deserve five minutes.
+M a90 So why are you here, Leo?
+L s88 Because I'm tired of lying for your mother.
+M u92 My mother? She hates you.
+L s86 She doesn't hate me, Maya. She paid me.
+M u93 Paid you for what?
+L s90 * To leave you. Look. Twenty thousand dollars.
+M a92 You sold me?
+L s84 I never spent one dollar of it on myself.
+M a93 I'm calling her. Right now. Mom? Leo is here.
+P s98 Then ask him, Maya. Ask him what he really did with my money.
+#p002b|rain|-|3 YEARS APART|WHAT HE REALLY DID WITH THE MONEY|-|-|WOULD YOU;TAKE HIM BACK?|Would you take him back?|P:f:Mom
+N s80 Her mother paid him to leave. Now Maya wants to know where the money went.
+M a90 Why did you take it, Leo?
+L s86 You got into medical school. And you said no, because of me.
+M u90 I never told anyone about that.
+P s88 I found the letter in the trash. You were giving up your whole life.
+M a93 So you bought him? Mom!
+P s84 I was wrong. I thought you'd forget him in a month.
+M s88 I cried for a year. Then I went to school, to stop thinking about you.
+L r84 And now you're a doctor.
+M a92 So where is the money, Leo?
+L s86 You had a scholarship. For the last two years.
+M u90 Yes. Someone I never met.
+L s98 There was no scholarship, Maya. It was me.
+N r96 He left her once. He never stopped looking after her.
+#p003a|rain|-|BEST FRIENDS 20 YEARS|HER HUSBAND SENT HER BEST FRIEND FLOWERS|-|-|-|What do you think is in the house?|L:f
+M a78 You cried more than me at my husband's funeral, Lea. Why?
+L s86 He was my friend too.
+M a90 Friends don't send flowers every month. I found the receipts.
+L u88 Oh no. You weren't supposed to see those.
+M a92 Twelve receipts. One address. Your house.
+L s86 It's not what you think, Maya.
+M s90 Did he love you?
+L s88 He loved you. I promised to say nothing until Sunday.
+M u90 Sunday? Sunday is my birthday.
+L s88 I know. That's why he chose it.
+M a93 He's dead, Lea! What did he choose?
+L s98 Come to my house on Sunday. He left something for you. And it's alive.
+#p003b|kitchen|-|BEST FRIENDS 20 YEARS|WHAT HE HID IN HER BEST FRIEND'S HOUSE|-|-|CALL THEM;TODAY|Who would do this for you?|L:f
+N s80 Her husband is gone. But he left something alive at her best friend's house.
+M s86 It's Sunday, Lea. I'm here. Where is it?
+L r84 In the garden. But first, the flowers. They were a thank you.
+M u88 A thank you for what?
+L s86 For hiding a dog from you, for a whole year.
+M u92 A dog?
+L r84 You always wanted one. He trained it here, every Tuesday.
+M s90 He told me he worked late on Tuesdays.
+L s92 He knew he was sick, Maya. He didn't want you to come home to an empty house.
+M s93 It doesn't even know me.
+L r86 Say something. Anything.
+M s88 Hello? Come here. Come here, baby.
+L s98 See? He trained it with your voice messages. It's known you for a year.
+N r96 That night, someone was waiting for her at the door.
+#p004a|kitchen|-|BROTHER AND SISTER|DAD LEFT THE HOUSE TO A STRANGER|letter|My house goes;to Tara Bell.;She was there first.;I'm sorry.;Dad|-|What do you think happened to him?|T:f
+M a78 Dad left the house to a stranger, Leo. Not to us.
+L u86 That has to be a mistake.
+M a90 * Read it. Everything goes to Tara Bell.
+L a88 Who is Tara Bell?
+M a92 I don't know. But I called her, and she's on her way.
+T s90 I'm already here. The door was open.
+L a88 How did you know our father?
+T s86 I didn't. I never met him.
+M a92 Then why would he give you his house?
+T s88 Because of what happened here, when Leo was four.
+L u90 Nothing happened here.
+T s92 Then how did you get that scar on your arm?
+L s98 Dad said I fell off my bike. Maya, I never had a bike.
+#p004b|kitchen|-|BROTHER AND SISTER|THE TRUTH ABOUT HIS SCAR|-|-|WHO SAVED;YOU?|Who would you thank, if you could?|T+:f
+N s80 Dad left his house to a stranger. She knows how Leo got his scar.
+L u86 Tell me. What happened to me?
+T s90 There was a fire, in this house. You were asleep upstairs.
+M u90 Nobody ever told us about a fire.
+T s86 My mother lived next door. She heard a little boy screaming.
+L s88 That was me.
+T s90 She ran in and carried you out. Then she went back.
+M u92 Went back for what?
+T s93 For the baby. For you, Maya.
+M s88 And your mother? Where is she now?
+T s94 She got you both out. She didn't get out.
+L s90 Take the house. Please. It's yours.
+T s98 I don't want the house, Leo. I came to see who she saved.
+N r96 They put a third chair at the table. It's still there.
+#p005a|rooftop|-|TOGETHER 1 YEAR|HE PROPOSED. THEN HIS WIFE WALKED IN.|ring|-|-|Would you stay and listen?|T:f
+L h78 Maya, I've waited a whole year to ask you this.
+M h86 * Leo! Is that a ring?
+L r84 Will you marry me?
+T a93 Ask him if he's allowed to.
+M u90 I'm sorry, who are you?
+T s90 I'm Tara. I'm his wife.
+M u93 His what?
+L s86 Maya, I can explain. Please, sit down.
+M a92 You're married, and you're asking me?
+T s86 Eleven years. He never signed the divorce papers.
+L a88 Tell her why, Tara. Tell her why I can't sign.
+M a93 Why, Leo? Why can't you sign?
+T s98 Because if he signs that paper, I die.
+#p005b|rooftop|-|TOGETHER 1 YEAR|WHY HE COULD NOT LEAVE HIS WIFE|letter|Divorce papers;Signed by:;Tara|WOULD YOU;SAY YES?|Would you still marry him?|T+:f
+N s80 He proposed. Then his wife walked in, and said the divorce would kill her.
+M a90 What does that mean, you die?
+T s88 Three years ago, I got cancer. I had no job and no insurance.
+L s86 We were already finished. But on paper, she was still my wife.
+T s84 His insurance paid for my treatment. All of it.
+M a92 One year, Leo! Why didn't you tell me?
+L s90 I was afraid you'd leave. That was wrong. I'm sorry.
+M s88 So what now? You came to keep him?
+T r86 * No. I came to give him this.
+L u92 You signed it? Tara, no. What about your treatment?
+T h98 The doctor called this morning, Leo. It's gone. Go and marry her.
+N r96 There were ninety guests. Tara sat in the front row.
+#p006a|station|-|MARRIED 7 YEARS|HER HUSBAND NEVER WROTE THOSE LETTERS|letter|Dear Maya,;I heard you laugh;today, and I missed;my train again.;Leo|-|Would you forgive this lie?|T:m
+M s78 I found the letters you sent me, before we got married.
+L r84 You kept them?
+M s86 Forty letters, Leo. They made me fall in love with you.
+L u86 Then why do you look so angry?
+M a93 * Because this is not your handwriting.
+L s88 Maya, please. Let me explain.
+M a92 Who wrote them? Who did I fall in love with?
+L s86 I was afraid. I didn't know how to tell you.
+M a93 Give me a name!
+L s90 He held the rings at our wedding.
+M u93 Your best friend? Tom?
+T s98 I told him you'd find out one day.
+#p006b|station|-|MARRIED 7 YEARS|WHY HE NEVER WROTE THE LETTERS|letter|Deer Maya,;I love you.;sory for my;speling.;Leo|WOULD YOU;KEEP IT?|Would you keep that letter?|T+:m
+N s80 Forty love letters. Her husband's best friend wrote every one.
+M a90 Did you mean them, Tom? All those words?
+T s86 They weren't my words, Maya. I only held the pen.
+M u90 What do you mean?
+T r84 Leo talked for hours. About your laugh. Your terrible singing.
+M a92 Then why didn't you write them yourself?
+L s90 Because I can't.
+M u88 Can't what?
+L s93 I can't write, Maya. I can't read. I never could.
+M s90 Seven years. You always said you forgot your glasses.
+L s86 I don't need glasses. I needed a teacher.
+T r88 He goes every Monday night. He told you it was football.
+L s98 * This is letter forty-one. I wrote this one myself.
+N r96 It has three mistakes. It's the only one she framed.
+#p007a|park|-|TWO STRANGERS|SHE TEXTED HER DEAD FATHER. SOMEONE READ IT.|phone|Dad, I got the job!;I miss you today.;I met someone, Dad.;I'm getting married!|-|What would you have done?|-
+M s78 Every night, I text my father's old number. He died four years ago.
+L s86 I know.
+M u92 How can you know that? I've never met you.
+L s90 * Look at my phone. These are all from you.
+M u93 You have his number?
+L s86 They gave it to me, one month after he died.
+M a92 Four years! You read everything, and you said nothing?
+L s88 You wrote that it was the only place you could talk. I couldn't take that away.
+M a90 So why did you ask to meet me now?
+L s90 Because of the photo you sent him last night.
+M u92 That's Ben. We're getting married on Saturday.
+L s98 I know him, Maya. He's married to my sister.
+#p007b|park|-|TWO STRANGERS|HER DEAD FATHER SAVED HER ONE LAST TIME|-|-|CALL YOUR;DAD|What would your dad say to you?|P:m:Dad (voicemail)
+N s80 For four years, a stranger read her messages to her dead father. Now he knows a secret.
+M u90 Ben isn't married. He travels for work.
+L s88 Every second week. That's when he's home with my sister.
+M s92 No. No, I bought the dress.
+L s86 They have a little boy. I'm so sorry.
+M s90 My father always said, bring him to me first. I'll know.
+L r84 You did bring him. You sent the photo to his number.
+M s93 But he's not there. Nobody's there.
+L s88 This phone came with one old voicemail. I never knew who it was for.
+M u92 Whose voice is it?
+L s90 I think it's for you.
+P r98 Hi, sweetheart, it's Dad. Whatever happened, come home. I'm on your side.
+N r96 She cancelled the wedding. She kept the number.

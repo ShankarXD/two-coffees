@@ -5,6 +5,8 @@ import datetime,json,os,random,re,subprocess,sys,time,urllib.parse,pathlib
 from zoneinfo import ZoneInfo
 from parse import parse
 import cast as CAST
+BASE=lambda i:i[:-1] if i[0] in'pq' else i
+PART=lambda i:{'a':1,'b':2}[i[-1]] if i[0] in'pq' else 0
 CFG=json.load(open('config.json'));API=f"https://graph.facebook.com/{CFG['graph_version']}";TZ=ZoneInfo(CFG['timezone']);ST='state.json'
 PAGE,TOK=os.environ.get('FB_PAGE_ID',''),os.environ.get('FB_PAGE_TOKEN','')
 USER=os.environ.get('FB_USER_TOKEN','')
@@ -64,33 +66,55 @@ def cover(v,jpg):
     except Exception: ok=False
     print('cover',ok or clean(r.stdout[:300]),flush=True);return ok
 def queue():
-    t=open('hand.txt').read()+'\n'+(open('stories.txt').read() if os.path.exists('stories.txt') else '')
+    t='\n'.join(open(f).read() for f in('series.txt','hand.txt','stories.txt') if os.path.exists(f))
     return [b.strip() for b in re.split(r'\n(?=#)','\n'+t) if b.strip() and b.strip()[1:].split('|')[0] not in state['used']]
-TAGS=dict(sad='#sadstory #heartbreak #grief #missingyou'.split(),warm='#marriage #secondchance #loveadvice #reallove'.split(),more='#shortstory #animatedstory #storytime #couple'.split())
+def ordered(slot):
+    """Part 2 always follows its Part 1 in the very next slot. New two-part stories start in slots 1, 2 and 4; slots 3 and 5 carry a complete story unless a Part 2 is waiting."""
+    Q=queue();I={b[1:].split('|')[0]:b for b in Q};n=len(CFG['slots'][:CFG['per_day']]);two=[i for i in I if PART(i)==2 and BASE(i)+'a' in state['used']]
+    one=[i for i in I if PART(i)==1 and BASE(i)+'b' in I];sg=[i for i in I if not PART(i)];rest=one[:3]+sg[:3] if slot in(1,2,4) else sg[:3]+one[:3]
+    return [I[i] for i in two[:1]+rest]
+TAGS=dict(family='#family #familystory #siblings'.split(),friends='#friendship #bestfriends #friendshipstory'.split(),sad='#sadstory #heartbreak #grief #missingyou'.split(),warm='#marriage #secondchance #loveadvice #reallove'.split(),more='#shortstory #animatedstory #storytime #couple'.split())
 def caption(s):
-    r=random.Random(s['id']);h=s['hook'].strip().rstrip('.');h=h[0]+h[1:].lower() if h.isupper() else h
-    h=re.sub(r"\b(maya|leo|sofia|ella|"+'|'.join(c['name'].lower() for c in s['cast'].values() if c.get('name'))+r")\b",lambda m:m[0].title(),h);h=re.sub(r"(?<=[.?!] )[a-z]",lambda m:m[0].upper(),h);h=re.sub(r"\bi('m|'ll|)\b",lambda m:'I'+m[1],h)
-    if h[-1] not in '?!': h+='.'
-    sad=bool(s['solo']);tg=['#lovestory','#relationships']+r.sample(TAGS['sad' if sad else 'warm'],1)+r.sample(TAGS['more'],2)
-    return dict(title=h.rstrip('.')[:90],text=f"{h}\n\n{s['ask']}\n\nAn original animated story by Two Coffees, with AI voices.",tags=' '.join(dict.fromkeys(tg)))
-def make(want=None):
+    r=random.Random(s['id']);h=s['title'];p=s.get('part');h+='' if h[-1] in '?!' else '.'
+    kind='family' if re.search('BROTHER|SISTER|MOTHER|FATHER|FAMILY|MUM|DAD|SON|DAUGHTER',s['chip']) else 'friends' if 'FRIEND' in s['chip'] else 'sad' if s['solo'] else 'warm'
+    tg=(['#lovestory','#relationships']+r.sample(TAGS[kind],1) if kind in('sad','warm') else r.sample(TAGS[kind],3))+r.sample(TAGS['more'][:3],2)
+    more='';o=state.get('series',{}).get(BASE(s['id'])) if p==2 else None
+    if p==1: more='\n\nPart 2 is next on this page.'
+    if o and o.get('video'): more=f"\n\nPart 1: https://www.facebook.com/reel/{o['video']}"
+    return dict(title=(h.rstrip('.')+(f' (Part {p})' if p else ''))[:90],text=f"{h}{f' Part {p} of 2.' if p else ''}\n\n{s['ask']}{more}\n\nAn original animated story by Two Coffees.",tags=' '.join(dict.fromkeys(tg)))
+def make(want=None,slot=1):
     pathlib.Path('out').mkdir(exist_ok=True);pathlib.Path('stories').mkdir(exist_ok=True)
-    for b in queue()[:4] if not want else [x for x in queue() if x[1:].startswith(want+'|')]:
+    todo=ordered(slot) if not want else [x for x in queue() if x[1:].startswith(want+'|')]
+    for b in todo:
         idn=b[1:].split('|')[0]
         try:
-            s=parse(b)[0];k=CAST.cast(s,state.get('looks',[]));CAST.apply(s,k);s['castrec']=k;json.dump(s,open(f'stories/{idn}.json','w'),ensure_ascii=False)
+            s=parse(b)[0];tw=next((x for x in queue() if PART(idn)==1 and x[1:].startswith(BASE(idn)+'b|')),None);k=state.get('series',{}).get(BASE(idn),{}).get('cast') if PART(idn)==2 else None
+            if PART(idn)==2 and not k: tw=next((x for x in queue() if x[1:].startswith(BASE(idn)+'a|')),None)
+            k=k or CAST.cast(s,state.get('looks',[]),parse(tw)[0] if tw else None);CAST.apply(s,k);s['castrec']=k;s['title']=CAST.title(s);json.dump(s,open(f'stories/{idn}.json','w'),ensure_ascii=False)
             subprocess.run([sys.executable,'voice.py',f'stories/{idn}.json'],check=True,timeout=600)
             d=json.load(open(f'out/{idn}.json'))['dur']
-            if not 27<=d<=45: raise RuntimeError(f'{d}s long')
+            if not 24<=d<=50: raise RuntimeError(f'{d}s long')
             subprocess.run(['node','render.mjs',idn],check=True,timeout=5400)
             d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'out/{idn}.mp4'],capture_output=True,text=True).stdout)
-            if not 27<=d<=45.5 or os.path.getsize(f'out/{idn}.mp4')<2e6: raise RuntimeError(f'bad video {d}s')
+            if not 24<=d<=50.5 or os.path.getsize(f'out/{idn}.mp4')<2e6: raise RuntimeError(f'bad video {d}s')
             return idn,s,f'out/{idn}.mp4',f'out/{idn}.jpg'
         except Exception as e:
             print('story skipped:',idn,clean(repr(e))[:300],flush=True)
             if want: raise
-            state['used'].append(idn)
+            if PART(idn)==2: # viewers are waiting for this one, so try again before giving up
+                t=state.setdefault('tries',{});t[idn]=t.get(idn,0)+1
+                if t[idn]<3: save(f'{idn} will be tried again');raise SystemExit('Part 2 failed, trying again on the next check.')
+            state['used']+=[idn]+([BASE(idn)+'b'] if PART(idn)==1 else [])
     raise SystemExit('No story could be made. The writer needs attention.')
+def series(idn,s,c,rec):
+    """remember the cast for Part 2, and once Part 2 is out, link it from Part 1"""
+    if not PART(idn): return
+    S=state.setdefault('series',{})
+    if PART(idn)==1: S[BASE(idn)]=dict(cast=s['castrec'],video=rec.get('facebook'),text=c['text']+'\n\n'+c['tags']);return
+    o=S.pop(BASE(idn),None)
+    if not(o and o.get('video') and rec.get('facebook')): return
+    try: call('POST',f"{API}/{o['video']}",dict(description=o['text'].replace('Part 2 is next on this page.',f"Part 2: https://www.facebook.com/reel/{rec['facebook']}"),access_token=TOK));print('part 1 now links to part 2',flush=True)
+    except Exception as e: print('part 1 link not added:',clean(e),flush=True)
 def due(now):
     d=(now.date()-datetime.date.fromisoformat(state['start'])).days+1;o=[]
     for i,h in enumerate(CFG['slots'][:CFG['per_day']],1):
@@ -118,7 +142,7 @@ def main():
         if not todo: todo=[(1,1)]
     else: todo=due(now)
     if not todo: print('Nothing due.');return
-    d,i=todo[0];ig=retry(ig_id);idn,s,mp4,jpg=make();c=caption(s);rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
+    d,i=todo[0];ig=retry(ig_id);idn,s,mp4,jpg=make(slot=i);c=caption(s);rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
     for name,fn in(('facebook',lambda:facebook(mp4,c)),('instagram',lambda:instagram(mp4,c,ig,900) if ig else None)):
         try: rec[name]=fn();print(name,rec[name],flush=True)
         except Exception as e: err.append(f'{name}: {clean(e)}')
@@ -126,7 +150,7 @@ def main():
         for k in range(4):
             time.sleep(20*k)
             if cover(rec['facebook'],jpg): rec['cover']=1;break
-    if rec.get('facebook') or rec.get('instagram'): state['posted'][f'{d}-{i}']=rec;state['used'].append(idn);k=s['castrec'];state['looks']=(state.get('looks',[])+[{w:{q:k[w][q] for q in('key','h','hc','s','n','v')} for w in'ML'}])[-30:];rec['cast']=k['M']['n']+' + '+k['L']['n']
+    if rec.get('facebook') or rec.get('instagram'): state['posted'][f'{d}-{i}']=rec;state['used'].append(idn);k=s['castrec'];series(idn,s,c,rec);state['looks']=(state.get('looks',[])+[{w:{q:k[w][q] for q in('key','h','hc','s','n','v')} for w in'ML'}] if PART(idn)!=2 else state.get('looks',[]))[-30:];rec['cast']=k['M']['n']+' + '+k['L']['n']
     if err: state['last_error']=err
     save(f"Day {d} reel {i}: {idn} {s['hook'][:60]}")
     if err: raise SystemExit('\n'.join(err))

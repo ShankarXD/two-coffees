@@ -3,7 +3,7 @@ for shape, length, sense and similarity to every earlier story; weak ones are th
 import json,re,sys,time,random,urllib.request,urllib.error,os,argparse
 from parse import parse
 A=argparse.ArgumentParser();A.add_argument('--keep',type=int,default=60);A.add_argument('--max',type=int,default=12);A.add_argument('--minutes',type=float,default=300);A.add_argument('--model',default=os.environ.get('MODEL','gemma4:12b'));A.add_argument('--show',action='store_true');A.add_argument('--bar',type=int,default=0);a=A.parse_args()
-HAND=open('hand.txt').read();BANK='stories.txt';bank=open(BANK).read() if os.path.exists(BANK) else '';PL=json.load(open('plan.json'))
+HAND=open('hand.txt').read();SERIES=open('series.txt').read();BANK='stories.txt';bank=open(BANK).read() if os.path.exists(BANK) else '';PL=json.load(open('plan.json'))
 W=json.load(open('writer.json')) if os.path.exists('writer.json') else dict(next=0)
 used=json.load(open('state.json'))['used'] if os.path.exists('state.json') else []
 WHERE=dict(rooftop='a rooftop cafe at dusk',beach='a beach table at sunset',rain='a cafe window on a rainy night',park='an autumn park',kitchen='their kitchen at midnight',station='a snowy train platform')
@@ -92,10 +92,10 @@ question: a short question for the comments, answerable in one line.""",.9 if on
 BAN=re.compile(r"\b(suicid|kill(?:ed|ing)? (?:my|your|him|her)self|overdose|self-harm|rape|abus|sex|naked|soul|forever|destiny|universe|shatter|whisper|tapestry|god|jesus|allah|trump|biden|facebook|instagram|netflix|tag (?:the|your|a|some)|share this|save this|like if|follow (?:us|for)|tinder|uber|google)",re.I)
 words=lambda t:re.findall(r"[a-z']+",t.lower())
 def grams(t,n=5): w=words(t);return {tuple(w[i:i+n]) for i in range(len(w)-n+1)}
-def body(b): return ' . '.join(re.sub(r'^[MLN] \w\d\d [*=]?\s*','',l) for l in b.split('\n')[1:])
+def body(b): return ' . '.join(re.sub(r'^[MLNTP] \w\d\d [*=]?\s*','',l) for l in b.split('\n')[1:])
 OLD=[];
 def remember(b): OLD.append((b.split('|')[4],grams(body(b)),words(b.split('\n')[-1][6:])))
-for b in blocks(HAND)+blocks(bank): remember(b)
+for b in blocks(HAND)+blocks(SERIES)+blocks(bank): remember(b)
 def tidy(t,p,rid):
     t=t.replace('’',"'").replace('“','').replace('”','').replace('"','').replace('—',', ').replace('–',', ').replace('…','...').replace('**','');
     ls=[l.strip() for l in t.split('\n') if l.strip() and not l.startswith('```')];h=ls[0].split('|');assert len(h)==9,'header has %d parts'%len(h)
@@ -141,28 +141,92 @@ def judge(b):
     r=ask('You choose scripts for 33-second emotional videos that ordinary people watch on their phones. Simple words and a warm closing sentence are wanted here.\n\nTHESE TWO WERE ACCEPTED, each is an 8:\n\n'+'\n\n'.join(show(x) for x in ref)+'\n\nTHIS ONE WAS REFUSED, it is a 3, because nothing happens and the lines do not answer each other:\n\n'+WEAK+'\n\nNOW SCORE THIS ONE on the same scale.\n'+solo(p)+'\n\n'+show(b)+(('\n\nWritten on the '+b.split('|')[5]+': '+note.replace(';',' / ')) if note!='-' else '')+"""
 
 what_happened: the story in one sentence. contradiction: quote any line that contradicts another, belongs to the wrong speaker, or would confuse a twelve-year-old; empty if none. Then sense (clear and consistent on first hearing), hook (a stranger wants the next line after line 2) feeling (would move people) and ending (the last line spoken by Maya or Leo is a real surprise that changes the story: 8 or more only if you did not expect it; 4 if it is just a kind sentence), each 1 to 10 on the scale above.""",.2,5000,dict(type='object',properties=dict(what_happened=dict(type='string'),contradiction=dict(type='string'),sense=dict(type='integer'),hook=dict(type='integer'),feeling=dict(type='integer'),ending=dict(type='integer')),required=['what_happened','contradiction','sense','hook','feeling','ending']));j=json.loads(r);j['weakest_line']=str(j.get('contradiction') or '-');return j
+# ---- two-part stories with more people than a couple
+WHO=[('-','Maya (wife) and Leo (husband)'),('T:f',"Maya (wife), Leo (husband) and Tara, a woman who walks in: a sister, an old friend, a stranger, an ex"),('T:m','Maya (wife), Leo (husband) and Tom, a man who walks in: a brother, his best friend, her old boss, a stranger'),
+('P:f:Mom','Maya, Leo, and Mom, an older woman heard only on the phone'),('L:f','Maya and Lea, two women who are best friends. Lea is she'),('T:f','Maya and Leo, a sister and her brother, and Tara, a woman they have never met'),('P:m:Dad','Maya, Leo, and Dad, an older man heard only on the phone'),
+('M:m','Max and Leo, two men: brothers, or old friends who stopped talking. Max is he'),('-','Maya and Leo, two strangers who meet for the first time and turn out to be connected'),('T:m','Maya and Leo, a sister and her brother, and Tom, a man who knew their late father'),('L:f;T:m','Maya and Lea, two sisters, and Tom, the husband of one of them. Lea is she'),
+('P:f:Grandma','Maya, Leo, and Grandma, heard only on the phone'),('L:f','Maya and Lea, a mother-in-law problem: Lea is the older sister of the husband. Lea is she'),('M:m;T:f','Max and Leo, two brothers, and Tara, the woman who raised one of them. Max is he')]
+ARC={1:[78,84,90,84,92,86,90,88,92,93,92,94,95,96],2:[80,88,90,84,92,86,90,84,92,90,94,92,95,95]}
+def names(sp): d=dict(q.split(':',1) for q in sp.split(';') if ':' in q);return ['Max' if d.get('M')=='m' else 'Maya','Lea' if d.get('L')=='f' else 'Leo']+([] if 'T' not in d else ['Tom' if d['T']=='m' else 'Tara'])+([d['P'].split(':')[1]] if 'P' in d else [])
+def showp(b):
+    h=b.split('\n')[0].split('|');n=names(h[9].replace('+',''));m={'M':n[0],'L':n[1],'N':'Narrator','T':next((x for x in n if x in('Tara','Tom')),''),'P':n[-1]};return f"HOOK: {h[4]}\n"+'\n'.join(m[x[0]]+': '+re.sub(r'^[*=]\s*','',x[6:]) for x in b.split('\n')[1:])
+def pairs(t): B={b[1:].split('|')[0]:b for b in blocks(t)};return [(B[k],B[k[:-1]+'b']) for k in B if k[0] in'pq' and k[-1]=='a' and k[:-1]+'b' in B]
+PSCH=lambda nm:dict(type='object',required=['chip','part1','part2'],properties=dict(chip=dict(type='string'),**{f'part{k}':dict(type='object',required=['hook','lines','prop_line','written_on_prop','question']+(['end_card'] if k==2 else []),properties=dict(hook=dict(type='string'),lines=dict(type='array',items=dict(type='object',required=['who','feeling','text'],properties=dict(who=dict(type='string',enum=nm+['Narrator']),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')))),prop_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),question=dict(type='string'),end_card=dict(type='array',items=dict(type='string')))) for k in(1,2)}))
+def pair(p,sp,who,rid):
+    nm=names(sp);ex=random.sample(pairs(SERIES),2);pr='letter' if p['prop']=='book' else p['prop']
+    q=(RULES.replace('You write 33-second spoken stories about two adults, Maya and Leo,','You write spoken stories in TWO PARTS of about 35 seconds each, about adults,').replace(' They hide feelings',' They hide feelings')+'\n\nTWO GOOD ONES (learn the craft, never reuse their events or lines)\n\n'+'\n\n'.join('PART 1\n'+showp(x)+'\nPART 2\n'+showp(y) for x,y in ex)+f"""
+
+YOUR TASK
+People: {who}. All are adults. Use exactly these names: {', '.join(nm)}.
+What it starts from: {p['sit']}. What turns out to be true: {p['turn']}. Change either freely so that it fits these people and becomes ONE simple, believable, high-stakes event.
+Place: {WHERE[p['set']]}.
+PART 1: 12 or 13 lines, 82 to 104 words, no Narrator. It opens mid-crisis. {'Someone new speaks for the first time between line 4 and line 9 and changes everything. ' if 'T:' in sp or 'P:' in sp else ''}The LAST line is a cliffhanger: one short sentence that turns the story over and makes people need Part 2. It must be a real fact, never a trick.
+PART 2: the Narrator first says in one sentence, at most 16 words, what happened, so a stranger can follow. Then 10 to 12 lines, then the last line spoken by a character is the biggest surprise of all: it answers the cliffhanger with something nobody expected, that makes perfect sense and moves people. Then one closing Narrator line of 5 to 11 words. 100 to 124 words in total.
+Every line at most 17 words. No illness in more than one of three stories: prefer secrets, families, money, promises, letters, mistakes, weddings, old friends.
+
+Answer with JSON.
+chip: 2 to 4 words that say who they are to each other, like BROTHER AND SISTER, MARRIED 7 YEARS, BEST FRIENDS.
+hook, for each part: 4 to 8 words. Part 1 raises a question without giving away the turn. Part 2 promises the answer without telling it.
+{'prop_line: 0 and written_on_prop: empty, in both parts.' if pr in('-',) else 'prop_line: in one part, the line number where we look at the '+pr+'; 0 in the other part. '+('written_on_prop empty.' if pr=='ring' else 'written_on_prop, for that part = 3 to 5 lines of at most 20 characters.')}
+end_card (part 2 only): two parts of 1 to 3 words that together ask or tell the viewer one thing, like WOULD YOU / FORGIVE HIM?
+question, for each part: one short question for the comments. For part 1, let people guess. Never ask for tags, likes, shares, saves, follows or votes.""")
+    j=json.loads(ask(q,.9,2400,PSCH(nm)));F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');out=[];chip=re.sub(r'[^A-Z0-9 ,]','',j['chip'].upper()).strip()[:26]
+    cl=lambda x,n=99:re.sub(r'\s+',' ',x.replace('|',' ').replace(';',',').replace('’',"'").replace('“','').replace('”','').replace('"','').replace('—',', ').replace('–',', ').replace(' ,',',')).strip()[:n]
+    code={n:c for n,c in zip(nm,'ML')};code.update({n:('T' if n in('Tara','Tom') else 'P') for n in nm[2:]});code['Narrator']='N';late=False
+    for k in(1,2):
+        x=j[f'part{k}'];L=x['lines'];note=[cl(z,24) for z in x['written_on_prop'] if z.strip()][:6];pl=x['prop_line'] if pr=='ring' or (pr!='-' and 2<=len(note)) else 0;pl=pl if 1<=pl<=len(L) and L[pl-1]['who']!='Narrator' else 0;ls=[]
+        for i,l in enumerate(L):
+            t=cl(l['text'],200);t+='' if t[-1] in '.?!' else '.';assert re.match(r"^[A-Za-z0-9 ,.?!'\-:&$%]+$",t),'odd characters: '+t;assert len(t.split())<=20,'line too long';ls.append(f"{code[l['who']]} {F[l['feeling']]}{ARC[k][min(i,13)]} {'* ' if i+1==pl else ''}{t}")
+        w=[l[0] for l in ls];n=sum(len(l[6:].replace('* ','').split()) for l in ls);assert 10<=len(ls)<=15,f'part {k}: {len(ls)} lines';assert (72 if k==1 else 88)<=n<=(118 if k==1 else 136),f'part {k}: {n} words'
+        if k==1: assert 'N' not in w,'part 1 has a narrator'
+        else: assert w[0]=='N' and w[-1]=='N' and w.count('N')==2,'part 2 narrator'
+        assert w.count('M')>=2 and w.count('L')>=1,'one-sided';extra=set(w)&set('TP');late=late or bool(extra)
+        spk=';'.join((z.replace('T:','T+:') if k==2 or w[0]=='T' else z) if z[0]!='T' or 'T' in w else '' for z in sp.split(';')).strip(';') or '-'
+        e=[cl(z,19).upper() for z in x.get('end_card',[])][:2] if k==2 else [];assert k==1 or len(e)==2,'end card';h=cl(x['hook'],58).upper().rstrip('.');assert 2<=len(h.split())<=10,'hook'
+        out.append('|'.join([f'#{rid}{"ab"[k-1]}',p['set'],'-',chip,h,pr if pl else '-',';'.join(note) if pl and pr!='ring' else '-',';'.join(e) or '-',cl(x['question'],120),spk])+'\n'+'\n'.join(ls))
+    assert late or not re.search('[TP]:',sp),'the third person never speaks';both='\n'.join(out);m=BAN.search(both);assert not m,'word: '+(m and m[0] or '');g=grams(body(out[0])+' . '+body(out[1]))
+    for oh,og,ol in OLD:
+        assert len(g&og)<=2,'repeats '+oh;hk=set(words(out[0].split('|')[4]));u=set(words(oh));assert len(hk&u)/max(1,len(hk|u))<.7,'same hook as '+oh
+    parse(both);return out
+def judge2(o):
+    x,y=random.choice([q for q in pairs(SERIES)])
+    return json.loads(ask('You choose scripts for emotional two-part videos that ordinary people watch on their phones. Simple words are wanted.\n\nTHIS ONE WAS ACCEPTED, it is an 8:\n\nPART 1\n'+showp(x)+'\nPART 2\n'+showp(y)+'\n\nTHIS ONE WAS REFUSED, it is a 3, because nothing happens and the lines do not answer each other:\n\n'+WEAK+'\n\nNOW SCORE THIS ONE on the same scale.\n\nPART 1\n'+showp(o[0])+'\nPART 2\n'+showp(o[1])+"""
+
+what_happened: both parts in one sentence. contradiction: any line that contradicts another, belongs to the wrong speaker, or would confuse a twelve-year-old; empty if none. sense: clear and consistent on first hearing. cliffhanger: the last line of part 1 makes people need part 2, and part 2 truly answers it. feeling: would move people. ending: the last line spoken by a character is a real surprise that fits (4 if it is just a kind sentence). Each 1 to 10 on the scale above.""",.2,5000,dict(type='object',required=['what_happened','contradiction','sense','cliffhanger','feeling','ending'],properties=dict(what_happened=dict(type='string'),contradiction=dict(type='string'),**{k:dict(type='integer') for k in('sense','cliffhanger','feeling','ending')}))))
 for b in blocks(HAND)[:a.bar]: j=judge(b);print('bar',b.split('|')[0],j['sense'],j['hook'],j['feeling'],j['ending'],'| weak:',j['weakest_line'][:90],flush=True)
-T0=time.time();made=0;fail=0;dry=0;W.setdefault('again',[]);W.setdefault('tries',{})
-def left(): return len(set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(bank))-set(used))
-while made<a.max and left()<a.keep and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['again']) and fail<4 and dry<8:
-    new=W['next']<len(PL);p=PL[W['next']] if new else PL[W['again'][0]-1];rid='s%04d'%p['n'];best=None
+T0=time.time();made=0;fail=0;dry=0;W.setdefault('again',[]);W.setdefault('tries',{});W.setdefault('who',0)
+def ids(): return set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(SERIES)+blocks(bank))-set(used)
+def left(): return len(ids())
+def pairs_left(): return sum(i[0] in'pq' and i[-1]=='a' for i in ids())
+def singles_left(): return sum(i[0] not in'pq' for i in ids())
+while made<a.max and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['again']) and fail<4 and dry<8:
+    P2=pairs_left()<a.keep//2;
+    if not P2 and singles_left()>=a.keep//4: break
+    two=P2 and not(singles_left()<8 and pairs_left()>8);best=None
+    if two: # ideas about someone who has died stay with the single stories
+        while W['next']<len(PL) and PL[W['next']]['solo']!='-': W['again'].append(PL[W['next']]['n']);W['next']+=1
+    new=W['next']<len(PL) and(two or not W['again']);p=PL[W['next']] if new else PL[W['again'][0]-1];rid=('q%04d' if two else 's%04d')%p['n'];sp,who=WHO[W['who']%len(WHO)]
+    if two and p['solo']!='-': break
     try:
         for k in range(4):
-            try: b=tidy(cast(draft(p),p,rid,once=bool(KEY)),p,rid)
-            except (AssertionError,ValueError,KeyError,json.JSONDecodeError) as e: print(rid,'try',k+1,'rejected:',str(e)[:110],flush=True);continue
-            try: j=judge(b);sc=j['sense']+j['ending']+j['hook']+j['feeling']
+            try: b=pair(p,sp,who,rid) if two else tidy(cast(draft(p),p,rid,once=bool(KEY)),p,rid)
+            except (AssertionError,ValueError,KeyError,IndexError,TypeError,json.JSONDecodeError) as e: print(rid,'try',k+1,'rejected:',str(e)[:110],flush=True);continue
+            try: j=judge2(b) if two else judge(b);hk=j['cliffhanger'] if two else j['hook'];sc=j['sense']+j['ending']+hk+j['feeling']
             except (ValueError,KeyError): continue
-            print(rid,'try',k+1,'scores',j['sense'],j['hook'],j['feeling'],j['ending'],'|',j['what_happened'][:200],'| weak:',j['weakest_line'][:70],flush=True)
-            if j['sense']>=7 and j['feeling']>=7 and j['hook']>=7 and j['ending']>=8 and(not best or sc>best[0]): best=(sc,b)
+            print(rid,'try',k+1,'scores',j['sense'],hk,j['feeling'],j['ending'],'|',j['what_happened'][:200],'| weak:',(j['contradiction'] if two else j['weakest_line'])[:70],flush=True)
+            if j['sense']>=7 and j['feeling']>=7 and hk>=7 and j['ending']>=(7 if two else 8) and(not best or sc>best[0]): best=(sc,b)
             if best and best[0]>=30: break
     except Quota as e: print(e);break
     except Exception as e: print('error',repr(e)[:200],flush=True);fail+=1;time.sleep(30);continue
     if new: W['next']+=1
     else: W['again'].pop(0)
-    if best: bank+=best[1]+'\n';remember(best[1]);made+=1;dry=0;open(BANK,'w').write(bank);a.show and print(best[1],'\n',flush=True)
+    if best:
+        o=best[1] if two else [best[1]];bank=bank.rstrip('\n')+'\n'+'\n'.join(o)+'\n';made+=1;dry=0;open(BANK,'w').write(bank);W['who']+=two
+        for z in o: remember(z)
+        if a.show: print('\n'.join(o),'\n',flush=True)
     else:
         dry+=1;W['tries'][rid]=W['tries'].get(rid,0)+1
         if W['tries'][rid]<4: W['again'].append(p['n'])
     json.dump(W,open('writer.json','w'))
-n=left();print('wrote',made,'| ready to post:',n,'| next idea',W['next']+1,'| %.1f min'%((time.time()-T0)/60))
+n=left();print('wrote',made,'| ready to post:',n,'| two-part stories:',pairs_left(),'| next idea',W['next']+1,'| %.1f min'%((time.time()-T0)/60))
 if n<8: sys.exit(f'Only {n} stories are left. Check the Gemini key.')

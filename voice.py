@@ -9,6 +9,7 @@ def trim(a):
 HOW={'angry':'hurt and angry, voice tight, holding back tears','sad':'quiet and heavy, close to tears, slower','Surprised':'shocked, breath caught, the words just fall out','relaxed':'soft, tender, honest','happy':'warm, a small smile in the voice'}
 def style(l,i):
     h=HOW[l['e']]
+    if l.get('phone'): return h+', talking on the phone, an older parent'
     if l.get('remote'): return 'a relaxed voice message from an ordinary day, easy and alive, no sadness'
     if l['k']>=92: h+=', this is the moment it all comes out'
     return h+', like a real person in a private conversation, never like an announcer'
@@ -16,12 +17,12 @@ def acted():
     """one take for the couple, one for the narrator, then cut into lines"""
     cut=[None]*len(L)
     D='Two real people at a small table, talking in low, private voices. Natural timing, small breaths, uneven rhythm, real emotion. They are not reading. American English.'
-    for who,dr in(('ML',D),('N','A calm, close, warm storyteller. One sentence, unhurried, as if telling a friend. American English.')):
+    for who,dr in(('ML',D),('TP',D),('N','A calm, close, warm storyteller. One sentence, unhurried, as if telling a friend. American English.')):
         ix=[i for i,l in enumerate(L) if l['w'] in who]
         if not ix: continue
-        nm={'M':S['cast']['M'].get('name') or 'Maya','L':S['cast']['L'].get('name') or 'Leo','N':'N'};nm={k:v.title() for k,v in nm.items()}
+        nm={'M':S['cast']['M'].get('name') or 'Maya','L':S['cast']['L'].get('name') or 'Leo','N':'N'};nm.update({k:re.sub(r'[^A-Za-z]','',S['cast'][k]['name']) for k in'TP' if k in S['cast']});nm={k:v.title() for k,v in nm.items()}
         T=[dict(sp=nm[L[i]['w']],text=('<breath> ' if L[i]['e']=='sad' and L[i]['k']>=90 else '')+L[i]['t'],style=style(L[i],i) if who!='N' else 'calm, close and warm, landing the last words gently') for i in ix]
-        r=speech.speak(T,{nm[w]:S['cast'][w]['gv'] for w in who},dr)
+        r=speech.speak(T,{nm[w]:S['cast'][w]['gv'] for w in who if w in S['cast']},dr)
         if not r: return None
         x,W=r;e=np.convolve(np.abs(x),np.ones(720)/720,'same')
         for k,i in enumerate(ix):
@@ -32,7 +33,7 @@ def acted():
             p0=max(0,loud[0]-500) if len(loud) else 0;p1=min(len(q),loud[-1]+1400) if len(loud) else len(q);p0=min(p0,int(max(0,s-a)*SR));p1=max(p1,int((z-a)*SR));q=q[p0:p1];f=min(240,len(q)//4);q[:f]*=np.linspace(0,1,f);q[-f:]*=np.linspace(1,0,f)
             cut[i]=(q,[(w,u-a-p0/SR,v-a-p0/SR) for w,u,v in W[k]])
     # speakers at an even level, but keep who whispers and who raises their voice
-    for w in 'MLN':
+    for w in 'MLTPN':
         ix=[i for i,l in enumerate(L) if l['w']==w]
         if not ix: continue
         rms=np.median([np.sqrt((cut[i][0]**2).mean()) for i in ix])
