@@ -7,7 +7,8 @@
 "h058",
 "h062",
 "p001a",
-"p001b"
+"p001b",
+"h070"
 ],
 "posted": {
 "1-1": {
@@ -60,6 +61,14 @@
 "instagram": null,
 "cover": 1,
 "cast": "Layla + Lucas"
+},
+"2-3": {
+"story": "h070",
+"at": "2026-12-25T14:45-05:00",
+"facebook": "1698767811623714",
+"instagram": null,
+"cover": 1,
+"cast": "Ava + Evan"
 }
 },
 "series": {},
@@ -80,6 +89,24 @@
 "s": 5,
 "n": "Lucas",
 "v": "Algenib"
+}
+},
+{
+"M": {
+"key": "HairSample_Female/Sendagaya_Shibu/dark",
+"h": "Sendagaya_Shibu",
+"hc": "dark",
+"s": 2,
+"n": "Ava",
+"v": "Kore"
+},
+"L": {
+"key": "Sakurada_Fumiriya/Sakurada_Fumiriya/coffee",
+"h": "Sakurada_Fumiriya",
+"hc": "coffee",
+"s": 4,
+"n": "Evan",
+"v": "Umbriel"
 }
 }
 ]
