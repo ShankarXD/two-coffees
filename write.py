@@ -151,40 +151,53 @@ def names(sp): d=dict(q.split(':',1) for q in sp.split(';') if ':' in q);return 
 def showp(b):
     h=b.split('\n')[0].split('|');n=names(h[9].replace('+',''));m={'M':n[0],'L':n[1],'N':'Narrator','T':next((x for x in n if x in('Tara','Tom')),''),'P':n[-1]};return f"HOOK: {h[4]}\n"+'\n'.join(m[x[0]]+': '+re.sub(r'^[*=]\s*','',x[6:]) for x in b.split('\n')[1:])
 def pairs(t): B={b[1:].split('|')[0]:b for b in blocks(t)};return [(B[k],B[k[:-1]+'b']) for k in B if k[0] in'pq' and k[-1]=='a' and k[:-1]+'b' in B]
-PSCH=lambda nm:dict(type='object',required=['chip','part1','part2'],properties=dict(chip=dict(type='string'),**{f'part{k}':dict(type='object',required=['hook','lines','prop_line','written_on_prop','question']+(['end_card'] if k==2 else []),properties=dict(hook=dict(type='string'),lines=dict(type='array',items=dict(type='object',required=['who','feeling','text'],properties=dict(who=dict(type='string',enum=nm+['Narrator']),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')))),prop_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),question=dict(type='string'),end_card=dict(type='array',items=dict(type='string')))) for k in(1,2)}))
-def pair(p,sp,who,rid):
-    nm=names(sp);ex=random.sample(pairs(SERIES),2);pr='letter' if p['prop']=='book' else p['prop']
+PSCH=lambda nm:dict(type='object',required=['timeline','first_belief','cliffhanger','final_surprise','chip','part1','part2'],properties=dict(timeline=dict(type='array',items=dict(type='string')),first_belief=dict(type='string'),cliffhanger=dict(type='string'),final_surprise=dict(type='string'),chip=dict(type='string'),**{f'part{k}':dict(type='object',required=['hook','lines','prop_line','written_on_prop','question']+(['end_card'] if k==2 else []),properties=dict(hook=dict(type='string'),lines=dict(type='array',items=dict(type='object',required=['who','feeling','text'],properties=dict(who=dict(type='string',enum=nm+['Narrator']),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')))),prop_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),question=dict(type='string'),end_card=dict(type='array',items=dict(type='string')))) for k in(1,2)}))
+NO=re.compile(r"\b(murder|gun|knife|stab|shot|brakes|poison|kidnap|stole a child|police|prison|jail|drunk|drugs?|casket|coffin|blackmail|hostage|affair|killed|bomb|explod|statute)",re.I)
+def pair(p,sp,who,rid,why=''):
+    nm=names(sp);ex=random.sample(pairs(SERIES),3);pr='letter' if p['prop']=='book' else p['prop']
     q=(RULES.replace('You write 33-second spoken stories about two adults, Maya and Leo,','You write spoken stories in TWO PARTS of about 35 seconds each, about adults,').replace(' They hide feelings',' They hide feelings')+'\n\nTWO GOOD ONES (learn the craft, never reuse their events or lines)\n\n'+'\n\n'.join('PART 1\n'+showp(x)+'\nPART 2\n'+showp(y) for x,y in ex)+f"""
 
 YOUR TASK
 People: {who}. All are adults. Use exactly these names: {', '.join(nm)}.
-What it starts from: {p['sit']}. What turns out to be true: {p['turn']}. Change either freely so that it fits these people and becomes ONE simple, believable, high-stakes event.
+An idea to start from: {p['sit']}. Change it freely, or drop it, so that you get ONE simple event that happens in ordinary families: a wedding, a birth, a house, a debt, a promise, a lie told out of love, a lost parent, a letter, an old friend.
+No crime, police, prison, accidents, fires, faked deaths, stolen children or secret agents. Nobody is a villain: the painful thing was done out of love, fear or shame.
 Place: {WHERE[p['set']]}.
 PART 1: 12 or 13 lines, 82 to 104 words, no Narrator. It opens mid-crisis. {'Someone new speaks for the first time between line 4 and line 9 and changes everything. ' if 'T:' in sp or 'P:' in sp else ''}The LAST line is a cliffhanger: one short sentence that turns the story over and makes people need Part 2. It must be a real fact, never a trick.
 PART 2: the Narrator first says in one sentence, at most 16 words, what happened, so a stranger can follow. Then 10 to 12 lines, then the last line spoken by a character is the biggest surprise of all: it answers the cliffhanger with something nobody expected, that makes perfect sense and moves people. Then one closing Narrator line of 5 to 11 words. 100 to 124 words in total.
 Every line at most 17 words. No illness in more than one of three stories: prefer secrets, families, money, promises, letters, mistakes, weddings, old friends.
 
-Answer with JSON.
+Answer with JSON, in this order.
+timeline: what really happened, in 4 to 6 short facts in the order they happened, with who knew what. Every line you write later must agree with it.
+first_belief: what the viewer wrongly believes during part 1. cliffhanger: the last line of part 1. final_surprise: the last line spoken in part 2, a fact nobody guessed that was hidden in plain sight earlier.
 chip: 2 to 4 words that say who they are to each other, like BROTHER AND SISTER, MARRIED 7 YEARS, BEST FRIENDS.
 hook, for each part: 4 to 8 words. Part 1 raises a question without giving away the turn. Part 2 promises the answer without telling it.
 {'prop_line: 0 and written_on_prop: empty, in both parts.' if pr in('-',) else 'prop_line: in one part, the line number where we look at the '+pr+'; 0 in the other part. '+('written_on_prop empty.' if pr=='ring' else 'written_on_prop, for that part = 3 to 5 lines of at most 20 characters.')}
+lines: part 1 has no Narrator at all. Part 2 has exactly two Narrator lines, the first and the last.
 end_card (part 2 only): two parts of 1 to 3 words that together ask or tell the viewer one thing, like WOULD YOU / FORGIVE HIM?
-question, for each part: one short question for the comments. For part 1, let people guess. Never ask for tags, likes, shares, saves, follows or votes.""")
+question, for each part: one short question for the comments. For part 1, let people guess. Never ask for tags, likes, shares, saves, follows or votes."""+(f'\n\nYour last attempt was refused: {why}. Write a better one.' if why else ''))
     j=json.loads(ask(q,.9,2400,PSCH(nm)));F=dict(angry='a',sad='s',surprised='u',warm='r',happy='h');out=[];chip=re.sub(r'[^A-Z0-9 ,]','',j['chip'].upper()).strip()[:26]
     cl=lambda x,n=99:re.sub(r'\s+',' ',x.replace('|',' ').replace(';',',').replace('’',"'").replace('“','').replace('”','').replace('"','').replace('—',', ').replace('–',', ').replace(' ,',',')).strip()[:n]
     code={n:c for n,c in zip(nm,'ML')};code.update({n:('T' if n in('Tara','Tom') else 'P') for n in nm[2:]});code['Narrator']='N';late=False
     for k in(1,2):
-        x=j[f'part{k}'];L=x['lines'];note=[cl(z,24) for z in x['written_on_prop'] if z.strip()][:6];pl=x['prop_line'] if pr=='ring' or (pr!='-' and 2<=len(note)) else 0;pl=pl if 1<=pl<=len(L) and L[pl-1]['who']!='Narrator' else 0;ls=[]
+        x=j[f'part{k}'];L=[l for l in x['lines'] if l.get('text','').strip()];isn=lambda l:l['who']=='Narrator'
+        if k==1: L=[l for l in L if not isn(l)]
+        else: # two sentences by the narrator at either end become one line; strays in the middle go
+            a=0;z=len(L)
+            while a<z and isn(L[a]): a+=1
+            while z>a and isn(L[z-1]): z-=1
+            jn=lambda q:[dict(q[0],text=' '.join(l['text'].strip() for l in q))] if q else [];L=jn(L[:a])+[l for l in L[a:z] if not isn(l)]+jn(L[z:])
+        if x['prop_line']: tl=x['lines'][min(len(x['lines']),max(1,x['prop_line']))-1];x['prop_line']=L.index(tl)+1 if tl in L else 0
+        note=[cl(z,24) for z in x['written_on_prop'] if z.strip()][:6];pl=x['prop_line'] if pr=='ring' or (pr!='-' and 2<=len(note)) else 0;pl=pl if 1<=pl<=len(L) and L[pl-1]['who']!='Narrator' else 0;ls=[]
         for i,l in enumerate(L):
-            t=cl(l['text'],200);t+='' if t[-1] in '.?!' else '.';assert re.match(r"^[A-Za-z0-9 ,.?!'\-:&$%]+$",t),'odd characters: '+t;assert len(t.split())<=20,'line too long';ls.append(f"{code[l['who']]} {F[l['feeling']]}{ARC[k][min(i,13)]} {'* ' if i+1==pl else ''}{t}")
-        w=[l[0] for l in ls];n=sum(len(l[6:].replace('* ','').split()) for l in ls);assert 10<=len(ls)<=15,f'part {k}: {len(ls)} lines';assert (72 if k==1 else 88)<=n<=(118 if k==1 else 136),f'part {k}: {n} words'
+            t=cl(l['text'],200);t+='' if t[-1] in '.?!' else '.';assert re.match(r"^[A-Za-z0-9 ,.?!'\-:&$%]+$",t),'odd characters: '+t;assert len(t.split())<=22,'line too long';ls.append(f"{code[l['who']]} {F[l['feeling']]}{ARC[k][min(i,13)]} {'* ' if i+1==pl else ''}{t}")
+        w=[l[0] for l in ls];n=sum(len(l[6:].replace('* ','').split()) for l in ls);assert 9<=len(ls)<=16,f'part {k}: {len(ls)} lines';assert (64 if k==1 else 80)<=n<=(120 if k==1 else 138),f'part {k}: {n} words'
         if k==1: assert 'N' not in w,'part 1 has a narrator'
         else: assert w[0]=='N' and w[-1]=='N' and w.count('N')==2,'part 2 narrator'
         assert w.count('M')>=2 and w.count('L')>=1,'one-sided';extra=set(w)&set('TP');late=late or bool(extra)
         spk=';'.join((z.replace('T:','T+:') if k==2 or w[0]=='T' else z) if z[0]!='T' or 'T' in w else '' for z in sp.split(';')).strip(';') or '-'
         e=[cl(z,19).upper() for z in x.get('end_card',[])][:2] if k==2 else [];assert k==1 or len(e)==2,'end card';h=cl(x['hook'],58).upper().rstrip('.');assert 2<=len(h.split())<=10,'hook'
         out.append('|'.join([f'#{rid}{"ab"[k-1]}',p['set'],'-',chip,h,pr if pl else '-',';'.join(note) if pl and pr!='ring' else '-',';'.join(e) or '-',cl(x['question'],120),spk])+'\n'+'\n'.join(ls))
-    assert late or not re.search('[TP]:',sp),'the third person never speaks';both='\n'.join(out);m=BAN.search(both);assert not m,'word: '+(m and m[0] or '');g=grams(body(out[0])+' . '+body(out[1]))
+    assert late or not re.search('[TP]:',sp),'the third person never speaks';both='\n'.join(out);m=BAN.search(both) or NO.search(both);assert not m,'it must be about ordinary life, without: '+(m and m[0] or '');g=grams(body(out[0])+' . '+body(out[1]))
     for oh,og,ol in OLD:
         assert len(g&og)<=2,'repeats '+oh;hk=set(words(out[0].split('|')[4]));u=set(words(oh));assert len(hk&u)/max(1,len(hk|u))<.7,'same hook as '+oh
     parse(both);return out
@@ -192,7 +205,7 @@ def judge2(o):
     x,y=random.choice([q for q in pairs(SERIES)])
     return json.loads(ask('You choose scripts for emotional two-part videos that ordinary people watch on their phones. Simple words are wanted.\n\nTHIS ONE WAS ACCEPTED, it is an 8:\n\nPART 1\n'+showp(x)+'\nPART 2\n'+showp(y)+'\n\nTHIS ONE WAS REFUSED, it is a 3, because nothing happens and the lines do not answer each other:\n\n'+WEAK+'\n\nNOW SCORE THIS ONE on the same scale.\n\nPART 1\n'+showp(o[0])+'\nPART 2\n'+showp(o[1])+"""
 
-what_happened: both parts in one sentence. contradiction: any line that contradicts another, belongs to the wrong speaker, or would confuse a twelve-year-old; empty if none. sense: clear and consistent on first hearing. cliffhanger: the last line of part 1 makes people need part 2, and part 2 truly answers it. feeling: would move people. ending: the last line spoken by a character is a real surprise that fits (4 if it is just a kind sentence). Each 1 to 10 on the scale above.""",.2,5000,dict(type='object',required=['what_happened','contradiction','sense','cliffhanger','feeling','ending'],properties=dict(what_happened=dict(type='string'),contradiction=dict(type='string'),**{k:dict(type='integer') for k in('sense','cliffhanger','feeling','ending')}))))
+what_happened: both parts in one sentence. contradiction: first list to yourself what each person knew and when; then quote any line that contradicts another line or part, belongs to the wrong speaker, or would confuse a twelve-year-old; empty string if there is truly none. sense: clear, believable and consistent on first hearing; 5 or less if anything is contradicted. cliffhanger: the last line of part 1 makes people need part 2, and part 2 truly answers it. feeling: would move people. ending: the last line spoken by a character is a real surprise that fits (4 if it is just a kind sentence). Each 1 to 10 on the scale above.""",.2,5000,dict(type='object',required=['what_happened','contradiction','sense','cliffhanger','feeling','ending'],properties=dict(what_happened=dict(type='string'),contradiction=dict(type='string'),**{k:dict(type='integer') for k in('sense','cliffhanger','feeling','ending')}))))
 for b in blocks(HAND)[:a.bar]: j=judge(b);print('bar',b.split('|')[0],j['sense'],j['hook'],j['feeling'],j['ending'],'| weak:',j['weakest_line'][:90],flush=True)
 T0=time.time();made=0;fail=0;dry=0;W.setdefault('again',[]);W.setdefault('tries',{});W.setdefault('who',0)
 def ids(): return set(b[1:].split('|')[0] for b in blocks(HAND)+blocks(SERIES)+blocks(bank))-set(used)
@@ -207,15 +220,17 @@ while made<a.max and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['aga
         while W['next']<len(PL) and PL[W['next']]['solo']!='-': W['again'].append(PL[W['next']]['n']);W['next']+=1
     new=W['next']<len(PL) and(two or not W['again']);p=PL[W['next']] if new else PL[W['again'][0]-1];rid=('q%04d' if two else 's%04d')%p['n'];sp,who=WHO[W['who']%len(WHO)]
     if two and p['solo']!='-': break
+    why=''
     try:
-        for k in range(4):
-            try: b=pair(p,sp,who,rid) if two else tidy(cast(draft(p),p,rid,once=bool(KEY)),p,rid)
-            except (AssertionError,ValueError,KeyError,IndexError,TypeError,json.JSONDecodeError) as e: print(rid,'try',k+1,'rejected:',str(e)[:110],flush=True);continue
+        for k in range(3 if two else 4):
+            try: b=pair(p,sp,who,rid,why) if two else tidy(cast(draft(p),p,rid,once=bool(KEY)),p,rid)
+            except (AssertionError,ValueError,KeyError,IndexError,TypeError,json.JSONDecodeError) as e: print(rid,'try',k+1,'rejected:',str(e)[:110],flush=True);why=str(e)[:160] if isinstance(e,AssertionError) else '';continue
             try: j=judge2(b) if two else judge(b);hk=j['cliffhanger'] if two else j['hook'];sc=j['sense']+j['ending']+hk+j['feeling']
             except (ValueError,KeyError): continue
             print(rid,'try',k+1,'scores',j['sense'],hk,j['feeling'],j['ending'],'|',j['what_happened'][:200],'| weak:',(j['contradiction'] if two else j['weakest_line'])[:70],flush=True)
-            if j['sense']>=7 and j['feeling']>=7 and hk>=7 and j['ending']>=(7 if two else 8) and(not best or sc>best[0]): best=(sc,b)
-            if best and best[0]>=30: break
+            if two: why=(j['contradiction'] or 'the ending was easy to guess')[:260]
+            if j['sense']>=(8 if two else 7) and j['feeling']>=(8 if two else 7) and hk>=(8 if two else 7) and j['ending']>=8 and not(two and len(j['contradiction'])>12) and(not best or sc>best[0]): best=(sc,b)
+            if best and best[0]>=(32 if two else 30): break
     except Quota as e: print(e);break
     except Exception as e: print('error',repr(e)[:200],flush=True);fail+=1;time.sleep(30);continue
     if new: W['next']+=1

@@ -192,3 +192,169 @@ M u92 Whose voice is it?
 L s90 I think it's for you.
 P r98 Hi, sweetheart, it's Dad. Whatever happened, come home. I'm on your side.
 N r96 She cancelled the wedding. She kept the number.
+#p008a|kitchen|-|MOTHER'S BIRTHDAY|SHE SET A PLATE FOR SOMEONE EVERY YEAR|-|-|-|Who do you think is coming?|L:m;P:f:Mom
+M s78 Mom called. She wants four plates on the table again.
+L a84 There are three of us, Maya. There have always been three.
+M s86 She does it every birthday. She never says who it's for.
+L r82 Maybe it's for Dad.
+M u90 Dad's plate is already there, Leo. This is another one.
+L a88 Then ask her. Call her, and just ask.
+M s90 Mom? Leo's here too. Who is the fourth plate for?
+P s90 I hoped I would never have to tell you by phone.
+L u91 Tell us what?
+P s92 Before you two, there was a baby. I was seventeen.
+M u93 We have a brother?
+P s98 A sister. And she's driving to your house right now.
+#p008b|kitchen|-|MOTHER'S BIRTHDAY|THE WOMAN AT THE DOOR ALREADY KNEW HER|-|-|WHO WOULD;YOU CALL?|Would you open the door?|T+:f
+N s80 Every year, their mother set a plate for a stranger. Tonight, that stranger came.
+T s86 I'm Tara. I'm sorry. I can leave, if this is too much.
+M u88 Wait. I know you. How do I know you?
+L u90 You know her?
+M u92 You're my nurse. You sat with me when I had my daughter.
+T s90 I wasn't on shift that night, Maya.
+M u91 Then why were you there?
+T s88 Mom told me you were alone, and that you were scared.
+L a90 You talk to Mom?
+T r86 For six years. She was afraid you'd hate her.
+M s91 You held my hand for nine hours. I asked you your name.
+T s98 I know. And then I saw the bracelet. You gave it to your daughter.
+N r96 That night, all four plates were used.
+#p009a|rooftop|-|BOSS AND DRIVER|HE FIRED HIS DRIVER. THEN HE READ THE NOTE.|letter|Mr. Leo,;I was late because;of your mother.;Please call her.;Max|-|Why was he really late?|M:m
+M s78 You fired me this morning, sir. I came to give back the key.
+L a86 You were late eleven times, Max. Eleven.
+M s84 Yes, sir. Every Thursday.
+L a90 So you don't even deny it?
+M s86 No, sir. But I left a note in your car.
+L u88 * This says you were late because of my mother.
+M s90 I promised her I wouldn't tell you.
+L a92 My mother lives two hours from here. I pay for everything she needs.
+M s88 She doesn't need everything, sir. She needs someone to eat with.
+L u92 You drove four hours, every Thursday, to eat with my mother?
+M s90 She thinks you sent me.
+L s90 Why would she think that?
+M s98 Because I bring her flowers, sir. And I sign your name.
+#p009b|rooftop|-|BOSS AND DRIVER|WHAT HIS MOTHER SAID ABOUT THE FLOWERS|-|-|CALL HER;TODAY|When did you last call your mother?|M:m;P:f:Mom
+N s80 He fired his driver for being late. The driver was having lunch with his lonely mother.
+L a88 Why would you do that for a woman you don't know?
+M s86 My own mother died on a Thursday, sir. I was at work.
+L s90 I'm calling her. Mom? It's Leo.
+P h88 Leo! Is something wrong? You never call.
+L s90 Nothing's wrong. I wanted to ask about the flowers.
+P r86 Oh, they're beautiful. They come every week.
+L s92 Mom, I have to tell you something. I didn't send them.
+P r90 I know, sweetheart.
+L u93 You know?
+P s90 You always spelled my name wrong. The cards spell it right.
+L s92 Then why didn't you say anything?
+P s98 Because that boy looked like he needed a mother more than I needed flowers.
+N r96 On Thursday, there were three of them at the table.
+#p010a|station|-|DIVORCED 2 YEARS|HER EX SOLD THEIR HOUSE. TO WHOM?|-|-|-|Who bought the house?|T:f
+M a78 You sold our house, Leo. You didn't even call me.
+L s84 We're divorced, Maya. I didn't think you'd care.
+M a90 Our daughter took her first steps in that kitchen!
+L s88 I know. I was there. I still see it.
+M a92 Then how could you give it to a stranger?
+L s86 She paid double.
+M u90 Double? For that roof? Who pays double?
+L s86 She only asked for one thing. That I don't tell you.
+T r90 I asked him not to tell you, because I wanted to do it myself.
+M u92 I know that voice.
+T s90 You should. You heard it every day, for eight years.
+M s98 Tara? You were our babysitter. You were nineteen.
+#p010b|station|-|DIVORCED 2 YEARS|WHY THE BABYSITTER BOUGHT THEIR HOUSE|-|-|WHO HELPED;YOU?|Who helped you when you had nothing?|T+:f
+N s80 Their old babysitter bought their house, for double the price.
+M u88 Why, Tara? You could live anywhere now.
+T s86 When I was nineteen, I slept in my car. You didn't know that.
+L u90 You never told us.
+T s88 No. But one night it snowed, and Maya gave me a key.
+M s86 I said it was so you could come early.
+T r88 You made up a bed, and you never asked me one question.
+M s90 I saw the blankets in your car.
+L u91 You never told me that, Maya.
+M s88 She was proud. I didn't want her to stop coming.
+T s92 You two were happy in that house. I used to listen to you laugh.
+T s98 I didn't buy it to live in. I bought it so nobody could take it from you.
+N r96 She gave them back the key. She never asked one question.
+#p011a|beach|-|MARRIED 30 DAYS|SHE FOUND A SECOND WEDDING RING|ring|-|-|Whose ring is it?|P:f:Grandma
+M a78 There's a second wedding ring in your bag, Leo. Whose is it?
+L u86 You went through my bag?
+M a90 I was looking for sun cream. Answer me.
+L s84 It's not what you think.
+M a92 * It has a name inside. It says Rose. Who is Rose?
+L s88 I can't tell you. Not on our honeymoon.
+M a93 Were you married before me?
+L s84 No. Never. I swear.
+M a90 Then I'm calling your grandmother. She never lies.
+P r88 Hello, my darlings! How is the sea?
+M s90 Grandma, who is Rose?
+P s98 Oh, sweetheart. I'm Rose. He was supposed to leave that ring in the sea.
+#p011b|beach|-|MARRIED 30 DAYS|WHY GRANDMA WANTED HER RING IN THE SEA|-|-|ASK THEM;TONIGHT|What did your grandparents teach you about love?|P:f:Grandma
+N s80 She found a second ring in his bag. It belongs to his grandmother.
+M u88 Why would you throw your wedding ring in the sea?
+P s86 Because that's where my husband is, dear. He was a fisherman.
+L s88 He went out one morning, and he never came back.
+P s90 Fifty-one years ago today. On this beach.
+M s90 That's why you chose this place, Leo.
+L s86 She's too weak to travel. So I promised to do it for her.
+M s88 But why now, Grandma? After fifty-one years?
+P r88 I said I'd wear it until somebody in this family loved like we did.
+M s92 Who?
+P r93 I watched him look at you, at the wedding.
+L s90 Grandma, are you sure? It's all you have left of him.
+P s98 No, my boy. You have his eyes. That's what I have left.
+N r96 They walked into the water together, and let it go.
+#p012a|rain|-|TWO SISTERS|HER SISTER RUINED HER WEDDING ON PURPOSE|phone|Tom: Did it work?;>Yes. She hates me.;Tom: Good.;She must never know.|-|Why would a sister do that?|L:f
+M a78 Six years, Lea. I haven't spoken to you in six years.
+L s84 I counted them too.
+M a90 You stood up at my wedding, and you said you loved him.
+L s86 I said it, yes.
+M a92 In front of everyone! And he walked out!
+L s88 I was hoping he would.
+M a93 You were hoping?
+L s86 I never loved him, Maya. I couldn't stand him.
+M u92 Then why did you say it?
+L s88 * Read this. It's from that night. I kept it for you.
+M u92 Who is Tom? And why does he say it worked?
+L s98 Tom is the man who told me your husband already had a wife.
+#p012b|rain|-|TWO SISTERS|WHY SHE LET HER SISTER HATE HER|-|-|CALL YOUR;SISTER|Would you have told her the truth?|L:f
+N s80 Her sister ruined her wedding. Now she learns the groom already had a wife.
+M u88 He was married? The whole time?
+L s88 I found out one hour before. There were two hundred guests.
+M a91 You could have told me!
+L s86 I tried. You said, if you're not happy for me, leave.
+M s90 I remember.
+L s88 You wouldn't believe me. But I knew he would run from trouble.
+M s90 So you made yourself the trouble.
+L s86 It was the fastest way.
+M s92 Six years, Lea. You let me hate you for six years. Why?
+L s90 The doctor said you needed to be angry, or you'd break.
+M s92 So why did you ask me to come today?
+L s98 Because last week you laughed on the phone, Maya. You called Mom, and I was in the room.
+N r96 Two coffees went cold. Neither of them let go.
+#p013a|park|-|FATHER OF THE BRIDE|A STRANGER ASKED TO WALK HER DOWN THE AISLE|-|-|-|Who is he?|L:m
+M u78 You sent me forty messages. I don't know you.
+L s84 I know how it looks. Please, give me two minutes.
+M a90 You want to walk me down the aisle. On my wedding day!
+L s86 Yes.
+M a92 My father is dead. Nobody takes his place.
+L s88 I'm not trying to take his place, Maya.
+M a90 Then what do you want?
+L s86 I was with him, the night he died.
+M u93 He died alone. The hospital told us he was alone.
+L s88 I was in the next bed. We talked until morning.
+M s92 What did he talk about?
+L s90 You. Only you. And he asked me for one thing.
+M u92 What thing?
+L s98 He taught me the dance, Maya. The one he promised you.
+#p013b|park|-|FATHER OF THE BRIDE|HER FATHER TAUGHT A STRANGER THEIR DANCE|-|-|DANCE WITH;THEM|Who would you give one more dance to?|L:m
+N s80 Her father died in hospital. The man in the next bed learned their secret dance.
+M s88 Nobody knows about that dance. We made it up in the kitchen.
+L r86 Two steps left. Then you stand on his shoes.
+M s92 I was six.
+L s88 He could hardly stand. But he got up, and he showed me.
+M u90 In the hospital? In the middle of the night?
+M s90 That was nine years ago. Why did you wait?
+L s88 He made me promise. Not before the wedding.
+L s90 I was twenty, and nobody came to visit me. He talked to me all night.
+L s98 He said, now you have a sister. Go and find her on her big day.
+N r96 At the wedding, she stood on a stranger's shoes.

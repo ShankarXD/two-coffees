@@ -46,7 +46,7 @@ def apply(s,C):
 def title(s):
     """headline in normal writing, with names kept"""
     h=s['hook'].strip().rstrip('.').lower();h=re.sub(r"\b("+'|'.join([c['name'].lower() for c in s['cast'].values() if c.get('name') and 'label' not in c]+['zzz'])+r")\b",lambda m:m[0].title(),h)
-    h=re.sub(r'\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(december|january|christmas)\b',lambda m:m[0].title(),h)
+    h=re.sub(r'(?<!her )(?<!his )\bgrandma\b','Grandma',h);h=re.sub(r'\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(december|january|christmas)\b',lambda m:m[0].title(),h)
     return re.sub(r"(^|[.?!] )([a-z])",lambda m:m[1]+m[2].upper(),re.sub(r"\bi('m|'ll|'ve|)\b",lambda m:'I'+m[1],h))
 if __name__=='__main__':
     import json,sys

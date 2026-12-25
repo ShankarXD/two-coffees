@@ -21,7 +21,8 @@ def parse(txt,seed=0):
         blk=blk.strip()
         if not blk: continue
         h,*ls=blk.split('\n');h=[x.strip() for x in h[1:].split('|')];idn,st,solo,chip,hook,prop,note,end,ask=h[:9];PP=people(h[9] if len(h)>9 else '');L=[];prev='';hands=False;seen=False;stand=False;enter=None;near='M'
-        ls=[l.strip() for l in ls if l.strip()];part={'a':1,'b':2}.get(idn[-1]);rv=max(i for i,l in enumerate(ls) if l[0]!='N')
+        ls=[l.strip() for l in ls if l.strip()];part={'a':1,'b':2}.get(idn[-1]);rv=max(i for i,l in enumerate(ls) if l[0]!='N');p0=next((i for i,l in enumerate(ls) if l[0]=='P'),0)
+        if p0 and ls[p0-1][0] in 'ML' and 'voicemail' not in (PP.get('P',{}).get('label') or ''): near=ls[p0-1][0]
         if PP.get('T',{}).get('here'): enter=0
         for i,l in enumerate(ls):
             m=re.match(r'^([MLNTP]) ([asurh])(\d\d) ([*=]?)\s*(.+)$',l);reveal=i==rv
