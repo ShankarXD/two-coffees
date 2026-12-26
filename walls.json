@@ -1,6 +1,7 @@
 {
 "used": [
-"half of my coffee all of my heart"
+"half of my coffee all of my heart",
+"same table same you"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -8,6 +9,12 @@
 "kind": "P",
 "at": "2026-12-26T00:05-05:00",
 "facebook": "1596053073580738_122094711903606816"
+},
+"2026-12-26-1": {
+"line": "Same table, same you.",
+"kind": "S",
+"at": "2026-12-26T06:56-05:00",
+"facebook": "1596053073580738_122094944301606816"
 }
 },
 "looks": [
@@ -31,7 +38,28 @@
 "v": "Schedar"
 }
 }
+},
+{
+"set": "park",
+"c": {
+"M": {
+"key": "AvatarSample_A/Sendagaya_Shino/chestnut",
+"h": "Sendagaya_Shino",
+"hc": "chestnut",
+"s": 3,
+"n": "Ava",
+"v": "Achernar"
+},
+"L": {
+"key": "AvatarSample_C/AvatarSample_C/coffee",
+"h": "AvatarSample_C",
+"hc": "coffee",
+"s": 0,
+"n": "Julian",
+"v": "Orus"
+}
+}
 }
 ],
-"n": 1
+"n": 2
 }
