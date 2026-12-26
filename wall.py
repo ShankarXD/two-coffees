@@ -72,9 +72,14 @@ def write():
     go=lambda u,d=None:json.load(urllib.request.urlopen(urllib.request.Request(G+u,json.dumps(d).encode() if d else None,h),timeout=150))
     M=sorted((-float(z[1]),m['name']) for m in go('/models?pageSize=300')['models'] for z in[re.fullmatch(r'models/gemini-(\d+(?:\.\d+)?)-flash(-lite)?',m['name'])] if z)
     p='Write 60 original two-part lines for couple phone wallpapers. Two adults at a small cafe table. Warm, simple, a little surprising, never cheesy, never a famous quote, song or saying. Very plain English that a twelve-year-old understands. Each part is 2 to 6 words and at most 28 letters. No emojis, no brands, no religion, no sex, no sadness about death, no "soulmate", "forever", "universe", "stars", "destiny".\nKINDS: P = two halves on two phones, the second answers the first. S = one line about the two of them. O = one person alone, missing or waiting for someone. C = only two cups and a table.\nWrite 24 P, 20 S, 8 O, 8 C. One per line, exactly in this form and nothing else:\n'+'\n'.join('|'.join(l) for l in ex)+'\n\nDo not repeat or lightly change any of these:\n'+'\n'.join(l[1]+' '+l[2] for l in B[-260:])
-    for _,m in M:
-        try: t=''.join(q.get('text','') for q in go(f'/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p)])],generationConfig=dict(temperature=1,maxOutputTokens=20000)))['candidates'][0]['content']['parts'] if not q.get('thought'));break
-        except Exception as e: print(m,repr(e)[:80].replace(key,'***'));t='';time.sleep(5)
+    def say(p,temp):
+        for v,m in M:
+            if 'lite' in m and len(left)>=20: continue # the small model writes flat lines, so it is only for emergencies
+            try: return ''.join(q.get('text','') for q in go(f'/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p)])],generationConfig=dict(temperature=temp,maxOutputTokens=20000)))['candidates'][0]['content']['parts'] if not q.get('thought'))
+            except Exception as e: print(m,repr(e)[:80].replace(key,'***'));time.sleep(5)
+        return ''
+    t=say(p,1)
+    if t.strip(): t=say('You choose lines for couple phone wallpapers. People should smile, or feel caught out, and want it on their phone. These are the standard:\n'+'\n'.join('|'.join(l) for l in ex[:16])+'\n\nFrom the list below return ONLY the lines that are as good as those, 25 at most, copied exactly, one per line, nothing else. Leave out anything flat, vague, generic, odd, creepy, hard to follow, or where the second part does not answer or turn the first.\n\n'+t,.2)
     seen=[set(norm(l[1]+' '+l[2]).split()) for l in B];ok=[];bad=re.compile(r'soulmate|forever|universe|\bstars?\b|destin|\bgod\b|\bdie|dead|kill|\bsex|\bbed\b|naked|pray|bless|suicid|hurt myself',re.I)
     for l in t.split('\n'):
         q=[x.strip() for x in l.strip().split('|')]

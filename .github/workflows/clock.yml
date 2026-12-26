@@ -18,4 +18,4 @@ jobs:
           gh workflow run post.yml -R "$R" --ref main
           gh workflow run wall.yml -R "$R" --ref main || true
           H=$(date -u +%H%M); if { [ "${H#0}" -ge 810 ] && [ "${H#0}" -lt 835 ]; } || { [ "${H#0}" -ge 1500 ] && [ "${H#0}" -lt 1525 ]; }; then gh workflow run write.yml -R "$R" --ref main; fi
-          if [ "$(date -u +%H)" = 11 ] && [ "$(date -u +%-M)" -lt 21 ]; then gh workflow run wall.yml -R "$R" --ref main -f write=yes || true; fi
+          if [ "$(date -u +%H)" = 08 ] && [ "$(date -u +%-M)" -lt 21 ]; then gh workflow run wall.yml -R "$R" --ref main -f write=yes || true; fi
