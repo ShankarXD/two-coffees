@@ -1,0 +1,110 @@
+#t500a|SHE GIVES HIM A GRADE EVERY NIGHT
+cast: leo=man:1 vera=woman:2 tom=kid:3 max=baker:4
+note: Grade: 6|Grade: 8|Grade: 10
+cover: 0|0.5|EVERY NIGHT|A NEW GRADE
+say: She grades her husband every single night. He has never reached a ten.
+ask: Why does she keep doing this to him?
+next: is next on this page
+N Every single night / in the town square, / my aunt stands by the door / with a small paper pad.
+> square night full@vera a14 d.85 in | vera:stand:calm@0,-9.6,180+pad | stairs=0 lamps
+> square night mid@vera a-18 | vera:stand:calm@0,-9.6,180 | stairs=0 lamps
+> square night cu@vera a10 in | vera:stand:calm@0,-9.6,180+pad | stairs=0 lamps
+> square night wide@vera a0 d1.2 | vera:stand:calm@0,-9.6,180+pad crowd:watch:worry | stairs=0 n=6 lamps
+N My uncle walks up the steps. / He takes off his coat. / He waits right there.
+> square night full@leo a-20 d.9 in | leo:walk:sad@0,-9.6,180 | stairs=0 lamps
+> square night mid@leo a16 | leo:down:sad@0,-9.6,180 | stairs=0 lamps
+> square night cu@leo a-14 in | leo:stand:sad@0,-9.6,180 | stairs=0 lamps
+N She looks at him hard. / She licks her pencil. / She writes a number down.
+> square night over@vera>leo d1.2 | vera:look:calm@-.42,-9.8,130 leo:stand:sad@.42,-9.8,-130 | stairs=0 lamps
+> square night cu@vera a16 in | vera:talk:calm@0,-9.6,180 | stairs=0 lamps
+> square night mid@vera a-12 | vera:give:calm@0,-9.6,180+pad | stairs=0 lamps
+N Six. / Seven. / Eight.
+> square night cu@vera a14 in | vera:talk:calm@0,-9.6,180! | stairs=0 lamps
+> square night cu@vera a-16 | vera:talk:calm@0,-9.6,180! | stairs=0 lamps
+> square night cu@vera a18 in | vera:talk:calm@0,-9.6,180! | stairs=0 lamps
+N He never gets a ten. / Not once in twenty years.
+> square night cu@leo a-14 d1.2 in | leo:down:sad@0,-9.6,180 | stairs=0 lamps
+> square night two@vera>leo a50 f38 | vera:stand:calm@-.42,-9.8,130 leo:down:sad@.42,-9.8,-130 crowd:watch:worry | stairs=0 n=7 lamps
+N The baker shakes his head. / "She is too hard on him." / The mayor says, / "He must have done something bad."
+> square night mid@max a16 d1.1 in | max:cross:worry@0,-9.6,180 crowd:mix:worry | stairs=0 n=6 lamps
+> square night cu@max a-14 | max:talk:worry@0,-9.6,180! | stairs=0 lamps
+> square night mid@tom a12 in | tom:talk:shock@0,-9.6,180 crowd:mix:shock | stairs=0 n=6 lamps
+> square night cu@tom a-16 | tom:talk:shock@0,-9.6,180! | stairs=0 lamps
+N The whole town blames my uncle / for whatever broke their home.
+> square night full@crowd a10 d.7 | crowd:down:worry leo:down:sad@0,-9.6,180 | stairs=0 n=9 lamps
+> square night mid@crowd a-14 | crowd:talk:worry | stairs=0 n=8 lamps
+N So last night / I waited until they went inside. / I crept up to the window.
+> room night cu@tom a14 in | tom:sneak:worry@win | stairs=0 dark=.3
+> room night mid@tom a-16 d.85 | tom:sneak:worry@win | stairs=0 dark=.25
+> room night est:window f38 in | tom:peek:worry@win | stairs=0 dark=.3
+N The lamp was on. / The table had soup and bread. / They sat across each other.
+> room night mid@vera a-20 d.9 in | vera:chair:calm@598.62,-.3,50 leo:chair:calm@599.38,-.3,-50 | stairs=0 lantern=3
+> room night cu@leo a16 | leo:chair:calm@599.38,-.3,-50 | stairs=0 lantern=2
+> room night two@vera>leo a-50 d.8 f40 | vera:chair:calm@598.62,-.3,50 leo:chair:calm@599.38,-.3,-50 | stairs=0 lantern=3
+N He handed her a small coin. / She took the paper pad / and held it in her hand.
+> room night mid@leo a14 in | leo:give:calm@599.38,-.3,-50+coin vera:hold:calm@598.62,-.3,50+pad | stairs=0 lantern=3
+> room night cu@vera a-16 | vera:hold:calm@598.62,-.3,50+pad | stairs=0 lantern=2
+> room night cu@vera a18 in | vera:hold:calm@598.62,-.3,50+pad | stairs=0 lantern=3
+N She looked into his eyes. / She did not smile. / She did not frown.
+> room night over@vera>leo d1.25 | vera:look:tender@598.62,-.3,50 leo:look:tender@599.38,-.3,-50 | stairs=0 lantern=2
+> room night cu@vera a-14 | vera:look:calm@598.62,-.3,50 | stairs=0 lantern=3
+> room night cu@vera a16 in | vera:look:calm@598.62,-.3,50 | stairs=0 lantern=2
+N She picked up her pen, / looked at the pad, / and wrote the number ten.
+> room night mid@vera a-18 in | vera:give:tender@598.62,-.3,50+pad | stairs=0 lantern=3
+> room night cu@vera a14 | vera:look:tender@598.62,-.3,50+pad | stairs=0 lantern=2
+> room night cu@vera a-16 in s.4 | vera:give:tender@598.62,-.3,50+paper | stairs=0 lantern=3
+
+#t500b|WHAT HAPPENS WHEN HE GETS A TEN
+cast: leo=man:1 vera=woman:2 tom=kid:3 max=baker:4
+note: Grade: 6|Grade: 8|Grade: 10
+cover: 0|0.5|THE NUMBER TEN|THAT STOPS IT
+say: The ten has finally been written, but the reason changes everything.
+ask: What are they both hiding from the town?
+N My uncle stared at the paper. / He did not cheer. / He did not smile.
+> room night cu@leo a14 d1.1 in | leo:look:tender@599.38,-.3,-50 | stairs=0 lantern=2
+> room night cu@leo a-16 | leo:down:tender@599.38,-.3,-50 | stairs=0 lantern=2
+> room night cu@leo a18 in | leo:down:tender@599.38,-.3,-50 | stairs=0 lantern=2
+N He just closed his eyes / and put his head down / on the wooden table.
+> room night mid@leo a-14 d.9 in | leo:down:cry@599.38,-.3,-50 | stairs=0 lantern=3
+> room night cu@leo a16 | leo:down:cry@599.38,-.3,-50 | stairs=0 lantern=2
+> room night cu@leo a-18 in | leo:down:cry@599.38,-.3,-50 | stairs=0 lantern=2
+N My aunt dropped her pencil. / Her hands began to shake. / She whispered, / "Now we can stop."
+> room night mid@vera a16 d.9 in | vera:gasp:shock@598.62,-.3,50 | stairs=0 lantern=3
+> room night cu@vera a-14 | vera:gasp:shock@598.62,-.3,50 | stairs=0 lantern=2
+> room night cu@vera a18 in s.5 | vera:talk:cry@598.62,-.3,50! | stairs=0 lantern=3
+> room night two@vera>leo a-50 d.8 f40 | vera:talk:cry@598.62,-.3,50! leo:down:cry@599.38,-.3,-50 | stairs=0 lantern=3
+N I pushed the door open. / "Stop what? / Why are you crying?"
+> room night full@tom a16 d.85 in | tom:gasp:shock@599.4,.4,0 vera:gasp:shock@598.62,-.3,50 | stairs=0 lantern=3
+> room night cu@tom a-14 | tom:talk:shock@599.4,.4,0! | stairs=0 lantern=2
+> room night cu@tom a18 in | tom:talk:cry@599.4,.4,0! | stairs=0 lantern=3
+N She showed me the pad. / Every poor family in town was listed.
+> room night mid@vera a-16 d.9 in | vera:give:tender@598.62,-.3,50+paper | stairs=0 lantern=3
+> room night two@vera>tom a50 f38 | vera:give:tender@598.62,-.3,50+paper tom:look:shock@599.4,.4,0 | stairs=0 lantern=3
+N "He did heavy work at night," she said. / "He dug wells / and fixed roofs."
+> room night cu@vera a-18 in | vera:talk:tender@598.62,-.3,50! | stairs=0 lantern=3
+> square night mid@leo a16 | leo:dig:sad@0,-9.6,180+holedown | stairs=0 flashback fireflies
+> square night full@leo a-20 d.85 | leo:overhead:sad@0,-9.6,180+plank | stairs=0 flashback lift=.08
+N "He did it so nobody / would ever feel ashamed."
+> room night two@vera>tom a-50 f38 | vera:talk:tender@598.62,-.3,50! tom:look:sad@599.4,.4,0 | stairs=0 lantern=3
+> room night cu@vera a14 | vera:talk:tender@598.62,-.3,50! | stairs=0 lantern=3
+N "And why do you grade him?" / I asked.
+> room night cu@tom a-16 d1.25 in | tom:talk:shock@599.4,.4,0! | stairs=0 lantern=2
+> room night cu@tom a18 | tom:talk:shock@599.4,.4,0! | stairs=0 lantern=2
+N She looked at his tired hands. / "Because a ten means he is finally resting."
+> room night over@vera>leo d1.25 | vera:look:tender@598.62,-.3,50 leo:down:tender@599.38,-.3,-50 | stairs=0 lantern=2
+> room night cu@vera a-14 in | vera:talk:tender@598.62,-.3,50! | stairs=0 lantern=3
+N "And if he rests, / I am afraid he will slip away / from me for good."
+> room night cu@vera a16 in | vera:talk:cry@598.62,-.3,50! | stairs=0 lantern=3
+> room night cu@vera a-18 | vera:talk:cry@598.62,-.3,50! | stairs=0 lantern=3
+> room night cu@vera a14 in | vera:talk:cry@598.62,-.3,50! | stairs=0 lantern=3
+N My uncle raised his head / and reached across the table / to hold her fingers tight.
+> room night mid@leo a-16 d.9 in | leo:stand:tender@599.38,-.3,-50 | stairs=0 lantern=3
+> room night two@leo>vera a-50 f38 | leo:give:tender@599.38,-.3,-50 vera:hold:tender@598.62,-.3,50 | stairs=0 lantern=3
+> room night cu@leo a18 | leo:hold:tender@599.38,-.3,-50 | stairs=0 lantern=2
+N The baker walked past the window / with a sack of flour / and waved at both of them.
+> room night est:window f38 in | max:walk:happy@win+desk | stairs=0 lantern=3
+> room night mid@max a-14 d.9 | max:wave:happy@599.4,.4,0+desk | stairs=0 lantern=3
+> room night two@vera>leo a-50 f38 | vera:wave:happy@598.62,-.3,50 leo:wave:happy@599.38,-.3,-50 | stairs=0 lantern=3
+N My aunt kept the pad in her drawer. / She never wrote a grade again.
+> room night mid@vera a16 d.9 in | vera:give:tender@598.62,-.3,50+pad | stairs=0 lantern=3
+> room night two@vera>leo a-50 f38 | vera:stand:tender@598.62,-.3,50 leo:stand:tender@599.38,-.3,-50 | stairs=0 lantern=3

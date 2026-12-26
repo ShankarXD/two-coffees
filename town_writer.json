@@ -1,0 +1,33 @@
+{
+ "used": [
+  "i00a00",
+  "i37a09",
+  "i74a02",
+  "i24a08",
+  "i61a01"
+ ],
+ "accepted": {
+  "t500": {
+   "idea": "i61a01",
+   "scores": {
+    "opening_hook": 9,
+    "curiosity": 9,
+    "coherence": 9,
+    "emotional_engagement": 9,
+    "character_consistency": 9,
+    "dialogue": 9,
+    "visual_potential": 9,
+    "ending_payoff": 9,
+    "part2_pull": 9,
+    "overall": 9
+   }
+  }
+ },
+ "dropped": {
+  "i00a00": "2 mistakes left after 4 repairs: t500b: 11 spoken words, must be 150 to 175 (add at least 139)",
+  "i37a09": "26 mistakes left after 4 repairs: t500a: 235 spoken words, must be 150 to 175 (cut at least 60)",
+  "i74a02": "1 mistakes left after 4 repairs: t500b: 31 cuts, must be 34 to 45 (split pieces)",
+  "i24a08": "the judge says it is \"HE LEAVES HIS WIFE EVERY SUNDAY\" again"
+ },
+ "next": 501
+}
