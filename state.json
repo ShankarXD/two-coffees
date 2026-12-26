@@ -10,7 +10,8 @@
 "p001b",
 "h070",
 "p002a",
-"p002b"
+"p002b",
+"p014a"
 ],
 "posted": {
 "1-1": {
@@ -87,9 +88,69 @@
 "instagram": null,
 "cover": 1,
 "cast": "Grace + George"
+},
+"3-1": {
+"story": "p014a",
+"at": "2026-12-26T07:52-05:00",
+"facebook": "1490573323189456",
+"instagram": null,
+"cover": 1,
+"cast": "Rosa + Kai"
 }
 },
-"series": {},
+"series": {
+"p014": {
+"cast": {
+"M": {
+"key": "AvatarSample_A/Sendagaya_Shino/blonde",
+"h": "Sendagaya_Shino",
+"hc": "blonde",
+"s": 2,
+"n": "Rosa",
+"v": "Laomedeia",
+"k": "af_bella",
+"look": {
+"body": "AvatarSample_A",
+"hair": "Sendagaya_Shino",
+"hc": "#d9b06c",
+"eye": "#4a4a5c",
+"skin": "#ffeedd",
+"top": "#ffffff",
+"mode": "tint",
+"neck": 0,
+"glasses": 0,
+"frame": "#20181c"
+}
+},
+"L": {
+"key": "AvatarSample_C/HairSample_Male/brown",
+"h": "HairSample_Male",
+"hc": "brown",
+"s": 1,
+"n": "Kai",
+"v": "Schedar",
+"k": "bm_fable",
+"look": {
+"body": "AvatarSample_C",
+"hair": "HairSample_Male",
+"hc": "#5b3a2b",
+"eye": "#3f6f8f",
+"skin": null,
+"top": "#5a5a66",
+"mode": "dye",
+"neck": 0,
+"glasses": 0,
+"frame": "#8a7a5a"
+}
+},
+"N": {
+"v": "Sadaltager"
+}
+},
+"video": "1490573323189456",
+"text": "He forgot their anniversary again. Part 1 of 2.\n\nWhy do you think he forgets?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #relationships #reallove #animatedstory #storytime"
+}
+},
 "looks": [
 {
 "M": {
@@ -143,6 +204,24 @@
 "s": 5,
 "n": "George",
 "v": "Orus"
+}
+},
+{
+"M": {
+"key": "AvatarSample_A/Sendagaya_Shino/blonde",
+"h": "Sendagaya_Shino",
+"hc": "blonde",
+"s": 2,
+"n": "Rosa",
+"v": "Laomedeia"
+},
+"L": {
+"key": "AvatarSample_C/HairSample_Male/brown",
+"h": "HairSample_Male",
+"hc": "brown",
+"s": 1,
+"n": "Kai",
+"v": "Schedar"
 }
 }
 ]
