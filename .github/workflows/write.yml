@@ -1,6 +1,6 @@
 name: Write stories
 on:
-  schedule: [{cron: '17 3,10,18 * * *'}]
+  schedule: [{cron: '17 3 * * 1'}]
   workflow_dispatch:
     inputs:
       bar: {description: 'Also score this many hand-written stories, to compare', default: '0'}
