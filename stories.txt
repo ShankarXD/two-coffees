@@ -319,3 +319,242 @@ L h92 He made me promise not to spoil the surprise.
 M r90 We do not have enough for the house now.
 T h94 He kept the workshop open so our father's name stays on the door.
 N r92 He traded their future to save her past.
+#q0065a|beach|-|EXPECTING A BABY|HE DISAPPEARS EVERY FRIDAY AT SUNSET|letter|Property of Dad;For my daughter;Finish for her|-|Why is he calling her?|P:f:Grandma
+M a78 You're here again, Leo. At this same beach table.
+L s84 I told you I was working late, Maya.
+M a90 You've lied every Friday for six months.
+L s84 I just need this hour alone.
+M a92 Alone? Your phone is on speaker!
+P r86 He isn't alone, Maya. He's with me.
+M u90 Grandma? Why is Leo calling you every week?
+P r88 He calls to talk about your father.
+M u92 My father died thirty years ago.
+L r93 * I found his old notebook in the attic.
+M u92 Why would you need his old builder notes?
+L r94 I'm learning how to be the father you never had.
+#q0065b|beach|-|EXPECTING A BABY|THE SECRET BEHIND HIS LIES|-|-|WOULD YOU;FORGIVE HIM?|Would this make you cry?|P:f:Grandma
+N s80 Leo secretly called Maya's grandmother to learn about the father she never knew.
+M s88 My father died before I was born, Leo.
+L r90 I know. That's why I called her.
+M s84 To hear stories about a man you never met?
+P r92 Not just stories, Maya. Leo wanted the old plans.
+M u86 What plans? He was just a builder.
+L r90 He was an artist. Grandma explained every drawing.
+M u84 You've been studying them this whole time?
+L r92 I wanted to give our baby something from him.
+M r90 We already have enough toys and blankets.
+L h94 It is not a toy. Look in the car.
+M h92 You finished the cradle he started for me.
+N r95 Now, her father will always be with them.
+#q0066a|rooftop|-|SISTERSINLAW|SHE REFUSED TO SAVE HER BROTHER|letter|MATCH: POSITIVE;DONOR: LEA;PATIENT: MARK|-|Why would she say no?|L:f
+M a78 * I found this medical file in your bag, Lea.
+L s84 You shouldn't have been looking in there.
+M a90 It says you are a perfect match for Mark.
+L s84 I already know that I am.
+M a92 Then why did you tell the doctors no?
+L s86 It is more complicated than you think.
+M s90 He is dying! He only has a few weeks.
+L s88 I cannot do the surgery, Maya.
+M a92 You are his only sister. You have to save him.
+L s93 I wanted to. I wanted to more than anything.
+M s92 Then why? Why are you just letting him go?
+L s94 Because I only have one kidney left.
+#q0066b|rooftop|-|SISTERSINLAW|THE TRUTH ABOUT HER KIDNEY|-|-|COULD YOU;FORGIVE HER?|Would you save a stranger?|L:f
+N s80 Maya's husband is dying, and his sister refused to donate her kidney.
+M u88 What do you mean you only have one?
+L s90 I had a major surgery ten years ago.
+M u84 You never told us you were ever sick.
+L s92 I wasn't sick. I was a secret donor.
+M u86 You gave a kidney to a stranger?
+L r90 I just wanted to save a life.
+M s84 You should have saved your own family first.
+L s92 Mark was perfectly healthy back then.
+M u90 And the stranger? Do you know who they are?
+L r94 I didn't. Not until I met you.
+M u92 What are you saying, Lea?
+L r95 Look at the scar on your side, Maya.
+N r95 She had already given her only miracle away.
+#q0069a|station|-|BROTHERS AND AUNT|HIS MOTHER LEFT HIM IN THE SNOW|letter|October 19th,;My sister,;I am dying.|-|Why did she hide the letter?|M:m;T:f
+M a78 I am leaving, Leo. I never want to see this platform again.
+L s84 It is just snow, Max.
+M a90 This is where she left me twenty years ago!
+L s84 She didn't leave you. She gave you to Tara.
+T s92 Max, wait! You forgot this letter.
+M u86 Tara? You shouldn't be out here in the cold.
+M a90 This is the letter you hid from me!
+T s88 I didn't hide it to be cruel.
+L s92 Open it, Max. Read the date.
+M u93 * It says October. The month I was born.
+L s92 She wasn't running away from you.
+M u94 The letter says she only had six months to live.
+#q0069b|station|-|BROTHERS AND AUNT|THE SECRET IN THE WOODEN TOYS|-|-|STAY;OR GO?|Would you stay or go?|M:m;T+:f
+N s80 He thought his mother abandoned him, but she was actually dying.
+M s88 If she was dying, why did she give me away?
+L s90 She wanted you to have a mother who could actually hold you.
+M u84 And you? You went to live with our Uncle?
+L s92 Yes. But I came to see you every single birthday.
+M s86 You always brought those little wooden birds.
+T r90 He never missed a year, Max. Even in the snow.
+M s84 I thought they were just cheap toys from you, Leo.
+L r92 I didn't make those birds, Max.
+M u90 Then who made them?
+L r94 Mom carved all twenty of them before she died.
+N r92 The train left empty. They walked home in the snow.
+#q0070a|beach|-|MARRIED THREE YEARS|A STRANGER AT THEIR WEDDING|-|-|-|Who do you think the man in the trees is?|-
+M u78 You have been staring at this photo for an hour.
+L r84 I was looking at the yellow roses on our table.
+M u90 They are the same ones I get every birthday.
+L r84 I know they are.
+M a92 But look at this man behind the trees.
+L s86 I didn't think you would ever notice him.
+M u90 He is in every photo of our ceremony.
+L s88 He stayed as far away as he could.
+M a92 He wasn't on our guest list, Leo.
+L s93 No, he wasn't.
+M u92 Then why was he there?
+L r94 I didn't invite him, Maya. I just told him where to stand.
+#q0070b|beach|-|MARRIED THREE YEARS|WHY HE TOLD A STRANGER TO HIDE|letter|To my Maya;Always proud;Love dad|WOULD YOU;FORGIVE HIM?|Would you forgive your husband for keeping this secret?|-
+N s80 Leo let a stranger watch their wedding. Now Maya learns the truth.
+M a88 Why would you tell a stranger where to hide?
+L s90 Because he is not a stranger to you.
+M a84 I don't know him.
+L s92 You haven't seen him since you were six.
+M u86 My father?
+L r90 He drove all night to see you in your dress.
+M s84 He left us. Why come back now?
+L r92 He was too ashamed to speak. He wanted to see you happy.
+M u90 How did you find him?
+L r94 * Read the card on the flowers from today.
+M s92 It is his handwriting.
+L r95 He is the one who has sent them every single year.
+N r95 Now she finally knows who the roses are from.
+#q0071a|rooftop|-|MARRIED TEN YEARS|HE DISAPPEARS EVERY THURSDAY NIGHT|-|-|-|What is Leo hiding from her?|T:f
+M a78 You're late again, Leo. It's Thursday night.
+L s84 The traffic was very bad tonight.
+M a90 You say that every single week. I followed you here.
+L s84 Maya, you shouldn't have done that. Please just leave.
+M a92 Who are you waiting for at this cafe?
+T u86 Leo? Is everything okay? Who is this?
+M a90 So this is the woman you see every Thursday.
+L s88 It's not what it looks like, Maya.
+T s92 I am Tara. We only ever have one hour.
+M a93 One hour for what? To destroy my whole life?
+L s92 I just needed to hear it one more time.
+M a94 Hear what? Her voice?
+L s95 She has our son's heart, Maya.
+#q0071b|rooftop|-|MARRIED TEN YEARS|THE SOUND HE CAN'T FORGET|-|-|WOULD YOU;LISTEN?|Would you want to meet them?|T+:f
+N s80 Maya followed her husband to a secret meeting. Now she knows the truth.
+M u88 You found her? We weren't allowed to know.
+T r90 He found me a year ago.
+L s84 I just wanted to know if he was okay.
+M s92 You've been seeing her every week for months.
+L s86 Every Thursday at sunset. Just for a moment.
+T r90 He doesn't even speak to me.
+M s84 Then why come here?
+T r92 He just sits and puts his ear to my chest.
+L s90 I didn't tell you because you finally stopped crying.
+M s94 I never stopped, Leo. I just did it alone.
+T r92 Do you want to hear him too, Maya?
+N r95 Now they both listen to the heart that lives on.
+#q0072a|beach|-|MARRIED TWENTY YEARS|HER BROTHER MISSED THE WEDDING|-|-|-|Why do you think her mother lied to Tom?|T:m
+M u78 Why are we at this beach table? It is cold.
+L r84 This is exactly where we met twenty years ago.
+M u90 You have been acting strange all day.
+L h84 I have a surprise for our anniversary.
+M u92 A gift? You said no gifts.
+L h86 It is a guest.
+M u90 Tom? What are you doing here?
+T r88 Leo invited me to see you.
+M a92 You missed our wedding. You missed twenty years!
+T s93 I only stayed away because you told our mother you wanted me gone.
+M s92 I never told her that. I waited at the church for hours.
+T s94 She said it was your wish.
+M s95 I never told him to stay away.
+#q0072b|beach|-|MARRIED TWENTY YEARS|WHY HER BROTHER REALLY LEFT|-|-|WOULD YOU;FORGIVE HER?|Was it right for Leo to bring him back?|T+:m
+N s80 Her brother missed twenty years because their mother told a cruel lie.
+M u88 What did she say to you, Tom?
+T s90 She said you were ashamed of me and my old clothes.
+L s84 I found her old diary last month, Maya. She wrote it all down.
+M a92 She let us both believe he abandoned me?
+L s86 She was afraid of a family fight at the church.
+T s90 I just wanted you to have a happy day.
+M a84 How could she do this to us?
+T r92 Leo brought me back so we could finally talk.
+M u90 And you stayed away all this time without asking me?
+T r94 He came back every year and watched from the street.
+N r92 He gave up twenty years to let her be happy.
+#q0081a|station|-|MARRIED 4 YEARS|HE FORGOT HER THIRTIETH BIRTHDAY|-|-|-|Who would move without telling their own son?|P:f:Mom
+M a78 The train is late. Just like you on our anniversary, Leo.
+L s84 I did not forget. I was working late for us.
+M a90 You missed breakfast. You missed my morning. You never even call your mother.
+L a84 My mother does not want to talk to me.
+M u92 Call her right now. Let her tell me that.
+L s86 Fine. Let her hear how angry you are.
+P r90 Hello, Leo. Why are you calling me in the snow?
+L u88 Mom? Your phone line has been dead for months.
+P h92 I got a new number when I moved here.
+M u93 Moved where? You live three hours away.
+P h92 I am standing right behind you on the platform.
+#q0081b|station|-|MARRIED 4 YEARS|WHY HIS MOTHER MOVED IN SECRET|-|-|CALL YOUR;MOTHER|Have you ever misjudged someone you love?|P:f:Mom
+N s80 His mother moved to their snowy town in secret to surprise her.
+M u88 You are really here. In the snow.
+P r90 I wanted to see your face when you turned thirty.
+L s84 Why did you not tell me you were coming?
+P r92 Because Leo was planning a big party for you all week.
+M u86 He was working late for this?
+P r90 He bought the ingredients with his own hands yesterday.
+L r84 I wanted everything to be perfect for you, Maya.
+M s92 I yelled at you before seeing the truth.
+P h90 The train is finally here. Let us go home.
+L h94 I baked the birthday cake with your mother this morning.
+N r92 And every birthday, she bakes it twice.
+#q0082a|park|-|BEST FRIENDS|SHE HATES HER BIRTHDAY. WHY?|-|-|-|Why does Maya hate October twelfth so much?|L:f
+M a78 You have been checking your watch every minute, Lea.
+L u84 I am just waiting for someone.
+M a90 In this park? At this exact bench?
+L r84 Yes. It had to be here.
+M a92 Then why the red scarf and the fancy bag?
+L r86 I wanted us to sit here together today.
+M s90 There is nothing special about today. You know that.
+L r88 Look at the date on your phone, Maya.
+M s92 It is October twelfth. So what?
+L s93 You made us promise never to say that word.
+M s92 Because my mother died the day I was born.
+L r94 This letter proves everything you believe about today is wrong.
+#q0082b|park|-|BEST FRIENDS|THE LETTER SHE WAS NOT SUPPOSED TO KEEP|letter|TO MY DAUGHTER;DO NOT STOP;THE MUSIC|PLAY THE;MUSIC LOUD|Would you keep a secret letter for five years?|L:f
+N s80 Maya thought her birthday brought only loss, but Lea brought a hidden letter.
+M u88 That is my mother's handwriting.
+L r90 She wrote it before she went to the hospital.
+M s84 Where did you even find this?
+L r92 Your neighbor gave it to me for you years ago.
+M s86 Why show me now? You know I hate this day.
+L r90 Read the first line, Maya.
+M u84 * To my daughter. Do not stop the music.
+L r92 She knew you would try to go quiet.
+M s90 She died on my birthday. How can I celebrate?
+L r94 You always thought she left the moment you arrived.
+M u92 What do you mean?
+L h95 She lived through the night. She saw the sun rise with you.
+N r95 Now, every October twelfth, they play the music loud.
+#q0083a|station|-|BROTHER AND SISTER|SHE FOUND HIS TUESDAY SECRET|-|-|-|Why would a sister hide so close to home?|T:f
+M a78 You told me you were at the gym on Tuesday nights.
+L u84 I was. Mostly.
+M a90 The gym card expired two years ago, Leo.
+L s84 Oh. I did not know that.
+M a92 Who are you meeting on this snowy platform?
+T s86 You do not need to shout at him, Maya.
+M u90 Who is she? I do not know her.
+L s88 Yes, you do. Look closer at her eyes.
+M u92 No. It cannot be.
+L s93 She is not a stranger to us, Maya. Look at her face.
+#q0083b|station|-|BROTHER AND SISTER|THE SISTER SHE THOUGHT WAS GONE|-|-|CALL;THEM|Would you check on your family today?|T+:f
+N s80 Leo kept a painful secret on the snowy train platform.
+M a88 You left our home ten years ago without a word.
+T s90 I only moved to the small room by the tracks.
+M u84 Right here in our town? All this time?
+L r92 I brought her warm soup every Tuesday. That was the gym.
+M s86 Why did you never tell me she was here?
+T s90 Because I was too proud to ask for help.
+M r84 Pack your bags right now. You are coming home.
+T h92 I left the light on every night, Maya. I never locked the door.
+N r90 Some people are lost right next to us.
