@@ -69,7 +69,10 @@ function camera(s,t,k){const c=s.cam,mv=c.m||'';let p,l,fov;const n=mv.includes(
  const g=.006*Math.min(L,8);p.x+=(noise(t*1.3,1)-.5)*g;p.y+=(noise(t*1.5,5)-.5)*g;const sh=(s.cam.s||0)+(mv.includes('shake')?1:0);if(sh){const e=sh*.09*Math.exp(-(t-s.t0)*2.4);p.x+=sin(t*61)*e;p.y+=sin(t*47)*e;l.x+=sin(t*53)*e*2;l.y+=cos(t*59)*e*2}
  if(p.x<500&&p.x>-500){const y=groundY(p.x,p.z)+.32;if(p.y<y)p.y=y}if(s.pl=='room'&&c.k!='est'){p.x=cl(p.x,596.5,603.5);if(!q0win(s))p.z=cl(p.z,-3.1,3.1)}C.position.copy(p);C.fov=fov;C.up.set((mv.includes('tilt')?.09:0),1,0);C.lookAt(l);
  // captions live below the middle, so the subject sits a little above it
- if(window._cv)C.fov=fov*(s.fx.cz||1);C.setViewOffset(W,HH,0,HH*((c.k=='est'?.02:.055)-(window._cv?s.fx.cv||0:0)),W,HH);C.updateProjectionMatrix();return{p,l,fov}}
+ if(window._cv)C.fov=fov*(s.fx.cz||1);C.setViewOffset(W,HH,0,HH*((c.k=='est'?.02:.055)-(window._cv?s.fx.cv||0:0)),W,HH);C.updateProjectionMatrix();
+ // on a cover the title may never lie over the eyes: the picture slides down as far as needed
+ if(window._cv&&s.fx.cv==null&&c.k!='est'){C.updateMatrixWorld(true);let e=1;for(const z of s.who){if(!z._p||z.id=='crowd'||z.id!=id&&z.id!=to)continue;z._p.root.updateMatrixWorld(true);const h=z._p.head.localToWorld(V(0,.3,0)).project(C);e=Math.min(e,(1-h.y)/2)}const m=cl(.345-e,0,.2);if(m){C.setViewOffset(W,HH,0,HH*(.055-m),W,HH);C.updateProjectionMatrix()}}
+ return{p,l,fov}}
 let last=-1;
 function stage(s,t){const k=cl((t-s.t0)/(s.t1-s.t0)),lt=t-s.t0,fx=s.fx;for(const p of Object.values(P))p.root.visible=false;for(const p of EX)p.root.visible=false;s._cr=[];
  // stairs: how many are up, and which are the town's own

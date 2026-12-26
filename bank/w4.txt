@@ -1,0 +1,593 @@
+#t040a|MY MOM WORE HER WEDDING DRESS FOR 9 DAYS
+cast: kid=kid:3 mom=bride:11 sam=man:20 baker=baker:2 teacher=teacher:5 mayor=mayor:3 guard=guard:3
+note: MY LOVE|THIS WEEK|I COME HOME
+cover: 0|0.6|SAME DRESS|FOR 9 DAYS
+next: is next on this page
+say: My mom wears it to the bakery, to the school, even in the rain. The whole town knows why, but nobody will tell me.
+ask: Who would you wait nine days for?
+N My mom goes shopping / in her wedding dress.
+> square day full@mom a14 d.8 in | mom:walk:happy@0,-9.2,180 crowd:gasp:shock | stairs=0 n=8 cv=.19 cz=.9
+> square day cu@mom a-16 in | mom:stand:smirk@0,-9.6,180 crowd:watch:shock | stairs=0 n=6
+N Yesterday, she wore it to my school. / And to the lake. / And in the rain.
+> square morning full@mom a-20 d.85 | mom:wave:laugh@.45,-9.7,180 teacher:gasp:shock@-.5,-9.2,180 crowd:laugh:laugh | stairs=0 n=6
+> beach day mid@mom a18 | mom:hipshand:happy@-600,2.2,0 | stairs=0
+> path grey full@mom a-18 d.85 | mom:walk:happy@-.6,-24,180+umbrella | stairs=0 rain
+N Nine days, / same dress. / "Who is she marrying?" said my teacher.
+> square sunset mid@mom a24 | mom:walk:calm@0,-9.4,180 crowd:talk:shock | stairs=0 n=6
+> room night cu@kid a14 in | kid:shrug:worry@599.4,.4,0 | stairs=0
+> square day two@teacher>baker a50 f38 | teacher:talk:shock@-.42,-9.6,130! baker:shrug:worry@.42,-9.6,-130 crowd:mix:worry | stairs=0 n=6
+N My dad. / He works on a ship, / and I've never met him.
+> room day mid@kid a-18 d.85 in | kid:talk:calm@599.4,-.3,0! | stairs=0
+> beach sunset est:beach in |  | stairs=0
+> room day cu@kid a16 in | kid:hold:sad@599.4,.4,0 | stairs=0
+N His ship left the day before their wedding. / I was born that winter.
+> beach sunset mid@mom a-20 in | mom:hold:cry@-600,2.2,0+flowers | stairs=0 flashback
+> room grey est:window in | mom:hold:tender@599.55,2.5,0 | stairs=0 flashback
+N Then he sent a letter. / "I'll be home this week."
+> room morning mid@mom a16 d.85 in | mom:hold:happy@599.4,-.3,0+paper | stairs=0
+> room night est:paper f32 in |  | stairs=0
+N So every evening, we waited by the road. / Mom in white. / Me in my clean shirt.
+> path sunset two@mom>kid a0 d1.3 | mom:stand:happy@-.95,-24,180 kid:stand:happy@-.15,-24,180 | stairs=0
+> path sunset cu@mom a18 in | mom:watch:tender@-.4,-24,180 | stairs=0
+> path sunset mid@kid a-20 | kid:stand:worry@-.4,-24,180 | stairs=0
+N And every evening, / nobody came.
+> path night over@kid>hill d1.3 | kid:watch:sad@.3,-24,180 | stairs=0 fireflies
+> path night cu@kid a14 in | kid:stand:sad@-.4,-24,180 | stairs=0 lantern=4
+N Then the town got strange. / I walked in, / and everybody stopped talking.
+> square day mid@crowd a10 in | crowd:talk:shock | stairs=0 n=9
+> square day full@kid a-16 d.85 | kid:walk:worry@0,-9.2,180 crowd:stand:worry | stairs=0 n=8
+> square day low@crowd a-10 d.75 | crowd:cross:worry>front | stairs=0 n=9
+N Only the baker's new helper was nice. / Sam. / He burned everything.
+> square day two@sam>kid a50 f38 | sam:talk:happy@-.42,-9.6,130! kid:laugh:laugh@.42,-9.6,-130 crowd:mix:calm | stairs=0 n=5
+> square day cu@sam a-16 in | sam:shrug:smirk@0,-9.6,180 | stairs=0
+> square day mid@baker a18 d1.2 | baker:shout:angry@0,-9.6,180 sam:down:worry@.95,-9.1,180 | stairs=0 n=5
+N He asked what makes me laugh, / and what scares me.
+> square sunset cu@kid a-14 in | kid:laugh:laugh@0,-9.6,180 | stairs=0
+> square sunset cu@sam a16 in | sam:talk:tender@0,-9.6,180! | stairs=0
+N I said, "That my dad comes home, / and he doesn't like me."
+> square sunset xcu@kid a10 in | kid:talk:sad@0,-9.6,180! | stairs=0
+> square sunset two@kid>sam a-50 f38 | kid:stand:sad@.4,-9.6,-130 sam:stand:shock@-.42,-9.6,130 | stairs=0
+N Sam went quiet. / Then he walked away.
+> square sunset xcu@sam a-12 in | sam:stand:cry@0,-9.6,180 | stairs=0
+> path sunset full@sam a160 d.9 | sam:walk:sad@-.6,-22,180 | stairs=0
+N On the ninth evening, it poured. / Mom was soaking wet, / and smiling.
+> path storm full@mom a20 d.85 | mom:stand:happy@-.7,-24,180 kid:cross:angry@.25,-23.6,180 | stairs=0 rain lightning
+> path grey low@mom a-16 | mom:watch:tender@-.4,-24,180 | stairs=0 rain
+> path grey cu@mom a14 in | mom:stand:happy@-.4,-24,180 | stairs=0 rain
+N "He's not coming!" I yelled. / "Take it off!"
+> path grey mid@kid a-14 s.4 | kid:shout:angry@-.4,-24,180! | stairs=0 rain
+> path grey xcu@kid a12 in | kid:shout:cry@-.4,-24,180! | stairs=0 rain
+N She said, "Honey... / he's been here / for nine days."
+> path grey two@mom>kid a50 d1.05 f38 in | mom:hold:tender@-.85,-24,130! kid:stand:cry@-.1,-24,-130 | stairs=0 rain
+> path grey cu@mom a-16 in | mom:talk:tender@-.4,-24,180! | stairs=0 rain
+> path grey xcu@kid a-10 in s.5 | kid:gasp:shock@-.4,-24,180 | stairs=0 rain dark=.3
+
+#t040b|WHICH ONE IS MY DAD?
+cast: kid=kid:3 mom=bride:11 sam=man:20 baker=baker:2 mayor=mayor:3 guard=guard:3 teacher=teacher:5 gsam=groom:9~sam nmom=mom:7~mom
+cover: 1|0.5|WHICH ONE IS|MY DAD?
+say: My dad came home nine days ago and nobody told me. Now the whole town is looking at its shoes.
+ask: What would you say to someone you were meeting for the first time, but had always loved?
+N My dad was in our town for nine days, / and nobody told me / who he was.
+> path grey two@mom>kid a50 d1.05 f38 in | mom:hold:tender@-.85,-24,130 kid:gasp:shock@-.1,-24,-130 | stairs=0 rain
+> square day mid@crowd a10 | crowd:cross:worry | stairs=0 n=9
+> path grey cu@kid a-14 in | kid:gasp:cry@-.4,-24,180 | stairs=0 rain
+N I ran to the square. / The guard? / The baker? / Please, not the mayor.
+> square grey full@kid a16 d.8 | kid:run:shock@0,-8,180 | stairs=0
+> square grey cu@guard a14 in | guard:shrug:worry@0,-9.6,180 | stairs=0
+> square grey cu@baker a-16 d1.25 in | baker:stop:shock@0,-9.6,180 | stairs=0
+> square grey mid@mayor a16 d1.1 in | mayor:hipshand:smirk@0,-9.6,180 | stairs=0 n=5
+N "You all knew?" / The whole town looked at its shoes.
+> square grey cu@kid a-16 in | kid:shout:cry@0,-9.6,180! | stairs=0
+> square grey mid@crowd a8 in | crowd:down:sad>front | stairs=0 n=10
+N Then I saw Sam, / with a suitcase. / Leaving.
+> path sunset over@kid>sam d1.6 | kid:gasp:shock@-.2,-29,180 sam:walk:sad@.7,-36,180+suitcase | stairs=0
+> path sunset mid@sam a-20 | sam:walk:sad@-.4,-36,180+suitcase | stairs=0
+> path sunset cu@sam a16 in | sam:walk:cry@-.4,-36,180 | stairs=0
+N "Sam, wait!" / "Help me find my dad!"
+> path sunset full@kid a18 d.8 | kid:run:worry@-.4,-30,180 | stairs=0
+> path sunset mid@kid a-14 in | kid:shout:cry@-.4,-36,180! | stairs=0
+N He stopped. / "What if he's not what you wanted?" / "What if he burns the bread?"
+> path sunset full@sam a22 d.8 | sam:stand:worry@-.4,-37,0+suitcase | stairs=0
+> path sunset cu@sam a-14 in | sam:talk:worry@-.4,-37,0! | stairs=0
+> path sunset xcu@sam a10 in | sam:talk:cry@-.4,-37,0! | stairs=0
+N I couldn't move.
+> path sunset xcu@kid a-12 in s.4 | kid:gasp:shock@-.4,-36,180 | stairs=0
+N "The first day, you held the door for me," he said. / "You called me sir."
+> square morning two@kid>sam a-50 f38 | kid:wave:happy@.4,-9.6,-130! sam:stand:shock@-.42,-9.6,130+suitcase | stairs=0 flashback
+> path sunset two@sam>kid a50 d1.05 f38 | sam:stand:cry@-.85,-37,130! kid:hold:sad@-.1,-37,-130 | stairs=0
+N "So I asked your mom for ten days. / I wanted you to like me / before you had to love me."
+> room night two@mom>sam a-50 d.78 f42 | mom:hold:cry@598.62,-.2,50 sam:hands:sad@599.38,-.2,-50 | stairs=0 flashback
+> square day two@sam>kid a50 f38 | sam:laugh:laugh@-.42,-9.6,130 kid:laugh:laugh@.42,-9.6,-130 | stairs=0 flashback
+> path sunset cu@sam a18 in | sam:hold:tender@-.4,-37,0! | stairs=0
+N "And the dress?" / Mom was behind us. / "So he'd know," she said, / "I still want to marry him."
+> path sunset cu@kid a14 in | kid:talk:worry@-.4,-36,180! | stairs=0
+> path sunset full@mom a-18 d.8 in | mom:stand:tender@-.4,-34,180 | stairs=0
+> path sunset mid@mom a20 | mom:shrug:smirk@-.4,-34,180! | stairs=0
+> path sunset xcu@mom a-10 in | mom:talk:tender@-.4,-34,180! | stairs=0
+N "Are you a good dad?" I asked. / "I don't know," he said. / "It's my first day."
+> path sunset two@kid>sam a-50 d1.05 f38 | kid:talk:worry@-.1,-37,-130! sam:down:cry@-.85,-37,130 | stairs=0
+> path sunset cu@sam a14 in | sam:shrug:cry@-.4,-37,0! | stairs=0
+> path sunset two@sam>kid a50 d.85 f38 in | sam:hug:cry@-.72,-37,130 kid:hug:happy@-.22,-37,-130 | stairs=0 fireflies
+N On day ten, they got married. / The baker made the cake. / Not Sam.
+> square day two@mom>gsam a50 f38 | mom:hold:laugh@-.42,-9.6,130+flowers gsam:hold:happy@.42,-9.6,-130 crowd:cheer:happy | stairs=0 confetti n=7
+> square day mid@baker a-18 d1.2 | baker:stop:smirk@0,-9.6,180 crowd:laugh:laugh | stairs=0 confetti n=6
+> square day cu@gsam a16 in | gsam:laugh:laugh@0,-9.6,180 crowd:cheer:happy | stairs=0 confetti n=6
+N Yesterday, my mom went shopping / in normal clothes. / But my dad / still won't take off his suit.
+> square day full@nmom a18 d.8 in | nmom:walk:happy@0,-9.2,180 crowd:wave:happy | stairs=0 n=7
+> square day cu@nmom a-16 in | nmom:laugh:laugh@0,-9.6,180 | stairs=0
+> square day full@gsam a-16 d.85 | gsam:walk:happy@0,-9.2,180 crowd:gasp:shock | stairs=0 n=7
+> path sunset two@gsam>nmom a0 d1.35 out | gsam:walk:laugh@-1.3,-24,180 nmom:walk:laugh@-.5,-24,180 kid:run:laugh@.25,-24.3,180 | stairs=0 fireflies
+
+#t041a|THE TOWN WHERE DANCING IS THE LAW
+cast: kid=kid:3 vera=woman:20 abel=man:10 mayor=mayor:3 guard=guard:3 baker=baker:2 gran=grandma:5 teacher=teacher:5
+note: TOWN LAW|VERA|MADE THIS LAW
+cover: 0|0.6|DANCE. IT'S|THE LAW
+next: is next on this page
+say: Every Saturday the bell rings and everybody must dance. One woman has said no for twenty years, and she pays for it every time.
+ask: Would you dance in front of your whole town?
+N Every Saturday at noon, / my whole town has to dance. / It's the law.
+> square day full@mayor a14 d.9 in | mayor:dance:angry@0,-9.7,180 crowd:dance:laugh | stairs=0 n=9
+> square day high@crowd a8 d.62 | crowd:dance:happy | stairs=0 n=13
+> square day mid@guard a-16 | guard:point:angry@0,-9.8,180 crowd:dance:worry | stairs=0 n=7
+N The bell rings, / you grab the closest person, / and you dance until it stops.
+> square day est:bell up | abel:bell:happy@bell | stairs=0 bell
+> square day two@teacher>baker a50 f38 | teacher:dance:shock@-.4,-9.6,130 baker:dance:laugh@.45,-9.6,-130 crowd:dance:happy | stairs=0 n=6
+> square day low@crowd a-10 | crowd:dance:laugh | stairs=0 n=10
+N The mayor dances with my grandma. / She leads.
+> square day two@mayor>gran a50 f38 | mayor:dance:worry@-.45,-9.6,130 gran:dance:laugh@.4,-9.6,-130 crowd:dance:happy | stairs=0 n=6
+> square day cu@gran a-16 in | gran:dance:smirk@0,-9.6,180 crowd:dance:happy | stairs=0 n=6
+N Only one woman never moves. / Vera.
+> square day full@vera a18 d.85 in | vera:cross:calm@0,-9.9,180 crowd:dance:laugh | stairs=0 n=9
+> square day cu@vera a-14 in | vera:stand:calm@0,-9.8,180 | stairs=0
+N She stands next to the bell, / still as a tree. / Then she pays the fine.
+> square day two@vera>abel a10 d1.4 f36 | vera:cross:calm@7.9,-11.8,0 abel:bell:calm@bell | stairs=0 bell
+> square day low@vera a16 | vera:stand:calm@0,-9.8,180 crowd:dance:laugh | stairs=0 n=6
+> square day two@vera>mayor a50 f38 | vera:give:calm@-.42,-9.6,130+money mayor:cross:angry@.45,-9.6,-130 crowd:watch:worry | stairs=0 n=5
+N Two coins. / Every Saturday. / For twenty years.
+> square day mid@vera a-18 in | vera:give:calm@0,-9.7,180+money | stairs=0
+> square storm full@vera a20 d.85 | vera:give:sad@0,-9.7,180+money | stairs=0 rain
+> square sunset low@vera a-24 | vera:walk:sad@0,-9.2,180 | stairs=0
+N "Just dance!" people tell her. / She always says, / "Not with you."
+> square day low@crowd a10 | crowd:shout:happy | stairs=0 n=9
+> square day cu@vera a16 in | vera:cross:calm@0,-9.8,180 | stairs=0
+> square day xcu@vera a-10 in | vera:talk:smirk@0,-9.8,180! | stairs=0
+N The only person who's kind to her / is Abel, the bell ringer. / He's so shy, / he says hello to her shoes.
+> square sunset mid@vera a-20 | vera:stand:tender@0,-9.6,180 | stairs=0
+> square day mid@abel a115 d1.1 | abel:bell:happy@bell | stairs=0 bell
+> square day cu@abel a14 in | abel:down:worry@0,-9.6,180 | stairs=0
+> square day two@abel>vera a50 f38 | abel:down:happy@-.45,-9.6,130! vera:stand:tender@.42,-9.6,-130 | stairs=0
+N Last week, the mayor had enough. / "Next Saturday you dance, / or you leave this town!"
+> square day mid@mayor a-16 d1.1 s.4 | mayor:shout:angry@0,-9.7,180 crowd:gasp:shock | stairs=0 n=7
+> square day two@mayor>vera a50 f38 | mayor:point:angry@-.5,-9.6,130! vera:stand:worry@.45,-9.6,-130 crowd:gasp:shock | stairs=0 n=5
+> square day cu@mayor a14 d1.25 in | mayor:shout:angry@0,-9.6,180! | stairs=0
+N Vera didn't fight. / She went home / and packed her suitcase.
+> square day cu@vera a-16 in | vera:down:sad@0,-9.8,180 crowd:watch:sad | stairs=0 n=6
+> path sunset full@vera a160 d.9 | vera:walk:sad@-.6,-22,180 | stairs=0
+> room night mid@vera a16 d.85 f40 in | vera:stand:cry@599.6,-.3,0+suitcase | stairs=0
+N I was furious. / Who makes a law like that?
+> room night cu@kid a-14 in | kid:cross:angry@599.4,.4,0 | stairs=0
+> path night full@kid a18 d.8 | kid:run:angry@-.6,-20,0 | stairs=0 lamps
+N So that night, I snuck into the town hall / and found the old paper.
+> room night full@kid a20 d.62 | kid:sneak:worry@599.8,-.5,0+lantern | stairs=0 lantern=3
+> room night mid@kid a-16 d.85 in | kid:hold:worry@599.4,-.2,0+paper | stairs=0 lantern=3
+N I read the name at the bottom. / Then I read it again.
+> room night cu@kid a12 in | kid:down:worry@599.4,.4,0 | stairs=0 lantern=3
+> room night xcu@kid a-10 in s.4 | kid:gasp:shock@599.4,.4,0 | stairs=0 lantern=3
+N The dancing law / was made by... / Vera.
+> square night cu@vera a14 in | vera:down:sad@0,-9.8,180 | stairs=0 lamps
+> room night est:paper f34 in |  | stairs=0
+> square night full@vera a-18 d.8 in | vera:stand:sad@0,-9.8,180+suitcase | stairs=0 dark=.3
+
+#t041b|THE ONE THING VERA FORGOT
+cast: kid=kid:3 vera=woman:20 abel=man:10 mayor=mayor:3 guard=guard:3 baker=baker:2 gran=grandma:5 papa=mayor:7 yvera=woman:12~vera bvera=bride:8~vera gabel=groom:11~abel
+cover: 16|0.5|SHE FORGOT|ONE THING
+say: Vera made the law herself, for one very shy boy. It was a perfect plan with one small hole in it.
+ask: Have you ever liked someone and been too shy to say it?
+N Vera made the law that everyone dances. / So why / won't she?
+> square day full@vera a16 d.85 in | vera:cross:calm@0,-9.9,180 crowd:dance:laugh | stairs=0 n=9
+> room night cu@kid a-14 in | kid:shrug:worry@599.4,.4,0 | stairs=0
+> square day cu@vera a14 in | vera:down:sad@0,-9.8,180 crowd:dance:happy | stairs=0 n=6
+N "There was a boy," she said. / "Too shy to even look at me."
+> room night two@kid>vera a50 d.8 f40 | kid:talk:worry@599.4,-.3,-50! vera:stand:sad@598.62,-.3,50 | stairs=0
+> room night xcu@vera a-12 in | vera:talk:tender@599.4,.3,0! | stairs=0
+N "My father was the mayor. / On my birthday he said, / anything you want."
+> square day mid@papa a16 d1.1 | papa:hipshand:happy@0,-9.6,180 crowd:cheer:happy | stairs=0 flashback n=6
+> square day two@papa>yvera a50 f38 | papa:give:laugh@-.45,-9.6,130! yvera:hold:happy@.42,-9.6,-130 crowd:cheer:happy | stairs=0 flashback confetti n=6
+> square day cu@yvera a-16 in | yvera:hold:smirk@0,-9.6,180 | stairs=0 flashback confetti
+N "So I asked for a law. / Everybody dances. / He'd have to dance with me!"
+> square day mid@yvera a18 | yvera:cheer:laugh@0,-9.7,180 crowd:gasp:shock | stairs=0 flashback n=6
+> square day low@crowd a10 | crowd:dance:worry | stairs=0 flashback n=10
+> square day cu@yvera a14 in | yvera:laugh:laugh@0,-9.6,180! crowd:dance:happy | stairs=0 flashback n=6
+N "It was perfect. / I forgot one thing."
+> room night mid@vera a-18 d.85 | vera:shrug:smirk@599.4,-.3,0! | stairs=0
+> room night cu@vera a14 in | vera:down:sad@599.4,.3,0! | stairs=0
+N "Somebody / has to ring the bell."
+> square day est:bell up | abel:bell:sad@bell | stairs=0 bell flashback
+> square day mid@abel a115 d1.1 in | abel:bell:sad@bell | stairs=0 bell flashback
+N Abel, the bell ringer. / If he let go, / the dance was over.
+> room night xcu@kid a10 in s.4 | kid:gasp:shock@599.4,.4,0 | stairs=0
+> square day two@vera>abel a10 d1.4 f36 in | vera:stand:tender@7.9,-11.8,0 abel:bell:sad@bell | stairs=0 bell
+> square day mid@crowd a-10 | crowd:stand:calm | stairs=0 n=9
+N Twenty years, side by side, / he never had a free hand.
+> square sunset two@vera>abel a10 d1.5 f36 out | vera:watch:sad@7.9,-11.8,0 abel:bell:sad@bell | stairs=0 bell
+> square sunset mid@abel a105 d1 in | abel:bell:cry@bell | stairs=0 bell
+N Saturday came. / Everybody danced. / Vera held her suitcase.
+> square day est:bell up | abel:bell:worry@bell | stairs=0 bell
+> square day low@crowd a10 | crowd:dance:worry | stairs=0 n=10
+> square day full@vera a-18 d.85 in | vera:stand:sad@0,-9.9,180+suitcase crowd:dance:sad | stairs=0 n=7
+N "Dance or leave!" said the mayor.
+> square day mid@mayor a16 d1.1 s.4 | mayor:shout:angry@0,-9.7,180! crowd:dance:worry | stairs=0 n=6
+N I ran / and grabbed the rope. / "Let go, Abel. I've got it."
+> square day full@kid a-16 d.8 | kid:run:worry@0,-8,180 crowd:dance:shock | stairs=0 n=6
+> square day est:bell up | kid:bell:happy@bell | stairs=0 bell
+> square day mid@kid a115 d1.1 | kid:bell:laugh@bell! | stairs=0 bell
+N He looked at his empty hands. / Then at her.
+> square day mid@abel a-16 in | abel:give:shock@0,-9.7,180 crowd:dance:happy | stairs=0 n=6
+> square day cu@abel a14 in | abel:stand:worry@0,-9.7,180 | stairs=0
+N "I thought you were waiting for somebody," he said. / "I was."
+> square day two@abel>vera a50 f38 in | abel:talk:worry@-.42,-9.6,130! vera:stand:tender@.42,-9.6,-130 crowd:watch:tender | stairs=0 n=5
+> square day cu@vera a16 in | vera:talk:tender@0,-9.8,180! | stairs=0
+N "Would you dance with me?" / "You have to," she said. / "It's the law."
+> square day cu@abel a-14 in | abel:talk:worry@0,-9.7,180! | stairs=0
+> square day two@vera>abel a-50 f38 | vera:hipshand:smirk@.42,-9.6,-130! abel:give:worry@-.42,-9.6,130 crowd:watch:happy | stairs=0 n=5
+> square day xcu@vera a10 in | vera:talk:laugh@0,-9.8,180! | stairs=0
+N The mayor gave back her coins. / They paid for the wedding.
+> square day mid@mayor a18 d1.1 | mayor:give:smirk@0,-9.7,180+money crowd:laugh:laugh | stairs=0 n=6
+> square day two@gabel>bvera a50 f38 | gabel:dance:laugh@-.4,-9.6,130 bvera:dance:laugh@.4,-9.6,-130 crowd:cheer:laugh | stairs=0 confetti n=8
+N Every Saturday, my whole town still dances. / But now / we take turns with the bell.
+> square day high@crowd a-8 d.62 | crowd:dance:laugh | stairs=0 n=13
+> square day est:bell up | mayor:bell:worry@bell | stairs=0 bell
+> square sunset two@abel>vera a52 d1.05 f38 out | abel:dance:happy@-.38,-9.7,130 vera:dance:happy@.38,-9.7,-130 crowd:dance:happy | stairs=0 n=7 fireflies
+
+#t042a|EVERYBODY GOT THE SAME LOVE LETTER
+cast: kid=kid:3 mayor=mayor:3 guard=guard:3 gran=grandma:5 baker=baker:2 teacher=teacher:5 dad=dad:6 mom=mom:6 hugo=man:5
+note: FOR YOU|YOUR SMILE|SUNDAY AT SIX
+cover: 0|0.6|WHO LOVES|THE MAYOR?
+next: is next on this page
+say: On Monday the mayor got a love letter with no name. By Saturday, half the town had a secret admirer.
+ask: What was the last letter you got that made you smile?
+N On Monday, our mayor danced across the square, / holding a love letter.
+> square day full@mayor a16 d.85 in | mayor:dance:laugh@0,-9.7,180+paper crowd:gasp:shock | stairs=0 n=8
+> square day cu@mayor a-14 d1.25 in | mayor:hold:happy@0,-9.6,180 crowd:watch:shock | stairs=0 n=6
+N It said, "I love your smile. / Meet me by the bell, Sunday at six."
+> room day est:paper f32 in |  | stairs=0
+> square sunset est:bell up |  | stairs=0
+N No name. / And our mayor never smiles.
+> square day mid@crowd a10 in | crowd:talk:shock | stairs=0 n=9
+> square grey cu@mayor a16 d1.25 in | mayor:cross:angry@0,-9.6,180 | stairs=0 flashback
+N On Tuesday, the guard got a letter. / On Wednesday, my grandma did. / She's eighty. / She started dancing in the kitchen.
+> square day mid@guard a-18 | guard:hold:shock@0,-9.6,180+paper | stairs=0
+> room day mid@gran a16 d.85 in | gran:hold:happy@599.4,-.3,0+paper | stairs=0
+> room day cu@gran a-14 in | gran:laugh:smirk@599.4,.3,0 | stairs=0
+> room sunset full@gran a20 d.62 | gran:dance:laugh@599.5,-.2,0 | stairs=0
+N Thursday, the baker. / Friday, my teacher. / She forgot to give us homework.
+> square day mid@baker a18 d1.15 | baker:cheer:laugh@-10.7,-11.1,43 | stairs=0
+> square day cu@teacher a-16 in | teacher:hold:happy@0,-9.6,180 | stairs=0
+> square day full@teacher a14 d.85 | teacher:dance:happy@0,-9.7,180+paper crowd:cheer:laugh | stairs=0 n=7
+N And on Saturday... / my dad.
+> room morning cu@kid a14 in | kid:gasp:shock@599.4,.4,0 | stairs=0
+> room morning mid@dad a-16 d.85 in | dad:hold:shock@599.4,-.3,0+paper | stairs=0
+N My mom read it twice. / That night, Dad slept outside.
+> room day mid@mom a18 d.85 in | mom:cross:angry@599.4,-.3,0 dad:shrug:worry@600.4,-.9,0 | stairs=0
+> square night full@dad a-20 d.8 | dad:sitsad:sad@0,-9.6,180 | stairs=0 lamps
+N Now everybody had a secret. / And the whole town / smelled of perfume.
+> square day low@crowd a-10 | crowd:mix:smirk | stairs=0 n=10
+> square day two@guard>baker a50 f38 | guard:hold:smirk@-.42,-9.6,130+flowers baker:gasp:smirk@.45,-9.6,-130 | stairs=0 n=5
+> square day cu@kid a16 in | kid:gasp:worry@0,-9.6,180 crowd:stand:smirk | stairs=0 n=6
+N Then came Sunday. / Six o'clock. / By the bell.
+> square sunset est:hill in |  | stairs=0
+> square sunset est:bell up | mayor:watch:happy@8.2,-11.6,180 | stairs=0 bell
+> square sunset mid@mayor a-16 d1.1 in | mayor:stand:happy@0,-9.7,180+flowers | stairs=0
+N The mayor came with flowers. / So did the guard. / So did my teacher, / and the baker, / and Grandma, in her best shoes.
+> square sunset full@mayor a18 d.9 | mayor:walk:happy@0,-9,180+flowers | stairs=0
+> square sunset mid@guard a-20 | guard:walk:smirk@0,-9.2,180+flowers | stairs=0
+> square sunset cu@teacher a14 in | teacher:hold:happy@0,-9.6,180 | stairs=0
+> square sunset mid@baker a-16 d1.15 | baker:stand:happy@0,-9.6,180+flowers | stairs=0
+> square sunset full@gran a18 d.85 in | gran:walk:laugh@0,-9.2,180+flowers | stairs=0
+N "What are YOU doing here?" / said everybody.
+> square sunset two@mayor>guard a50 f38 s.3 | mayor:point:shock@-.5,-9.6,130! guard:gasp:shock@.45,-9.6,-130 gran:gasp:shock@0,-8.6,180 | stairs=0
+> square sunset full@gran a4 d1.3 | gran:shout:shock@0,-9.6,180! mayor:shout:angry@-.95,-9.2,170 guard:shout:shock@.95,-9.2,190 teacher:gasp:shock@-.5,-8.3,180 baker:gasp:shock@.55,-8.3,180 | stairs=0
+N They all pulled out their letters. / Same paper. Same words.
+> square sunset full@guard a-6 d1.3 in | guard:give:angry@0,-9.6,180+paper mayor:give:shock@-.98,-9.3,175+paper gran:give:worry@.95,-9.3,185+paper | stairs=0
+> square sunset cu@gran a14 in | gran:gasp:angry@0,-9.6,180 | stairs=0
+N "Who wrote these?" shouted the mayor.
+> square sunset mid@mayor a-14 d1.1 s.4 | mayor:shout:angry@0,-9.7,180! crowd:look:worry | stairs=0 n=6
+N And around the corner came Hugo, / the shyest man in town, / with one bunch of flowers.
+> path sunset full@hugo a18 d.8 in | hugo:walk:happy@-.5,-22,0+flowers | stairs=0
+> square sunset cu@hugo a-16 in | hugo:watch:worry@0,-9.6,180 | stairs=0
+> square sunset mid@hugo a16 in s.4 | hugo:hold:shock@0,-9.6,180+flowers | stairs=0
+N And five people said, / "You?!"
+> square sunset mid@crowd a8 in | mayor:gasp:shock@-.5,-9.2,175 gran:gasp:shock@.45,-9.3,185 crowd:gasp:shock | stairs=0 n=6
+> square sunset xcu@hugo a-10 in s.5 | hugo:gasp:shock@0,-9.6,180 | stairs=0 dark=.3
+
+#t042b|SO... YOU LOVE ME?
+cast: kid=kid:3 hugo=man:5 nora=woman:11 pia=girl:6 mayor=mayor:3 guard=guard:3 gran=grandma:5 baker=baker:2 teacher=teacher:5 dad=dad:6 bnora=bride:7~nora ghugo=groom:2~hugo
+note: FOR YOU|YOUR SMILE|SUNDAY AT SIX
+cover: 2|0.5|SO... YOU|LOVE ME?
+say: Six people got the same love letter, and Hugo wrote them all. But he only loves one person, and she never got one.
+ask: Who in your town deserves a love letter today?
+N Six people got the same love letter. / Shy Hugo wrote them all.
+> square sunset full@guard a-6 d1.3 in | guard:give:shock@0,-9.6,180+paper mayor:give:shock@-.98,-9.3,175+paper gran:give:worry@.95,-9.3,185+paper | stairs=0
+> square sunset cu@hugo a14 in | hugo:gasp:worry@0,-9.6,180 | stairs=0
+N "So... you love me?" said the mayor. / He looked hopeful.
+> square sunset two@mayor>hugo a50 f38 | mayor:talk:worry@-.5,-9.6,130! hugo:stop:shock@.45,-9.6,-130 crowd:watch:shock | stairs=0 n=5
+> square sunset cu@mayor a-14 d1.25 in | mayor:hold:tender@0,-9.6,180 | stairs=0
+N "No!" said Hugo. / "I wrote them to Nora!"
+> square sunset mid@hugo a16 s.3 | hugo:stop:worry@0,-9.6,180! crowd:gasp:shock | stairs=0 n=6
+> square sunset xcu@hugo a-10 in | hugo:talk:tender@0,-9.6,180! | stairs=0
+N Nora from the café. / The only one / who never got one.
+> square sunset full@nora a18 d.85 in | nora:hold:shock@0,-9.7,180 crowd:watch:shock | stairs=0 n=7
+> square day mid@nora a35 d1.15 | nora:stand:calm@11.6,-10.8,-45 | stairs=0
+> square sunset cu@nora a-16 in | nora:down:sad@0,-9.6,180 | stairs=0
+N "I was too scared to bring them. / So I sent a helper."
+> square sunset mid@hugo a-18 in | hugo:down:sad@0,-9.6,180! crowd:watch:worry | stairs=0 n=5
+> square sunset mid@crowd a10 | crowd:look:worry | stairs=0 n=8
+N Everybody turned around. / My little sister, Pia. / She's five.
+> square sunset low@crowd a-10 s.3 | crowd:gasp:shock | stairs=0 n=9
+> square sunset full@pia a14 d.8 in | pia:wave:happy@0,-9.7,180 crowd:watch:shock | stairs=0 n=7
+> square sunset cu@pia a-14 in | pia:stand:smirk@0,-9.6,180 | stairs=0
+N "Pia, what did I tell you?" / "Give it to the most beautiful person in town! / And I did!"
+> square sunset two@hugo>pia a50 f38 | hugo:kneel:worry@-.45,-9.6,130! pia:stand:happy@.4,-9.6,-130 crowd:watch:worry | stairs=0 n=5
+> room day two@hugo>pia a-50 d.8 f42 | hugo:give:worry@598.62,-.3,50+paper pia:hold:happy@599.36,-.3,-50 | stairs=0 flashback
+> square sunset mid@pia a-12 in | pia:cheer:laugh@0,-9.7,180 crowd:gasp:shock | stairs=0 n=6
+N "The mayor was crying behind the school. / Then he read it. / And look! Beautiful."
+> square day full@mayor a-20 d.9 in | mayor:sitsad:cry@0,-9.6,180 | stairs=0 flashback
+> square day mid@mayor a14 d1.1 in | mayor:hold:shock@0,-9.6,180+paper | stairs=0 flashback
+> square day cu@mayor a-14 d1.25 in | mayor:laugh:laugh@0,-9.6,180 | stairs=0 flashback
+N "The guard eats lunch alone. / Grandma misses dancing. / And nobody thanks my teacher."
+> square day full@guard a22 d.85 | guard:sit:sad@0,-9.6,180 | stairs=0 flashback
+> room day cu@gran a-14 in | gran:down:sad@599.4,.3,0 | stairs=0 flashback
+> square day mid@teacher a16 | teacher:down:sad@0,-9.6,180 crowd:laugh:laugh | stairs=0 n=5 flashback
+N Nobody was angry anymore. / The mayor was crying again.
+> square sunset mid@crowd a-8 in | crowd:down:tender>front | stairs=0 n=9
+> square sunset cu@mayor a14 d1.25 in | mayor:hold:cry@0,-9.6,180 | stairs=0
+N Then, one by one, / they gave their letters to Nora.
+> square sunset two@gran>nora a50 f38 | gran:give:tender@-.42,-9.6,130+paper nora:hold:shock@.42,-9.6,-130 crowd:watch:tender | stairs=0 n=5
+> square sunset full@guard a-10 d1.3 | guard:give:tender@0,-9.6,180+paper baker:give:happy@-.95,-9.2,180+paper dad:give:happy@.95,-9.2,180+paper | stairs=0
+N "They all say the same thing," she said. / "I know," said Hugo. / "It's true every day."
+> square sunset cu@nora a-14 in | nora:talk:smirk@0,-9.6,180! | stairs=0
+> square sunset two@hugo>nora a50 f38 in | hugo:stand:worry@-.42,-9.6,130+flowers nora:hold:tender@.42,-9.6,-130 crowd:watch:tender | stairs=0 n=5
+> square sunset xcu@hugo a12 in | hugo:talk:tender@0,-9.6,180! | stairs=0
+N They got married by the bell. / Pia sent the invitations. / Half the guests were strangers.
+> square day two@bnora>ghugo a50 f38 | bnora:hold:laugh@-.42,-9.6,130+flowers ghugo:hold:happy@.42,-9.6,-130 crowd:cheer:happy | stairs=0 confetti n=8
+> square day cu@pia a-16 in | pia:cheer:laugh@0,-9.6,180 crowd:cheer:happy | stairs=0 confetti n=6
+> square day high@crowd a8 d.62 | crowd:cheer:laugh | stairs=0 confetti n=16
+N And our mayor / still dances on Mondays. / He never gave his letter back.
+> square day cu@mayor a16 d1.25 in | mayor:hold:smirk@0,-9.6,180 | stairs=0
+> square day full@mayor a-16 d.85 | mayor:dance:laugh@0,-9.7,180+paper crowd:dance:laugh | stairs=0 n=8
+> square sunset mid@mayor a14 d1.15 in | mayor:hold:happy@0,-9.7,180+paper crowd:wave:happy | stairs=0 n=6 fireflies
+
+#t043a|THEY FOUGHT WITH ONE ROCK FOR 30 YEARS
+cast: kid=kid:3 ida=grandma:8 gus=farmer:2 mayor=mayor:3 dad=dad:6 baker=baker:2 teacher=teacher:5
+cover: 0|0.5|30 YEARS|ONE ROCK
+next: is next on this page
+say: Every night Ida drops a rock at her neighbour's door. Every morning Gus brings it back. Then the town tries to help.
+ask: What is the silliest fight you ever had with a neighbour?
+N Every night, this old lady carries a rock across the street, / and drops it at her neighbour's door.
+> square night full@ida a16 d.85 in | ida:overhead:angry@0,-8.8,180+rock | stairs=0 lift=.12 lamps
+> square night mid@ida a-94 d1.2 | ida:kneel:angry@-15.6,3,-120+rockdown | stairs=0 lantern=5
+N And every morning at six, / he carries it back.
+> square morning full@gus a-18 d.9 | gus:overhead:angry@0,-9,180+rock | stairs=0 lift=.12
+> square morning mid@gus a-95 d1.1 | gus:kneel:smirk@-15.2,-5.1,-140+rockdown | stairs=0
+N Same rock. / For thirty years.
+> square day full@gus a18 d.8 | gus:cross:angry@0,-9.7,180+rockdown | stairs=0 n=5
+> square storm mid@ida a-18 | ida:overhead:angry@0,-9,180+rock | stairs=0 rain lift=.12
+N That's Ida. / That's Gus. / And they hate each other.
+> square day cu@ida a14 in | ida:cross:angry@0,-9.6,180 | stairs=0
+> square day cu@gus a-14 in | gus:cross:angry@0,-9.6,180 | stairs=0
+> square day two@ida>gus a-30 f38 | ida:cross:angry@-.42,-9.6,-150 gus:cross:angry@.42,-9.6,150 crowd:watch:worry | stairs=0 n=6
+N They never speak. / Not hello. / Not even on Christmas.
+> path day two@gus>ida a0 d1.35 | gus:walk:angry@-1.2,-24,180 ida:walk:angry@-.2,-24,180 | stairs=0
+> square sunset mid@ida a18 | ida:hipshand:angry@0,-9.6,180 | stairs=0
+> square night cu@gus a14 in | gus:cross:angry@0,-9.6,180 | stairs=0 confetti lamps
+N My dad says he dropped it on her flowers. / So she gave it back. / And it never stopped.
+> square day two@dad>kid a50 f38 | dad:talk:smirk@-.42,-9.6,130! kid:watch:worry@.4,-9.6,-130 | stairs=0 n=5
+> square day low@ida a-16 | ida:overhead:angry@0,-9.4,180+rock | stairs=0 flashback lift=.12
+> square sunset mid@gus a20 | gus:overhead:angry@0,-9,180+rock | stairs=0 lift=.12
+N The whole town was sick of that rock. / The baker can't sleep. / My teacher tripped on it. / Twice.
+> square day low@crowd a10 | crowd:cross:angry | stairs=0 n=9
+> square morning cu@baker a16 d1.2 in | baker:down:sleep@0,-9.6,180 | stairs=0
+> square day full@teacher a-18 d.85 | teacher:kneel:angry@0,-9.6,180+rockdown crowd:laugh:laugh | stairs=0 n=6
+> square day cu@teacher a14 in | teacher:shout:angry@0,-9.6,180 | stairs=0
+N "No rock," said the mayor, / "no war."
+> square day mid@mayor a-16 d1.1 | mayor:point:smirk@0,-9.7,180! crowd:cheer:happy | stairs=0 n=7
+> square day cu@mayor a14 d1.25 in | mayor:hipshand:smirk@0,-9.6,180! | stairs=0
+N So last night, / my dad and I took it from his step. / We carried it to the lake, / and threw it in.
+> square night full@kid a16 d.8 | kid:sneak:smirk@-.4,-9.4,180 dad:sneak:smirk@.5,-9.2,180 | stairs=0 dark=.2
+> square night mid@dad a-94 d1.2 | dad:kneel:smirk@-15.6,3,-120+rockdown | stairs=0
+> path night full@dad a18 d.85 | dad:overhead:happy@-.6,-22,180+rock kid:walk:laugh@.4,-21.6,180+lantern | stairs=0 lantern=5 lift=.12
+> beach night mid@dad a-24 d1.2 | dad:overhead:laugh@-600,1.6,0+rock kid:cheer:laugh@-599.1,2,0 | stairs=0 lantern=5 lift=.12
+N This morning, everyone came to see. / Six o'clock. / Ida opened her door.
+> square morning mid@crowd a10 in | crowd:watch:smirk | stairs=0 n=10
+> square morning cu@kid a-16 in | kid:watch:laugh@0,-9.6,180 | stairs=0
+> square morning mid@ida a-25 | ida:stand:calm@-15.2,-5.1,100 | stairs=0
+N No rock.
+> square morning cu@ida a-20 in | ida:down:shock@-15.2,-5.1,100 | stairs=0
+N We cheered! / But Ida went white. / She started to shake.
+> square morning low@crowd a-10 | crowd:cheer:laugh | stairs=0 n=10
+> square morning cu@ida a14 in | ida:hold:shock@0,-9.6,180 | stairs=0
+> square morning xcu@ida a-10 in | ida:hold:cry@0,-9.6,180 | stairs=0
+N She ran to his door. / "Gus!" she screamed. "Gus, please!"
+> square morning full@ida a16 d.8 | ida:run:cry@0,-8.8,180 crowd:gasp:shock | stairs=0 n=7
+> square morning mid@ida a-100 d1.1 s.5 | ida:shout:cry@-15.6,3,-120 | stairs=0
+N The door swung open. / His bed was empty.
+> room morning mid@ida a14 d.75 in | ida:gasp:shock@599.6,-.2,0 | stairs=0
+> room morning est:bed out |  | stairs=0 dark=.3
+
+#t043b|WHAT THE ROCK REALLY MEANT
+cast: kid=kid:3 ida=grandma:8 gus=farmer:2 mayor=mayor:3 dad=dad:6 baker=baker:2 doctor=doctor:4
+cover: 17|0.5|WHERE DID|GUS GO?
+say: We threw their rock in the lake to stop a thirty-year fight. It was the worst idea our town ever had.
+ask: Who checks that you are okay every day?
+N We threw away the rock my neighbours fought over. / Now Gus was gone.
+> beach night mid@dad a24 d1.2 | dad:overhead:laugh@-600,1.6,0+rock | stairs=0 lantern=5 lift=.12 flashback
+> room morning est:bed in |  | stairs=0
+N "What did you do?" cried Ida. / "That rock means he's alive!"
+> square morning cu@ida a14 in | ida:shout:cry@0,-9.6,180! | stairs=0
+> square morning low@crowd a-10 in s.3 | crowd:gasp:shock | stairs=0 n=9
+N "It started as a fight. / One winter I got sick. / No rock from me."
+> square day two@ida>gus a50 f38 | ida:shout:angry@-.42,-9.6,130 gus:shout:angry@.42,-9.6,-130 | stairs=0 flashback n=5
+> room grey est:inwin in | ida:bed:sad@bed | stairs=0 flashback
+> room grey cu@ida a-14 in | ida:bed:cry@bed | stairs=0 flashback
+N "That night, somebody knocked. / It was Gus. / With a doctor."
+> room night est:bed in | ida:bed:shock@bed | stairs=0 flashback
+> room night mid@gus a16 d.85 in | gus:stand:worry@599.4,-.3,0+lantern | stairs=0 lantern=3 flashback
+> room night two@gus>doctor a0 d.85 f42 | gus:stand:worry@599.1,-.6,8 doctor:stand:calm@599.95,-.6,-8 | stairs=0 flashback
+N "Rock in the morning, he's okay. / Rock at night, I'm okay."
+> square morning mid@gus a-95 d1.1 | gus:kneel:tender@-15.2,-5.1,-140+rockdown | stairs=0 flashback
+> square night full@ida a-100 d.85 | ida:kneel:tender@-15.6,3,-120+rockdown | stairs=0 lantern=5 flashback
+N "Why didn't you just talk?" / "Talk?" she said. / "We're not speaking!"
+> square morning two@kid>ida a-50 f38 | kid:talk:worry@.4,-9.6,-130! ida:stand:cry@-.42,-9.6,130 crowd:watch:worry | stairs=0 n=5
+> square morning cu@ida a16 in | ida:gasp:shock@0,-9.6,180! | stairs=0
+> square morning mid@ida a-14 | ida:cross:angry@0,-9.6,180! crowd:shrug:worry | stairs=0 n=5
+N Then I saw footprints, / going down to the lake.
+> square morning cu@kid a14 in | kid:down:shock@0,-9.6,180 | stairs=0
+> path morning full@kid a-18 d.8 | kid:run:worry@-.5,-24,180 ida:run:worry@.5,-23.4,180 | stairs=0
+N There he was. / Seventy-six years old, / searching the cold water.
+> beach morning wide@gus a16 d.8 in | gus:dig:worry@-600.4,-3.5,0 | stairs=0
+> beach morning mid@gus a-18 | gus:dig:cry@-600.4,-2.6,0 | stairs=0
+> beach morning full@gus a24 d.85 | gus:dig:worry@-600,-4,0 | stairs=0
+N "It's after six!" he cried. / "She'll think I'm dead!"
+> beach morning cu@gus a14 in | gus:shout:cry@-600,1.8,0! | stairs=0
+> beach morning xcu@gus a-10 in | gus:shout:cry@-600,1.8,0! | stairs=0
+N "Gus!" / Ida ran across the sand. / "You stupid, stupid old man!"
+> beach morning mid@ida a-16 | ida:shout:cry@-600,2.4,0! | stairs=0
+> beach morning full@ida a30 d.85 | ida:run:cry@-600.5,1.2,0 | stairs=0
+> beach morning two@ida>gus a52 d1.05 f38 in | ida:hug:cry@-599.8,2.2,-52 gus:hug:shock@-600.5,2.2,52 | stairs=0
+N "Good morning, Ida," he said. / Their first words in thirty years.
+> beach morning cu@gus a16 in | gus:talk:tender@-600,2.2,0! | stairs=0
+> beach morning xcu@ida a-12 in | ida:hold:cry@-600,2.2,0 | stairs=0
+N The whole town jumped in. / The mayor found the rock / in his good hat.
+> beach day wide@dad a-10 d.9 | dad:dig:worry@-600.2,-2,0 kid:dig:worry@-601.6,-1.6,0 baker:dig:worry@-598.7,-1.8,0 | stairs=0
+> beach day mid@mayor a18 d1.2 | mayor:overhead:laugh@-600,.6,0+rock | stairs=0 lift=.12
+> beach day cu@mayor a-14 d1.25 in | mayor:laugh:laugh@-600,1.8,0 | stairs=0
+N Gus put it at her feet / and got on one knee.
+> beach sunset full@gus a-50 d.85 in | gus:kneel:tender@-600.6,2.2,50+rockdown ida:gasp:shock@-599.3,2.2,-60 crowd:watch:happy | stairs=0 n=6
+> beach sunset cu@ida a-14 in | ida:gasp:shock@-600,2.2,0 | stairs=0
+N "Other women get a diamond," she said. / "Mine's bigger," said Gus.
+> beach sunset two@ida>gus a-50 d1.05 f38 | ida:hipshand:smirk@-599.6,2.2,-130! gus:kneel:worry@-600.5,2.2,130 crowd:watch:happy | stairs=0 n=6
+> beach sunset cu@gus a14 in | gus:kneel:laugh@-600,2.2,0! | stairs=0
+N That rock still sits at their door every night. / One door. / Nobody has to carry it.
+> square night full@gus a-100 d.9 | gus:kneel:happy@-15.6,3,-120+rockdown | stairs=0 lantern=5 fireflies
+> square sunset two@ida>gus a0 f38 in | ida:stand:laugh@-.4,-9.7,170 gus:stand:happy@.42,-9.7,-170 crowd:cheer:happy | stairs=0 confetti n=7
+> path sunset two@gus>ida a0 d1.3 out | gus:walk:laugh@-1.2,-24,180 ida:walk:laugh@-.4,-24,180 | stairs=0 fireflies
+
+#t044a|THE COUPLE WHO SCREAM AT 6 A.M.
+cast: kid=kid:3 otto=grandpa:7 bea=grandma:4 baker=baker:2 mayor=mayor:3 teacher=teacher:5 guard=guard:3
+cover: 0|0.5|EVERY DAY|AT 6 A.M.
+next: is next on this page
+say: Our town has no clock. We have Otto and Bea, who scream at each other at six every morning, until the day they stop.
+ask: What sound wakes you up every morning?
+N Every morning at six, two old people scream at each other. / And my whole town / gets out of bed.
+> square dawn two@otto>bea a50 f38 in | otto:shout:angry@-.42,-9.6,130! bea:shout:angry@.42,-9.6,-130 | stairs=0 lamps
+> square dawn low@crowd a10 | crowd:down:sleep | stairs=0 n=9
+> room dawn est:inwin in | mayor:bed:shock@bed | stairs=0
+N We don't have a clock. / We have Otto and Bea.
+> square dawn cu@kid a-14 in | kid:shrug:smirk@0,-9.6,180 | stairs=0
+> room dawn est:window in | otto:shout:angry@599.15,2.5,40! bea:shout:angry@599.95,2.5,-40 | stairs=0
+N He yells, and the baker lights his oven. / She yells, and my school opens.
+> square morning mid@baker a18 d1.15 | baker:cheer:laugh@-10.7,-11.1,43 | stairs=0
+> square morning full@teacher a-16 d.85 | teacher:wave:happy@0,-9.7,180 crowd:run:worry | stairs=0 n=6
+N What do they fight about? / Nobody knows. / We just cover our ears.
+> square morning cu@otto a14 in | otto:shout:angry@0,-9.6,180! | stairs=0
+> square morning cu@bea a-14 in | bea:shout:angry@0,-9.6,180! | stairs=0
+> square morning mid@crowd a10 | crowd:gasp:worry | stairs=0 n=9
+N "Worst marriage in town," says the mayor. / "Twenty years of screaming," / says my teacher.
+> square day mid@mayor a-16 d1.1 | mayor:cross:angry@0,-9.7,180! crowd:mix:worry | stairs=0 n=6
+> square day two@otto>bea a50 f38 | otto:point:angry@-.45,-9.6,130! bea:shout:angry@.42,-9.6,-130! crowd:gasp:worry | stairs=0 n=6
+> square day cu@teacher a16 in | teacher:talk:sad@0,-9.6,180! | stairs=0
+N Then came Monday. / Six o'clock. / Nothing.
+> square dawn est:hill in |  | stairs=0
+> square dawn est:bell up |  | stairs=0
+> room dawn est:inwin out | mayor:bed:sleep@bed | stairs=0
+N Seven. / Eight. / Nine. / The whole town was still asleep.
+> room morning cu@kid a14 in | kid:bed:sleep@bed | stairs=0
+> square morning mid@guard a-18 in | guard:down:sleep@0,-9.6,180 | stairs=0
+> room morning cu@teacher a-12 in | teacher:bed:sleep@bed | stairs=0
+> square day high@guard a16 d.7 | guard:down:sleep@0,-9.6,180 | stairs=0
+N No bread. / No school. / At noon, the mayor ran out, screaming.
+> square day mid@baker a16 d1.15 | baker:gasp:shock@-10.7,-11.1,43 | stairs=0
+> square day cu@kid a-16 in | kid:cheer:laugh@0,-9.6,180 | stairs=0
+> square day full@mayor a18 d.9 s.4 | mayor:run:shock@0,-8.4,180 crowd:gasp:shock | stairs=0 n=6
+N Then we all heard it. / The quiet.
+> square day mid@crowd a-10 in | crowd:look:worry | stairs=0 n=9
+> square day xcu@kid a12 in | kid:watch:worry@0,-9.6,180 | stairs=0
+N I ran to their house / and looked inside.
+> path day full@kid a-18 d.8 | kid:run:worry@-.5,-24,0 | stairs=0
+> room day est:window in | kid:peek:worry@win | stairs=0
+N They were sitting face to face. / Not one word.
+> room day two@otto>bea a-50 d.8 f42 in | otto:chair:sad@598.62,-.3,50 bea:chair:cry@599.42,-.3,-50 | stairs=0
+> room day cu@kid a14 in | kid:peek:worry@win | stairs=0
+N Bea was crying. / She pointed at her throat.
+> room day cu@bea a-14 in | bea:down:cry@599.4,.3,0 | stairs=0
+> room day mid@bea a16 d.85 in | bea:gasp:cry@599.4,-.3,0 | stairs=0
+N Otto looked at her for a long time. / Then he got his suitcase.
+> room day cu@otto a14 in | otto:stand:sad@599.4,.3,0 | stairs=0
+> room day mid@otto a-18 d.85 f40 | otto:stand:cry@599.6,-.3,0+suitcase | stairs=0
+N He walked right past me. / "She's done with me," he said.
+> path day full@otto a18 d.85 | otto:walk:sad@-.6,-24,180+suitcase kid:watch:shock@.5,-24.8,-150 | stairs=0
+> path day cu@otto a-14 in | otto:talk:cry@-.4,-25,180! | stairs=0
+N Bea ran out after him. / She opened her mouth to call him back. / And there was / no sound at all.
+> path day full@bea a16 d.85 | bea:run:cry@-.5,-23,180 | stairs=0
+> path day mid@bea a-14 in | bea:shout:cry@-.4,-25,180 | stairs=0
+> path day xcu@bea a10 in | bea:gasp:shock@-.4,-25,180 | stairs=0
+> path day over@bea>otto d1.6 | bea:gasp:cry@-.2,-27,180 otto:walk:sad@.7,-35,180+suitcase | stairs=0 dark=.3
+
+#t044b|WHAT THEY SCREAMED EVERY MORNING
+cast: kid=kid:3 otto=grandpa:7 bea=grandma:4 baker=baker:2 mayor=mayor:3 teacher=teacher:5 guard=guard:3
+cover: 2|0.5|SHE LOST|HER VOICE
+say: Bea screamed at her husband for twenty years. On the day he leaves, she opens her mouth and nothing comes out.
+ask: What do you say to the person you love every morning?
+N For twenty years, Bea screamed at her husband. / The day he left, / she had no voice.
+> square dawn two@otto>bea a50 f38 in | otto:shout:angry@-.42,-9.6,130! bea:shout:angry@.42,-9.6,-130! | stairs=0 lamps flashback
+> path day mid@otto a-18 | otto:walk:sad@-.4,-28,180+suitcase | stairs=0
+> path day cu@bea a14 in | bea:gasp:cry@-.4,-25,180 | stairs=0
+N She whispered, / "I lost my voice. / And Otto is almost deaf."
+> path day two@bea>kid a50 d1 f38 in | bea:hold:cry@-.8,-25,130! kid:stand:worry@-.1,-25,-130 | stairs=0
+> path day xcu@bea a-10 in | bea:talk:cry@-.4,-25,180! | stairs=0
+> path day cu@kid a16 in s.3 | kid:gasp:shock@-.4,-25,180 | stairs=0
+N It was never a fight! / "So what do you scream?"
+> square dawn cu@otto a14 in | otto:shout:happy@0,-9.6,180! | stairs=0 flashback
+> path day mid@kid a14 | kid:shrug:worry@-.4,-25,180! | stairs=0
+N "He says, good morning, beautiful! / And I say, you need glasses!"
+> square dawn mid@otto a-18 in | otto:give:laugh@0,-9.6,180! | stairs=0 flashback
+> square dawn cu@bea a16 in | bea:shout:laugh@0,-9.6,180! | stairs=0 flashback
+N Twenty years. / And nobody / listened to the words.
+> square dawn two@otto>bea a50 f36 | otto:laugh:laugh@-.42,-9.6,130 bea:laugh:laugh@.42,-9.6,-130 crowd:gasp:angry | stairs=0 n=6 flashback
+> path day cu@kid a-16 in | kid:down:sad@-.4,-25,180 | stairs=0
+> square morning mid@crowd a10 | crowd:cross:angry | stairs=0 n=8 flashback
+N "Write him a note!" / "He can't read. / I pointed at my throat. / He thinks I'm sick of him."
+> path day two@kid>bea a-50 d1 f38 | kid:talk:worry@-.1,-25,-130! bea:shrug:cry@-.8,-25,130 | stairs=0
+> path day cu@bea a14 in | bea:down:cry@-.4,-25,180! | stairs=0
+> room day mid@bea a16 d.85 | bea:gasp:cry@599.4,-.3,0 | stairs=0 flashback
+> room day cu@otto a-14 in | otto:stand:cry@599.4,.3,0 | stairs=0 flashback
+N I ran to the square. / "I need your voices!" / "All of them!"
+> square day full@kid a18 d.8 | kid:run:shock@0,-8.2,180 crowd:gasp:shock | stairs=0 n=6
+> square day mid@kid a-14 in | kid:shout:worry@0,-9.7,180! crowd:watch:shock | stairs=0 n=7
+> square day low@crowd a10 | crowd:run:worry | stairs=0 n=10
+N Bea whispered. / I passed it on. / The whole town screamed, / "Otto! She lost her voice!"
+> path day two@bea>kid a50 d1 f38 | bea:hold:tender@-.8,-29,130! kid:stand:happy@-.1,-29,-130 | stairs=0
+> path day mid@kid a16 | kid:shout:happy@-.4,-29,180! | stairs=0
+> path day full@baker a12 d.9 s.3 | baker:shout:shock@0,-29,180! crowd:shout:worry@path | stairs=0 n=6
+> path day full@teacher a-14 d.9 | teacher:shout:worry@-.5,-29,180! guard:shout:worry@.55,-29,180! crowd:shout:worry@path | stairs=0 n=5
+N He stopped.
+> path day full@otto a165 d.9 in | otto:stand:shock@-.4,-38,180+suitcase | stairs=0
+N "She says you're a stubborn old goat!" / He turned around.
+> path day cu@baker a-14 d1.2 | baker:shout:laugh@-.2,-29,180! | stairs=0
+> path day mid@otto a16 in | otto:stand:shock@-.4,-38,0+suitcase | stairs=0
+N "She says come home! / Her feet are cold!"
+> path day cu@teacher a14 | teacher:shout:laugh@-.2,-29,180! | stairs=0
+> path day cu@guard a-14 in | guard:shout:laugh@-.2,-29,180! | stairs=0
+N The mayor yelled the last one. / "She says she loves you!" / Then he cried on the baker.
+> path day mid@mayor a16 d1.1 | mayor:shout:worry@-.2,-29,180 crowd:watch:tender@path | stairs=0 n=4
+> path day cu@mayor a-12 d1.25 in | mayor:shout:cry@-.2,-29,180! | stairs=0
+> path day two@mayor>baker a50 d.95 f38 | mayor:hug:cry@-.6,-29,128 baker:hug:shock@.15,-29,-128 | stairs=0
+N Otto dropped his suitcase. / "I know!" he screamed. / "I'm not that deaf!"
+> path day full@otto a-18 d.85 | otto:gasp:cry@-.4,-38,0 | stairs=0
+> path day cu@otto a14 in | otto:shout:cry@-.4,-38,0! | stairs=0
+> path day xcu@otto a-10 in | otto:shout:laugh@-.4,-38,0! | stairs=0
+N Every morning at six, / two old people still scream at each other. / And my whole town / screams good morning back.
+> square dawn two@otto>bea a50 d.8 f38 | otto:hug:happy@-.33,-9.6,128 bea:hug:laugh@.33,-9.6,-128 | stairs=0 lamps
+> room dawn est:window in | otto:shout:laugh@599.15,2.5,40! bea:shout:laugh@599.95,2.5,-40! | stairs=0
+> square dawn low@crowd a-10 | crowd:wave:laugh | stairs=0 n=10
+> square dawn full@kid a14 d.85 out | kid:shout:laugh@0,-9.7,180! crowd:shout:laugh | stairs=0 n=8
