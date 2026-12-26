@@ -114,3 +114,63 @@ C|Save this seat|for the right one.
 C|Every love story needs|a place to sit down.
 C|Two sugars.|Zero secrets.
 C|We only meant to stay|for one cup.
+P|I have a question.|I have the answer.
+P|It is raining again.|Then let us stay.
+P|You missed your turn.|I wanted to see you.
+P|I am watching you.|I am watching back.
+P|Tell me a secret.|I am glad you came.
+P|Do not say a word.|I already understand.
+P|My cup is empty.|Mine is still full.
+P|Move closer to me.|I am already there.
+P|Is it time to go?|Not for a while.
+P|You look tired today.|I feel better now.
+P|What are you thinking?|Only about this moment.
+P|Why are you smiling?|Because you are here.
+P|Did you bring a book?|I brought my attention.
+P|I need to tell you.|I am listening closely.
+P|You take the last one.|No, you take it.
+P|Shall we get another?|Let us stay here.
+P|Do you remember this?|I never let go.
+P|What is the plan?|Just staying right here.
+P|You are quiet today.|I am just happy.
+P|Is the coffee good?|It is better here.
+P|What are you hiding?|Only my favorite smile.
+P|Where are you going?|Nowhere without you.
+P|Look at the clock.|We have enough time.
+P|Is it cold there?|Warm enough for me.
+S|We are the constant.|Everything else can change.
+S|Two voices overlapping.|One easy conversation.
+S|No rushing allowed.|Just sitting and talking.
+S|Our hands share warmth.|Across this small table.
+S|We watch the world.|The world watches us.
+S|Common ground found|in a ceramic mug.
+S|Always choosing this|quiet middle ground.
+S|We find the rhythm|in slow morning light.
+S|The afternoon slows down|whenever we sit.
+S|We build a day|one cup at a time.
+S|Two different people,|one shared habit.
+S|We look at life|from the same side.
+S|Comfort is a person,|not a place.
+S|A simple routine|made of two parts.
+S|Walking in separate,|leaving as one.
+S|We talk until|the light shifts.
+S|The hum of life|happens right here.
+S|Whatever is coming,|we wait together.
+S|This is how we|spend our time.
+S|Simple talk makes|a big difference.
+O|I see your chair|is still empty.
+O|I am here early|to keep your spot.
+O|Every door opening|makes me look up.
+O|The tea is poured|but nobody is here.
+O|I order for one|while watching the door.
+O|Maybe you arrive|in a few minutes.
+O|I remember how|you take your tea.
+O|One side of the table|stays very still.
+C|Two cups side by side.|Nobody is talking.
+C|Steam rises slowly|between our hands.
+C|A table for two,|empty for now.
+C|The cups are cooling.|The talk is done.
+C|One cup is finished.|One is half full.
+C|Table is small.|We fit perfectly.
+C|Only one cup left.|One stays behind.
+C|Two spoons resting|on clean white plates.
