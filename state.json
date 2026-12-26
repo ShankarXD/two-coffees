@@ -14,7 +14,8 @@
 "p014a",
 "t001a",
 "t001b",
-"p014b"
+"p014b",
+"t002a"
 ],
 "posted": {
 "1-1": {
@@ -121,9 +122,22 @@
 "instagram": null,
 "cover": 1,
 "cast": "Rosa + Kai"
+},
+"3-4": {
+"story": "t002a",
+"at": "2026-12-26T18:31-05:00",
+"facebook": "1552366876710426",
+"instagram": null,
+"cover": 1
 }
 },
-"series": {},
+"series": {
+"t002": {
+"cast": null,
+"video": "1552366876710426",
+"text": "Every Sunday night he takes a suitcase and walks out. She never asks him to stay. She just puts a lamp in the window.\n\nWhat do you think is in grandma's suitcase?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #couple #relationships #animatedstory #shortstory"
+}
+},
 "looks": [
 {
 "M": {
