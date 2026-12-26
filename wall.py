@@ -67,7 +67,7 @@ def write():
     """ask Gemini for more lines when fewer than 60 are left; each is checked for length, plain words and likeness to every earlier one"""
     import urllib.request
     key=os.environ.get('GEMINI_API_KEY','');B=bank();left=[l for l in B if norm(l[1]+' '+l[2]) not in set(W['used'])];print('lines left',len(left))
-    if len(left)>=60 or not key: return
+    if (len(left)>=60 and '--force' not in sys.argv) or not key: return
     G='https://generativelanguage.googleapis.com/v1beta';h={'x-goog-api-key':key,'Content-Type':'application/json'};ex=random.Random(len(B)).sample(B,24)
     go=lambda u,d=None:json.load(urllib.request.urlopen(urllib.request.Request(G+u,json.dumps(d).encode() if d else None,h),timeout=150))
     M=sorted((-float(z[1]),m['name']) for m in go('/models?pageSize=300')['models'] for z in[re.fullmatch(r'models/gemini-(\d+(?:\.\d+)?)-flash(-lite)?',m['name'])] if z)

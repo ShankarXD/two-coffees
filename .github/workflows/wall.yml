@@ -39,7 +39,7 @@ jobs:
           NOW: ${{ inputs.now }}
           WRITE: ${{ inputs.write }}
         run: |
-          if [ -n "$WRITE" ]; then python3 wall.py --write; elif [[ "$DRY" =~ ^[0-9]$ ]]; then python3 wall.py --dry "$DRY"; elif [ "$NOW" = yes ]; then python3 wall.py --now; else python3 wall.py; fi
+          if [ "$WRITE" = force ]; then python3 wall.py --write --force; elif [ -n "$WRITE" ]; then python3 wall.py --write; elif [[ "$DRY" =~ ^[0-9]$ ]]; then python3 wall.py --dry "$DRY"; elif [ "$NOW" = yes ]; then python3 wall.py --now; else python3 wall.py; fi
       - if: ${{ inputs.dry != '' }}
         uses: actions/upload-artifact@v4
         with: {name: walls, path: "out/w*.jpg", retention-days: 3}
