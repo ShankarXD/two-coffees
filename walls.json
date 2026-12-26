@@ -2,7 +2,8 @@
 "used": [
 "half of my coffee all of my heart",
 "same table same you",
-"i still order for two old habits love you"
+"i still order for two old habits love you",
+"you bring the talk i bring the quiet"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -22,6 +23,12 @@
 "kind": "O",
 "at": "2026-12-26T10:19-05:00",
 "facebook": "1596053073580738_122095083759606816"
+},
+"2026-12-26-3": {
+"line": "You bring the talk, I bring the quiet.",
+"kind": "P",
+"at": "2026-12-26T14:02-05:00",
+"facebook": "1596053073580738_122095205133606816"
 }
 },
 "looks": [
@@ -87,7 +94,28 @@
 "v": "Algieba"
 }
 }
+},
+{
+"set": "rain",
+"c": {
+"M": {
+"key": "Darkness_Shibu/Victoria_Rubin/chestnut",
+"h": "Victoria_Rubin",
+"hc": "chestnut",
+"s": 4,
+"n": "Maya",
+"v": "Vindemiatrix"
+},
+"L": {
+"key": "AvatarSample_C/AvatarSample_C/auburn",
+"h": "AvatarSample_C",
+"hc": "auburn",
+"s": 2,
+"n": "Liam",
+"v": "Zubenelgenubi"
+}
+}
 }
 ],
-"n": 3
+"n": 4
 }
