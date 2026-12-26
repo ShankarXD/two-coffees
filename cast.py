@@ -28,6 +28,8 @@ def cast(s,recent=(),also=None):
         skin=pick(r,range(4 if hc in('blonde','honey','auburn') else len(SK)),[o[who]['s'] for o in old[-1:]] if who!='T' else []);name=pick(r,N,[o[q]['n'] for o in old for q in 'ML']+[o['n'] for o in mates]+said);gl=int(r.random()<(.2 if girl else .35))
         C[who]=dict(key=key,h=h,hc=hc,s=skin,n=name,v=pick(r,V,[o['v'] for o in mates]+([o[who]['v'] for o in old[-3:]] if who!='T' else [])),k=pick(r,K,[o['k'] for o in mates]),look=dict(body=b,hair=h,hc=HC[hc],eye=r.choice(EY),skin=SK[skin],top=top,mode=mode,neck=0,glasses=gl,frame=r.choice(['#20181c','#5a3a28','#8a7a5a'])))
     if C['L']['s']!=C['M']['s'] and re.search('BROTHER|SISTER|FAMILY',s['chip']): C['L']['s']=C['M']['s'];C['L']['look']['skin']=SK[C['M']['s']]
+    kin=' '.join(l['t'].lower() for q in(s,also) if q for l in q['lines'] if l['w']=='M')
+    if 'T' in C and re.search(r'\bmy (brother|sister)\b',kin): C['T']['s']=C['M']['s'];C['T']['look']['skin']=SK[C['M']['s']]   # family looks alike
     if 'P' in CS: C['P']=dict(v=pick(r,OLDV[CS['P']['g']],[o['v'] for o in C.values()]))
     if s['chip']=='WEDDING DAY': C['M']['look'].update(top='#fbf6ee',mode='tint' if C['M']['look']['body']=='AvatarSample_A' else 'dye',body='AvatarSample_A' if C['M']['look']['body']=='Darkness_Shibu' else C['M']['look']['body'])
     C['N']=dict(v=NV[r.randrange(4)]);return C

@@ -1,3 +1,164 @@
+#p014a|beach|-|MARRIED 10 YEARS|HE FORGOT THEIR ANNIVERSARY AGAIN|-|-|-|Why do you think he forgets?|-
+M a80 Ten years, Leo. And you forgot. Again.
+L u84 Forgot what?
+M a90 Our anniversary! I sat in that restaurant for two hours.
+L s86 I'm sorry. I thought it was tomorrow.
+M a90 Last week you forgot to pick up our son.
+L s88 I was tired.
+M a92 He stood in the rain, Leo. He is six!
+L s90 I drove there, Maya. I was in the car.
+M u90 Then why didn't you come?
+L s92 I couldn't remember which school.
+M u93 You take him there every day.
+L s98 I know. That's why I went to see a doctor.
+#p014b|beach|-|MARRIED 10 YEARS|THE NOTEBOOK HE HID FROM HIS WIFE|book|Her name is Maya.;She hates onions.;She sings when;she is scared.|TELL THEM;TODAY|What would you write down first?|-
+N s80 He forgot their anniversary. Then he told her about the doctor.
+M s88 How long have you known?
+L s88 Since spring. It's early. But it won't stop.
+M a90 Spring? You carried this alone since spring?
+L s90 I wanted you to have one more normal summer.
+M s90 What is that notebook in your bag?
+L s88 It's for later. When it gets bad.
+M s93 * Her name is Maya. She hates onions. She sings when she is scared.
+L s90 I read it every morning, before you wake up.
+M s92 Why is the last page empty?
+L s90 I don't know how today ends yet.
+M r98 Then write this down. She stayed.
+N r96 He reads that page first now. Every morning.
+#p015a|kitchen|-|MARRIED 5 YEARS|HE EMPTIED THEIR SAVINGS ACCOUNT|phone|Balance: $0;Moved today:;$18,400;By: Leo|-|Who do you think got the money?|-
+M a80 Where is our money, Leo? All of it.
+L u84 You checked the account?
+M a90 * Eighteen thousand dollars. Gone, this morning.
+L s86 I was going to tell you tonight.
+M a90 Five years of saving. That was our house!
+L s88 I know what it was.
+M a92 Is it gambling? Is there someone else?
+L a90 No! There is nobody else. I swear.
+M a93 Then who has our money?
+L s90 Someone you told me never to mention again.
+M u93 My brother? You gave it to my brother?
+L s98 He didn't ask me for it. The hospital did.
+#p015b|kitchen|-|MARRIED 5 YEARS|WHO REALLY PAID FOR HER COLLEGE|-|-|CALL YOUR;BROTHER|Who should you call today?|T:m
+N s80 He gave their house money to the brother she had not spoken to in four years.
+M a88 What hospital? What happened to him?
+L s88 He collapsed at work. They operated this morning.
+M s90 Why did nobody call me?
+L s90 He told them not to. He said you have your own life now.
+M s88 We stopped talking over Dad's old car. A stupid car.
+L s88 He sold that car, Maya. The week you got into college.
+M u92 No. I had a scholarship. It came in the post.
+L s90 A letter with no name on it?
+M s94 That was the car?
+T r90 They let me out early. Is there a chair for me?
+M s93 You paid for my college. Why didn't you tell me?
+T r98 Because you would have given it back.
+N r96 The house can wait. He comes every Sunday now.
+#p016a|rain|-|TOGETHER 2 YEARS|HIS EX TEXTED HIM AT MIDNIGHT|phone|Tara: Are you awake?;>Yes.;Tara: Does she know?;>Not yet. Tomorrow.|-|What is he hiding?|T:f
+M a84 Who is Tara, and why is she texting you at midnight?
+L u86 You read my phone?
+M a90 * Does she know? Not yet. Tomorrow. Know what, Leo?
+L s88 It's not what it looks like.
+M a90 That is what everybody says!
+L s88 Tara and I were together. A long time ago.
+M a92 And now you meet her behind my back?
+L s90 Every week. For three months.
+M a93 Three months! Do you love her?
+L s90 No. But I needed something only she could give me.
+M u92 What can she give you that I can't?
+T s98 Show her, Leo. Show her what I taught you.
+#p016b|rain|-|TOGETHER 2 YEARS|WHY HE MET HIS EX EVERY WEEK|-|-|LEARN THEIR;LANGUAGE|What would you learn for someone you love?|T+:f
+N s80 For three months he met his ex in secret. Every single week.
+M a90 What did she teach you?
+T r84 I work at a school for deaf children.
+M u90 Deaf children? What does that have to do with us?
+L s88 Your father hasn't heard a word since you were six.
+M s88 I know. I have spoken for him my whole life.
+L r88 I had a question for him. I didn't want to ask it through you.
+M u92 What question?
+T r88 He was terrible at it. His hands kept shaking.
+L s90 I went to see him this morning. Alone.
+M u94 You signed it to him? What did he say?
+L r98 He said my hands are awful. And yes, I can marry you.
+N r96 At the wedding, half the guests clapped with their hands in the air.
+#p017a|rooftop|-|MARRIED 3 YEARS|HIS WIFE CHANGED HER PASSWORD|phone|Same time Friday?;>Yes. He thinks;>I'm at the gym.;Good. Be careful.|-|Where does she go on Fridays?|-
+L a82 You changed your password, Maya. Why?
+M u84 Why are you touching my phone?
+L a90 * Same time Friday? Yes. He thinks I'm at the gym.
+M s88 Give it back, Leo.
+L a90 Your gym closed in March. I went there.
+M u90 You followed me?
+L s90 I sat outside in the car. Like an idiot.
+M s88 Then you saw him.
+L a92 I saw a man open his door and hug my wife!
+M s90 Did you see how old he is?
+L u92 Seventy. Maybe more. Who is he?
+M s98 You have his eyes, Leo. He's your father.
+#p017b|rooftop|-|MARRIED 3 YEARS|WHY SHE MET HIS FATHER IN SECRET|-|-|OPEN THE;DOOR|Would you open the door?|-
+N s80 Every Friday she lied to him. She was meeting the father who left him.
+L a92 My father walked out when I was nine.
+M s88 I know. He tells me about it every Friday.
+L a90 Why would you even talk to that man?
+M s88 He came to our wedding, Leo. He stood across the street.
+L u90 He was there?
+M s90 In the rain. With a gift he was too ashamed to bring in.
+L a92 I don't want his gift!
+M s88 He hasn't had a drink in four years. He counts the days for you.
+L s92 Four years. So why tell me now?
+M r98 Because in June, somebody is going to call him Grandpa.
+N r96 That Friday he came in through the front door. With the gift.
+#p018a|rooftop|-|ENGAGED|HIS MOTHER GAVE HER A LIST OF RULES|letter|1. Never be late.;2. Learn to cook.;3. Never let him;see you cry.|-|Would you still marry him?|-
+M a82 Your mother gave me a list, Leo. A list of rules.
+L u84 What kind of rules?
+M a90 * Never be late. Learn to cook. Never let him see you cry.
+L a86 She did not write that.
+M a90 It was in my bag, with her ring.
+L s86 Did you ask her why?
+M a92 I told her the wedding is off. I called her a cold woman.
+L u92 What did she say?
+M s90 Nothing. She smiled, and she washed my cup.
+L s90 Look at the paper, Maya. Look how old it is.
+M u94 Nineteen eighty-nine? You weren't even born.
+L s98 It isn't your list. It's the one she was given.
+#p018b|rooftop|-|ENGAGED|THE SECOND LIST WAS MUCH SHORTER|letter|1. Be late.;2. He can cook.;3. Cry here.;My door is open.|WHO MADE YOU;WELCOME?|Who made you feel like family?|P:f:Mom
+N s80 She found a cruel list of rules in her bag. His mother had put it there.
+M s88 Who gave your mother this list?
+L s86 My grandmother. The night before their wedding.
+M s88 And she kept every rule?
+L s90 I never saw her cry. Not once in my life.
+M u90 Then why would she give it to me?
+L r86 Ask her. She's on the phone.
+P r88 Maya, dear. Did you read the second page?
+M u92 What second page?
+P r90 They stick together. They're old, like me.
+M s94 * Be late. He can cook. Cry here, my door is open.
+P s98 I waited thirty years to give somebody that one.
+N r96 They burned the first list at the wedding. Everybody was late.
+#p019a|park|-|BEST FRIENDS SINCE SCHOOL|HE BORROWED $5,000 AND DISAPPEARED|phone|>You owe me $5,000.;>Answer me.;>You are not;>my friend.|-|Would you forgive him?|M:m
+L a82 Two years, Max! You took my money and you disappeared.
+M s84 I know how it looks.
+L a90 * I wrote to you forty times. You read every message.
+M s88 I read them all again last night.
+L a90 That five thousand was for my mother's operation!
+M s88 Did she get it? The operation?
+L a90 Yes. No thanks to you. A charity paid for it.
+M r86 Good. That's good.
+L a92 Good? You stole from a sick woman!
+M s90 What was that charity called, Leo?
+L u92 I don't know. There was no name. Just the money.
+M s98 There was no charity.
+#p019b|park|-|BEST FRIENDS SINCE SCHOOL|WHO REALLY PAID FOR HIS MOTHER|-|-|WHO FED;YOU?|Who helped you when you were small?|M:m
+N s80 His best friend took five thousand dollars and vanished. Then somebody saved his mother.
+L u90 You paid for it? That was thirty thousand dollars!
+M s86 Your five held the bed. I had to find the rest.
+L a90 So where were you for two years?
+M s88 On a fishing boat. In the north. It pays well.
+L s90 I called you a thief. In front of everyone.
+M r86 I know. My sister told me.
+L a90 Why didn't you just tell me?
+M s90 You would have stopped me.
+L s92 Why would you do that for my mother?
+M s98 Didn't you ever wonder why she packed you two lunches?
+N r96 She still packs two.
 #p001a|park|-|WEDDING DAY|HER SISTER STOPPED THE WEDDING|letter|City Hospital;Test result;Name: Maya;Please call us;today.|-|What do you think the letter says?|T:f
 M u78 Everyone is waiting for us, Leo. Why did you stop the wedding?
 L s86 I didn't stop it. Your sister did.
