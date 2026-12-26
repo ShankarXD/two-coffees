@@ -21,7 +21,7 @@ def cast(s,recent=(),also=None):
         if who not in CS: continue
         girl=CS[who].get('g',{'M':'f','T':'f'}.get(who,'m'))=='f';B,H,T,N,V,K=(F,FH,FT,FN,FV,FK) if girl else(M,MH,MT,MN,MV,MK);mates=list(C.values())
         for _ in range(90):
-            b,mode=r.choice(B);h=r.choice(H);hc=r.choice([z for z in HC if not any(o['hc']==z for o in mates)]);top=r.choice(T[mode]);key=f'{b}/{h}/{hc}'
+            b,mode=r.choice(B);h=r.choice([z for z in H if z!='AvatarSample_A' or b==z]);hc=r.choice([z for z in HC if not any(o['hc']==z for o in mates)]);top=r.choice(T[mode]);key=f'{b}/{h}/{hc}'
             if any(o['look']['body']==b or o['h']==h for o in mates): continue
             if who=='T': break
             if all(o[who]['key']!=key and(o[who]['h'],o[who]['hc'])!=(h,hc) for o in old) and all(o[who]['hc']!=hc or o[who]['h']!=h for o in near) and(not old or(old[-1][who]['h']!=h and old[-1][who]['hc']!=hc)): break
