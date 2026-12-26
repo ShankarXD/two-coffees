@@ -13,7 +13,7 @@ N Because he is building stairs. / And they go nowhere.
 > hill sunset est:side out | | stairs=44
 N One new step, / every single day, / for two years.
 > hill day cu@old a14 | old:hammer:calm@bench+hammer | stairs=8
-> hill day est:stairs left | old:hammer@bench+hammer | stairs=8 to=30
+> hill day est:stairs left | old:hammer@bench+hammer | stairs=22 to=40
 > hill sunset full@old a72 up | old:climb:sad@step30+plank | stairs=44
 N No house up there. No door. / Just sky.
 > hill sunset over@old>sky d1.3 up | old:watch:sad@step36 | stairs=44
