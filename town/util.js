@@ -1,0 +1,16 @@
+import * as T from 'three';import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+export const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,k)=>a+(b-a)*k,{sin,cos,PI,abs,floor,hypot,atan2,sqrt}=Math;
+export const rng=s=>{s=(s*7919+13)>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return (((s>>>8)^(s<<3))>>>0)%1e6/1e6}};
+export const hstr=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+export const noise=(x,y=0)=>{const f=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-floor(v)},i=floor(x),j=floor(y),u=ss(x-i),v=ss(y-j);return mix(mix(f(i,j),f(i+1,j),u),mix(f(i,j+1),f(i+1,j+1),u),v)};
+export const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+export const tex=(c,rx=0,ry=rx)=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;if(rx){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry)}return t};
+const gc={};export const rbox=(w,h,d,r=.05,s=3)=>gc[[w,h,d,r,s]]||=new RoundedBoxGeometry(w,h,d,s,Math.min(r,w/2.01,h/2.01,d/2.01));
+const mc={};export const mat=(c,o={})=>{const k=c+JSON.stringify(o);return mc[k]||=new T.MeshStandardMaterial({color:c,roughness:.82,metalness:0,...o})};
+export const mesh=(g,m,p,x=0,y=0,z=0,sh=1)=>{const o=new T.Mesh(g,typeof m=='string'?mat(m):m);o.position.set(x,y,z);if(sh)o.castShadow=o.receiveShadow=true;p&&p.add(o);return o};
+export const box=(p,w,h,d,m,x=0,y=0,z=0,r=.03)=>mesh(rbox(w,h,d,r),m,p,x,y,z);
+export const cyl=(p,a,b,h,m,x=0,y=0,z=0,n=18)=>mesh(gc['c'+[a,b,h,n]]||=new T.CylinderGeometry(a,b,h,n),m,p,x,y,z);
+export const ball=(p,r,m,x=0,y=0,z=0)=>mesh(gc['b'+r]||=new T.SphereGeometry(r,20,14),m,p,x,y,z);
+export const grp=(p,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p&&p.add(g);return g};
+export const shade=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();
+export {T};

@@ -41,9 +41,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY: ${{ inputs.dry }}
         run: |
-          if [ -z "$DRY" ]; then python3 run.py --prepare
-          elif [[ "$DRY" =~ ^[hspq][0-9]+[ab]?$ ]]; then python3 run.py --prepare --dry "$DRY"
-          else echo "Not a story id"; exit 1; fi
+          [[ "$DRY" =~ ^t[0-9]+[ab]$ ]] || { echo 'Not a Little Town story'; exit 1; }
+          python3 tvoice.py "$DRY" && python3 tscore.py "out/$DRY.json" && echo "id=$DRY" >> "$GITHUB_OUTPUT"
       - id: sha
         if: steps.check.outputs.go == '1'
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -96,7 +95,7 @@ jobs:
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
           DRY: ${{ inputs.dry }}
           ID: ${{ needs.prepare.outputs.id }}
-        run: if [ -n "$DRY" ]; then python3 run.py --dry "$ID" --finish 6; else python3 run.py --id "$ID" --finish 6; fi
+        run: node render.mjs "$ID" join && ffprobe -v error -select_streams v -show_entries stream=width,height,avg_frame_rate,nb_frames:format=duration,size -of default=nw=1 "out/$ID.mp4"
       - if: ${{ inputs.dry != '' }}
         uses: actions/upload-artifact@v4
-        with: {name: reel, path: "out/*.mp4\nout/*.jpg", retention-days: 3}
+        with: {name: reel, path: "out/*.mp4\nout/*.jpg\nout/*.json", retention-days: 7}
