@@ -1,0 +1,126 @@
+{
+ "title": "The Man Who Built Stairs to Nowhere",
+ "category": "Lifelong love (couples and family)",
+ "lesson": "Do not laugh at what you do not understand. Someone may be doing it for love.",
+ "tone": "Teasing and curious, then sad and tense in Part 1. Hopeful, busy, then tender and happy in Part 2.",
+ "names": {
+  "kid": "the boy",
+  "bride": "young Rosa",
+  "groom": "the old man as a young groom"
+ },
+ "things": {
+  "table": "the wooden ticket stand"
+ },
+ "room": "Rosa's bedroom",
+ "speakers": {},
+ "parts": {
+  "a": {
+   "hooks": [
+    "Every night, my whole town laughs at the old man on the hill.",
+    "My dad sells tickets to watch an old man fall.",
+    "He builds one step every day. The stairs go nowhere.",
+    "The whole town cheered when the storm broke an old man's stairs.",
+    "I looked through the old man's window, and I stopped asking about the stairs."
+   ],
+   "pick": 1,
+   "why": "It gives a place, a victim and a question in one short line, and the first picture proves it: a laughing crowd in front and a strange staircase behind. The answer to \"why do they laugh?\" comes a moment later and opens a bigger question. Hook 2 is almost as strong, but that line works harder later, as a second hook when the ticket stand appears. If Part 1 loses people in the first 3 seconds, test hook 2 next.",
+   "hook_edit": "The crowd is already laughing and pointing when the video starts, so the picture makes sense even with the sound off.",
+   "ending": "end on the broken stairs right after the boy's crying face. Leave no answer. Then darken the picture and show the PART 2 card.",
+   "title": "He Built Stairs to Nowhere. Then I Saw Why. (Part 1)",
+   "caption": "The whole town laughs at the old man and his stairs. Then one boy follows him home and looks through the window.",
+   "question": "Before you see Part 2: what do you think is at the top of the stairs?",
+   "hashtags": [
+    "#lovestory",
+    "#marriage",
+    "#animatedstory",
+    "#shortstory",
+    "#storytime"
+   ]
+  },
+  "b": {
+   "hooks": [
+    "The old man's stairs were broken, and his wife had two days left.",
+    "The sea was behind the mountain, and she had two days to see it.",
+    "We had one night to rebuild the stairs to the sky.",
+    "My dad broke his own ticket stand, and nobody asked him to.",
+    "The mayor gave away his own bed in the middle of the night."
+   ],
+   "pick": 1,
+   "why": "It works for people who never saw Part 1. In one line they know the problem, who it hurts and how little time is left. The other hooks give away the sea or the town's help too early.",
+   "hook_edit": "The first shot shows the old man crying beside the broken wood, the second shows Rosa in bed, so the line is clear from the pictures alone.",
+   "ending": "the last line mirrors the first line of Part 1 (the town used to laugh, now nobody does). Hold on the couple above the sea while the music finishes. No end card, no outro.",
+   "title": "What Rosa Saw at the Top of His Stairs (Part 2)",
+   "caption": "Rosa can't travel anymore, and the stairs are broken. So the people who laughed bring their doors, their desks and even the mayor's bed.",
+   "question": "What is the kindest thing someone has ever built or made for you?",
+   "hashtags": [
+    "#lovestory",
+    "#marriage",
+    "#kindness",
+    "#animatedstory",
+    "#shortstory"
+   ]
+  }
+ },
+ "delivery": {
+  "I'm so sorry, Rosa. I just need more time.": "Almost a whisper. A small break before \"I just need more time\".",
+  "The sea is behind it.": "Quiet and simple, like telling a secret he has kept for years.",
+  "That's where I married her, fifty years ago.": "Warm, with a smile in the voice.",
+  "She can't travel anymore. But from the top of my stairs, she could see it one last time.": "Slow. Stay calm until \"one last time\", then let the voice go soft.",
+  "You're late.": "Light and teasing. She is joking, not angry. Leave a short silence after it.",
+  "I know.": "Very soft, half laughing, half crying."
+ },
+ "music": "Original instrumental score made by our own engine. One simple tune ties both parts together: it is light, plucked and a little mocking when the town laughs, and it comes back full and warm when Rosa reaches the top. It always drops under the voice and changes on a cut.",
+ "scores": {
+  "Opening hook": {
+   "score": 8,
+   "why": "Clear conflict and an odd picture in the first shot. Not higher because the first second is a wide view with small people, not a shock."
+  },
+  "Curiosity": {
+   "score": 9,
+   "why": "Every answer opens a bigger question: why stairs, why nowhere, who is behind the window, will he make it in time."
+  },
+  "Story coherence": {
+   "score": 8,
+   "why": "Clear cause and effect, and each person who laughed gives something back. One night of building is fairy-tale logic, but it fits this world.",
+   "unless": {
+    "find": "That was three summers ago",
+    "score": 7,
+    "why": "The time does not add up. Part 1 is told as now (\"laughs\", \"last night, a storm came\"), but Part 2 says it all happened three summers ago.",
+    "fix": "In t001b change \"That was three summers ago.\" to \"Three summers later, they still dance.\""
+   }
+  },
+  "Emotional engagement": {
+   "score": 9,
+   "why": "The tears in the mud, the bedroom, \"You're late\" and the dance each land on a different feeling."
+  },
+  "Character consistency": {
+   "score": 9,
+   "why": "Same design, clothes and colours in every shot. Young Rosa and the young groom keep the skin tones of the old couple. Each person has one clear trait."
+  },
+  "Dialogue quality": {
+   "score": 8,
+   "why": "Very few spoken lines, all short and natural. \"You're late.\" / \"I know.\" is the best moment. One voice for everyone keeps it from scoring higher."
+  },
+  "Visual potential": {
+   "score": 9,
+   "why": "The staircase in the sky is a picture people remember, and it changes in every act: tall, broken, colourful, finished."
+  },
+  "Ending payoff": {
+   "score": 9,
+   "why": "She sees the sea, they dance, the doctor was wrong, and the last line turns the first line around."
+  },
+  "Part 2 continuation potential": {
+   "score": 9,
+   "why": "Part 1 stops with the stairs broken and only two days left. The reason for the stairs is still secret.",
+   "unless": {
+    "find": "N It said, two days.",
+    "score": 8,
+    "why": "Strong stop, but \"It said, two days\" is a little vague. Some viewers will not know it means she has two days to live."
+   }
+  },
+  "Overall quality": {
+   "score": 8,
+   "why": "A simple idea, a strong picture and a full emotional turn across two parts. Main limits: one voice for all people, and very fast cuts in some lines."
+  }
+ }
+}

@@ -1,0 +1,135 @@
+#t001a|THE MAN WHO BUILT STAIRS TO NOWHERE
+cast: kid=kid:3 old=grandpa:4 rosa=grandma:2 baker=baker:2 teacher=teacher:5 dad=dad:6 mayor=mayor:3
+note: DR. HILL|ROSA|2 DAYS
+cover: 0|0.7|HE BUILT STAIRS|TO NOWHERE
+next: is next on this page
+say: The whole town laughs at the old man and his stairs. Then one boy follows him home and looks through the window.
+ask: What do you think is at the top of the stairs?
+N Every night, my whole town laughs / at the old man on the hill.
+> square sunset est:hillfar in | crowd:laughpoint:laugh kid:watch:worry@.2,-3.4,180 | stairs=44
+> hill sunset mid@old a30 in | old:hammer:sad@bench+hammer | stairs=44
+N Because he is building stairs. / And they go nowhere.
+> hill sunset est:stairs right | old:hammer:sad@bench+hammer | stairs=44
+> hill sunset est:side out | | stairs=44
+N One new step, / every single day, / for two years.
+> hill day cu@old a14 | old:hammer:calm@bench+hammer | stairs=8
+> hill day est:stairs left | old:hammer@bench+hammer | stairs=8 to=30
+> hill sunset full@old a72 up | old:climb:sad@step30+plank | stairs=44
+N No house up there. No door. / Just sky.
+> hill sunset over@old>sky d1.3 up | old:watch:sad@step36 | stairs=44
+> hill sunset full@old a150 e1 out | old:stand:sad@step42 | stairs=44
+N The baker calls him crazy. / My teacher calls him sad. / And my dad sells tickets / to watch him fall.
+> square day cu@baker a22 | baker:laughpoint:laugh crowd:laugh:laugh | stairs=44 n=9
+> square day cu@teacher a-26 | teacher:cross:sad crowd:mix:smirk | stairs=44 n=9
+> square day full@dad a8 d1.5 e.75 in | dad:shout:happy@5.2,-11,180+tickets crowd:laugh:laugh | stairs=44 n=10 booth
+> square day over@dad>hill d1.4 | dad:wave:laugh@.4,-6.4,180 crowd:laughpoint:laugh | stairs=44 n=6
+N I never laughed. / But I never helped him either.
+> square sunset cu@kid a20 in | kid:stand:sad>front crowd:laugh:laugh | stairs=44 n=8
+> square sunset over@kid>hill d1.2 | kid:down:sad@.3,-9,180 | stairs=44
+N Then last night, / a storm came.
+> square storm est:hill in | crowd:run:shock>town | stairs=44 rain lightning n=6
+> hill storm mid@old a-32 s0.6 | old:gasp:shock@bench | stairs=44 rain lightning
+N And the wind / broke his stairs in half.
+> hill storm est:under s0.8 | old:stop:shock@foot | stairs=44 rain
+> hill storm est:side s1.6 | | stairs=44 fall=24 rain lightning
+N In the morning, / the whole town cheered. / The mayor even danced.
+> hill grey est:heap in | | stairs=24 heap
+> square grey low@crowd a10 | crowd:cheer:laugh mayor:cheer:laugh dad:cheer:laugh | stairs=24 confetti
+> square grey full@mayor a-16 | mayor:dance:laugh@0,-9.6,180 crowd:cheer:laugh | stairs=24 confetti n=8
+N But the old man didn't shout. / He sat down in the mud, / and he cried.
+> hill grey cu@old a24 in | old:stand:sad@heap>front | stairs=24 heap
+> hill grey full@old a-30 out | old:sitsad:cry@heap>front | stairs=24 heap
+> hill grey cu@old a16 e-.25 in | old:sitsad:cry@heap>front | stairs=24 heap
+N So that night, / I followed him home.
+> path night over@kid>old d1.2 | old:walk:sad@.6,-20,0+lantern kid:sneak:worry@-.7,-25,8 | stairs=24 lantern
+> path night cu@kid a18 | kid:sneak:worry@-.7,-24,0 | stairs=24 fireflies
+N And through his window, / I saw why.
+> room night est:window in | kid:peek:worry@win old:hands:sad@chairside>rosa rosa:bed:tender@bed |
+> room night cu@kid a16 in | kid:peek:shock@win | 
+N There was a bed. / And his wife, Rosa, / who can't walk anymore.
+> room night est:inwin in | rosa:bed:sleep@bed old:hands:sad@chairside>rosa |
+> room night cu@rosa a-14 in | rosa:bed:tender@bed |
+> room night est:bed right | rosa:bed:tender@bed old:hands:tender@chairside>rosa |
+N He held her hand and said, / "I'm so sorry, Rosa. / I just need more time."
+> room night over@old>rosa a40 d0.95 | old:hands:sad@chairside>rosa rosa:bed:tender@bed |
+> room night cu@old a-22 in | old:hands:cry@chairside>rosa! rosa:bed:tender@bed |
+> room night cu@rosa a12 in | rosa:bed:tender@bed old:hands:cry@chairside>rosa |
+N But then I saw the paper / next to her bed.
+> room night xcu@kid a10 in | kid:peek:worry@win |
+> room night est:paper out | old:hands:sad@chairside>rosa rosa:bed:sleep@bed |
+N It said, two days left.
+> room night est:paper f32 in | rosa:bed:sleep@bed |
+N And half of his stairs / were gone.
+> room night xcu@kid a-8 in | kid:gasp:cry@win |
+> hill night est:side out | | stairs=24 heap
+
+#t001b|WHAT WAS AT THE TOP OF HIS STAIRS
+cast: kid=kid:3 old=grandpa:4 rosa=grandma:2 baker=baker:2 teacher=teacher:5 dad=dad:6 mayor=mayor:3 doctor=doctor:4 bride=bride:3~rosa groom=groom:8~old
+note: DR. HILL|ROSA|2 DAYS
+say: Rosa can't travel anymore, and the stairs are broken. So the people who laughed bring their doors, their desks and even the mayor's bed.
+ask: What is the kindest thing someone has ever built or made for you?
+cover: 34|0.6|WHAT SHE SAW|AT THE TOP
+N The old man's stairs were broken, / and his wife had two days left.
+> hill grey mid@old a18 in | old:sitsad:cry@heap>front | stairs=24 heap
+> room night est:bed in | rosa:bed:sleep@bed old:hands:cry@chairside>rosa |
+N So I went inside / and asked him, why stairs?
+> room night over@kid>old d0.85 | kid:stand:worry@599.5,1.6,180 old:chair:sad@chairside>kid rosa:bed:sleep@bed |
+> room night cu@kid a16 in | kid:talk:worry@599.6,.9,180>old! old:chair:sad@chairside |
+N He pointed at the mountain and said, / "The sea is behind it."
+> room night mid@old a64 d0.95 in | old:point:tender@chairside>kid! kid:stand:calm@599.6,.9,180 |
+> hill sunset est:topview in | | stairs=24
+N "That's where I married her, / fifty years ago."
+> beach sunset two@groom>bride a-86 d1.45 in | bride:hold:happy@b2+flowers>groom groom:hold:tender@b1>bride crowd:cheer:happy | flashback confetti n=5
+> beach sunset cu@bride a62 | bride:hold:laugh@b2+flowers>groom groom:hold:happy@b1>bride | flashback
+N "She can't travel anymore. / But from the top of my stairs, / she could see it one last time."
+> room night cu@rosa a-12 in | rosa:bed:tender@bed |
+> hill sunset est:stairs up | | stairs=24
+> room night cu@old a-18 in | old:hands:cry@chairside>rosa! rosa:bed:tender@bed |
+N I ran to the square / and I rang the bell.
+> path night full@kid a16 d.9 | kid:run:worry@0,-34,0 | stairs=24 lamps
+> square night est:bell up | kid:bell:shock@bell | stairs=24 bell
+N I told them everything. / Nobody laughed. / Nobody said a word.
+> square night mid@kid a14 in | kid:shout:cry@0,-9.9,180! crowd:gasp:worry | stairs=24 n=6
+> square night mid@crowd a8 in | crowd:down:sad>front dad:down:sad>front baker:down:sad>front | stairs=24 n=9
+> square night cu@dad a-18 in | dad:down:cry>front crowd:down:sad>front | stairs=24 n=8
+N Then my dad took his ticket stand / and broke it into planks.
+> square night low@dad a22 | dad:overhead:angry@0,-9.4,180+table crowd:gasp:shock | stairs=24 n=6
+> square night mid@dad a-14 s0.35 | dad:snap:angry@0,-9.4,180+split crowd:cheer:happy | stairs=24 n=7
+N The baker brought his door. / My teacher brought the desks. / And the mayor brought his own bed.
+> path night full@baker a24 d.85 | baker:overhead:happy@0,-29,180+door crowd:overhead:happy@path+mix | stairs=24 n=5
+> path night full@teacher a-24 d.85 | teacher:overhead:happy@0,-29.5,180+desk crowd:overhead:happy@path+mix | stairs=24 n=5
+> path night full@mayor a20 d.85 | mayor:overhead:laugh@0,-30,180+headboard crowd:overhead:happy@path+mix | stairs=24 n=5
+N And all night long, / the whole town built, / higher and higher.
+> hill night mid@crowd a16 d1.1 right | crowd:hammer:happy@hill+hammer>front old:hammer:happy@bench+hammer | stairs=24 to=48 found=24 lamps n=12 fireflies
+> hill night mid@old a30 | old:hammer:happy@bench+hammer baker:hammer:happy@-18.6,-61.6,200+hammer dad:hammer:happy@-22.4,-61.4,160+hammer | stairs=50 found=24 lamps
+> hill night est:side up | crowd:overhead:happy@stairs+mix | stairs=46 to=63 found=24 lamps n=9
+N When the sun came up, / one step was missing. / And we had nothing left.
+> hill dawn est:side out | | stairs=66 found=24 gap
+> hill dawn est:gap in | | stairs=66 found=24 gap
+> hill dawn mid@crowd a6 | crowd:down:sad@hill>front dad:shrug:sad@-12,-60.5,0 | stairs=66 found=24 gap n=9
+N So I gave him / my skateboard.
+> hill dawn cu@kid a18 in | kid:give:tender@-19.4,-61.2,90+board>front | stairs=66 found=24 gap
+> hill dawn est:gap in | | stairs=66 found=24 gap=fill board
+N He picked Rosa up, / and he carried her / all the way to the sky.
+> hill dawn mid@old a16 d1.2 | old:carry:tender@-20,-61.5,40 rosa:held:tender | stairs=66 found=24 board
+> hill dawn full@old a62 d1.1 up | old:carry:happy@step22 rosa:held:happy | stairs=66 found=24 board
+> hill dawn wide@old a78 d.95 up | old:carry:happy@step50 rosa:held:happy crowd:watch:tender@hill | stairs=66 found=24 board n=12
+N At the top, / she opened her eyes.
+> hill dawn mid@old a12 d1.12 e.3 in | old:carry:tender@top rosa:held:sleep | stairs=66 found=24 board
+> hill dawn cu@rosa a-78 e.15 in | rosa:held:shock old:carry:tender@top | stairs=66 found=24 board
+N She looked at the sea / and said, "You're late."
+> hill sunrise est:sea out | old:carry:tender@top rosa:held:happy | stairs=66 found=24 board
+> hill sunrise cu@rosa a-70 e.12 | rosa:held:smirk! old:carry:tender@top | stairs=66 found=24 board
+N And he said, "I know."
+> hill sunrise cu@old a58 e.25 in | old:carry:cry@top! rosa:held:happy | stairs=66 found=24 board
+N Then he held her up, / and they danced.
+> hill sunrise two@old>rosa a-62 d1.05 in | old:hug:tender@topL>rosa rosa:hug:tender@topR>old | stairs=66 found=24 board
+> hill sunrise two@old>rosa a76 d1.35 right | old:dance:happy@topL>rosa rosa:dance:laugh@topR>old | stairs=66 found=24 board confetti
+N And the doctor? / He was wrong. / Three summers later, they still dance.
+> square day mid@doctor a18 | doctor:shrug:worry>front crowd:laugh:laugh>front | stairs=66 found=24 n=6
+> hill day two@old>rosa a-50 d1.2 | old:laugh:laugh@topL>rosa rosa:laugh:laugh@topR>old | stairs=66 found=24 board
+> hill sunset est:back in | old:dance:happy@topL>rosa rosa:dance:laugh@topR>old | stairs=66 found=24 board
+N Every night, my whole town still looks up / at that hill. / But nobody laughs.
+> square sunset est:hillfar in | crowd:watch:tender kid:watch:happy@.2,-3.4,180 | stairs=66 found=24 board fireflies
+> hill sunset two@old>rosa a80 d1.7 left | old:dance:happy@topL>rosa rosa:dance:happy@topR>old | stairs=66 found=24 board
+> hill sunrise est:sea in | old:stand:tender@topL>hill rosa:hug:tender@topR>old | stairs=66 found=24 board

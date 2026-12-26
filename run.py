@@ -5,8 +5,10 @@ import datetime,json,os,random,re,subprocess,sys,time,urllib.parse,pathlib
 from zoneinfo import ZoneInfo
 from parse import parse
 import cast as CAST
-BASE=lambda i:i[:-1] if i[0] in'pq' else i
-PART=lambda i:{'a':1,'b':2}[i[-1]] if i[0] in'pq' else 0
+import tvoice as TOWN
+isT=lambda i:i[0]=='t' # Little Town: narrated 3D stories with many characters
+BASE=lambda i:i[:-1] if i[0] in'pqt' else i
+PART=lambda i:{'a':1,'b':2}[i[-1]] if i[0] in'pqt' else 0
 CFG=json.load(open('config.json'));API=f"https://graph.facebook.com/{CFG['graph_version']}";TZ=ZoneInfo(CFG['timezone']);ST='state.json'
 PAGE,TOK=os.environ.get('FB_PAGE_ID',''),os.environ.get('FB_PAGE_TOKEN','')
 USER=os.environ.get('FB_USER_TOKEN','')
@@ -67,14 +69,20 @@ def cover(v,jpg):
     print('cover',ok or clean(r.stdout[:300]),flush=True);return ok
 def queue():
     t='\n'.join(open(f).read() for f in('series.txt','hand.txt','stories.txt') if os.path.exists(f))
-    return [b.strip() for b in re.split(r'\n(?=#)','\n'+t) if b.strip() and b.strip()[1:].split('|')[0] not in state['used']]
+    return [b for b in TOWN.blocks() if b[1:].split('|')[0] not in state['used']]+[b.strip() for b in re.split(r'\n(?=#)','\n'+t) if b.strip() and b.strip()[1:].split('|')[0] not in state['used']]
 def ordered(slot):
-    """Part 2 always follows its Part 1 in the very next slot. New two-part stories start in slots 1, 2 and 4; slots 3 and 5 carry a complete story unless a Part 2 is waiting."""
+    """Part 2 always follows its Part 1 in the very next slot. New two-part stories start in slots 1, 2 and 4; slots 3 and 5 carry a complete story unless a Part 2 is waiting. Little Town stories come first in every slot; the older style only fills in when none is left."""
     Q=queue();I={b[1:].split('|')[0]:b for b in Q};n=len(CFG['slots'][:CFG['per_day']]);two=[i for i in I if PART(i)==2 and BASE(i)+'a' in state['used']]
-    one=[i for i in I if PART(i)==1 and BASE(i)+'b' in I];sg=[i for i in I if not PART(i)];rest=one[:3]+sg[:3] if slot in(1,2,4) else sg[:3]+one[:3]
-    return [I[i] for i in two[:1]+rest]
+    town=[i for i in I if isT(i) and PART(i)==1 and BASE(i)+'b' in I][:3]
+    one=[i for i in I if PART(i)==1 and BASE(i)+'b' in I and not isT(i)];sg=[i for i in I if not PART(i)];rest=one[:3]+sg[:3] if slot in(1,2,4) else sg[:3]+one[:3]
+    return [I[i] for i in two[:1]+town+rest]
 TAGS=dict(family='#family #familystory #siblings'.split(),friends='#friendship #bestfriends #friendshipstory'.split(),sad='#sadstory #heartbreak #grief #missingyou'.split(),warm='#marriage #secondchance #loveadvice #reallove'.split(),more='#shortstory #animatedstory #storytime #couple'.split())
+def town_caption(s):
+    r=random.Random(s['id']);p=s['part'];h=re.sub(r"[A-Za-z][A-Za-z']*",lambda m:m[0].capitalize(),s['title']);more='Part 2 is next on this page.'
+    if p==2: o=state.get('series',{}).get(BASE(s['id']));more=f"Part 1: https://www.facebook.com/reel/{o['video']}" if o and o.get('video') else ''
+    return dict(title=f"{h} (Part {p})"[:90],text='\n\n'.join(x for x in(s.get('say') or h+'.',s.get('ask'),more,'An original animated story by Two Coffees.') if x),tags=' '.join(['#lovestory',*r.sample(['#marriage','#relationships','#couple','#truelove'],2),*r.sample(['#animatedstory','#shortstory','#storytime'],2)]))
 def caption(s):
+    if isT(s['id']): return town_caption(s)
     r=random.Random(s['id']);h=s['title'];p=s.get('part');h+='' if h[-1] in '?!' else '.'
     kind='family' if re.search('BROTHER|SISTER|MOTHER|FATHER|FAMILY|MUM|DAD|SON|DAUGHTER',s['chip']) else 'friends' if 'FRIEND' in s['chip'] else 'sad' if s['solo'] else 'warm'
     tg=(['#lovestory','#relationships']+r.sample(TAGS[kind],1) if kind in('sad','warm') else r.sample(TAGS[kind],3))+r.sample(TAGS['more'][:3],2)
@@ -88,6 +96,18 @@ def prepare(want=None,slot=1):
     todo=ordered(slot) if not want else [x for x in queue() if x[1:].startswith(want+'|')]
     for b in todo:
         idn=b[1:].split('|')[0]
+        if isT(idn):
+            try:
+                J=TOWN.load(idn);s={k:J.get(k) for k in('id','title','part','say','ask')};s['hook']=J['title']
+                subprocess.run([sys.executable,'tvoice.py',idn],check=True,timeout=1500);d=json.load(open(f'out/{idn}.json'))['dur']
+                if not 42<=d<=66: raise RuntimeError(f'{d}s long')
+                subprocess.run([sys.executable,'tscore.py',f'out/{idn}.json'],check=True,timeout=600);json.dump(s,open(f'out/{idn}.meta.json','w'),ensure_ascii=False)
+                if len(state['used'])>n0 and not want: save('Skipped a story that could not be made')
+                return idn
+            except Exception as e:
+                print('story skipped:',idn,clean(repr(e))[:300],flush=True)
+                if want: raise
+                failed(idn,3);continue
         try:
             s=parse(b)[0];tw=next((x for x in queue() if PART(idn)==1 and x[1:].startswith(BASE(idn)+'b|')),None);k=state.get('series',{}).get(BASE(idn),{}).get('cast') if PART(idn)==2 else None
             if PART(idn)==2 and not k: tw=next((x for x in queue() if x[1:].startswith(BASE(idn)+'a|')),None)
@@ -124,7 +144,7 @@ def series(idn,s,c,rec):
     """remember the cast for Part 2, and once Part 2 is out, link it from Part 1"""
     if not PART(idn): return
     S=state.setdefault('series',{})
-    if PART(idn)==1: S[BASE(idn)]=dict(cast=s['castrec'],video=rec.get('facebook'),text=c['text']+'\n\n'+c['tags']);return
+    if PART(idn)==1: S[BASE(idn)]=dict(cast=s.get('castrec'),video=rec.get('facebook'),text=c['text']+'\n\n'+c['tags']);return
     o=S.pop(BASE(idn),None)
     if not(o and o.get('video') and rec.get('facebook')): return
     try: call('POST',f"{API}/{o['video']}",dict(description=o['text'].replace('Part 2 is next on this page.',f"Part 2: https://www.facebook.com/reel/{rec['facebook']}"),access_token=TOK));print('part 1 now links to part 2',flush=True)
@@ -161,8 +181,10 @@ def main():
         for d,i in todo[:-1]: state['posted'][f'{d}-{i}']=dict(skipped='before launch')
         if not todo: todo=[(1,1)]
     else: todo=due(now)
-    if not todo: print('Nothing due.');return
-    d,i=todo[0]
+    if '--now' in sys.argv and '--prepare' in sys.argv: # an extra reel, outside the normal times
+        w=arg('--now');idn=prepare(w);json.dump([(now.date()-datetime.date.fromisoformat(state['start'])).days+1,'x-'+idn],open(f'out/{idn}.slot.json','w'));out(id=idn);return
+    if not todo and not arg('--id'): print('Nothing due.');return
+    d,i=todo[0] if todo else (0,0)
     if '--prepare' in sys.argv: idn=prepare(slot=i);json.dump([d,i],open(f'out/{idn}.slot.json','w'));out(id=idn);return
     idn=arg('--id')
     if idn:
@@ -179,7 +201,8 @@ def main():
         for k in range(4):
             time.sleep(20*k)
             if cover(rec['facebook'],jpg): rec['cover']=1;break
-    if rec.get('facebook') or rec.get('instagram'): state['posted'][f'{d}-{i}']=rec;state['used'].append(idn);k=s['castrec'];series(idn,s,c,rec);state['looks']=(state.get('looks',[])+[{w:{q:k[w][q] for q in('key','h','hc','s','n','v')} for w in'ML'}] if PART(idn)!=2 else state.get('looks',[]))[-30:];rec['cast']=k['M']['n']+' + '+k['L']['n']
+    if rec.get('facebook') or rec.get('instagram'): state['posted'][f'{d}-{i}']=rec;state['used'].append(idn);k=s.get('castrec');series(idn,s,c,rec)
+    if (rec.get('facebook') or rec.get('instagram')) and k: state['looks']=(state.get('looks',[])+[{w:{q:k[w][q] for q in('key','h','hc','s','n','v')} for w in'ML'}] if PART(idn)!=2 else state.get('looks',[]))[-30:];rec['cast']=k['M']['n']+' + '+k['L']['n']
     if err: state['last_error']=err
     else: state.pop('last_error',None)
     state.get('tries',{}).pop(idn,None)
