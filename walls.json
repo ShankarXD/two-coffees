@@ -1,7 +1,8 @@
 {
 "used": [
 "half of my coffee all of my heart",
-"same table same you"
+"same table same you",
+"i still order for two old habits love you"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -15,6 +16,12 @@
 "kind": "S",
 "at": "2026-12-26T06:56-05:00",
 "facebook": "1596053073580738_122094944301606816"
+},
+"2026-12-26-2": {
+"line": "I still order for two. Old habits love you.",
+"kind": "O",
+"at": "2026-12-26T10:19-05:00",
+"facebook": "1596053073580738_122095083759606816"
 }
 },
 "looks": [
@@ -59,7 +66,28 @@
 "v": "Orus"
 }
 }
+},
+{
+"set": "beach",
+"c": {
+"M": {
+"key": "HairSample_Female/Sendagaya_Shibu/brown",
+"h": "Sendagaya_Shibu",
+"hc": "brown",
+"s": 0,
+"n": "Elena",
+"v": "Kore"
+},
+"L": {
+"key": "Sakurada_Fumiriya/Sakurada_Fumiriya/chestnut",
+"h": "Sakurada_Fumiriya",
+"hc": "chestnut",
+"s": 1,
+"n": "Eli",
+"v": "Algieba"
+}
+}
 }
 ],
-"n": 2
+"n": 3
 }
