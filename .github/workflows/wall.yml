@@ -1,0 +1,45 @@
+name: Wallpapers
+on:
+  schedule: [{cron: '7 * * * *'}]
+  workflow_dispatch:
+    inputs:
+      now: {description: 'Post one right now (type yes)', default: ''}
+      dry: {description: 'Test only, no posting: how many to draw', default: ''}
+      write: {description: 'Top up the lines if they run low (type yes)', default: ''}
+permissions: {contents: write}
+concurrency: {group: "wall${{ inputs.dry && '-test' || '' }}", cancel-in-progress: false}
+jobs:
+  wall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.dry && github.ref || 'main' }}"}
+      - id: check
+        run: |
+          python3 wall.py --check
+          if [ -n "${{ (inputs.dry || inputs.now || inputs.write) && 'x' || '' }}" ]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
+          git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
+      - if: steps.check.outputs.go == '1' && !inputs.write
+        uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - if: steps.check.outputs.go == '1' && !inputs.write
+        uses: actions/cache/restore@v4
+        with: {path: "vrm\n*.onnx\n*.bin\n~/.cache/huggingface", key: models-v2}
+      - if: steps.check.outputs.go == '1' && !inputs.write
+        run: npm ci --no-audit --no-fund; bash fetch.sh
+      - if: steps.check.outputs.go == '1'
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CHROME: /usr/bin/google-chrome
+          DRY: ${{ inputs.dry }}
+          NOW: ${{ inputs.now }}
+          WRITE: ${{ inputs.write }}
+        run: |
+          if [ -n "$WRITE" ]; then python3 wall.py --write; elif [[ "$DRY" =~ ^[0-9]$ ]]; then python3 wall.py --dry "$DRY"; elif [ "$NOW" = yes ]; then python3 wall.py --now; else python3 wall.py; fi
+      - if: ${{ inputs.dry != '' }}
+        uses: actions/upload-artifact@v4
+        with: {name: walls, path: "out/w*.jpg", retention-days: 3}
