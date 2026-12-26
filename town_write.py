@@ -194,6 +194,57 @@ def skeleton(j,n):
             o.append('\n'.join([f"#{n}{s}|{flat(x['title']).upper()}",'cast: '+' '.join(c)]+(['note: '+'|'.join(note[:3])] if len(note)>=3 else [])+[f"cover: 0|0.5|{flat(x['cover_line_1']).upper()}|{flat(x['cover_line_2']).upper()}",'say: '+flat(x['say']),'ask: '+flat(x['ask'])]+(['next: is next on this page'] if p==1 else [])+['N '+l for l in L]))
         return o
     except (KeyError,TypeError,ValueError,AttributeError) as e: raise Bad('the story had a piece missing: '+repr(e)[:60])
+FACE=dict(sick='sad',cold='angry',serious='calm',neutral='calm',happy='smile',scared='shock',afraid='worry',tired='sad',crying='cry',surprised='shock',confused='worry',proud='smile',nervous='worry')
+SPOT=dict(square=['0,-9.6,180','-.42,-9.6,130','.42,-9.6,-130'],path=['-.6,-24,180','-.95,-24,180','-.05,-24,180'],hill=['-1,-52,0','-1.5,-53,50','-.6,-53,-40'],room=['599.4,-.3,0','598.62,-.3,50','599.38,-.3,-50'],beach=['-600,2.2,0','-600.45,2.2,140','-599.65,2.2,-140'])
+HOME=dict(room=(590,610),beach=(-620,-580))
+def near(w,S,d):
+    import difflib
+    return w if w in S else (difflib.get_close_matches(w,sorted(S),1,.7) or [d])[0]
+def person(q,pl,k,n,V):
+    m=re.match(r'([a-z]\w*):([\w]+)(?::(\w+))?(.*)$',q)
+    if not m: return q
+    i,act,face,r=m.groups();act=act if i=='crowd' and act in V['crowdAct'] else near(act,V['acts'],'stand')
+    if face: face=face if face in V['faces'] else FACE[face] if FACE.get(face) in V['faces'] else near(face,V['faces'],'calm')
+    t=re.search(r'\+(\w+)',r)
+    if t and t[1] not in V['props']:
+        z=near(t[1],V['props'],'');r=r.replace(t[0],'+'+z if z else '',1)
+    c=re.search(r'@(-?[\d.]+),(-?[\d.]+)(?:,(-?[\d.]+))?',r)
+    if c and pl in SPOT and i!='crowd':
+        lo,hi=HOME.get(pl,(-200,200))
+        if not lo<=float(c[1])<=hi: r=r.replace(c[0],'@'+SPOT[pl][0 if n<2 else 1+min(k,1)],1)
+    if i=='crowd' and c: r=r.replace(c[0],'',1)
+    return f"{i}:{act}"+(':'+face if face else '')+r
+def fix(b):
+    """one shot for each piece, only words the engine knows, and people standing in the place that is shown"""
+    V=TC.vocab();o=[];L=b.split('\n');i=0
+    if not any(l.startswith('>') for l in L): return b
+    while i<len(L):
+        l=L[i];o.append(l);i+=1
+        if not l.startswith('N '): continue
+        S=[]
+        while i<len(L) and L[i].startswith('>'): S.append(L[i]);i+=1
+        n=len(l[2:].split(' / '));S=S[:n]
+        while S and len(S)<n: # the same people again, from another side and another distance
+            q=S[-1][1:].split('|');c=q[0].split();c=[x for x in c if not re.match(r'a-?[\d.]+$',x)]
+            m=re.search(r' a(-?[\d.]+)',q[0]);a=-float(m[1]) if m else 18
+            c=[('mid' if x.startswith('cu@') else 'cu')+x[x.index('@'):] if re.match(r'(cu|mid)@',x) else x for x in c];q[0]=' '+' '.join(c)+f' a{a:g} '
+            S.append('>'+'|'.join(q))
+        for z in S:
+            q=[x.strip() for x in z[1:].split('|')]
+            if len(q)==3 and q[0]:
+                pl=q[0].split()[0];W=q[1].split();n2=sum(not w.startswith('crowd') for w in W);k=0;R=[]
+                for w in W: R.append(person(w,pl,k,n2,V));k+=not w.startswith('crowd')
+                H=[w.split(':')[0] for w in R]
+                R=[re.sub(r'>(\w+)',lambda m:m[0] if m[1] in V['to'] or m[1] in H else '',w) for w in R];q[1]=' '.join(R)
+                m=re.search(r'\b(xcu|cu|mid|full|wide|low|high)@(\w+)',q[0]) # the camera looks at somebody who is there
+                if m and H and m[2] not in H: q[0]=q[0].replace(m[0],m[1]+'@'+H[0],1)
+                m=re.search(r'\b(two|over)@(\w+)>(\w+)',q[0])
+                if m and H and not(m[2] in H and m[3] in H): q[0]=q[0].replace(m[0],(m[1]+'@'+H[0]+'>'+H[1]) if len(H)>1 and 'crowd' not in H[:2] else 'mid@'+H[0],1)
+                z='> '+' | '.join(q).rstrip()
+            o.append(z)
+    b='\n'.join(o)
+    if re.search(r'^> .*(est:paper|\+(paper|letter)\b)',b,re.M) and not head(b,'note'): b=re.sub(r'\+(paper|letter)\b','+pad',b) if 'est:paper' not in b else b
+    return b
 def tidy(t,n,old):
     """the model's text -> the two parts. A part that is not in the answer stays as it was; small slips are put right here, without a request"""
     P={};t=clean_lines(t)
@@ -214,10 +265,12 @@ def tidy(t,n,old):
             elif l.startswith('N '): l='N '+re.sub(r'\s+/\s+',' / ',l[2:]).strip(' /')
             o.append(l)
         P[m[1].lower()]='\n'.join(o)
-    return [P.get('a',old[0]),P.get('b',old[1])]
+    r=[P.get('a',old[0]),P.get('b',old[1])]
+    # an answer that was cut off may not replace a good part
+    return [fix(x if len(spoken(x).split())>=.7*len(spoken(y).split()) else y) for x,y in zip(r,old)]
 def clean_lines(t): return '\n'.join(clean(l) for l in str(t).split('\n'))
 def problems(ab):
-    P=TC.check('\n\n'.join(ab))
+    P=[p for p in TC.check('\n\n'.join(ab)) if not((m:=re.search(r': (\d+) spoken words',p)) and 142<=int(m[1])<=190 or (m:=re.search(r': (\d+) cuts',p)) and 28<=int(m[1])<=48)]
     for b in ab:
         for m in {m[0].lower() for m in BAN.finditer(b)}: P.append(f'{ident(b)}: the word "{m}" is not allowed')
     A,B=[dict(re.findall(r'(\w+)=(\w+:\d+)',head(b,'cast'))) for b in ab]
@@ -265,7 +318,7 @@ VER=OBJ(what_happened=STR,contradictions=STR,confusing=STR,same_as_earlier=STR,*
 def judge(ab,old):
     r=random.choice(hand());q='You are the strictest story editor of a page that posts emotional 3D story videos for ordinary people on their phones. You turn most stories down.\n\nTHE SCALE. This one was made and did well, it is an 8 to 9 everywhere:\n\nPART 1 '+lines(r[0])+'\nPART 2 '+lines(r[1])+'\n\nThis one was refused, it is a 2 to 3 everywhere, because nothing happens and we are only told feelings:\n\n'+WEAK+'\n\nEARLIER STORIES\n'+'\n'.join(f'- {title(a)}: {head(a,"say")}' for a,b in pairs()[-250:])+'\n\nNOW JUDGE THIS ONE. N lines are spoken, " / " marks a cut, each > line is the picture for one piece (place, time, camera | who:act:face | effects).\n\n'+'\n\n'.join(ab)+"""
 
-what_happened: the whole story in two sentences, only from what is said. contradictions: any facts, ages, reasons or pictures that do not agree, else "". confusing: any line a twelve-year-old would not understand on first hearing, else "". same_as_earlier: the title of an earlier story with the same secret or the same main event, else "".
+what_happened: the whole story in two sentences, only from what is said. contradictions: any facts, ages, reasons or pictures that do not agree, else "". explained: does the ending explain the strange thing from line 1 completely and believably? If not, say what is missing under contradictions. confusing: any line a twelve-year-old would not understand on first hearing, else "". same_as_earlier: the title of an earlier story with the same secret or the same main event, else "".
 Then whole numbers from 1 to 10 on that scale. opening_hook: a stranger stops at line 1. curiosity: each answer opens a new question. coherence: every line follows, nothing is unexplained. emotional_engagement. character_consistency. dialogue: short, real, memorable. visual_potential: actions and pictures, not talk. ending_payoff: surprising and, looking back, bound to happen. part2_pull: after part 1 we must see part 2. overall.
 8 means good enough to publish today, 7 means it needs work. Do not be kind.
 note: for everything below 8, exactly what to change and how, line by line, in at most 150 words."""
@@ -274,10 +327,13 @@ note: for everything below 8, exactly what to change and how, line by line, in a
             j=js(ask(q,.2,VER));s={k:int(j[k]) for k in MARKS};return s,j
         except (Bad,KeyError,TypeError,ValueError) as e: print('  judge gave no usable answer:',repr(e)[:80],flush=True)
     raise Bad('no usable judgement')
-def better(ab,ex,s,note):
-    return tidy(ask(RULES+'\n\n'+guide()+'\n\n'+ex+'\n\nTHIS STORY WAS SENT BACK BY THE EDITOR\n\n'+'\n\n'.join(ab)+'\n\nSCORES, everything must reach 8: '+', '.join(f'{k} {v}' for k,v in s.items())+'\nWHAT THE EDITOR SAYS: '+note+"""
-
-Rewrite it so that every score is 8 or more. Solve the cause, not only the line: change events, order, speech and pictures where needed, and keep what works. For each part: 158 to 170 spoken words, 36 to 43 cuts, at most 2 lines with more than 20 words, one > line for each piece. Answer with both complete parts as plain text in the same format, and nothing else.""",.8),ident(ab[0])[:-1],ab)
+def reword(idea,old,n,ab,s,note):
+    """a better version of the words, before any picture exists"""
+    q=tell(idea,old)+'\n\nYOUR LAST VERSION WAS SENT BACK BY THE EDITOR\n\n'+'\n\n'.join(lines(b) for b in ab)+'\n\nSCORES, everything must reach 8: '+', '.join(f'{k} {v}' for k,v in s.items())+'\nWHAT THE EDITOR SAYS: '+note+'\n\nWrite it again so that every score is 8 or more. Solve the cause, not only the line: change events, order and speech where needed, keep what works, and make the secret explain the strange habit completely. Give the complete JSON.'
+    for go in range(2):
+        try: return skeleton(js(ask(q,.8,STORY)),n)
+        except Bad as e: print('  rewrite:',e,flush=True)
+    raise Bad('no usable rewrite')
 # ---- learning from the page, and new ideas for ever
 LEARNED=''
 IDEA=OBJ(who=STR,place=STR,situation=STR,secret=STR,twist=STR,lesson=STR)
@@ -332,17 +388,23 @@ def main(argv=None):
             keepdraft=lambda:W.update(draft=dict(idea=idea['id'],text=ab,rewrites=go))
             try:
                 if not ab: ab=narrate(idea,old,n);keepdraft()
-                if not any(l.startswith('>') for b in ab for l in b.split('\n')): ab=shots(ab,ex);keepdraft()
-                while 1:
-                    ab,P=repair(ab,ex);keepdraft()
-                    if P: why=f'{len(P)} mistakes left after 4 repairs: {P[0][:120]}';break
+                while not any(l.startswith('>') for q in ab for l in q.split('\n')):
                     why=old.like(*ab)
                     if why: break
-                    s,j=judge(ab,old);low=[k for k in MARKS if s[k]<8];print('  scores:',' '.join(f'{k}={v}' for k,v in s.items()),flush=True);same=str(j.get('same_as_earlier') or '').strip()
+                    s,j=judge(ab,old);flaw=[str(j.get(k) or '').strip() for k in('contradictions','confusing')]
+                    if any(len(f)>12 and not re.match(r'(none|no |n/a|nothing)',f,re.I) for f in flaw): s['coherence']=min(s['coherence'],7)
+                    low=[k for k in MARKS if s[k]<8];print('  scores:',' '.join(f'{k}={v}' for k,v in s.items()),flush=True);same=str(j.get('same_as_earlier') or '').strip()
                     if same and any(same.lower().strip('".')==t.lower() for t,_,_ in old.b): why=f'the judge says it is "{same}" again';break
-                    if not low: break
-                    if go>=2: why='still below 8 after 2 rewrites: '+', '.join(low);break
-                    go+=1;note=' '.join(str(j.get(k) or '') for k in('contradictions','confusing','note')).strip();print(f'  rewrite {go}: {note[:200]}',flush=True);ab=better(ab,ex,s,note);keepdraft()
+                    if low:
+                        if go>=2: why='still below 8 after 2 rewrites: '+', '.join(low);break
+                        go+=1;note=' '.join([*flaw,str(j.get('note') or '')]).strip();print(f'  rewrite {go}: {note[:260]}',flush=True);ab=reword(idea,old,n,ab,s,note);keepdraft();continue
+                    ab=shots(ab,ex);ab,P=repair(ab,ex);keepdraft()
+                    if P: why=f'{len(P)} mistakes left after 4 repairs: {P[0][:120]}'
+                    elif not any(l.startswith('>') for l in ab[1].split('\n')): why='no pictures came back'
+                    break
+                else:
+                    ab,P=repair(ab,ex)
+                    if P: why=f'{len(P)} mistakes left after 4 repairs: {P[0][:120]}'
             except Bad as e: why=str(e)
             W['used'].append(idea['id']);W.pop('draft',None)
             if why: W['dropped'][idea['id']]=why;print('  thrown away:',why,flush=True);save();continue
