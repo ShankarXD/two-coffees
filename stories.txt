@@ -268,81 +268,6 @@ L h94 I used our savings for a different deposit this morning.
 M u92 Where, Lea?
 L h95 Two blocks from your new school in London.
 N r95 She never planned to let her best friend go alone.
-#q0052a|rain|-|BROTHER AND SISTER|HE LIED ABOUT EVERY SUNDAY|-|-|-|Would you lie to your sister to save her childhood home?|T:f
-M a78 You told me you were working at the bakery every Sunday.
-L s84 Maya, please just listen to me.
-M a90 I went there today. The bakery has been closed for a year!
-T u84 Excuse me, are you looking for the owner of this house?
-M u92 Who are you? Why are you in this old house?
-T r86 I sold it this morning. To him.
-M u90 To Leo? With what money did you buy this?
-L s88 I worked three extra jobs every week for five years.
-M u92 All that work just to buy a house?
-L r93 I bought this house back for you.
-#q0052b|rain|-|BROTHER AND SISTER|WHY HE LIED ABOUT SUNDAYS|-|-|KEEP;THE KEY|What would you sacrifice for family?|T+:f
-N s80 He lied about where he went on Sundays to buy back their childhood home.
-M u88 You bought our old house back? How is that possible?
-L s90 I took three jobs after dad lost it.
-M s84 For five years? You gave up everything for this?
-L r92 You cried every time we drove past this street.
-M u86 Tara, did he really pay you in full?
-T r90 Every single month. Down to the last coin.
-M s84 I thought you were hiding a secret life from me.
-L r92 You are my only life, Maya.
-M h90 I saved the key from the day we left.
-N r94 And today, they finally unlock the front door.
-#q0055a|park|-|BROTHER AND SISTER|HE SOLD HIS FATHER'S ONLY POSSESSION|-|-|-|Why would he sell the watch now?|P:m:Dad
-M a78 You sold Dad's watch today, Leo. I saw you.
-L u84 I needed the cash. It was just an old watch.
-M s90 It was all he had left! How could you?
-L r84 Watches don't matter. People do.
-M a92 You left us for ten years. You didn't care then.
-P r86 Leo? Did you sign the papers yet?
-M u90 Dad? Why are you calling him?
-L s88 He knows where I was, Maya.
-P r92 Tell her why you really left, Leo.
-M a93 You left to get away from us.
-L s92 I left to save us.
-M u94 With what? You have nothing.
-L r95 I just bought back the house we lost.
-#q0055b|park|-|BROTHER AND SISTER|WHY HE BOUGHT THE HOUSE BACK|letter|SURGERY BILL;PAID IN FULL;LEO SMITH|FAMILY;FIRST|What would you do for your family?|P:m:Dad
-N s80 Leo stayed away for ten years to buy back the family home.
-M u88 You bought the house back? The one on the hill?
-L h90 I signed the papers this morning. It is ours again.
-M s84 You never called. I thought you hated us.
-P r92 He sent me his money, Maya. Every single month.
-L s86 I didn't want to come home with nothing.
-M r90 We didn't need a house. We needed you.
-L s84 I know. I missed so much.
-M u92 Then why sell Dad's watch today?
-L r90 * Look at this paper. I didn't sell it for the house.
-P r94 He sold it to pay for my heart surgery.
-L h92 I didn't want a house without a father in it.
-N r95 That night, they all slept under the same roof.
-#q0056a|beach|-|BROTHERS|HE BOUGHT THEIR CHILDHOOD BEACH HOUSE|-|-|-|Why would Leo use Max's money to buy the house?|M:m
-M a78 Five years, Leo. You wait five years just to wave a deed in my face?
-L s84 It is not about the deed, Max.
-M a90 Then why bring me to this stupid table at sunset?
-L r84 Look at the water. We used to swim here.
-M s92 Before you started sending me checks I never asked for.
-L s86 You needed help with the rent.
-M a90 I needed pride! You treated me like a charity case!
-L r88 I treated you like a brother.
-M u92 And now you own the whole block?
-L h93 I bought this house with the money you sent me.
-#q0056b|beach|-|BROTHERS|THE MONEY HE SENT BACK HOME|-|-|KEEP;THEM|Would you keep your sibling's letters for a decade?|M:m
-N s80 Max refused his brother's help for years. Then Leo revealed the truth about the money.
-M u88 My money? I was broke when I left town!
-L r90 You mailed twenty dollars every month for college.
-M s84 That was for groceries. You were supposed to eat.
-L s92 I put every envelope in a drawer.
-M u86 All of them? For ten years?
-L h90 Every single one. I never touched a dime.
-M s84 Why didn't you just spend it on food?
-L r92 Because it was yours, and you earned it.
-M u90 So this house actually belongs to both of us?
-L h94 Your name was on the deed before I signed it.
-N r92 Some debts are paid in silent love.
 #q0059a|kitchen|-|MARRIED THREE YEARS|SHE FOUND THE HIDDEN BANK NOTICE|letter|PAST DUE NOTICE;FOUR MONTHS RENT;FINAL WARNING|-|Would you keep a secret like this from your spouse?|-
 M a78 The rent is gone, Leo. Where is our money?
 L s84 I can explain everything if you just sit down.
@@ -370,30 +295,6 @@ M u90 When did you even decide to do this?
 L r94 The very first day you got your acceptance letter.
 M h92 I knew you would quit school if you found out.
 N r95 Some debts are paid with more than money.
-#q0062a|kitchen|-|BROTHER AND SISTER|HE BUILT A HOUSE ON HER LAND|-|-|-|Whose money was it really?|T:m
-M a78 Get out of my kitchen, Leo. This house is on our old family land.
-L s84 It was just empty dirt when I found it, Maya.
-M a90 You had no right to build here without asking me first!
-T u84 She really didn't know? He spent three years on those walls.
-M u92 Tom? What are you doing here in the middle of the night?
-T r86 I helped him carry the stones every single weekend.
-M a90 Why would you help him take this property?
-L s88 I didn't take anything that wasn't ours, Maya.
-M a92 Then whose money paid for all these heavy materials?
-L r93 I bought the land with the money you sent me every month.
-#q0062b|kitchen|-|BROTHER AND SISTER|THE MONEY CAME FROM HER POCKET|-|-|BUILT;TOGETHER|Would you forgive him?|T+:m
-N s80 Maya sent money home for years, believing she was paying an old bank debt.
-M u88 I sent that money to pay off our father's bank debt.
-T s90 Your father paid that bank loan off before he passed away.
-M u84 Then where did every single dollar actually go?
-L r92 Into a savings account with both our names on it.
-M s86 You saved my earnings just to buy this dirt back?
-L r90 You said you wanted to come home and never leave again.
-T r84 He didn't sleep for months getting the roof finished.
-M u92 You did all of this just for me?
-L h90 Look at the front door handle, Maya.
-M h94 You built it for us.
-N r92 And the front door was never locked again.
 #q0063a|station|-|MARRIED FIVE YEARS|HE LOST ALL THEIR SAVINGS|-|-|-|What is inside the envelope?|L:f;T:m
 M a78 Get off this train platform right now, Tom.
 T s84 I am not letting you leave without a word.

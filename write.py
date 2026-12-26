@@ -155,6 +155,13 @@ def showp(b):
 def pairs(t): B={b[1:].split('|')[0]:b for b in blocks(t)};return [(B[k],B[k[:-1]+'b']) for k in B if k[0] in'pq' and k[-1]=='a' and k[:-1]+'b' in B]
 PSCH=lambda nm:dict(type='object',required=['timeline','first_belief','cliffhanger','final_surprise','chip','part1','part2'],properties=dict(timeline=dict(type='array',items=dict(type='string')),first_belief=dict(type='string'),cliffhanger=dict(type='string'),final_surprise=dict(type='string'),chip=dict(type='string'),**{f'part{k}':dict(type='object',required=['hook','lines','prop_line','written_on_prop','question']+(['end_card','narrator_recap','narrator_close'] if k==2 else []),properties=dict(hook=dict(type='string'),**({'narrator_recap':dict(type='string')} if k==2 else {}),lines=dict(type='array',items=dict(type='object',required=['who','feeling','text'],properties=dict(who=dict(type='string',enum=nm),feeling=dict(type='string',enum=['angry','sad','surprised','warm','happy']),text=dict(type='string')))),prop_line=dict(type='integer'),written_on_prop=dict(type='array',items=dict(type='string')),question=dict(type='string'),end_card=dict(type='array',items=dict(type='string')),**({'narrator_close':dict(type='string')} if k==2 else {}))) for k in(1,2)}))
 NO=re.compile(r"\b(murder|gun|knife|stab|shot|brakes|poison|kidnap|stole a child|police|prison|jail|drunk|drugs?|casket|coffin|blackmail|hostage|affair|killed|bomb|explod|statute)",re.I)
+# what the secret is about. One after the other, so that neighbouring stories never feel alike
+THEME=["someone kept coming to a place every week, and why","a name nobody in the family is allowed to say","a wedding guest who was never invited","an apology that arrived twenty years late","a recipe, and who really wrote it","a job somebody pretended to have","a photograph with one person cut out","a birthday nobody will talk about","a song, and who it was written for","a teacher who was not what the class believed","a phone number that still works","a child who asks one honest question","a neighbour who hears everything","a promise made in a hospital waiting room","a letter delivered to the wrong person","a coat with something sewn inside","two people who both think they were the one who was left","an adoption, told at the wrong moment","a language somebody secretly learned","a competition somebody lost on purpose","a train somebody missed on purpose","a diary read by the wrong sister","a friend who took the blame at school","a grandmother's test for the new boyfriend","a father who came to every match and hid","an old video nobody finished watching","a uniform, and the day it was taken off","a bride who asks the wrong person to stand up","twins who swapped one day of their lives","a stranger who knows her childhood nickname","a chair that is always kept empty","a voice on the radio","a tattoo and the date in it","a seat on a plane given away","somebody who has been watering the plants on a grave"]
+GROUP=dict(house=r"house|home|land|mortgage|deed|landlord|lease|rent",money=r"savings?|dollars?|debts?|bank|loan|cash|paid|money|cents?|dime",illness=r"hospital|sick|doctor|surgery|cancer|treatment|kidney|nurse")
+def about(t): w=re.findall(r"[a-z]+",t.lower());return {g for g,x in GROUP.items() if sum(bool(re.fullmatch(x,q)) for q in w)>=3}
+def crowded():
+    """subjects that two or more of the last six two-part stories already used"""
+    L=[about(body(x)+' '+body(y)) for x,y in pairs(bank)[-6:]];return {g for g in GROUP if sum(g in s for s in L)>=(1 if g=='house' else 2)}
 LASTJ=['']
 def pair(p,sp,who,rid,why=''):
     nm=names(sp);ex=random.sample(pairs(SERIES),3);pr='letter' if p['prop']=='book' else p['prop']
@@ -162,12 +169,13 @@ def pair(p,sp,who,rid,why=''):
 
 YOUR TASK
 People: {who}. All are adults. Use exactly these names: {', '.join(nm)}.
-An idea to start from: {p['sit']}. Change it freely, or drop it, so that you get ONE simple event that happens in ordinary families: a wedding, a birth, a house, a debt, a promise, a lie told out of love, a lost parent, a letter, an old friend.
+The secret of this story is about: {THEME[W.get('th',0)%len(THEME)]}. Build ONE simple event around it, of the kind that happens in ordinary families.
+{('Already used too often lately, so keep it out completely: '+', '.join(dict(house='houses, homes, land and rent',money='savings, debts, banks and paying for things',illness='illness and hospitals')[g] for g in sorted(crowded()))+'. ') if crowded() else ''}Nobody secretly buys something back.
 No crime, police, prison, accidents, fires, faked deaths, stolen children or secret agents. Nobody is a villain: the painful thing was done out of love, fear or shame.
 Place: {WHERE[p['set']]}.
 PART 1: 12 or 13 lines, 82 to 104 words, no Narrator. It opens mid-crisis. {'Someone new speaks for the first time between line 4 and line 9 and changes everything. ' if 'T:' in sp or 'P:' in sp else ''}The LAST line is a cliffhanger: one short sentence that turns the story over and makes people need Part 2. It must be a real fact, never a trick.
 PART 2: the Narrator first says in one sentence, at most 16 words, what happened, so a stranger can follow. Then 10 to 12 lines, then the last line spoken by a character is the biggest surprise of all: it answers the cliffhanger with something nobody expected, that makes perfect sense and moves people. Then one closing Narrator line of 5 to 11 words. 100 to 124 words in total.
-Every line at most 17 words. No illness in more than one of three stories: prefer secrets, families, money, promises, letters, mistakes, weddings, old friends.
+Every line at most 17 words. Prefer things people do and say to each other over things that are bought or paid.
 
 Answer with JSON, in this order.
 timeline: what really happened, in 4 to 6 short facts in the order they happened, with who knew what. Every line you write later must agree with it.
@@ -195,7 +203,7 @@ question, for each part: one short question for the comments. For part 1, let pe
         spk=';'.join((z.replace('T:','T+:') if k==2 or w[0]=='T' else z) if z[0]!='T' or 'T' in w else '' for z in sp.split(';')).strip(';') or '-'
         e=[cl(z,19).upper() for z in x.get('end_card',[])][:2] if k==2 else [];assert k==1 or len(e)==2,'end card';h=cl(x['hook'],58).upper().rstrip('.');assert 2<=len(h.split())<=10,'hook'
         out.append('|'.join([f'#{rid}{"ab"[k-1]}',p['set'],'-',chip,h,pr if pl else '-',';'.join(note) if pl and pr!='ring' else '-',';'.join(e) or '-',cl(x['question'],120),spk])+'\n'+'\n'.join(ls))
-    assert late or not re.search('[TP]:',sp),'the third person never speaks';both='\n'.join(out);m=BAN.search(both) or NO.search(both);assert not m,'it must be about ordinary life, without: '+(m and m[0] or '');g=grams(body(out[0])+' . '+body(out[1]))
+    assert late or not re.search('[TP]:',sp),'the third person never speaks';both='\n'.join(out);old=about(both)&crowded();assert not old,'too many recent stories are about '+', '.join(old)+', tell a different one';m=BAN.search(both) or NO.search(both);assert not m,'it must be about ordinary life, without: '+(m and m[0] or '');g=grams(body(out[0])+' . '+body(out[1]))
     for oh,og,ol in OLD:
         assert len(g&og)<=2,'repeats '+oh;hk=set(words(out[0].split('|')[4]));u=set(words(oh));assert len(hk&u)/max(1,len(hk|u))<.7,'same hook as '+oh
     parse(both);return out
@@ -218,6 +226,7 @@ while made<a.max and time.time()-T0<a.minutes*60 and(W['next']<len(PL) or W['aga
         while W['next']<len(PL) and PL[W['next']]['solo']!='-': W['again'].append(PL[W['next']]['n']);W['next']+=1
     new=W['next']<len(PL) and(two or not W['again']);p=PL[W['next']] if new else PL[W['again'][0]-1];rid=('q%04d' if two else 's%04d')%p['n'];sp,who=WHO[W['who']%len(WHO)]
     if two and p['solo']!='-': break
+    if two: W['th']=W.get('th',0)+1
     why='';LASTJ[0]=''
     try:
         for k in range(5 if two else 4):
