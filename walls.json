@@ -3,7 +3,8 @@
 "half of my coffee all of my heart",
 "same table same you",
 "i still order for two old habits love you",
-"you bring the talk i bring the quiet"
+"you bring the talk i bring the quiet",
+"love is just text me when you get home"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -29,6 +30,12 @@
 "kind": "P",
 "at": "2026-12-26T14:02-05:00",
 "facebook": "1596053073580738_122095205133606816"
+},
+"2026-12-26-4": {
+"line": "Love is just \"text me when you get home\".",
+"kind": "S",
+"at": "2026-12-26T17:05-05:00",
+"facebook": "1596053073580738_122095308933606816"
 }
 },
 "looks": [
@@ -115,7 +122,28 @@
 "v": "Zubenelgenubi"
 }
 }
+},
+{
+"set": "kitchen",
+"c": {
+"M": {
+"key": "AvatarSample_A/AvatarSample_A/black",
+"h": "AvatarSample_A",
+"hc": "black",
+"s": 5,
+"n": "Aisha",
+"v": "Erinome"
+},
+"L": {
+"key": "HairSample_Male/Sakurada_Fumiriya/dark",
+"h": "Sakurada_Fumiriya",
+"hc": "dark",
+"s": 0,
+"n": "Ryan",
+"v": "Achird"
+}
+}
 }
 ],
-"n": 4
+"n": 5
 }
