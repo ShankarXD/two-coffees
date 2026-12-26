@@ -82,8 +82,9 @@ def caption(s):
     if p==1: more='\n\nPart 2 is next on this page.'
     if o and o.get('video'): more=f"\n\nPart 1: https://www.facebook.com/reel/{o['video']}"
     return dict(title=(h.rstrip('.')+(f' (Part {p})' if p else ''))[:90],text=f"{h}{f' Part {p} of 2.' if p else ''}\n\n{s['ask']}{more}\n\nAn original animated story by Two Coffees.",tags=' '.join(dict.fromkeys(tg)))
-def make(want=None,slot=1):
-    pathlib.Path('out').mkdir(exist_ok=True);pathlib.Path('stories').mkdir(exist_ok=True)
+def prepare(want=None,slot=1):
+    """pick the next story, cast it, record the voices and the music. Everything the film needs is then in out/"""
+    pathlib.Path('out').mkdir(exist_ok=True);pathlib.Path('stories').mkdir(exist_ok=True);n0=len(state['used'])
     todo=ordered(slot) if not want else [x for x in queue() if x[1:].startswith(want+'|')]
     for b in todo:
         idn=b[1:].split('|')[0]
@@ -94,18 +95,31 @@ def make(want=None,slot=1):
             subprocess.run([sys.executable,'voice.py',f'stories/{idn}.json'],check=True,timeout=600)
             d=json.load(open(f'out/{idn}.json'))['dur']
             if not 24<=d<=55: raise RuntimeError(f'{d}s long')
-            subprocess.run(['node','render.mjs',idn],check=True,timeout=5400)
-            d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'out/{idn}.mp4'],capture_output=True,text=True).stdout)
-            if not 24<=d<=55.5 or os.path.getsize(f'out/{idn}.mp4')<2e6: raise RuntimeError(f'bad video {d}s')
-            return idn,s,f'out/{idn}.mp4',f'out/{idn}.jpg'
+            subprocess.run([sys.executable,'score.py',f'out/{idn}.json'],check=True,timeout=600);json.dump(s,open(f'out/{idn}.meta.json','w'),ensure_ascii=False)
+            if len(state['used'])>n0 and not want: save('Skipped a story that could not be made')
+            return idn
         except Exception as e:
             print('story skipped:',idn,clean(repr(e))[:300],flush=True)
             if want: raise
-            if PART(idn)==2: # viewers are waiting for this one, so try again before giving up
-                t=state.setdefault('tries',{});t[idn]=t.get(idn,0)+1
-                if t[idn]<3: save(f'{idn} will be tried again');raise SystemExit('Part 2 failed, trying again on the next check.')
-            state['used']+=[idn]+([BASE(idn)+'b'] if PART(idn)==1 else [])
+            failed(idn,3)
     raise SystemExit('No story could be made. The writer needs attention.')
+def failed(idn,limit):
+    """viewers are waiting for a Part 2, and a render can fail by chance, so try again before giving up"""
+    t=state.setdefault('tries',{});t[idn]=t.get(idn,0)+1
+    if (PART(idn)==2 or limit==2) and t[idn]<limit: save(f'{idn} will be tried again');raise SystemExit(f'{idn} failed, trying again on the next check.')
+    state['used']+=[idn]+([BASE(idn)+'b'] if PART(idn)==1 else [])
+def film(idn,parts=0):
+    """join the stretches (or render the lot here) and check the result: length, 1080 x 1920, 60 frames a second"""
+    if parts:
+        n=len([f for f in os.listdir('out') if f.startswith(idn+'.part')])
+        if n!=parts: raise RuntimeError(f'only {n} of {parts} stretches arrived')
+        subprocess.run(['node','render.mjs',idn,'join'],check=True,timeout=600)
+    else: subprocess.run(['node','render.mjs',idn],check=True,timeout=14000)
+    f=f'out/{idn}.mp4';v=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height,avg_frame_rate,nb_frames:format=duration','-of','json',f],capture_output=True,text=True).stdout);q=v['streams'][0];d=float(v['format']['duration']);want=json.load(open(f'out/{idn}.json'))['dur']
+    print('film',q['width'],'x',q['height'],q['avg_frame_rate'],'fps',round(d,1),'s',round(os.path.getsize(f)/1e6),'MB',flush=True)
+    a,b=map(int,q['avg_frame_rate'].split('/'))
+    if abs(d-want)>.6 or (q['width'],q['height'])!=(1080,1920) or abs(a/b-60)>.5 or os.path.getsize(f)<2e6: raise RuntimeError(f'bad video {d}s {q}')
+    return json.load(open(f'out/{idn}.meta.json')),f,f'out/{idn}.jpg'
 def series(idn,s,c,rec):
     """remember the cast for Part 2, and once Part 2 is out, link it from Part 1"""
     if not PART(idn): return
@@ -128,9 +142,15 @@ def connect():
     for p in retry(lambda:call('GET',f'{API}/me/accounts?limit=100&fields=id,name,access_token&access_token='+urllib.parse.quote(USER))).get('data',[]):
         if p['name']==CFG['page']: PAGE,TOK=p['id'],p['access_token']
     if not TOK: raise SystemExit(CFG['page']+' is not ticked in the saved key.')
+def arg(k): return sys.argv[sys.argv.index(k)+1] if k in sys.argv and sys.argv.index(k)+1<len(sys.argv) else None
+def out(**k):
+    for a,b in k.items(): print(a,b);open(os.environ.get('GITHUB_OUTPUT','/dev/null'),'a').write(f'{a}={b}\n')
 def main():
     if '--dry' in sys.argv:
-        idn,s,f,_=make(sys.argv[sys.argv.index('--dry')+1]);c=caption(s);print(c['title'],'\n---\n'+c['text']+'\n\n'+c['tags']);return
+        idn=arg('--dry')
+        if '--prepare' in sys.argv: out(id=prepare(idn));return
+        if '--finish' not in sys.argv: prepare(idn)
+        s,f,_=film(idn,int(arg('--finish') or 0));c=caption(s);print(c['title'],'\n---\n'+c['text']+'\n\n'+c['tags']);return
     if '--check' in sys.argv:
         n=len(due(datetime.datetime.now(TZ))) if state['start'] else 1;ok=bool(PAGE and TOK or USER);go=int(ok and n>0);print('due',n,'ready',ok);open(os.environ.get('GITHUB_OUTPUT','/dev/null'),'a').write(f'go={go}\n');return
     connect()
@@ -142,7 +162,16 @@ def main():
         if not todo: todo=[(1,1)]
     else: todo=due(now)
     if not todo: print('Nothing due.');return
-    d,i=todo[0];ig=retry(ig_id);idn,s,mp4,jpg=make(slot=i);c=caption(s);rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
+    d,i=todo[0]
+    if '--prepare' in sys.argv: idn=prepare(slot=i);json.dump([d,i],open(f'out/{idn}.slot.json','w'));out(id=idn);return
+    idn=arg('--id')
+    if idn:
+        d,i=json.load(open(f'out/{idn}.slot.json'))
+        if f'{d}-{i}' in state['posted'] or idn in state['used']: print('Already posted.');return
+        try: s,mp4,jpg=film(idn,int(arg('--finish')))
+        except Exception as e: print('film failed:',clean(repr(e))[:300],flush=True);failed(idn,2 if PART(idn)!=2 else 3);save(f'{idn} given up');raise SystemExit('Film failed.')
+    else: idn=prepare(slot=i);s,mp4,jpg=film(idn)
+    ig=retry(ig_id);c=caption(s);rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
     for name,fn in(('facebook',lambda:facebook(mp4,c)),('instagram',lambda:instagram(mp4,c,ig,900) if ig else None)):
         try: rec[name]=fn();print(name,rec[name],flush=True)
         except Exception as e: err.append(f'{name}: {clean(e)}')
@@ -152,6 +181,8 @@ def main():
             if cover(rec['facebook'],jpg): rec['cover']=1;break
     if rec.get('facebook') or rec.get('instagram'): state['posted'][f'{d}-{i}']=rec;state['used'].append(idn);k=s['castrec'];series(idn,s,c,rec);state['looks']=(state.get('looks',[])+[{w:{q:k[w][q] for q in('key','h','hc','s','n','v')} for w in'ML'}] if PART(idn)!=2 else state.get('looks',[]))[-30:];rec['cast']=k['M']['n']+' + '+k['L']['n']
     if err: state['last_error']=err
+    else: state.pop('last_error',None)
+    state.get('tries',{}).pop(idn,None)
     save(f"Day {d} reel {i}: {idn} {s['hook'][:60]}")
     if err: raise SystemExit('\n'.join(err))
 if __name__=='__main__': main()
