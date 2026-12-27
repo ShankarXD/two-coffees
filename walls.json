@@ -5,7 +5,8 @@
 "i still order for two old habits love you",
 "you bring the talk i bring the quiet",
 "love is just text me when you get home",
-"i kept your seat i knew you would"
+"i kept your seat i knew you would",
+"two cups one long story"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -43,6 +44,12 @@
 "kind": "P",
 "at": "2026-12-26T20:07-05:00",
 "facebook": "1596053073580738_122095374849606816"
+},
+"2026-12-27-1": {
+"line": "Two cups. One long story.",
+"kind": "C",
+"at": "2026-12-27T06:56-05:00",
+"facebook": "1596053073580738_122095705635606816"
 }
 },
 "looks": [
@@ -171,7 +178,11 @@
 "v": "Charon"
 }
 }
+},
+{
+"set": "rooftop",
+"c": null
 }
 ],
-"n": 6
+"n": 7
 }
