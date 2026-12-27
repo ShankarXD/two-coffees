@@ -1,6 +1,15 @@
 {
- "posted": {},
- "used": [],
+ "posted": {
+  "2026-12-27-x-u001": {
+   "story": "u001",
+   "id": "18171234805538398",
+   "link": "https://www.instagram.com/reel/DhcU5WuzqCX/",
+   "at": "2026-12-27T01:52-05:00"
+  }
+ },
+ "used": [
+  "u001"
+ ],
  "bad": {},
  "per_day": 5,
  "trial": true,
