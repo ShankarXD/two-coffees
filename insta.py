@@ -69,6 +69,7 @@ def post(i,mp4,jpg):
         except Exception as e:
             print('  way',k+1,'did not work:',run.clean(e)[:300],flush=True)
             if k==len(ways)-1 or '"code": 190' in str(e): raise
+    if os.environ.get('PROBE'): print('TEST OK: Instagram took the film with these settings:',{k:v for k,v in ways[k].items() if k!='cover_url'},'cover',bool(ways[k].get('cover_url')),'- nothing published');return m,None
     v=run.retry(lambda:run.call('POST',f'{API}/{ig}/media_publish',dict(creation_id=m,access_token=TOK))['id'])
     try: u=run.call('GET',f'{API}/{v}?fields=permalink&access_token={urllib.parse.quote(TOK)}').get('permalink')
     except Exception: u=None
@@ -77,6 +78,16 @@ def renew():
     """a key lives 60 days; it is renewed every week, so it never runs out"""
     j=run.call('GET','https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token='+urllib.parse.quote(TOK));k=j['access_token'];print('::add-mask::'+k) if os.environ.get('GITHUB_ACTIONS') else None
     open(BOX,'w').write(box(0,k)+'\n');S['key']=mark(os.environ['MY_IG_TOKEN'].strip());S['renewed']=str(datetime.date.today());subprocess.run(['git','add',BOX]);store('Instagram key renewed');print('renewed for',round(j.get('expires_in',0)/86400),'days')
+def health():
+    """every day: does the key still open the profile and may it post? A failure makes GitHub send an e-mail"""
+    q=lambda p:run.call('GET',f'{API}/{p}'+('&' if '?' in p else '?')+'access_token='+urllib.parse.quote(TOK));g=os.environ['MY_IG_ID']
+    print('profile @'+q(f'{g}?fields=username')['username'],'| posting limit',json.dumps(q(f'{g}/content_publishing_limit?fields=config,quota_usage').get('data')))
+    if TOK.startswith('EA'):
+        d=q('debug_token?input_token='+urllib.parse.quote(TOK))['data'];f=lambda x:'never' if not x else str(datetime.date.fromtimestamp(x));print('key valid',d.get('is_valid'),'| expires',f(d.get('expires_at')),'| data access until',f(d.get('data_access_expires_at')),'| may',', '.join(d.get('scopes',[])))
+        e=d.get('data_access_expires_at')
+        if not d.get('is_valid') or e and e-time.time()<8*86400: raise SystemExit('The Instagram key needs renewing: run Connect My Instagram again.')
+    old=[datetime.datetime.fromisoformat(p['at']) for p in S['posted'].values()];print('waiting stories',len(queue()),'| posted',len(old),'| last',max(old) if old else None)
+    if old and datetime.datetime.now(TZ)-max(old)>datetime.timedelta(hours=30): raise SystemExit('No Reel for more than 30 hours.')
 def results():
     """numbers of every Reel about two days after it was posted"""
     P='insta_learn.json';d=json.load(open(P)) if os.path.exists(P) else dict(reels={},lessons='',learned=0);now=datetime.datetime.now(TZ)
@@ -95,6 +106,8 @@ def main():
         if TOK.startswith('EA'): run.call('GET',f"{API}/{os.environ['MY_IG_ID']}?fields=username&access_token="+urllib.parse.quote(TOK));print('key works');return
         if ready() and (datetime.date.today()-datetime.date.fromisoformat(S.get('renewed','2026-01-01'))).days>=6: renew()
         return
+    if '--health' in A: return health() if ready() else print('Not connected yet.')
+    if '--probe' in A: post(arg('--probe'),f"out/{arg('--probe')}.mp4",f"out/{arg('--probe')}.jpg");return
     if '--results' in A: return results() if ready() else print('Not connected yet.')
     if '--check' in A: k=due();print('connected',ready(),'| due',k,'| waiting',len(queue()));run.out(go=int(bool(k and ready() and queue())));return
     os.makedirs('out',exist_ok=True);want=arg('--dry') or arg('--now')
