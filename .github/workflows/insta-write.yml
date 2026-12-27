@@ -1,15 +1,15 @@
 name: Write stories for my Instagram
 on:
-  schedule: [{cron: '6 8 * * *'}]
+  schedule: [{cron: '6 8,13,20 * * *'}]
   workflow_dispatch:
     inputs:
-      max: {description: 'How many new stories', default: '2'}
+      max: {description: 'How many new stories', default: '6'}
 permissions: {contents: write}
 concurrency: {group: usa-write, cancel-in-progress: false}
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 125
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
@@ -19,9 +19,9 @@ jobs:
           git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
           python3 insta.py --renew || echo 'The key could not be renewed this time.'
           python3 insta.py --results || echo 'No results this time.'
-      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1', MAX: '${{ inputs.max || 2 }}'}
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1', MAX: '${{ inputs.max || 6 }}'}
         run: |
-          code=0; python3 usa_write.py --keep 21 --max "$MAX" --show || code=$?
+          code=0; python3 usa_write.py --keep 40 --minutes 110 --max "$MAX" --show || code=$?
           git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
           for f in usa_bank.txt usa_writer.json usa_concepts.txt insta_learn.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git commit -qm "New stories for Instagram" || exit $code

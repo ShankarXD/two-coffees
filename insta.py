@@ -1,4 +1,4 @@
-"""One 3D story a day on the owner's own Instagram profile. Its key is separate from the Two Coffees page and never touches it.
+"""Several 3D stories a day on the owner's own Instagram profile. Its key is separate from the Two Coffees page and never touches it.
 python3 insta.py --check | --prepare [--dry ID | --now ID] | --id ID --finish 8 [--dry]"""
 import os,sys,json,re,random,subprocess,datetime,urllib.parse,time,hashlib
 from zoneinfo import ZoneInfo
@@ -16,7 +16,7 @@ def key():
     if k and os.environ.get('GITHUB_ACTIONS'): print('::add-mask::'+k,flush=True)
     return k
 mark=lambda k:hashlib.sha256(k.encode()).hexdigest()[:12]
-SLOTS=[(19,0),(12,0)];LEAD=40   # New York time: the evening first, noon only when per_day is 2
+SLOTS=[(19,0),(12,0),(21,30),(8,30),(15,30),(17,15)];LEAD=40   # New York time, best hours first; per_day says how many are used
 TOK=run.TOK=key();API='https://graph.'+('facebook' if TOK.startswith('EA') else 'instagram')+'.com/v25.0'   # two kinds of key, two addresses
 def blocks(): return [b for f in BANKS for b in tvoice.blocks(f)]
 def ident(b): return b[1:].split('|')[0]
