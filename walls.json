@@ -6,7 +6,8 @@
 "you bring the talk i bring the quiet",
 "love is just text me when you get home",
 "i kept your seat i knew you would",
-"two cups one long story"
+"two cups one long story",
+"we were strangers for the last time that day"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -50,6 +51,12 @@
 "kind": "C",
 "at": "2026-12-27T06:56-05:00",
 "facebook": "1596053073580738_122095705635606816"
+},
+"2026-12-27-2": {
+"line": "We were strangers for the last time that day.",
+"kind": "S",
+"at": "2026-12-27T10:19-05:00",
+"facebook": "1596053073580738_122095850931606816"
 }
 },
 "looks": [
@@ -182,7 +189,28 @@
 {
 "set": "rooftop",
 "c": null
+},
+{
+"set": "beach",
+"c": {
+"M": {
+"key": "HairSample_Female/Vivi/honey",
+"h": "Vivi",
+"hc": "honey",
+"s": 2,
+"n": "Diana",
+"v": "Autonoe"
+},
+"L": {
+"key": "Sakurada_Fumiriya/Sakurada_Fumiriya/auburn",
+"h": "Sakurada_Fumiriya",
+"hc": "auburn",
+"s": 1,
+"n": "Victor",
+"v": "Algieba"
+}
+}
 }
 ],
-"n": 7
+"n": 8
 }
