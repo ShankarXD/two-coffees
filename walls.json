@@ -8,7 +8,8 @@
 "i kept your seat i knew you would",
 "two cups one long story",
 "we were strangers for the last time that day",
-"one of us is late one of us waits"
+"one of us is late one of us waits",
+"two chairs no empty evenings"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -64,6 +65,12 @@
 "kind": "P",
 "at": "2026-12-27T14:03-05:00",
 "facebook": "1596053073580738_122095994631606816"
+},
+"2026-12-27-4": {
+"line": "Two chairs. No empty evenings.",
+"kind": "S",
+"at": "2026-12-27T17:05-05:00",
+"facebook": "1596053073580738_122096122029606816"
 }
 },
 "looks": [
@@ -238,7 +245,28 @@
 "v": "Iapetus"
 }
 }
+},
+{
+"set": "park",
+"c": {
+"M": {
+"key": "AvatarSample_A/Sendagaya_Shino/brown",
+"h": "Sendagaya_Shino",
+"hc": "brown",
+"s": 0,
+"n": "Nina",
+"v": "Sulafat"
+},
+"L": {
+"key": "AvatarSample_C/Sakurada_Fumiriya/blonde",
+"h": "Sakurada_Fumiriya",
+"hc": "blonde",
+"s": 1,
+"n": "Ben",
+"v": "Schedar"
+}
+}
 }
 ],
-"n": 9
+"n": 10
 }
