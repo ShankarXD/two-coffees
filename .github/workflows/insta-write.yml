@@ -1,0 +1,27 @@
+name: Write stories for my Instagram
+on:
+  schedule: [{cron: '6 8 * * *'}]
+  workflow_dispatch:
+    inputs:
+      max: {description: 'How many new stories', default: '2'}
+permissions: {contents: write}
+concurrency: {group: usa-write, cancel-in-progress: false}
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Results of the posted Reels
+        env: {MY_IG_ID: '${{ secrets.MY_IG_ID }}', MY_IG_PAGE_ID: '${{ secrets.MY_IG_PAGE_ID }}', MY_IG_PAGE_TOKEN: '${{ secrets.MY_IG_PAGE_TOKEN }}'}
+        run: python3 insta.py --results || echo 'No results this time.'
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1', MAX: '${{ inputs.max || 2 }}'}
+        run: |
+          code=0; python3 usa_write.py --keep 21 --max "$MAX" --show || code=$?
+          git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
+          for f in usa_bank.txt usa_writer.json usa_concepts.txt insta_learn.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git commit -qm "New stories for Instagram" || exit $code
+          for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase; done
+          exit $code
+        shell: bash

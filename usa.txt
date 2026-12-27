@@ -1,0 +1,582 @@
+#u001|MR. FOUR DOLLARS
+cast: dad=dad:6 ben=kid:3~dad doc=doctor:2 qb=qb:4 girl=girl:5 boy=man:9 teen=teen:7 nurse=nurse:3
+cover: 5|0.5|MY DAD IS|WORTH $4
+say: In our town everyone can see what you are worth. My dad's number was four dollars, and he never told me why.
+ask: Would you give your number away for a stranger?
+N In my town, everyone has a price / floating over their head.
+> street day full@crowd a8 d.8 in | crowd:watch:calm#$90K,$2M,$75K,$410K,$1M | n=9
+> square day mid@crowd a-10 | crowd:mix:smirk#$90K,$2M,$75K,$410K,$1M | n=7
+N The doctor? Two million. / The quarterback? Nine million.
+> ward day cu@doc a14 in | doc:cross:smirk@599.4,.2,0#$2M | 
+> school day low@qb a-16 | qb:hipshand:smirk@599.6,-.4,0+football#$9M | 
+N My dad? / Four dollars.
+> street day full@dad a16 d.85 in | dad:stand:calm@-600,1.4,0#$4 | 
+> street day cu@dad a-10 in | dad:wave:happy@-600,1.4,0#$4 | 
+N At school, / they called me Mister Four Dollars' kid. / They threw pennies at me.
+> school day wide@ben a10 d.7 | ben:walk:sad@599.6,-1.6,0#$1K crowd:laughpoint:laugh#$60K,$80K,$55K | n=6
+> school day cu@boy a-14 | boy:laughpoint:laugh@599.4,-.2,0#$80K! | 
+> school day cu@ben a12 in | ben:down:cry@599.6,-.6,0#$1K | 
+N I yelled at him. / "Why are you worth nothing?" / He just smiled.
+> home night two@ben>dad a-50 d.8 f40 | ben:shout:cry@598.62,-.3,50#$1K! dad:stand:sad@599.38,-.3,-50#$4 | 
+> home night cu@ben a14 in | ben:shout:angry@599.4,-.3,0#$1K! | 
+> home night cu@dad a-12 | dad:stand:tender@599.4,-.3,0#$4 | 
+N But that night, / his number dropped. / Three.
+> home night mid@dad a18 in | dad:chair:sad@599.4,.4,0#$4 | 
+> home night cu@dad a-14 in | dad:chair:sad@599.4,.4,0#$4/$3 | 
+> home night xcu@ben a10 | ben:gasp:shock@599.4,.4,0 | 
+N The next night, he snuck out. / So I followed him.
+> street night full@dad a150 in | dad:sneak:worry@-601.4,1.6,90#$3 | 
+> street night mid@ben a-24 | ben:sneak:worry@-601,1.8,90#$1K | 
+N Straight to the hospital. / A little girl was lying there. / Her number was zero.
+> ward night mid@dad a14 d.9 in | dad:walk:calm@597.9,-.6,60#$3 | 
+> ward night est:ward in | girl:bed:sleep@bed#$0 | 
+> ward night cu@girl a14 d1.1 in | girl:bed:sleep@bed#$0 | 
+N And in my town, / at zero, / the doctors stop trying.
+> ward night mid@doc a-14 | doc:down:sad@599.3,-.4,20#$2M | 
+> ward night xcu@doc a10 | doc:stand:sad@599.4,.2,0#$2M | 
+> ward night mid@nurse a12 in | nurse:down:cry@599.6,.2,0#$70K | dark=.3
+N My dad took her hand. / His number fell. / Hers went up to one. / And the doctors came running.
+> ward night mid@dad a-150 d.95 in | dad:give:tender@599.45,-1.9,80#$3 girl:bed:sleep@bed#$0 | 
+> ward night cu@dad a20 in | dad:give:tender@599.45,-1.6,30#$3/$2 | 
+> ward night cu@girl a14 d1.1 in | girl:bed:happy@bed#$0/^$1 | 
+> ward night full@doc a14 d.8 | doc:run:shock@599,-1.6,20#$2M nurse:run:happy@600.1,-1.9,10#$70K | 
+N Then I saw the wall. / Hundreds of photos. / The doctor. The quarterback. / All of them were zero once.
+> ward night mid@ben a16 in | ben:look:shock@598.2,.6,-90#$1K | 
+> ward night est:photos in | | 
+> ward night est:photos f24 left | | 
+> ward night two@dad>nurse a-40 f40 | dad:give:tender@598.9,.2,50#$6M/$5M nurse:watch:happy@599.7,.2,-50#$70K | flashback
+N "Your dad was worth nine million," / the nurse said. / "He gave it all away."
+> ward night cu@nurse a-14 in | nurse:talk:tender@599.4,.2,0#$70K! | 
+> ward night two@nurse>ben a-50 d.85 f40 | nurse:talk:tender@598.62,.2,50#$70K! ben:look:cry@599.38,.2,-50#$1K | 
+> ward night cu@dad a16 in | dad:down:tender@599.4,.2,0#$2 | 
+N And the very first photo / was a baby / with a zero.
+> ward night est:photos f13 in | | 
+> ward night mid@nurse a10 d.9 in | nurse:hold:sad@599.4,.2,0+baby | flashback
+> ward night two@dad>nurse a-40 f40 | dad:give:cry@598.9,.2,50#$9M/$8M nurse:hold:tender@599.7,.2,-50+baby | flashback
+N It was me.
+> ward night cu@ben a-10 in | ben:gasp:cry@599.4,.2,0#$1K | 
+N Yesterday, his number hit zero. / So the whole town / got in line.
+> ward day mid@dad a14 d1.1 | dad:bed:sleep@bed#$0 | 
+> street day wide@crowd a24 d.7 | crowd:walk:tender#$2M,$75K,$9M,$410K | n=12
+> ward day two@qb>doc a-40 f40 | qb:give:tender@598.9,-.6,60#$9M doc:give:tender@599.7,-.2,50#$2M | 
+N And now he is the only man in town / whose number / won't fit over his head.
+> ward day mid@dad a14 d1.1 in | dad:bed:shock@bed#^$1 | 
+> ward day cu@dad a-14 | dad:bed:laugh@bed#^$999,999,999,999 | confetti
+> street day two@ben>dad a-50 d.95 f42 in | ben:cheer:laugh@-600.5,1.6,30#$1K dad:cheer:laugh@-599.6,1.4,-10#^$999,999,999,999 | confetti
+
+#u002|THE BILL FOR MY CHILDHOOD
+cast: leo=man:10 mom=mom:3~leo sam=man:11 zoe=teen:5 boss=boss:3
+note: BILL|Childhood|$212,000
+cover: 9|0.5|MY MOM SENT ME|A BILL
+say: Everybody in our town gets a bill on their eighteenth birthday. I was so angry at my mom, until I read the last page.
+ask: What is the one thing your parents did that you only understood years later?
+N When you turn eighteen in my town, / you get a bill. / For your whole childhood.
+> street day mid@leo a14 in | leo:hold:worry@-600,1.4,0+letter | 
+> home day cu@leo a-16 in | leo:hold:shock@599.4,-.3,0+letter | 
+> room day est:paper in | | 
+N Every diaper. / Every pizza. / Every broken window.
+> home day mid@mom a12 | mom:hold:calm@599.4,.2,0+baby#+$9 | 
+> diner day mid@leo a-14 | leo:laugh:laugh@599.4,.6,0#+$14 | 
+> street day full@leo a18 | leo:stop:shock@-600.4,1.4,0+football#+$220 | 
+N My friend Sam owed ninety thousand. / Zoe owed a hundred and fifty. / They'd be paying it off until they were fifty.
+> school day mid@sam a14 | sam:hands:sad@599.4,-.2,0#~$90K | 
+> school day mid@zoe a-14 in | zoe:down:cry@599.6,-.2,0#~$150K | 
+> school day two@sam>zoe a-40 f40 | sam:shrug:worry@598.7,-.3,30#~$90K zoe:cross:sad@599.6,-.3,-30#~$150K | 
+N And I hated opening mine, / because my mom / was never even there.
+> home day cu@leo a16 d.95 in | leo:look:worry@599.4,.2,0+letter | 
+> home day full@leo a-20 d.8 | leo:sit:sad@599.4,-.2,0+letter | 
+> home sunset full@mom a150 d.8 | mom:walk:sad@601,-1.8,180 | 
+N She missed my games. / She missed my birthdays. / She came home when I was asleep.
+> square day mid@leo a-14 | leo:look:sad@0,-9.6,180+football | n=5
+> home night cu@leo a14 in | leo:down:cry@601.6,-.3,0+gift | 
+> room night mid@leo a16 in | leo:bed:sleep@bed | 
+N So I ripped it open. / I read the last page. / Two hundred and twelve thousand dollars.
+> home day mid@leo a-14 in | leo:snap:angry@599.4,.2,0 | 
+> home day cu@leo a12 | leo:hold:worry@599.4,.2,0+letter | 
+> home day xcu@leo a-8 in | leo:gasp:shock@599.4,.2,0 | 
+N And under it, one word. / "Paid."
+> room day est:paper f26 in | | 
+> home day cu@leo a14 in | leo:look:shock@599.4,.2,0+letter#^PAID | 
+N Every single line had a time next to it. / Two a.m., washing dishes.
+> room day est:paper f34 left | | 
+> diner night mid@mom a14 d.9 in | mom:hands:sad@599.6,-.4,0#2_AM | 
+N Four a.m., cleaning the school. / Midnight, on my birthday, / at the hospital desk.
+> school night full@mom a-14 d.85 in | mom:sneak:sad@599.5,-.6,0+broom#4_AM | 
+> ward night mid@mom a12 | mom:down:cry@599.4,.2,0+pad#MIDNIGHT | 
+> ward night cu@mom a-14 in | mom:look:cry@599.4,.2,0+gift | 
+N She wasn't missing my life. / She was buying it back, / one hour at a time.
+> street night full@mom a20 d.85 | mom:walk:sad@-601,1.6,60 | 
+> diner night two@mom>boss a-46 f40 | mom:down:sad@599,.3,40 boss:give:calm@599.9,.3,-40+money | 
+> home sunset full@mom a-150 d.85 | mom:sneak:tender@600.9,-1.9,-120 | 
+N She wanted me to start at zero.
+> home sunset cu@mom a14 in | mom:stand:tender@599.4,.2,0 | 
+N Then I saw it. / One tiny line at the bottom. / Not paid.
+> home day cu@leo a-12 in | leo:hold:worry@599.4,.2,0+letter | 
+> room day est:paper f17 in | | 
+> home day xcu@leo a10 | leo:gasp:shock@599.4,.2,0 | 
+N "One hug. / Due today."
+> home day cu@leo a14 in | leo:look:cry@599.4,.2,0+letter#~1_HUG | 
+> home sunset mid@mom a-12 | mom:stand:worry@600.6,-1.6,-20 | 
+N I ran to the diner. / She was scrubbing a table. / And I paid my bill.
+> street sunset full@leo a-24 d.85 | leo:run:cry@-601.6,1.6,70 | 
+> diner sunset mid@mom a14 | mom:hands:sad@599.4,.4,0 | 
+> diner sunset two@leo>mom a-52 d.66 f38 in | leo:hug:cry@599.05,.4,52#^PAID mom:hug:cry@599.7,.4,-52 | 
+
+#u003|THE MAN AT TABLE NINE
+voice: Aoede
+note: FOR ANNIE|I'm sorry|I LEFT
+cast: man=grandpa:4 me=waitress:3~man cook=baker:3 girl=girl:6~man dad=man:16~man
+cover: 3|0.5|WHO IS HE|TALKING TO?
+say: Every night at nine, an old man in our diner orders two slices of pie and talks to an empty chair. I had the story completely wrong.
+ask: What would you say if you had one more chance to say it right?
+N Every night at nine, / an old man comes into our diner, / and orders two slices of pie.
+> diner night full@man a16 d1.1 in | man:walk:calm@599.4,-.4,0 | 
+> diner night mid@man a-14 | man:talk:tender@599.6,.2,0! | 
+> diner night two@me>man a-44 f40 | me:hold:calm@599,.3,40+pad man:talk:tender@599.9,.3,-40! | 
+N One for him. / One for the empty chair.
+> diner night mid@man a14 in | man:chair:tender@600.2,.5,-40 | 
+> diner night full@man a-34 d.8 out | man:chair:tender@600.2,.2,-20 | 
+N And then he talks to it. / For one whole hour.
+> diner night cu@man a-16 in | man:chair:tender@600.2,.5,-30! | 
+> diner night mid@me a14 | me:look:worry@599.4,.2,0+pad | 
+N "He lost his wife," / our cook said. / "Poor guy talks to a ghost."
+> diner night mid@cook a-12 in | cook:talk:sad@599.5,.2,0! | 
+> diner night cu@cook a14 | cook:shrug:sad@599.5,.2,0! | 
+> diner night mid@man a30 in | man:chair:sad@600.2,.2,-10! | dark=.35
+N So I was always nice to him. / Extra whipped cream. / No check.
+> diner night two@me>man a-46 f40 | me:give:tender@599,.3,40 man:chair:happy@600,.5,-40 | 
+> diner night cu@me a-14 | me:wave:smirk@599.4,.2,0 | 
+> diner night cu@man a14 in | man:chair:cry@600.2,.5,-20 | 
+N But last Friday, / I came up behind him, / and I heard the words.
+> diner night mid@me a16 in | me:sneak:calm@599.4,-.6,0+pad | 
+> diner night full@me a-20 d.8 in | me:sneak:calm@599.2,-.4,10+tray | 
+> diner night cu@me a-12 in | me:stop:worry@599.4,.2,0 | 
+N "I'm sorry I left." / He stopped. / He shook his head. / "No. Too fast."
+> diner night cu@man a16 in | man:chair:sad@600.2,.5,-20! | 
+> diner night mid@me a18 | me:look:worry@599.4,.2,0+tray | 
+> diner night xcu@man a-24 | man:chair:sad@600.2,.3,-20 | 
+> diner night mid@man a34 in | man:hands:worry@600.2,.2,-20! | 
+N Then he started again. / "I was young, and I was scared. / I think about you every day."
+> diner night low@man a-30 in | man:chair:tender@600.2,.1,-10! | 
+> diner night cu@man a-14 | man:chair:cry@600.2,.5,-20! | 
+> diner night cu@me a14 in | me:look:shock@599.4,.2,0 | 
+N He wasn't talking to a ghost. / He was practicing.
+> diner night mid@me a-14 in | me:gasp:shock@599.4,.2,0 | 
+> diner night xcu@man a10 in | man:chair:cry@600.2,.5,-10 | 
+N I looked at his napkin. / He had written it all down. / Two hundred times.
+> diner night cu@me a12 | me:down:worry@599.4,.2,0 | 
+> room night est:paper in | | 
+> room night est:paper f26 left | | 
+N And at the top / was a name. / Mine.
+> room night est:paper f24 in | | 
+> diner night cu@me a-10 in | me:look:shock@599.4,.2,0#ANNIE | 
+> diner night xcu@me a8 in | me:gasp:cry@599.4,.2,0 | 
+N I was three years old / when my father left.
+> home sunset mid@girl a10 d1.1 | girl:down:cry@599.4,.2,0 | flashback
+> home sunset full@dad a160 d.8 in | dad:walk:sad@600.9,-1.4,170+suitcase | flashback
+N So I took off my apron, / and I sat down / in the empty chair.
+> diner night mid@me a16 in | me:walk:cry@599.2,-.4,20 | 
+> diner night two@me>man a-44 d.85 f40 in | me:chair:cry@599.1,.5,45 man:chair:shock@600,.5,-45 | 
+> diner night cu@man a14 in | man:chair:cry@600.2,.5,-20 | 
+N "Go ahead, Dad," I said. / "I'm listening."
+> diner night cu@me a-14 in | me:chair:tender@599.4,.5,20! | 
+> diner night two@me>man a-46 d.8 f38 in | me:hands:tender@599.1,.5,45 man:hands:cry@599.9,.5,-45 | 
+
+#u004|THE LOCKER THAT FIXES EVERYTHING
+cast: max=man:16 kay=teen:3 qb=qb:3 jan=janitor:4 coach=coach:2
+note: LOCKER 113|HELP ME|113
+cover: 4|0.5|DON'T OPEN|LOCKER 113
+say: Put your problem inside locker 113 and by morning it is fixed. Nobody at our school knew how, until the last note.
+ask: Who is the person at your school everybody forgot to thank?
+N There's a locker at my school / that belongs to nobody. / Number one thirteen.
+> school day est:school in | | 
+> school day mid@max a14 in | max:look:worry@599.6,-.4,150 | 
+> school day mid@max a-12 | max:point:calm@599.6,-.4,0#113 | 
+N Write down your problem. / Drop it in. / By morning, it's fixed.
+> room day est:paper in | | 
+> school sunset mid@kay a16 in | kay:give:worry@599.5,-.4,0+letter | 
+> school day cu@kay a-14 in | kay:gasp:happy@599.5,-.4,0 | 
+N Kay wrote, "I can't afford prom." / The next day, a dress was hanging there.
+> school day cu@kay a14 | kay:hold:sad@599.5,-.4,0+letter#PROM_$300 | 
+> school day full@kay a-16 d.85 in | kay:cheer:laugh@599.5,-.4,0+gift | confetti
+N Our quarterback wrote, / "I can't read." / He never told a soul.
+> school day mid@qb a14 in | qb:look:worry@599.5,-.4,0+letter | 
+> school day cu@qb a-12 in | qb:down:cry@599.5,-.4,0+letter | 
+> school night full@qb a18 d.85 | qb:sneak:worry@599.2,-.6,40+letter | dark=.4
+N The next day he found a key, / to an empty classroom, / and a stack of first grade books.
+> school day mid@qb a-14 | qb:gasp:shock@599.5,-.4,0 | 
+> home sunset full@qb a14 d.85 in | qb:sit:worry@599.4,-.2,0+pad | 
+> home sunset cu@qb a-14 in | qb:look:happy@599.4,-.2,0+pad | 
+N Everybody had a theory. / A ghost. / A millionaire.
+> school day mid@crowd a10 d.8 in | crowd:mix:shock | n=6
+> school night full@max a-14 d.85 | max:sneak:shock@599.5,-.4,0+lantern | lantern=1.4 dark=.3
+> school day two@kay>max a-40 f40 | kay:talk:smirk@598.8,-.3,40! max:shrug:worry@599.7,-.3,-40 | 
+N So one night, I hid. / Two a.m. / I heard keys.
+> school night mid@max a14 in | max:kneel:worry@602,-.9,-60#2_AM | dark=.4
+> school night cu@max a-14 | max:look:worry@601.6,-.6,-40#2_AM | dark=.4
+> school night xcu@max a8 in | max:gasp:shock@601.6,-.6,-40 | dark=.4
+N It was Walter, / the janitor. / I'd never even said hi to him.
+> school night full@jan a12 d.85 in | jan:walk:calm@599.6,-1.4,0+broom | dark=.4
+> school night cu@jan a-14 in | jan:look:tender@599.6,-.3,0+broom | dark=.4
+> school night cu@max a14 | max:down:sad@601.6,-.6,-20 | dark=.4
+N He read every note. / He sold his truck for the dress. / He learned to teach.
+> school night mid@jan a14 in | jan:chair:tender@599.6,-.3,0+letter | dark=.4
+> street night full@jan a-18 d.85 | jan:walk:happy@-601,1.6,60 | 
+> home night two@jan>qb a-46 f40 | jan:talk:tender@599,.2,45! qb:look:happy@599.8,.2,-45+pad | 
+N Then he put in a note of his own.
+> school night cu@jan a14 in | jan:give:sad@599.6,-.3,0+letter | dark=.4
+N "Thirty years. / I retire on Friday. / I don't think anyone knows my name."
+> school night est:school f30 in | | dark=.4
+> school night mid@jan a-150 in | jan:walk:sad@599.8,-.2,160+broom | dark=.4
+> school night cu@max a12 in | max:look:cry@599.6,-.3,0+letter | dark=.4
+N Friday morning, / he opened locker one thirteen.
+> school day full@jan a14 d.85 in | jan:walk:sad@599.6,-1.2,0+broom | 
+> school day mid@jan a-14 in | jan:look:worry@599.6,-.3,0 | 
+N Nine hundred notes fell out. / And every one of them / said the same thing.
+> school day cu@jan a12 | jan:gasp:shock@599.6,-.3,0 | confetti
+> school day mid@jan a-12 in | jan:down:cry@599.6,-.3,0+letter | confetti
+> school day xcu@jan a8 in | jan:look:cry@599.6,-.3,0 | 
+N "Thank you, Walter."
+> school day full@jan a4 f44 out | jan:stand:cry@599.7,.0,0 crowd:cheer:laugh#^THANK_YOU | n=8 confetti
+
+#u005|MY NEW LAB PARTNER IS 74
+cast: me=man:5 pa=grandpa:3 coach=coach:3 kay=teen:6 ma=grandma:5~kay
+cover: 1|0.5|THE NEW KID|IS 74
+say: My grandpa just enrolled in my high school. I wanted to disappear, until I found out why he never finished.
+ask: Is there a promise it's not too late for you to keep?
+N Monday morning. / The new kid walks into class. / He's seventy-four.
+> school day est:school in | | 
+> school day full@pa a14 d.85 in | pa:walk:smirk@599.6,-1.4,0#74 | 
+> school day mid@pa a-14 in | pa:hipshand:smirk@599.6,-.2,0#74 | 
+N He's also my grandpa.
+> school day xcu@me a10 in | me:gasp:shock@599.5,-.2,0 | 
+N He got detention on day one, / for fixing the principal's car / without asking.
+> school day two@coach>pa a-44 f40 | coach:shout:angry@599,-.2,45! pa:shrug:smirk@599.9,-.2,-45 | 
+> street day full@pa a18 d.85 | pa:hammer:happy@-600,1.6,0+hammer | 
+> street day cu@coach a-14 in | coach:gasp:shock@-600,1.6,0 | 
+N He raised his hand / on every single question. / "I was there," he said. / It was history class.
+> school day mid@pa a14 | pa:overhead:happy@599.6,-.2,0 | 
+> school day mid@me a-14 in | me:hands:worry@599.6,-.2,0 | 
+> school day cu@pa a12 | pa:talk:smirk@599.6,-.2,0! | 
+> school day mid@crowd a10 d.8 | crowd:laugh:laugh | n=6
+N By Friday, / he was the most popular kid in school. / And I was "Walter's grandson."
+> school day full@pa a-14 d.85 in | pa:dance:laugh@599.6,-.2,0 crowd:cheer:laugh | n=7 confetti
+> school day mid@pa a14 | pa:hipshand:laugh@599.6,-.2,0+trophy | confetti
+> school day cu@me a-12 in | me:cross:angry@599.6,-.2,0 | 
+N I finally lost it. / "Why are you doing this to me?"
+> home night two@me>pa a-46 f40 | me:shout:angry@599,.2,45! pa:stand:sad@599.8,.2,-45 | 
+> home night cu@me a14 in | me:shout:angry@599.4,.2,0! | 
+N He went quiet. / And he pulled out a ticket. / Senior prom. Nineteen sixty-nine.
+> home night cu@pa a-14 in | pa:down:sad@599.4,.2,0 | 
+> home night mid@pa a14 in | pa:give:tender@599.4,.2,0+tickets | 
+> home night cu@pa a16 | pa:look:tender@599.4,.2,0+tickets#1969 | 
+N "I asked the prettiest girl in school," he said. / "She said yes. / She bought a blue dress."
+> school sunset two@me>kay a-44 f40 | me:give:tender@599,-.2,45+flowers kay:gasp:happy@599.9,-.2,-45 | flashback
+> school sunset cu@kay a-14 in | kay:look:laugh@599.6,-.2,0+flowers | flashback
+> street sunset full@kay a14 d.85 in | kay:wave:happy@-600,1.4,0 | flashback
+N "Then my dad got sick. / I quit school that week, / and went to work."
+> ward night mid@me a14 in | me:down:sad@599.4,-.4,60 | flashback
+> school night full@me a160 d.85 | me:walk:sad@599.6,-.2,170+suitcase | flashback
+> path sunset full@me a-20 d.85 | me:walk:sad@-1,-27,180+hammer | flashback
+N "She stood outside that gym / for three hours. / I never even called."
+> street night full@kay a14 d.9 in | kay:stand:sad@-600,1.4,0+flowers | rain flashback
+> street night cu@kay a-12 in | kay:down:cry@-600,1.4,0 | rain flashback
+> home night cu@pa a14 in | pa:look:cry@599.4,.2,0 | 
+N "So what happened to her?" / He laughed. / "I married her."
+> home night cu@me a-14 | me:talk:worry@599.4,.2,0! | 
+> home night cu@pa a12 in | pa:laugh:laugh@599.4,.2,0 | 
+> home night full@ma a14 d.85 in | ma:cross:smirk@600.6,-1.6,-10 | 
+N "But I still owe her a dance. / And only students can buy tickets."
+> home night mid@pa a-14 in | pa:hold:tender@599.4,.2,0+tickets! | 
+> home night cu@me a12 in | me:look:cry@599.4,.2,0 | 
+N Prom night. / The doors opened. / Grandma was wearing the blue dress.
+> school night est:school in | | confetti
+> school night full@pa a14 d.85 in | pa:gasp:shock@599.6,-.2,0+flowers | confetti
+> school night two@pa>ma a-46 d.8 f40 in | pa:dance:cry@599.1,-.2,48 ma:dance:laugh@599.8,-.2,-48 | confetti fireflies
+
+#u006|THE PHONE RINGS AT 3:15
+cast: me=kido:5 mom=mom:5~me old=man:8~me anc=grandpa:7~me
+cover: 3|0.5|THE CALLER|IS ME
+say: Every day at 3:15 the phone rings, and the person calling is me, from the future. It took me years to understand what he really wanted.
+ask: Whose voice would you call back in time to hear?
+N Every day at three fifteen, / our phone rings. / And it's me.
+> home day mid@me a14 in | me:look:worry@599.4,.2,0+phone#3:15 | 
+> home day cu@me a-14 in | me:hold:shock@599.4,.2,0+phone#3:15 | 
+> home night cu@old a14 in | old:talk:tender@601.2,.2,0+phone! | 
+N Me, from the future. / I know, because he knew / what I buried in the yard.
+> home night mid@old a-14 | old:hold:smirk@601.2,.2,0+phone#AGE_31 | 
+> home day cu@me a12 in | me:gasp:shock@599.4,.2,0+phone#AGE_9 | 
+> street day full@me a16 d.85 | me:dig:happy@-600,-1.2,0 | 
+N The first day he said, / "Don't take the bus." / So I walked. / The bus broke down for six hours.
+> home night cu@old a14 | old:talk:worry@601.2,.2,0+phone! | 
+> home day cu@me a-14 in | me:hold:worry@599.4,.2,0+phone | 
+> street day full@me a18 d.9 | me:walk:happy@-602,1.6,80 | 
+> street sunset est:bus in | me:laughpoint:laugh@-601.6,2.2,60 | bus
+N Next day, "Study page forty." / I got an A.
+> home night mid@old a14 in | old:talk:smirk@601.2,.2,0+phone! | 
+> school day mid@me a-14 in | me:cheer:laugh@599.6,-.2,0+pad#^A+ | confetti
+N I thought / he was calling to help me.
+> street day full@me a16 d.85 in | me:hipshand:smirk@-600,1.4,0+phone | 
+> home day cu@me a-12 | me:look:happy@599.4,.2,0+phone | 
+N But every call, / right before he hung up, / he asked the same question.
+> home night cu@old a14 in | old:down:sad@601.2,.2,0+phone | 
+> home night cu@old a-14 | old:hold:tender@601.2,.2,0+phone | 
+> home day cu@me a12 in | me:look:worry@599.4,.2,0+phone | 
+N "Is Mom home?" / "Yeah," I'd say. / "She's singing in the kitchen."
+> home night xcu@old a8 in | old:talk:tender@601.2,.2,0+phone! | 
+> home day mid@me a-14 | me:shrug:calm@599.4,.2,0+phone! | 
+> home day full@mom a14 d.85 in | mom:dance:happy@600.6,.1,-10 | notes
+N And he would go quiet. / "Don't hang up yet," / he'd say.
+> home night mid@old a14 in | old:chair:cry@601.2,.4,0+phone | 
+> home night cu@old a-14 in | old:chair:cry@601.2,.4,0+phone! | 
+> home day cu@me a14 | me:look:worry@599.4,.2,0+phone | 
+N Every year, his voice got older. / Forty. / Sixty. / Eighty.
+> home night mid@old a-12 | old:hold:calm@601.2,.2,0+phone#AGE_31/AGE_40 | 
+> home sunset cu@old a14 | old:hold:sad@601.2,.2,0+phone#AGE_60 | 
+> home night mid@anc a-14 in | anc:chair:tender@601.2,.4,0+phone#AGE_80 | 
+> home night cu@anc a14 in | anc:chair:sad@601.2,.4,0+phone#AGE_80 | 
+N Then one day, he said, / "This is my last call. / No tips today."
+> home night cu@anc a-12 in | anc:talk:tender@601.2,.2,0+phone! | 
+> home night mid@anc a14 | anc:hold:sad@601.2,.2,0+phone! | 
+> home day cu@me a-14 in | me:hold:worry@599.4,.2,0+phone | 
+N And I finally understood. / He never called / for me.
+> home day xcu@me a8 in | me:gasp:cry@599.4,.2,0 | 
+> home day full@mom a14 d.85 | mom:dance:laugh@600.6,.1,-10 | notes
+> home day cu@me a-12 | me:down:cry@599.4,.2,0+phone | 
+N So I walked into the kitchen, / and I held up the phone. / "Mom. Keep singing."
+> home day full@me a20 d.85 in | me:walk:cry@599,-.4,60+phone | 
+> home day two@me>mom a-46 d.85 f40 | me:give:tender@599.4,.1,45+phone! mom:look:happy@600.2,.1,-45 | 
+> home night xcu@anc a10 in | anc:hold:cry@601.2,.2,0+phone | notes
+
+#u007|THE BOX THAT DOUBLES
+cast: me=man:7 mayor=mayor:3 girl=girl:3 mom=woman:8 poor=man:13
+note: DAY 3|EMPTY|$0
+cover: 2|0.5|WHO TOOK|THE MONEY?
+say: The mayor put a box of cash in the square. If nobody touched it for ten days, we would all be rich. I knew the truth on day three.
+ask: Would you have said something on day three?
+N Our mayor put a box in the town square / with a thousand dollars in it. / No lock. / No cameras.
+> square day full@mayor a14 d.85 in | mayor:talk:smirk@0,-9.6,180+gift#$1,000! | stairs=0
+> square day cu@mayor a-14 in | mayor:hold:smirk@0,-9.6,180+money | stairs=0
+> square day full@mayor a10 d.7 in | mayor:hipshand:calm@0,-9.6,180+gift#$1,000 crowd:watch:shock | stairs=0 n=9
+> square day mid@crowd a-14 | crowd:mix:smirk | stairs=0 n=7
+N "Every night, it doubles," he said. / "If nobody touches it for ten days, / you split half a million."
+> square day cu@mayor a14 in | mayor:talk:smirk@0,-9.6,180! | stairs=0
+> square day mid@mayor a-14 | mayor:point:calm@0,-9.6,180#DAY_10! | stairs=0
+> square day mid@crowd a12 d.9 in | crowd:cheer:laugh#$500K | stairs=0 n=8 confetti
+N The whole town watched each other. / Neighbors stopped talking. / Nobody slept.
+> square sunset two@me>poor a44 f40 | me:cross:angry@-.42,-9.6,130 poor:cross:angry@.42,-9.6,-130 | stairs=0
+> street night full@mom a14 d.85 in | mom:watch:worry@-600,1.4,0+lantern | lantern=3
+> room night cu@me a14 in | me:look:worry@599.5,2.6,180 | 
+N I checked the box every night. / Day three. / Day five. / Day nine.
+> square night full@me a14 d.9 in | me:sneak:worry@0,-9.6,180+lantern | stairs=0 lantern=4
+> square night cu@me a-14 | me:down:shock@0,-9.6,180#DAY_3 | stairs=0
+> square night mid@me a16 | me:walk:worry@.4,-9.6,120#DAY_5 | stairs=0
+> square night cu@me a12 in | me:look:calm@0,-9.6,180#DAY_9 | stairs=0
+N "Still there," I told everyone. / They all said the same. / "Still there."
+> square day mid@me a-14 in | me:talk:smirk@0,-9.6,180#STILL_THERE! crowd:watch:calm | stairs=0 n=6
+> square day mid@mom a14 | mom:talk:calm@0,-9.6,180#STILL_THERE! | stairs=0
+> square day mid@poor a-12 | poor:talk:worry@0,-9.6,180#STILL_THERE! | stairs=0
+N Day ten. / The mayor opened the box. / It was empty.
+> square day full@mayor a12 d.8 in | mayor:hold:smirk@0,-9.6,180+gift#DAY_10 crowd:watch:happy | stairs=0 n=9
+> square day cu@mayor a-12 in | mayor:down:calm@0,-9.6,180 | stairs=0
+> square day mid@mayor a14 | mayor:shrug:calm@0,-9.6,180#~$0 | stairs=0
+N Everybody screamed. / They grabbed the poorest man in town. / "It was him!"
+> square day mid@crowd a10 d.9 | crowd:shout:angry | stairs=0 n=8
+> square day full@poor a-14 d.85 in | poor:stop:shock@0,-9.6,180 crowd:point:angry | stairs=0 n=8
+> square day cu@poor a14 in | poor:gasp:cry@0,-9.6,180 | stairs=0
+N Then a little girl raised her hand. / "I took it. / On day three. / Our heater broke."
+> square day mid@girl a12 in | girl:overhead:worry@0,-9.6,180 | stairs=0
+> square day cu@girl a-14 in | girl:talk:sad@0,-9.6,180! | stairs=0
+> square day cu@girl a14 | girl:talk:cry@0,-9.6,180#DAY_3! | stairs=0
+> home night two@mom>girl a-46 d.85 f40 | mom:hug:sad@599.1,.2,50 girl:hug:sad@599.7,.2,-50 | flashback
+N It got very quiet. / Because that box had been empty / for a whole week.
+> square day mid@crowd a-10 in | crowd:down:worry | stairs=0 n=8
+> room day est:paper in | | 
+> square day xcu@me a8 in | me:look:shock@0,-9.6,180 | stairs=0
+N And every single one of us / had looked inside, / and said nothing.
+> square day full@crowd a12 d.7 out | crowd:down:sad#~I_KNEW | stairs=0 n=10
+> square night cu@me a-14 in | me:down:worry@0,-9.6,180#DAY_3 | stairs=0 flashback
+> square day cu@me a14 | me:down:cry@0,-9.6,180#~I_KNEW | stairs=0
+N "One of you stole," said the mayor. / "And she is six. / The rest of you just lied."
+> square day cu@mayor a-14 in | mayor:talk:sad@0,-9.6,180! | stairs=0
+> square day two@mayor>girl a44 f40 | mayor:down:tender@-.42,-9.6,130 girl:look:cry@.42,-9.6,-130 | stairs=0
+> square day full@crowd a-8 d.65 in | crowd:down:cry | stairs=0 n=11
+
+#u008|DAY 12 ON THE ISLAND
+note: DAY 12|Sell the|TRUCK
+cast: me=man:8 kev=man:10 doc=doctor:5 ann=woman:6 wait=waitress:6 kid=kid:7
+cover: 0|0.5|12 DAYS|NO RESCUE
+say: Four strangers, one beach, no rescue. By day twelve we had laws, a leader and a very sad coconut.
+ask: Which one of your friends would vote to eat Kevin first?
+N Day one. / Our boat sank. / Four strangers, one beach.
+> beach storm full@me a14 d.85 in | me:kneel:shock@-600,1.6,0#DAY_1 | rain
+> beach storm wide@me a-30 d.8 out | me:sit:sad@-600,1.6,0 | rain
+> beach day full@doc a6 d1.15 in | kev:look:worry@-600.95,1.7,14 doc:look:worry@-600.35,1.7,4 ann:look:worry@-599.75,1.7,-4 me:look:worry@-599.15,1.7,-14 | 
+N Day three. / We made fire. / We made laws. / I was elected president.
+> beach sunset mid@doc a14 in | doc:kneel:happy@-600,1.6,0+lantern#DAY_3 | lantern=5
+> beach day mid@ann a-14 | ann:hold:calm@-600,1.6,0+pad#LAWS | 
+> beach day two@ann>kev a-44 f40 | ann:point:angry@-600.42,1.8,45! kev:shrug:worry@-599.6,1.8,-45 | 
+> beach day mid@me a14 in | me:overhead:laugh@-600,1.6,0#PRESIDENT | 
+N Day five. / We ran out of food. / One coconut left.
+> beach day mid@kev a-14 | kev:down:sad@-600,1.6,0#DAY_5 | 
+> beach day mid@ann a14 in | ann:cross:angry@-600,1.6,0 | 
+> beach day cu@me a-14 in | me:hold:tender@-600,1.6,0+coconut | 
+N Kevin ate it. / At night. / Alone.
+> beach night mid@kev a14 in | kev:sneak:smirk@-600,1.6,0+coconut | 
+> beach night cu@kev a-14 in | kev:look:smirk@-600,1.6,0+coconut | 
+> beach night xcu@kev a8 in | kev:gasp:shock@-600,1.6,0 | 
+N Day eight. / We put Kevin on trial.
+> beach day full@kev a12 d.8 in | kev:kneel:cry@-600,2,0#GUILTY me:cross:angry@-601,1.2,20 ann:cross:angry@-599,1.2,-20 | 
+> beach day cu@me a-14 in | me:shout:angry@-600,1.6,0#PRESIDENT! | 
+N The doctor said, / "We may have to make / a hard choice."
+> beach sunset cu@doc a14 in | doc:talk:sad@-600,1.6,0! | 
+> beach sunset mid@doc a-14 | doc:down:sad@-600,1.6,0 | 
+> beach sunset two@doc>me a-44 f40 | doc:look:sad@-600.42,1.8,45 me:look:sad@-599.6,1.8,-45 | 
+N We all looked at Kevin. / Kevin looked at the sea.
+> beach sunset full@doc a4 d.95 in | kev:look:smirk@-600.95,1.7,14 doc:look:smirk@-600.35,1.7,4 ann:look:smirk@-599.75,1.7,-4 me:look:smirk@-599.15,1.7,-14 | 
+> beach sunset cu@kev a-12 in | kev:look:worry@-600,1.6,0 | 
+N Day twelve. / I wrote a letter to my wife. / I told her to sell the truck.
+> beach day mid@me a14 in | me:sitsad:sad@-600,1.6,0+pad#DAY_12 | 
+> beach day cu@me a-14 | me:down:cry@-600,1.6,0+letter | 
+> beach day cu@me a16 in | me:look:cry@-600,1.6,0+letter! | 
+N That's when I heard footsteps. / A shadow. / We grabbed our spears.
+> beach day cu@me a-12 in | me:stop:shock@-600,1.6,0 | 
+> beach day full@wait a14 d.9 in | wait:walk:calm@-600,1,0 | sil=wait dark=.3
+> beach day mid@ann a14 | ann:hammer:angry@-600,1.6,0+plank | 
+N It was a lady / with a tray of drinks.
+> beach day full@wait a12 d.85 in | wait:walk:happy@-600,1,0+tray | 
+> beach day cu@wait a-14 | wait:hold:laugh@-600,1.6,0+tray | 
+N "Hi! Are you guys / staying at the hotel? / I need to see your wristbands."
+> beach day mid@wait a14 in | wait:talk:happy@-600,1.6,0! | 
+> beach day cu@wait a-12 | wait:point:smirk@-600,1.6,0! | 
+> beach day full@doc a4 d1.05 in | kev:stop:shock@-600.95,1.7,14 doc:stop:shock@-600.35,1.7,4 ann:stop:shock@-599.75,1.7,-4 me:stop:shock@-599.15,1.7,-14 | 
+N We walked around the rock. / There was a pool. / There was a buffet.
+> beach day full@me a-20 d.85 | me:walk:shock@-601,1.6,70 kev:walk:shock@-602,1.9,70 | 
+> beach day cu@me a14 in | me:gasp:shock@-600,1.6,0#POOL | 
+> beach day cu@ann a-14 in | ann:gasp:cry@-600,1.6,0#BUFFET | 
+N And Kevin / already had / a wristband.
+> beach day mid@kev a14 in | kev:shrug:smirk@-600,1.6,0#ROOM_204 | 
+> beach day xcu@me a-8 in | me:look:angry@-600,1.6,0 | 
+> beach day full@kev a16 d.9 | kev:run:shock@-601.5,1.6,80#ROOM_204 | 
+
+#u009|A STRANGER MAKES MY COFFEE
+voice: Charon
+cast: she=grandma:3 me=grandpa:6 yshe=woman:9~she yme=man:16~me doc=doctor:4
+note: READ THIS|She is|SAFE
+cover: 1|0.5|WHO IS SHE?|SHE KNOWS ME
+say: Every morning there is a stranger in my kitchen, and she knows exactly how I take my coffee. This is how the day always ends.
+ask: Do you know a love like this one?
+N There's a stranger in my kitchen.
+> home day full@she a14 d.85 in | she:hands:calm@600.8,-.3,-20 | 
+N She knows my name. / She knows how I take my coffee. / I've never seen her before.
+> home day mid@she a-14 in | she:wave:tender@600.4,.1,0! | 
+> home day cu@she a14 | she:give:tender@600.4,.1,0 | 
+> home day cu@she a-12 in | she:look:sad@600.4,.1,0 | 
+N I check the doors. / I check the windows. / No sign of a break-in.
+> home day est:home in | | 
+> room day est:inwin in | | 
+> street day est:porch in | | 
+N "Who are you?" I ask. / She smiles, / like she's heard it a thousand times.
+> home day cu@she a14 in | she:stop:sad@600.4,.1,0 | 
+> home day cu@she a-14 | she:stand:tender@600.4,.1,0 | 
+> home day xcu@she a8 in | she:stand:tender@600.4,.1,0 | 
+N I find a note in my pocket. / "She is safe." / It's my own handwriting.
+> room day est:paper in | | 
+> room day est:paper f22 in | | 
+> home day mid@she a14 | she:hands:tender@600.4,.1,0 | 
+N So I sit. / I watch her. / She hums while she cooks.
+> home day full@she a16 d.85 | she:dance:happy@600.6,-.1,0 | notes
+> home day mid@she a-14 in | she:dance:happy@600.6,-.1,0 | notes
+> home day cu@she a14 | she:laugh:laugh@600.4,.1,0 | 
+N She tells me a story / about a boy who missed his train / because a girl dropped her books.
+> home sunset cu@she a-14 in | she:talk:tender@600.4,.1,0! | 
+> path sunset full@yme a18 d.85 | yme:run:worry@-1,-27,180+suitcase | flashback stairs=0
+> path sunset two@yshe>yme a-44 f40 | yshe:gasp:worry@-.95,-24,50+pad yme:give:happy@-.1,-24,-50+pad | flashback stairs=0
+N "Did he get another train?" / "No," she says. / "He walked her home."
+> home sunset cu@she a14 in | she:look:tender@600.4,.1,0 | 
+> home sunset mid@she a-12 | she:talk:laugh@600.4,.1,0! | 
+> path sunset full@yshe a160 d.9 in | yshe:walk:happy@-.9,-25,180 yme:walk:happy@-.1,-25,180+suitcase | flashback stairs=0 fireflies
+N By dinner, / I'm making her laugh. / By sunset, I'm nervous.
+> home sunset cu@she a-14 in | she:laugh:laugh@600.4,.1,0 | 
+> home sunset mid@she a14 | she:laugh:laugh@601.2,.3,0 | 
+> street sunset full@she a-14 d.85 in | she:look:happy@-600,1.4,0+flowers | 
+N It's crazy. / I've known this woman one day. / And I love her.
+> street sunset cu@she a14 in | she:look:tender@-600,1.4,0 | 
+> street sunset cu@she a-12 | she:laugh:happy@-600,1.4,0+flowers | 
+> street night mid@she a14 in | she:look:tender@-600,1.4,0+flowers | lantern=7 fireflies
+N So I get down on one knee.
+> street night full@me a-60 d.85 in | me:kneel:tender@-600.5,1.6,60+ring she:gasp:cry@-599.5,1.6,-60 | lantern=7 fireflies
+N And that's when I see my hands. / They're old. / And there's already a ring on them.
+> street night cu@me a-14 in | me:down:shock@-600,1.6,0+ring | lantern=7 
+> street night cu@me a12 | me:look:worry@-600,1.6,0 | lantern=7 
+> street night mid@me a14 in | me:hands:cry@-600,1.6,0#48_YEARS | lantern=7 
+N "Yes," she says. / "Same as yesterday."
+> street night cu@she a14 in | she:talk:cry@-600,1.4,0! | lantern=7 
+> street night cu@she a-12 in | she:look:tender@-600,1.4,0+ring | lantern=7 fireflies
+N She has said yes / one thousand, one hundred, and six times.
+> street night two@me>she a-50 d.7 f38 | me:hug:cry@-600.35,1.5,52 she:hug:cry@-599.65,1.5,-52 | lantern=7 fireflies
+> street night full@me a-50 d.9 out | me:hug:tender@-600.35,1.5,52 she:hug:tender@-599.65,1.5,-52#^YES_1,106 | lantern=7 fireflies
+N Tomorrow, / there will be a stranger in my kitchen. / I can't wait to meet her.
+> home day est:home in | | 
+> home day full@she a-14 d.85 | she:hands:calm@600.8,-.3,-20 | 
+> home day cu@she a12 in | she:look:tender@600.4,.1,0 | 
+
+#u010|THE NUMBER OVER GRANDPA
+note: THE RULE|It counts|GOODBYES
+cast: me=kidz:9 pa=grandpa:9~me mom=mom:9~me bud=kido:12 neigh=woman:12
+cover: 4|0.5|GRANDPA'S NUMBER|IS 2
+say: In our town you can see how many goodbyes you have left with someone. My grandpa had two. So I found a loophole.
+ask: Who would you never say goodbye to?
+N Everybody I know / has a number over their head. / It's how many goodbyes we have left.
+> street day full@crowd a10 d.8 in | crowd:wave:happy#812,95,1204,33 | n=7
+> street day mid@me a-14 in | me:look:calm@-600,1.4,0 | 
+> street day cu@neigh a14 | neigh:wave:happy@-600,1.4,0#95 | 
+N Mom has nine thousand. / My best friend has four hundred. / Then we drove to Grandpa's.
+> home day mid@mom a-14 | mom:wave:laugh@599.4,.2,0#9,000 | 
+> school day mid@bud a14 | bud:wave:laugh@599.6,-.2,0#400 | 
+> street day full@pa a14 d.85 in | pa:wave:laugh@-600,1.2,0#2 | 
+N Two.
+> street day cu@pa a-12 in | pa:look:happy@-600,1.2,0#2 | 
+N I couldn't breathe. / We had lunch. / Then Mom said, "Say goodbye."
+> street day xcu@me a10 in | me:gasp:shock@-600,1.4,0 | 
+> home day two@me>pa a-44 f40 | me:chair:cry@599.9,.3,40 pa:chair:laugh@600.9,.3,-40#2 | 
+> home day mid@mom a14 | mom:talk:calm@599.4,.2,0! | 
+N "Bye, Grandpa." / And I watched it change.
+> street sunset cu@me a-14 | me:wave:cry@-600,1.4,0! | 
+> street sunset cu@pa a14 in | pa:wave:tender@-600,1.2,0#2/~1 | 
+N One. / One goodbye left. / Forever.
+> street sunset xcu@pa a-8 in | pa:look:tender@-600,1.2,0#~1 | 
+> street sunset cu@me a12 in | me:down:cry@-600,1.4,0 | 
+> room night mid@me a14 in | me:sitsad:cry@599.4,.2,0 | 
+N I cried all night. / Then I read the rule again. / And I sat up.
+> room night cu@me a-14 in | me:down:cry@599.4,.2,0 | 
+> room night est:paper in | | 
+> room night cu@me a12 in | me:gasp:smirk@599.4,.2,0 | 
+N It doesn't count days. / It doesn't count visits. / It counts goodbyes.
+> room night mid@me a-14 | me:point:smirk@599.4,.2,0! | 
+> room night cu@me a14 | me:talk:happy@599.4,.2,0! | 
+> room night xcu@me a-8 in | me:look:smirk@599.4,.2,0 | 
+N So next Sunday, I had lunch with Grandpa. / And when Mom said, "Say goodbye," / I looked at him.
+> home day two@me>pa a-44 f40 | me:chair:laugh@599.9,.3,40 pa:chair:laugh@600.9,.3,-40#~1 | 
+> home day mid@mom a14 | mom:talk:calm@599.4,.2,0! | 
+> street day cu@me a-14 in | me:look:smirk@-600,1.4,0 | 
+N "I'll be right back," / I said.
+> street day mid@me a14 in | me:talk:smirk@-600,1.4,0! | 
+> street day full@me a-20 d.85 | me:run:laugh@-601,1.6,-70 | 
+N The number didn't move.
+> street day cu@pa a12 in | pa:shrug:smirk@-600,1.2,0#~1 | 
+N And Grandpa winked. / Because he knew too.
+> street day xcu@pa a-8 in | pa:look:smirk@-600,1.2,0#~1 | 
+> street day mid@pa a14 | pa:laugh:laugh@-600,1.2,0#~1 | 
+N "Be right back" at Christmas. / "Be right back" at his birthday. / "Be right back" at the hospital.
+> home night two@me>pa a-44 f40 | me:wave:laugh@599,.3,40+gift pa:wave:laugh@599.9,.3,-40#~1 | confetti
+> diner day two@me>pa a-44 f40 | me:wave:laugh@599,.3,40 pa:cheer:laugh@599.9,.3,-40+gift#~1 | confetti
+> ward day mid@pa a14 d1.1 in | pa:bed:happy@bed#~1 | 
+N That was six years ago. / He's ninety-one now. / His number is still one.
+> street day full@pa a14 d.85 in | pa:dance:laugh@-600,1.2,0#91_YEARS_OLD | 
+> street day cu@pa a-12 | pa:hipshand:smirk@-600,1.2,0#~1 | 
+> street sunset two@me>pa a-46 d.85 f40 | me:hug:laugh@-600.4,1.4,50 pa:hug:laugh@-599.65,1.4,-50#^1 | 
+N And we are never, / ever, / going to use it.
+> street sunset two@me>pa a180 d1.25 | me:walk:happy@-600.5,1.4,0 pa:walk:happy@-599.6,1.4,0#^1 | 
+> street sunset cu@pa a14 in | pa:look:tender@-600,1.2,0#^1 | 
+> street night full@pa a14 d1.1 out | pa:wave:laugh@-599.5,1.2,0#^1 me:wave:laugh@-600.5,1.4,0 | fireflies

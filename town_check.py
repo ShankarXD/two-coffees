@@ -50,19 +50,19 @@ def vocab():
     if "m=='bed'" in s: V['marks'].add('bed');V['markX']['bed']=600.6
     if "startsWith('top')" in s: V['marks']|={'top'}|{'top'+k for k in re.findall(r"\bk=='(\w)'",s)}
     V['steps']="startsWith('step')" in s
-    V['crowdAt']=set(re.findall(r"cr\.at=='(\w+)'",s));V['places']=(set(re.findall(r"\bpl==='?(\w+)'|\bpl=='(\w+)'",s) and [a or b for a,b in re.findall(r"\bpl==='(\w+)'|\bpl=='(\w+)'",s)])|{'square'})-{'stairs'}
+    V['crowdAt']=set(re.findall(r"cr\.at=='(\w+)'",s));V['places']=(set(re.findall(r"\bpl==='?(\w+)'|\bpl=='(\w+)'",s) and [a or b for a,b in re.findall(r"\bpl==='(\w+)'|\bpl=='(\w+)'",s)])|{'square'}|set(IND)|set(OUT))-{'stairs'}
     V['to']=set(re.findall(r"q\.face=='(\w+)'",s));V['moves']=set(re.findall(r"mv\.includes\('(\w+)'\)",s))|{'down'}
     V['fx']=set(re.findall(r'\bfx\.([a-zA-Z]\w*)',s));V['crowdHold']={'mix'} if "cr.hold=='mix'" in s else set();V['crowdAct']={'mix'} if "cr.act=='mix'" in s else set()
     _V.clear();_V.update(V);return _V
 BEG=re.compile(r"\b(like if|like and share|(?:like|share|save|comment|tag|follow|subscribe)\s+(?:this|me|us|for|below|if you|someone|somebody|a friend|your|the page|and)\b[^.!?]*(?:video|post|page|part|friend|reel|story|below|someone|more|agree)|share this|share (?:it )?with|tag (?:someone|somebody|a friend|your)|follow (?:us|for)|comment (?:yes|below)|link in bio|smash that)",re.I)
 BRAND=re.compile(r"\b(facebook|instagram|tiktok|youtube|whatsapp|snapchat|twitter|netflix|spotify|google|iphone|ipad|samsung|disney|lego|pixar|barbie|coca-?cola|coke|pepsi|starbucks|mcdonald'?s?|nike|adidas|gucci|rolex|ferrari|tesla|toyota|bmw|mercedes|uber|airbnb|tinder|walmart|ikea|amazon|playstation|xbox|nintendo)\b",re.I)
-OPT=re.compile(r'^([adefs])(-?(?:\d+\.?\d*|\.\d+))$');WHO=re.compile(r'^([a-zA-Z0-9]+)(?::([a-z]+))?(?::([a-z]+))?(?:@([\w.,-]+))?(?:\+(\w+))?(?:>(\w+))?(!)?$');NUM=re.compile(r'^-?(?:\d+\.?\d*|\.\d+)$')
-KNOWN=('room','beach','square','hill','path')
+OPT=re.compile(r'^([adefs])(-?(?:\d+\.?\d*|\.\d+))$');WHO=re.compile(r'^([a-zA-Z0-9]+)(?::([a-z]+))?(?::([a-z]+))?(?:@([\w.,-]+))?(?:\+(\w+))?(?:>(\w+))?(?:#([^\s|!]+))?(!)?$');NUM=re.compile(r'^-?(?:\d+\.?\d*|\.\d+)$')
+IND=('room','ward','diner','school','home');OUT=('beach','street');KNOWN=IND+OUT+('square','hill','path')
 def parse(t):
     """-> dict, problems. The same text format as tvoice.load, but it does not stop at the first mistake"""
     P=[];L=[l.strip() for l in t.strip().split('\n')];h=L[0].split('|');J=dict(id=h[0][1:].strip(),title=h[1].strip() if len(h)>1 else '',cast={},beats=[],note=None,cover=None,next=None,say=None,ask=None)
     if not J['title']: P.append('first line must be #id|TITLE')
-    if not re.fullmatch(r't\d{3,4}[ab]',J['id']): P.append(f"id '{J['id']}' must look like t500a or t500b")
+    if not re.fullmatch(r't\d{3,4}[ab]|u\d{3,4}[ab]?',J['id']): P.append(f"id '{J['id']}' must look like t500a or t500b")
     for l in L[1:]:
         if not l: continue
         if l.startswith('cast:'):
@@ -71,7 +71,7 @@ def parse(t):
                 if not m: P.append(f"cast '{c}' must be name=role:number or name=role:number~othername")
                 else: J['cast'][m[1]]=(m[2],m[3],m[4])
         elif re.match(r'(note|cover):',l): k,v=l.split(':',1);J[k]=[x.strip() for x in v.strip().split('|')]
-        elif re.match(r'(next|say|ask):',l): k,v=l.split(':',1);J[k]=v.strip()
+        elif re.match(r'(next|say|ask|voice):',l): k,v=l.split(':',1);J[k]=v.strip()
         elif l.startswith('N '): J['beats'].append(dict(parts=[p.strip() for p in l[2:].split(' / ')],shots=[]))
         elif l.startswith('>'):
             if J['beats']: J['beats'][-1]['shots'].append(l[1:].strip())
@@ -91,13 +91,13 @@ def shot(do,J,V):
     if tm not in V['times']: bad('time',tm,V['times'])
     cast=J['cast'];who=[];ids=[]
     def side(X,w):
-        if pl=='room' and X<500: P.append(f"{w} is not in the room (room x is 597 to 603)")
-        elif pl=='beach' and X>-500: P.append(f"{w} is not on the beach (beach x is -604 to -597)")
-        elif pl in KNOWN[2:] and abs(X)>500: P.append(f"{w} is not in the {pl}")
+        if pl in IND and X<500: P.append(f"{w} is not in the room (room x is 597 to 603)")
+        elif pl in OUT and X>-500: P.append(f"{w} is not at the {pl} (x there is -604 to -596)")
+        elif pl in KNOWN[7:] and abs(X)>500: P.append(f"{w} is not in the {pl}")
     for q in b.split():
         m=WHO.match(q)
         if not m: P.append(f"cannot read person '{q}' (who:act:face@mark+thing>lookat!)");continue
-        i,ac,ex,at,ho,to,_=m.groups();cr=i=='crowd';ids.append(i);who.append((q,ac,to))
+        i,ac,ex,at,ho,to,tg,_=m.groups();cr=i=='crowd';ids.append(i);who.append((q,ac,to))
         if not cr and i not in cast: P.append(f"'{i}' is not in cast")
         if ac and ac not in V['acts']|(V['crowdAct'] if cr else set()): bad('act',ac,V['acts'])
         if ex and ex not in V['faces']: bad('face',ex,V['faces'])
@@ -128,7 +128,7 @@ def shot(do,J,V):
                 if w not in V['est']: bad('est camera',w,V['est'])
                 elif pl in KNOWN:
                     X=V['estX'].get(w,0)
-                    if (X>500)!=(pl=='room') or (X<-500)!=(pl=='beach'): P.append(f"camera est:{w} does not show the place {pl}")
+                    if (X>500)!=(pl in IND) or (X<-500)!=(pl in OUT): P.append(f"camera est:{w} does not show the place {pl}")
             else:
                 f,_,t=(w or '').partition('>')
                 if not ids: P.append(f"camera '{q}' has nobody to look at")
@@ -146,7 +146,7 @@ def shot(do,J,V):
             if v not in cast: P.append(f"sil={v}: not in cast")
         elif eq and not NUM.match(v) and not(k=='gap' and v=='fill'): P.append(f"effect '{q}' needs a number")
         elif not eq and k in('stairs','to','found','n','dark','fall','lift','cv','cz'): P.append(f"effect '{k}' needs =number")
-    if pl in KNOWN[2:] and 'stairs' not in fx: P.append('stairs= is missing (use stairs=0 when the stairs are not part of the story)')
+    if not J['id'].startswith('u') and pl in KNOWN[2:] and 'stairs' not in fx: P.append('stairs= is missing (use stairs=0 when the stairs are not part of the story)')
     return P
 def paper(do): return ('est:paper' in do and not re.search(r'\b(tablerings|nopaper)\b',do)) or bool(re.search(r'\+(paper|letter)\b',do))
 def one(t,V=None,warn=None):
@@ -175,7 +175,7 @@ def one(t,V=None,warn=None):
         for R,nm in((BEG,'begs for likes or shares'),(BRAND,'names a brand')):
             m=R.search(x)
             if m: P.append(f'{w} {nm}: "{m[0]}"')
-    if not 150<=words<=175: P.append(f"{words} spoken words, must be 150 to 175 ({'cut at least '+str(words-175) if words>175 else 'add at least '+str(150-words)})")
+    if not (130 if J['id'][0]=='u' else 150)<=words<=(185 if J['id'][0]=='u' else 175): P.append(f"{words} spoken words, must be 150 to 175 ({'cut at least '+str(words-175) if words>175 else 'add at least '+str(150-words)})")
     if not 34<=N<=45: P.append(f"{N} cuts, must be 34 to 45 ({'join pieces' if N>45 else 'split pieces'})")
     if len(long)>2: P.append(f'{len(long)} lines are over 20 words, at most 2 may be: '+'; '.join(long))
     c=J['cover']

@@ -1,6 +1,6 @@
 """Little Town story: text -> narrator voice, exact word times, one shot per cut. python3 tvoice.py ID"""
 import sys,re,json,os,glob,subprocess
-FILES=['town.txt','town_more.txt',*sorted(glob.glob('bank/*.txt')),'town_bank.txt']
+FILES=os.environ['TOWN_FILES'].split() if os.environ.get('TOWN_FILES') else ['town.txt','town_more.txt',*sorted(glob.glob('bank/*.txt')),'town_bank.txt']
 def blocks(f=None):
     return [b.strip() for q in ([f] if f else FILES) if os.path.exists(q) for b in re.split(r'\n(?=#)','\n'+open(q).read()) if b.strip()]
 def load(idn,f=None):
@@ -12,6 +12,7 @@ def load(idn,f=None):
         elif l.startswith('note:'): J['note']=l[5:].strip().split('|')
         elif l.startswith('cover:'): a=l[6:].strip().split('|');J['cover']=dict(shot=int(a[0]),at=float(a[1]),text=a[2:])
         elif re.match(r'(say|ask):',l): J[l[:3]]=l[4:].strip()
+        elif l.startswith('voice:'): J['voice']=l[6:].strip()
         elif l.startswith('next:'): J['next']=l[5:].strip()
         elif l.startswith('N '): J['beats'].append(dict(parts=[p.strip() for p in l[2:].split(' / ')],shots=[]))
         elif l.startswith('>'): J['beats'][-1]['shots'].append(l[1:].strip())
@@ -25,7 +26,7 @@ if __name__=='__main__':
     try:
         import speech
         style=lambda i,n:'pulling the listener in, bright and quick, like sharing a secret' if i<2 else 'soft and emotional, slower, close to tears' if re.search(r'cried|sorry|days|Rosa|gone|word|eyes|late|know|danced|alone|never|last|quiet|tears|secret|because|love|home|forgive|blind|empty|waited|held',T[i]) else 'quick, alive, telling a story to a friend'
-        r=speech.speak([dict(sp='N',text=t,style=style(i,len(T))) for i,t in enumerate(T)],{'N':os.environ.get('TOWN_VOICE','Puck')},'A young storyteller telling a true story from their own town. Natural, fast, warm and full of feeling, never like an announcer. American English. Short pauses only.')
+        r=speech.speak([dict(sp='N',text=t,style=style(i,len(T))) for i,t in enumerate(T)],{'N':J.get('voice') or os.environ.get('TOWN_VOICE','Puck')},'A young storyteller telling a true story from their own town. Natural, fast, warm and full of feeling, never like an announcer. American English. Short pauses only.')
         if r:
             x,W=r;cut=[];
             for k,w in enumerate(W):
@@ -36,7 +37,7 @@ if __name__=='__main__':
         from kokoro_onnx import Kokoro
         K=Kokoro('kokoro-v1.0.int8.onnx','voices-v1.0.bin');cut=[]
         for t in T:
-            a,_=K.create(t,voice='am_puck',speed=1.0,lang='en-us');e=np.convolve(np.abs(a),np.ones(480)/480,'same');i=np.where(e>.006)[0];a=a[max(0,i[0]-200):i[-1]+700];d=len(a)/SR;tk=t.split();wt=[len(re.sub(r'\W','',w))+1.5+(4 if w[-1] in '.?!"' else 2 if w[-1]==',' else 0) for w in tk];tot=sum(wt);u=0;W=[]
+            a,_=K.create(t,voice={'Aoede':'af_heart','Charon':'am_michael'}.get(J.get('voice'),'am_puck'),speed=1.0,lang='en-us');e=np.convolve(np.abs(a),np.ones(480)/480,'same');i=np.where(e>.006)[0];a=a[max(0,i[0]-200):i[-1]+700];d=len(a)/SR;tk=t.split();wt=[len(re.sub(r'\W','',w))+1.5+(4 if w[-1] in '.?!"' else 2 if w[-1]==',' else 0) for w in tk];tot=sum(wt);u=0;W=[]
             for w,g in zip(tk,wt): W.append((w,u/tot*d,(u+g)/tot*d));u+=g
             cut.append((a,W))
     # speed: one part is 50 to 60 seconds
