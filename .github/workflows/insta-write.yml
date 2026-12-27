@@ -14,8 +14,11 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: main}
       - name: Results of the posted Reels
-        env: {MY_IG_ID: '${{ secrets.MY_IG_ID }}', MY_IG_PAGE_ID: '${{ secrets.MY_IG_PAGE_ID }}', MY_IG_PAGE_TOKEN: '${{ secrets.MY_IG_PAGE_TOKEN }}'}
-        run: python3 insta.py --results || echo 'No results this time.'
+        env: {MY_IG_ID: '${{ secrets.MY_IG_ID }}', MY_IG_TOKEN: '${{ secrets.MY_IG_TOKEN }}', MY_IG_BOX: '${{ secrets.MY_IG_BOX }}'}
+        run: |
+          git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 insta.py --renew || echo 'The key could not be renewed this time.'
+          python3 insta.py --results || echo 'No results this time.'
       - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1', MAX: '${{ inputs.max || 2 }}'}
         run: |
           code=0; python3 usa_write.py --keep 21 --max "$MAX" --show || code=$?

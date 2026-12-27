@@ -1,12 +1,23 @@
 """One 3D story a day on the owner's own Instagram profile. Its key is separate from the Two Coffees page and never touches it.
 python3 insta.py --check | --prepare [--dry ID | --now ID] | --id ID --finish 8 [--dry]"""
-import os,sys,json,re,random,subprocess,datetime,urllib.parse,time
+import os,sys,json,re,random,subprocess,datetime,urllib.parse,time,hashlib
 from zoneinfo import ZoneInfo
-os.environ['FB_PAGE_ID']=os.environ.get('MY_IG_PAGE_ID','');os.environ['FB_PAGE_TOKEN']=os.environ.get('MY_IG_PAGE_TOKEN','');os.environ.pop('FB_USER_TOKEN',None);os.environ['TOWN_FILES']='usa.txt usa_bank.txt'
+for k in('FB_PAGE_ID','FB_PAGE_TOKEN','FB_USER_TOKEN'): os.environ.pop(k,None);os.environ['TOWN_FILES']='usa.txt usa_bank.txt'
 import run,tvoice
-TOK=os.environ['FB_PAGE_TOKEN'];API=run.API;F='insta_state.json';BANKS=['usa.txt','usa_bank.txt'];TZ=ZoneInfo('America/New_York')
-S=dict(posted={},used=[],bad={},per_day=1);S.update(json.load(open(F)) if os.path.exists(F) else {})
+API='https://graph.instagram.com/v25.0';BOX='insta_key.enc';F='insta_state.json';BANKS=['usa.txt','usa_bank.txt'];TZ=ZoneInfo('America/New_York')
+S=dict(posted={},used=[],bad={},per_day=1,trial=False,key='');S.update(json.load(open(F)) if os.path.exists(F) else {})
+def box(d,x): # the renewed key is kept locked; only GitHub's secret MY_IG_BOX opens it
+    return subprocess.run(['openssl','enc','-aes-256-cbc','-pbkdf2','-iter','200000','-a','-A',*(['-d'] if d else []),'-pass','env:MY_IG_BOX'],input=x,capture_output=True,text=True,check=True).stdout.strip()
+def key():
+    k=os.environ.get('MY_IG_TOKEN','').strip()
+    if k and os.path.exists(BOX) and S.get('key')==mark(k):
+        try: k=box(1,open(BOX).read()) or k
+        except subprocess.CalledProcessError: pass
+    if k and os.environ.get('GITHUB_ACTIONS'): print('::add-mask::'+k,flush=True)
+    return k
+mark=lambda k:hashlib.sha256(k.encode()).hexdigest()[:12]
 SLOTS=[(19,0),(12,0)];LEAD=40   # New York time: the evening first, noon only when per_day is 2
+TOK=run.TOK=key()
 def blocks(): return [b for f in BANKS for b in tvoice.blocks(f)]
 def ident(b): return b[1:].split('|')[0]
 def used(): return {i.rstrip('ab') if i[-1] in 'ab' else i for i in S['used']}
@@ -51,6 +62,8 @@ def post(i,mp4,jpg):
             time.sleep(8)
         raise RuntimeError('Instagram is still processing')
     ways=[dict(is_ai_generated='true',cover_url=link)] if link else [];ways+=[dict(is_ai_generated='true',thumb_offset=900),dict(thumb_offset=900)];m=None
+    # trial: only people who do not follow the profile see it; Instagram shares it with the followers by itself when it does well
+    if S.get('trial'): ways=[dict(w,trial_params=json.dumps(dict(graduation_strategy='SS_PERFORMANCE'))) for w in ways]
     for k,w in enumerate(ways):
         try: m=up(w);break
         except Exception as e:
@@ -60,6 +73,10 @@ def post(i,mp4,jpg):
     try: u=run.call('GET',f'{API}/{v}?fields=permalink&access_token={urllib.parse.quote(TOK)}').get('permalink')
     except Exception: u=None
     return v,u
+def renew():
+    """a key lives 60 days; it is renewed every week, so it never runs out"""
+    j=run.call('GET','https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token='+urllib.parse.quote(TOK));k=j['access_token'];print('::add-mask::'+k) if os.environ.get('GITHUB_ACTIONS') else None
+    open(BOX,'w').write(box(0,k)+'\n');S['key']=mark(os.environ['MY_IG_TOKEN'].strip());S['renewed']=str(datetime.date.today());subprocess.run(['git','add',BOX]);store('Instagram key renewed');print('renewed for',round(j.get('expires_in',0)/86400),'days')
 def results():
     """numbers of every Reel about two days after it was posted"""
     P='insta_learn.json';d=json.load(open(P)) if os.path.exists(P) else dict(reels={},lessons='',learned=0);now=datetime.datetime.now(TZ)
@@ -74,6 +91,9 @@ def results():
     json.dump(d,open(P,'w'),ensure_ascii=False,indent=1);print(len(d['reels']),'results')
 def main():
     A=sys.argv;arg=run.arg
+    if '--renew' in A:
+        if ready() and (datetime.date.today()-datetime.date.fromisoformat(S.get('renewed','2026-01-01'))).days>=6: renew()
+        return
     if '--results' in A: return results() if ready() else print('Not connected yet.')
     if '--check' in A: k=due();print('connected',ready(),'| due',k,'| waiting',len(queue()));run.out(go=int(bool(k and ready() and queue())));return
     os.makedirs('out',exist_ok=True);want=arg('--dry') or arg('--now')

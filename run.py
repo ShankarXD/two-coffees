@@ -193,7 +193,7 @@ def main():
         try: s,mp4,jpg=film(idn,int(arg('--finish')))
         except Exception as e: print('film failed:',clean(repr(e))[:300],flush=True);failed(idn,2 if PART(idn)!=2 else 3);save(f'{idn} given up');raise SystemExit('Film failed.')
     else: idn=prepare(slot=i);s,mp4,jpg=film(idn)
-    ig=retry(ig_id);c=caption(s);rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
+    ig=retry(ig_id) if CFG.get('instagram') else None;c=caption(s)  # Facebook only: a linked Instagram may be somebody's own profile;rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
     for name,fn in(('facebook',lambda:facebook(mp4,c)),('instagram',lambda:instagram(mp4,c,ig,900) if ig else None)):
         try: rec[name]=fn();print(name,rec[name],flush=True)
         except Exception as e: err.append(f'{name}: {clean(e)}')
