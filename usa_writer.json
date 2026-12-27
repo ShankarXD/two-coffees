@@ -22,7 +22,26 @@
   "The World's Worst Ghost",
   "Two Trucks, One Parking Spot",
   "Judge for a Day",
-  "The Bridge That Asks a Question"
+  "The Bridge That Asks a Question",
+  "Who Gets the Last Seat",
+  "The Honesty Store",
+  "I Bought a Haunted Couch",
+  "Grandma's Wi-Fi Password",
+  "The Quiet Car",
+  "The Restaurant With No Prices",
+  "My Mom Is the Biggest Liar in Town",
+  "The Pumpkin That Won Mayor",
+  "The Weight of Nine Keys",
+  "The Sound in the Walls",
+  "The Missing Second",
+  "The Stranger's Reflection",
+  "The Unspoken Apology",
+  "The Ultimate Shortcut",
+  "The Honesty Bench",
+  "The Tip Jar Test",
+  "The Floor is Actually Lava",
+  "The Last Five Percent",
+  "The Umbrella's Secret"
  ],
  "made": {
   "u500": {
@@ -79,6 +98,29 @@
   "The World's Worst Ghost": "too close to THE MAN AT TABLE NINE",
   "Two Trucks, One Parking Spot": "still below 8: curiosity, originality, logic",
   "Judge for a Day": "still below 8: hook, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
-  "The Bridge That Asks a Question": "too close to THE MAN AT TABLE NINE"
+  "The Bridge That Asks a Question": "too close to THE MAN AT TABLE NINE",
+  "Who Gets the Last Seat": "still below 8: curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Honesty Store": "still below 8: hook, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "I Bought a Haunted Couch": "too close to THE PHONE RINGS AT 3:15",
+  "Grandma's Wi-Fi Password": "too close to MY NEW LAB PARTNER IS 74",
+  "The Quiet Car": "still below 8: originality, twist, logic",
+  "The Restaurant With No Prices": "too close to MR. FOUR DOLLARS",
+  "My Mom Is the Biggest Liar in Town": "too close to THE BILL FOR MY CHILDHOOD",
+  "The Pumpkin That Won Mayor": "too close to THE BOX THAT DOUBLES",
+  "The Weight of Nine Keys": "still below 8: hook, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Sound in the Walls": "too close to THE BILL FOR MY CHILDHOOD",
+  "The Missing Second": "too close to THE CLOCK THAT SKIPS BIRTHDAYS",
+  "The Stranger's Reflection": "still below 8: curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Unspoken Apology": "too close to THE MAN AT TABLE NINE",
+  "The Ultimate Shortcut": "too close to THE CLOCK THAT SKIPS BIRTHDAYS",
+  "The Honesty Bench": "too close to THE BOX THAT DOUBLES",
+  "The Tip Jar Test": "still below 8: hook, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Floor is Actually Lava": "too close to THE BILL FOR MY CHILDHOOD",
+  "The Last Five Percent": "too close to THE LOCKER THAT FIXES EVERYTHING",
+  "The Umbrella's Secret": "still below 8: hook, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall"
+ },
+ "draft": {
+  "concept": "The Echo of Tomorrow",
+  "text": "#u502|THE TAPE ON AIR\ncast: jonah=man:1 sarah=woman:2\nnote: TRAFFIC JAM ON MAIN|ON AIR LIVE NOW|SIDE B REPEAT\ncover: 0|0.5|FUTURE VOICE|LIVE NOW\nsay: A late night radio host gets a call about events that have not happened yet.\nask: Have you ever heard your own voice played back to you from the past?\nN The caller on line four / just told me about a traffic jam / on Main Street / that won't happen / for another three hours.\nN I looked at Sarah / through the glass. / She shrugged / and held up / a heavy phone.\nN \"It's live,\" / she mouthed. / \"Nobody can fake / a local caller ID / at three in the morning.\"\nN Then the caller spoke again. / \"You are going / to drop your pen / in ten seconds.\"\nN My fingers went numb. / The blue ink pen / rolled off the desk / and hit the floor.\nN How did they know? / I checked the clock / on the studio wall. / It ticked backward / by one full minute.\nN Sarah walked in / holding an old plastic box. / She set it down / right by my microphone.\nN It was a tape deck. / The reels were spinning fast. / A small red light glowed / on the front panel.\nN \"You recorded this / five years ago,\" / she whispered softly. / \"On your very first night / on the air.\"\nN I stared at the spinning tape. / The voice on the speaker / was my own voice / from a different room.\nN And then the tape clicked twice."
  }
 }
