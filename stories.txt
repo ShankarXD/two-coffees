@@ -558,3 +558,30 @@ T s90 Because I was too proud to ask for help.
 M r84 Pack your bags right now. You are coming home.
 T h92 I left the light on every night, Maya. I never locked the door.
 N r90 Some people are lost right next to us.
+#q0087a|beach|-|FATHER AND CHILDREN|HIS RETIREMENT GIFT WAS A LIE|-|-|-|Why is Dad's face missing from the photo?|P:m:Dad
+M u78 Leo, look at this old plaque under the table.
+L u84 Here at the beach? Why is it here?
+M u90 It is a retirement gift for Mr. Miller. Our history teacher.
+L h84 Dad was so proud of that job. He loved teaching.
+M u92 But look at the photo on the back. Look at the face.
+L u86 That is not Dad. That is a different man.
+M a90 I am calling him right now.
+P r88 Hello? Is everything okay at the beach?
+M a92 Dad, we found your plaque. For Mr. Miller.
+P s93 Oh. You were not supposed to find that.
+M u92 There is a staff photo on the back, Dad.
+P r94 I know there is.
+M s95 But you aren't the man in the suit.
+#q0087b|beach|-|FATHER AND CHILDREN|THE TRUTH ABOUT THE TEACHER|-|-|PRIDE;OR LOVE?|Would you be proud of him?|P:m:Dad
+N s80 She found a photo of the real teacher and it was not her father.
+M u88 Who is this man, Dad? He is holding the history books.
+P r90 That is the real Mr. Miller. He taught the morning classes.
+L u84 Then what were you doing at the school every day?
+P r92 I was there. I saw you both every single day.
+M u86 You said you were grading papers in the staff room.
+P s90 I was in the halls. I was behind the doors.
+L s84 Why did you lie about being a teacher?
+P s92 I did not want you to be the kids of the man scrubbing floors.
+M u90 You were the janitor?
+P r94 I cleaned those classrooms so you could sit in them.
+N r92 He wore a suit to work, just to change into overalls.
