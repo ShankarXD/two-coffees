@@ -104,6 +104,10 @@ def main():
         return
     if '--health' in A: return health() if ready() else print('Not connected yet.')
     if '--probe' in A: post(arg('--probe'),f"out/{arg('--probe')}.mp4",f"out/{arg('--probe')}.jpg");return
+    if '--publish' in A: # a film that is already made, outside the normal times
+        i=arg('--publish');k=f"{datetime.datetime.now(TZ).date()}-x-{i}"
+        if i in S['used'] or not ready(): print('Already posted, or not connected.');return
+        v,u=post(i,f'out/{i}.mp4',f'out/{i}.jpg');S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);print('posted',u or v);store(f'Instagram: {i}');return
     if '--results' in A: return results() if ready() else print('Not connected yet.')
     if '--check' in A: k=due();print('connected',ready(),'| due',k,'| waiting',len(queue()));run.out(go=int(bool(k and ready() and queue())));return
     os.makedirs('out',exist_ok=True);want=arg('--dry') or arg('--now')

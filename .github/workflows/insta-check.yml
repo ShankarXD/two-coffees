@@ -5,6 +5,7 @@ on:
     inputs:
       film: {description: 'Also try an upload without publishing: story id', default: ''}
       from: {description: 'Run that holds this film', default: ''}
+      publish: {description: 'yes = really post this film now', default: ''}
 permissions: {contents: write, actions: read}
 jobs:
   check:
@@ -19,7 +20,8 @@ jobs:
         uses: actions/download-artifact@v4
         with: {name: reel, path: out, run-id: '${{ inputs.from }}', github-token: '${{ github.token }}'}
       - if: inputs.film != ''
-        env: {PROBE: '1', F: '${{ inputs.film }}'}
+        env: {PROBE: "${{ inputs.publish != 'yes' && '1' || '' }}", F: '${{ inputs.film }}'}
         run: |
           git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
-          [[ "$F" =~ ^u[0-9]+$ ]] && python3 insta.py --probe "$F"
+          [[ "$F" =~ ^u[0-9]+$ ]] || exit 1
+          if [ -n "$PROBE" ]; then python3 insta.py --probe "$F"; else python3 insta.py --publish "$F"; fi
