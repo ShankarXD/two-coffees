@@ -4,11 +4,92 @@
   "i37a09",
   "i74a02",
   "i24a08",
-  "i61a01"
+  "i61a01",
+  "i11a07",
+  "i48a00",
+  "i85a09",
+  "i35a15",
+  "i72a08",
+  "i22a14",
+  "i59a07",
+  "i09a13",
+  "i46a06",
+  "i83a15",
+  "i33a05",
+  "i70a14",
+  "i20a04",
+  "i57a13",
+  "i07a03",
+  "i44a12",
+  "i81a05",
+  "i31a11",
+  "i68a04",
+  "i18a10",
+  "i55a03"
  ],
  "accepted": {
   "t500": {
    "idea": "i61a01",
+   "scores": {
+    "opening_hook": 9,
+    "curiosity": 9,
+    "coherence": 9,
+    "emotional_engagement": 9,
+    "character_consistency": 9,
+    "dialogue": 9,
+    "visual_potential": 9,
+    "ending_payoff": 9,
+    "part2_pull": 9,
+    "overall": 9
+   }
+  },
+  "t501": {
+   "idea": "i35a15",
+   "scores": {
+    "opening_hook": 9,
+    "curiosity": 9,
+    "coherence": 9,
+    "emotional_engagement": 9,
+    "character_consistency": 9,
+    "dialogue": 9,
+    "visual_potential": 9,
+    "ending_payoff": 9,
+    "part2_pull": 9,
+    "overall": 9
+   }
+  },
+  "t502": {
+   "idea": "i46a06",
+   "scores": {
+    "opening_hook": 9,
+    "curiosity": 9,
+    "coherence": 9,
+    "emotional_engagement": 9,
+    "character_consistency": 9,
+    "dialogue": 8,
+    "visual_potential": 9,
+    "ending_payoff": 9,
+    "part2_pull": 9,
+    "overall": 9
+   }
+  },
+  "t503": {
+   "idea": "i70a14",
+   "scores": {
+    "opening_hook": 9,
+    "curiosity": 9,
+    "coherence": 9,
+    "emotional_engagement": 9,
+    "character_consistency": 9,
+    "dialogue": 9,
+    "visual_potential": 9,
+    "ending_payoff": 9,
+    "part2_pull": 9,
+    "overall": 9
+   }
+  },
+  "t504": {
+   "idea": "i55a03",
    "scores": {
     "opening_hook": 9,
     "curiosity": 9,
@@ -27,7 +108,24 @@
   "i00a00": "2 mistakes left after 4 repairs: t500b: 11 spoken words, must be 150 to 175 (add at least 139)",
   "i37a09": "26 mistakes left after 4 repairs: t500a: 235 spoken words, must be 150 to 175 (cut at least 60)",
   "i74a02": "1 mistakes left after 4 repairs: t500b: 31 cuts, must be 34 to 45 (split pieces)",
-  "i24a08": "the judge says it is \"HE LEAVES HIS WIFE EVERY SUNDAY\" again"
+  "i24a08": "the judge says it is \"HE LEAVES HIS WIFE EVERY SUNDAY\" again",
+  "i11a07": "the judge says it is \"100 DAYS UNDER AN UMBRELLA IN THE SUN\" again",
+  "i48a00": "the judge says it is \"MY TOWN HAS A GHOST WITH A HAMMER\" again",
+  "i85a09": "the judge says it is \"HE LEAVES HIS WIFE EVERY SUNDAY\" again",
+  "i72a08": "still below 8 after 2 rewrites: opening_hook, curiosity, coherence, emotional_engagement, character_consistency, dialogue, visual_potential, ending_payoff, part2_pull, overall",
+  "i22a14": "1 mistakes left after 4 repairs: t502b: shot 32 \"> room night cu@luna a14 d1.1 | luna:talk:tender@599.4,.4,0! | stairs=0+pad\": effect 'stairs=0+pad' need",
+  "i59a07": "the judge says it is \"ONE YEAR LATE TO HIS OWN WEDDING\" again",
+  "i09a13": "the judge says it is \"HE RACES A WOMAN WHO CAN'T WALK\" again",
+  "i83a15": "the judge says it is \"THEY PAY ME TO TALK FOR THEM\" again",
+  "i33a05": "the judge says it is \"THEY PAY ME TO TALK FOR THEM\" again",
+  "i20a04": "the judge says it is \"THE MAN WHO BUILT STAIRS TO NOWHERE\" again",
+  "i57a13": "the judge says it is \"HE STOLE THE MAYOR'S BED TO GO TO JAIL\" again",
+  "i07a03": "the judge says it is \"HE LEAVES HIS WIFE EVERY SUNDAY\" again",
+  "i44a12": "the judge says it is \"THEY FOUGHT WITH ONE ROCK FOR 30 YEARS\" again",
+  "i81a05": "the judge says it is \"HE LEAVES HIS WIFE EVERY SUNDAY\" again",
+  "i31a11": "the judge says it is \"100 DAYS UNDER AN UMBRELLA IN THE SUN\" again",
+  "i68a04": "the judge says it is \"HE RACES A WOMAN WHO CAN'T WALK\" again",
+  "i18a10": "still below 8 after 2 rewrites: opening_hook, curiosity, coherence, emotional_engagement, character_consistency, dialogue, ending_payoff, part2_pull, overall"
  },
- "next": 501
+ "next": 505
 }

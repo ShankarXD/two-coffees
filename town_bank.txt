@@ -1,0 +1,441 @@
+#t501a|MY FATHER GAVE ME A USELESS KEY
+cast: tom=kid:1 sam=man:2 dad=dad:3 mayor=mayor:4
+note: Sam got the house to k|And Tom got the key be|Fair is not always equ
+cover: 1|0.5|THE HOUSE|OR THE KEY
+say: My dad gave my brother a big house and gave me a key that opens nothing at all. Everyone in town says he loved him more.
+ask: Would you keep a key that opens nothing?
+next: is next on this page
+N When dad died, / the mayor read the will / in the town square.
+> square day two@mayor>tom a40 d1.1 f38 in | mayor:talk:calm@-.42,-9.6,130 tom:stand:sad@.42,-9.6,-130 crowd:watch:sad | stairs=0 n=7 lamps
+> square day cu@mayor a-20 | mayor:talk:calm@0,-9.6,180 | stairs=0 n=5
+> square day wide@mayor a0 d1.4 | mayor:talk:calm@0,-9.6,180 crowd:watch:sad | stairs=0 n=9
+N He gave our old house / to my older brother Sam.
+> square day two@sam>tom a30 f37 | sam:stand:happy@-.42,-9.6,130 tom:stand:sad@.42,-9.6,-130 crowd:watch:worry | stairs=0 n=8
+> square day cu@sam a15 in | sam:stand:happy@0,-9.6,180 | stairs=0
+N And what did I get? / Dad gave me one small iron key.
+> square day cu@tom a-16 d1.25 in | tom:stand:worry@0,-9.6,180 | stairs=0
+> square day xcu@tom a12 in | tom:look:sad@0,-9.6,180 | stairs=0
+N I held it in my hand / while the town watched.
+> square day mid@tom a20 d.85 | tom:hold:sad@0,-9.6,180 crowd:watch:worry | stairs=0 n=7
+> square day two@tom>mayor a-50 f38 | tom:hold:sad@-.42,-9.6,130 mayor:watch:worry@.42,-9.6,-130 | stairs=0 n=6
+N I tried every door in town. / It did not fit.
+> square day mid@tom a-18 d.85 | tom:stand:worry@0,-9.6,180 | stairs=0 lamps
+> square day cu@tom a22 in | tom:hold:worry@0,-9.6,180 | stairs=0
+N My brother Sam stood on his porch / with his big door wide open.
+> square day mid@sam a15 d.9 | sam:stand:happy@1,-9.6,180+doorby | stairs=0
+> square day over@tom>sam d1.4 | tom:look:worry@-.5,-9.6,180 sam:stand:happy@1,-9.6,180+doorby | stairs=0
+N The townspeople whispered / as I walked back home alone.
+> path day mid@tom a-20 | tom:walk:sad@-1,-26,0 crowd:talk:worry@path | stairs=0 n=6
+> path day cu@tom a16 in | tom:walk:cry@-1,-24,0 | stairs=0
+N "The old man loved the firstborn best," / they said.
+> square day two@mayor>sam a30 f37 | mayor:talk:shock@-.42,-9.6,130 sam:cross:smirk@.42,-9.6,-130 crowd:talk:worry | stairs=0 n=8
+> square day cu@mayor a-14 in | mayor:talk:shock@0,-9.6,180 crowd:down:sad | stairs=0 n=5
+N I sat on my bed / with the key in my palm.
+> room day mid@tom a16 d.85 in | tom:bed:sad@bed | stairs=0
+> room day cu@tom a-12 in | tom:bed:sad@bed | stairs=0
+N I climbed the hill above the town / where the grass is dry.
+> path day full@tom a20 d.8 | tom:walk:sad@-1,-24,180 | stairs=0
+> hill day wide@tom a-30 d1.3 | tom:walk:sad@-1,-52,0 | stairs=0
+N Why keep a key / that opens nothing at all?
+> hill day cu@tom a18 in | tom:stand:worry@-1,-52,0 | stairs=0
+> hill day xcu@tom a-10 in | tom:look:worry@-1,-52,0 | stairs=0
+N One year later, / I walked up the hill / with a rusty iron spade.
+> path day full@tom a18 d.8 | tom:walk:calm@-1,-24,180+hammer | stairs=0
+> hill day mid@tom a-22 | tom:walk:calm@-1,-52,0+hammer | stairs=0
+> hill day cu@tom a22 | tom:walk:calm@-1,-52,0+hammer | stairs=0
+N I dug a deep hole / right beside the oak tree.
+> hill day mid@tom a24 d.95 in | tom:dig:calm@-1,-53,0+holedown | stairs=0
+> hill day cu@tom a-16 in | tom:dig:calm@-1,-53,0+holedown | stairs=0
+N The spade hit wood. / And then Sam looked at the key / and told me what it opened.
+> hill day mid@tom a14 d.8 | tom:gasp:shock@-1,-53,0+holedown | stairs=0
+> hill day two@sam>tom a-50 f38 | sam:stand:shock@-.42,-53,130 tom:sit:shock@.42,-53,-130 | stairs=0
+> hill day cu@sam a20 in | sam:talk:happy@-1,-52,0! | stairs=0
+
+#t501b|THE BOX BURIED ON THE HILL
+cast: tom=kid:1 sam=man:2 dad=dad:3 mayor=mayor:4
+note: Sam got the house to k|And Tom got the key be|Fair is not always equ
+cover: 5|0.5|OPEN IT|NOW
+say: I thought my brother got the house and I got nothing. Then we dug up the hill and found what the key was for.
+ask: What would you find inside an old wooden box?
+N I stole my dad's iron key, / and then my brother Sam / caught me digging.
+> room day mid@tom a18 d.85 in | tom:sneak:worry@600.2,-.3,0 | stairs=0 cv=.17 cz=1.05
+> hill day two@sam>tom a-50 f40 | sam:stand:shock@-.42,-53,130 tom:dig:shock@.42,-53,-130 | stairs=0
+> hill day cu@sam a16 in | sam:talk:shock@-1,-52,0 | stairs=0
+N He walked up the grassy path / and held a wooden box.
+> path day full@sam a20 d.8 | sam:walk:calm@-1,-24,180+suitcase | stairs=0
+> hill day mid@sam a-18 | sam:stand:calm@-1,-52,0+suitcase | stairs=0
+N It was the box we built / when we were ten.
+> hill day cu@sam a24 in | sam:hold:tender@-1,-52,0+suitcase | stairs=0
+> hill day xcu@sam a-10 in | sam:look:tender@-1,-52,0+suitcase | stairs=0
+N I pushed the iron key inside. / It turned with a loud click.
+> hill day two@tom>sam a-50 f38 | tom:kneel:calm@-.42,-53,130 sam:hold:tender@.42,-53,-130+suitcase | stairs=0
+> hill day cu@tom a14 in | tom:give:calm@-1,-53,0 | stairs=0
+N The heavy lid flew open / in the afternoon sun.
+> hill day mid@tom a-22 d.9 e.5 | tom:kneel:happy@-1,-53,0+opencase | stairs=0
+> hill day cu@tom a18 in | tom:gasp:happy@-1,-53,0+opencase | stairs=0
+N Inside were thirty bags / filled with dry maple seeds.
+> hill day mid@tom a20 d.85 in | tom:kneel:happy@-1,-53,0+packedcase | stairs=0
+> hill day xcu@tom a-12 in | tom:look:happy@-1,-53,0+packedcase | stairs=0
+N And a note in dad's handwriting / written in blue ink.
+> hill day cu@tom a16 in | tom:hold:tender@-1,-53,0+paper | stairs=0
+> hill day xcu@tom a-14 in | tom:look:tender@-1,-53,0+paper | stairs=0
+N "Sam got the house," / Sam read out loud / to the empty hill.
+> hill day two@sam>tom a-50 f38 | sam:talk:tender@-.42,-53,130! tom:stand:tender@.42,-53,-130 | stairs=0
+> hill day cu@sam a20 in | sam:talk:tender@-1,-52,0! | stairs=0
+> hill day mid@sam in a-20 | sam:talk:tender@-1,-52,0! | stairs=0
+N "And Tom got the key / because he loved the trees."
+> hill day cu@tom a-18 in | tom:stand:tender@-1,-52,0 | stairs=0
+> hill day two@sam>tom a40 | sam:talk:tender@-.42,-53,130! tom:stand:tender@.42,-53,-130 | stairs=0
+N The mayor walked up the path / carrying a closed umbrella.
+> path day full@mayor a16 d.9 | mayor:walk:calm@0,-25.6,180+closed | stairs=0 lamps n=5
+> hill day mid@mayor a-20 | mayor:walk:calm@-1,-52,0+closed | stairs=0
+N "We thought the father was unfair," / he said softly.
+> hill day two@mayor>tom a-50 f38 | mayor:talk:worry@-.42,-53,130! tom:stand:calm@.42,-53,-130 | stairs=0
+> hill day cu@mayor a16 in | mayor:talk:worry@-1,-52,0! | stairs=0
+N Sam put his hand on my shoulder. / "You got the whole hill to grow."
+> hill day two@sam>tom a-52 d.62 f36 | sam:hug:tender@-.42,-53,130 tom:stand:tender@.42,-53,-130 | stairs=0
+> hill day cu@sam a22 in | sam:talk:tender@-1,-52,0! | stairs=0
+N We dropped the seeds in the dark dirt / one by one.
+> hill day mid@tom a18 d.85 in | tom:kneel:happy@-1,-53,0+holedown | stairs=0
+> hill day two@sam>tom a-50 | sam:kneel:happy@-.42,-53,130 tom:kneel:happy@.42,-53,-130 | stairs=0
+N The townspeople watched from below / as we worked until the sun went down.
+> hill day wide@tom a0 d1.4 | tom:kneel:happy@-1,-53,0 crowd:watch:happy@hill | stairs=0 n=8
+> hill sunset wide@tom a0 d1.4 | tom:kneel:happy@-1,-53,0 crowd:watch:happy@hill | stairs=0 n=8
+N "Fair is not always equal," / my dad used to say.
+> hill sunset cu@tom a-16 in | tom:talk:tender@-1,-52,0! | stairs=0
+> hill sunset xcu@tom a14 in | tom:look:tender@-1,-52,0 | stairs=0
+N I put the iron key back in my pocket. / And yesterday, / a green shoot came out of the dirt.
+> path sunset mid@tom a20 | tom:walk:happy@-1,-26,0 | stairs=0
+> hill day cu@tom a-20 in | tom:look:happy@-1,-52,0 | stairs=0
+> hill day xcu@tom a12 in | tom:look:happy@-1,-53,0 | stairs=0
+
+#t502a|OUR MOTHER WHO NEVER ATE A MEAL
+cast: mira=kid:10 rosa=mom:38 tom=kid:7 leo=kid:4 baker=baker:2
+cover: 0|0.5|OUR MOTHER|NEVER ATE
+say: She always smiled while we ate, but nobody looked at her hands.
+ask: Why did she always say no to food?
+next: is next on this page
+N Every night at dinner, / our mother sat with us. / She put food on every plate. / But she took none.
+> room day two@rosa>mira a-50 d.8 f40 | rosa:stand:tender@598.62,-.3,50 mira:stand:happy@599.4,-.3,-50 | stairs=0 lamps
+> room day mid@rosa a16 d.85 | rosa:stand:tender@599.5,-.3,0 | stairs=0 lamps
+> room day cu@rosa a-14 in | rosa:give:happy@599.5,.4,0 | stairs=0 lamps
+> room day cu@rosa a20 in | rosa:stand:calm@599.5,.4,0 | stairs=0 lamps
+N She smiled at us. / She handed bread to Tom. / She wiped Leo's chin. / Then she drank water.
+> room day mid@rosa a18 | rosa:talk:happy@599.5,-.3,0 | stairs=0 lamps
+> room day two@rosa>tom a-40 d.8 | rosa:give:happy@598.62,-.3,50 tom:stand:happy@599.4,-.3,-50 | stairs=0 lamps
+> room day two@rosa>leo a50 d.8 | rosa:hold:tender@598.62,-.3,50 leo:stand:happy@599.4,-.3,-50 | stairs=0 lamps
+> room day cu@rosa a-16 in | rosa:hold:calm@599.5,.4,0 | stairs=0 lamps
+N I asked her, / "Are you not hungry?" / She said, / "I ate earlier." / Every single day.
+> room day two@mira>rosa a-50 d.8 f40 | mira:talk:worry@598.62,-.3,50! rosa:stand:calm@599.4,-.3,-50 | stairs=0 lamps
+> room day cu@mira a14 in | mira:talk:worry@599.4,.4,0! | stairs=0 lamps
+> room day cu@rosa a-14 in | rosa:talk:calm@599.5,.4,0! | stairs=0 lamps
+> room day mid@rosa a22 | rosa:talk:tender@599.5,-.3,0! | stairs=0 lamps
+> room day wide@mira a-20 d.85 | mira:watch:calm@599.5,-.3,0 rosa:stand:tender@598.5,-.3,50 | stairs=0 lamps
+N The town thought she was a saint. / The baker said, / "She fasts." / Neighbors brought her flowers.
+> square day mid@crowd a10 in | crowd:watch:happy | stairs=0 n=8
+> square day cu@baker a18 d1.25 in | baker:talk:happy@0,-9.6,180 crowd:watch:happy | stairs=0 n=7
+> square day cu@baker a-16 in | baker:talk:calm@0,-9.6,180! | stairs=0 n=7
+> square day full@rosa a20 d.85 | rosa:give:happy@0,-9.4,180+flowers crowd:stand:happy | stairs=0 n=7
+N We walked up the path. / Mom carried a heavy bucket. / She put it by the door. / She wiped her face.
+> path day full@mira a20 d.85 | mira:walk:calm@-.4,-24,180 rosa:walk:sad@-.95,-24,180+bucketdown | stairs=0
+> path day low@rosa a-18 d1.35 | rosa:overhead:sad@-.4,-24,180+bucketdown | stairs=0
+> path day mid@rosa a22 | rosa:down:sad@-.4,-24,180 | stairs=0
+> path day cu@rosa a-14 in | rosa:hands:sad@-.4,-24,180 | stairs=0
+N She never sat until we finished. / She washed every fork. / She put every bowl away. / Her hands were red.
+> room day mid@rosa a16 d.85 | rosa:stand:sad@599.5,-.3,0 | stairs=0 lamps
+> room day cu@rosa a-20 in | rosa:give:sad@599.5,.4,0 | stairs=0 lamps
+> room day full@rosa a18 d.8 | rosa:down:sad@599.5,-.3,0 | stairs=0 lamps
+> room day xcu@rosa a-10 in | rosa:stand:calm@599.5,.4,0 | stairs=0 lamps
+N One afternoon while she was out, / I cleaned the small room. / I looked under her wooden bed / for my lost red ball.
+> room day est:window in | rosa:walk:calm@599.55,2.5,0 | stairs=0
+> room day mid@mira a14 d.85 | mira:down:calm@599.5,-.3,0 | stairs=0 lamps
+> room day low@mira a-16 d1.4 | mira:bed:worry@bed | stairs=0 lamps
+> room day cu@mira a18 in | mira:peek:worry@bed | stairs=0 lamps
+N Instead, / I touched a cold plate. / It had dry bread on it. / It was hidden deep in dust.
+> room day cu@mira a-14 in | mira:gasp:shock@bed | stairs=0 lamps
+> room day xcu@mira a16 in | mira:hold:shock@bed | stairs=0 lamps
+> room day low@mira a-20 d1.35 | mira:bed:shock@bed | stairs=0 lamps
+> room day est:bed right | mira:bed:shock@bed | stairs=0 lamps
+
+#t502b|THE PLATE BENEATH THE BED
+cast: mira=kid:10 rosa=mom:38 tom=kid:7 leo=kid:4
+cover: 0|0.5|THE PLATE|HIDDEN AWAY
+say: She hid the truth so we could grow, but I found her secret.
+ask: What did the eldest child do next?
+N I held the plate. / I looked at the floor. / I heard her steps outside. / She walked back inside.
+> room day cu@mira a14 in | mira:hold:shock@bed | stairs=0 lamps
+> room day mid@mira a-18 | mira:down:sad@599.5,-.3,0 | stairs=0 lamps
+> room day cu@mira a16 in | mira:gasp:worry@599.4,.4,0 | stairs=0 lamps
+> room day full@rosa a-20 d.8 | rosa:walk:calm@599.6,-.2,0 | stairs=0 lamps
+N She called out, / "Mira, are you up?" / I put the plate back. / I walked down the stairs.
+> room day cu@rosa a18 in | rosa:talk:calm@599.4,.4,0! | stairs=0 lamps
+> room day cu@rosa a-16 in | rosa:talk:tender@599.4,.4,0! | stairs=0 lamps
+> room day low@mira a22 d1.35 | mira:bed:sad@bed | stairs=0 lamps
+> room day full@mira a-14 d.85 | mira:walk:sad@599.6,-.2,0 | stairs=0 lamps
+N She asked about my day. / I looked at her. / I knew she had no food. / I gave it to us.
+> room day two@rosa>mira a-50 d.8 f40 | rosa:talk:happy@598.62,-.3,50 mira:stand:sad@599.4,-.3,-50 | stairs=0 lamps
+> room day cu@mira a16 in | mira:watch:sad@599.4,.4,0 | stairs=0 lamps
+> room day cu@mira a-14 in | mira:hold:cry@599.4,.4,0 | stairs=0 lamps
+> room day over@mira>rosa d1.35 | mira:watch:cry@599.45,2.3,0 rosa:stand:tender@599.7,6.6,180 | stairs=0 lamps
+N I could run away. / I could tell the town. / But I stayed quiet. / I took a large piece of bread.
+> square day full@mira a20 d.85 | mira:run:worry@0,-8,180 | stairs=0 n=7
+> square day cu@mira a-18 in | mira:shout:worry@0,-9.6,180! | stairs=0 n=7
+> room day cu@mira a16 in | mira:hold:calm@599.4,.4,0 | stairs=0 lamps
+> room day mid@mira a-22 | mira:hold:tender@599.5,-.3,0 | stairs=0 lamps
+N I walked over. / I put it on her lap. / She looked down with wide eyes. / She whispered, "You need this."
+> room day full@mira a18 d.85 | mira:walk:tender@599.5,-.3,0 | stairs=0 lamps
+> room day two@mira>rosa a-50 d.8 f40 | mira:give:tender@598.62,-.3,50 rosa:sit:shock@599.4,-.3,-50 | stairs=0 lamps
+> room day cu@rosa a14 in | rosa:gasp:shock@599.4,.4,0 | stairs=0 lamps
+> room day cu@rosa a-16 in | rosa:talk:tender@599.4,.4,0! | stairs=0 lamps
+N I shook my head. / She started to cry. / I put my arms around her. / We sat together in the quiet.
+> room day cu@mira a18 in | mira:shrug:tender@599.4,.4,0 | stairs=0 lamps
+> room day cu@rosa a-14 in | rosa:hold:cry@599.5,.4,0 | stairs=0 lamps
+> room day two@mira>rosa a-50 d.8 f40 | mira:hug:tender@598.62,-.3,50 rosa:hug:cry@599.4,-.3,-50 | stairs=0 lamps
+> room day mid@mira a22 d.85 | mira:sit:tender@599.5,-.3,0 rosa:sit:tender@599.8,-.3,0 | stairs=0 lamps
+N My brothers watched us closely. / The next night, / Tom left half his fish. / Leo pushed potatoes toward her.
+> room day two@tom>leo a-50 d.8 f40 | tom:watch:tender@598.62,-.3,50 leo:watch:tender@599.4,-.3,-50 | stairs=0 lamps
+> room day mid@rosa a16 d.85 | rosa:stand:tender@599.5,-.3,0 | stairs=0 lamps
+> room day two@tom>rosa a-50 d.8 f40 | tom:give:happy@598.62,-.3,50 rosa:hold:tender@599.4,-.3,-50 | stairs=0 lamps
+> room day two@leo>rosa a-50 d.8 f40 | leo:give:happy@598.62,-.3,50 rosa:hold:tender@599.4,-.3,-50 | stairs=0 lamps
+N Mom looked at us. / She picked up a fork. / Town thinks she is not hungry. / But now we share our meals.
+> room day cu@rosa a-14 in | rosa:hold:cry@599.5,.4,0 | stairs=0 lamps
+> room day mid@rosa a18 | rosa:hold:happy@599.5,-.3,0 | stairs=0 lamps
+> square day full@rosa a20 d.85 | rosa:stand:happy@0,-9.4,180 crowd:watch:happy | stairs=0 n=7
+> room day two@rosa>mira a-50 d.8 f40 | rosa:stand:happy@598.62,-.3,50 mira:stand:happy@599.4,-.3,-50 | stairs=0 lamps
+
+#t503a|HE PLAYS CHESS AGAINST AN EMPTY CHAIR
+cast: sam=grandpa:1 mia=girl:2 leo=baker:3 sara=mayor:4
+note: You let me win the las|Now it is your turn to|Your loving wife.
+cover: 1|0.5|OLD MAN|LITTLE CHAIR
+say: Every day an old man plays chess against nobody. The town thinks he is losing his mind.
+ask: Why does he keep losing to an empty chair?
+next: is next on this page
+N Every single afternoon, / old Sam brings a wooden table / to the town square.
+> square day mid@sam a16 d1.15 | sam:walk:calm@0,-9.6,180+table | stairs=0 lamps n=6
+> square day full@sam a-24 d.85 | sam:carry:calm@0,-9.6,180+table | stairs=0 lamps n=7
+> square day mid@sam a10 d1.1 | sam:stop:calm@0,-9.6,180+table | stairs=0 lamps n=6
+N He sets up a chessboard, / places two chairs, / and sits down.
+> square day cu@sam a-12 in | sam:hold:calm@0,-9.6,180+pad | stairs=0 lamps n=6
+> square day two@sam>leo a40 f40 | sam:sit:calm@0,-9.6,180+headboard leo:stand:calm@.5,-9.6,-140 | stairs=0 lamps n=5
+> square day mid@sam a-16 d.9 | sam:sit:calm@0,-9.6,180 | stairs=0 lamps n=6
+N Opposite him is an empty chair. / No one sits there. / But Sam moves his white pieces.
+> square day over@sam>leo d1.3 | sam:look:calm@0,-9.6,180 leo:stand:calm@.5,-9.6,-140 | stairs=0 lamps n=7
+> square day cu@sam a20 in | sam:sit:sad@0,-9.6,180 | stairs=0 lamps n=6
+> square day two@sam>leo a50 f38 | sam:talk:calm@0,-9.6,180+pad leo:stand:calm@.5,-9.6,-140 | stairs=0 lamps n=6
+N Then he waits, / studies the board, / and moves the black piece.
+> square day cu@sam a-10 in | sam:stand:calm@0,-9.6,180 | stairs=0 lamps n=6
+> square day cu@sam a14 d1.2 | sam:look:calm@0,-9.6,180+pad | stairs=0 lamps n=6
+> square day over@sam>leo d1.1 | sam:hold:calm@0,-9.6,180+pad leo:stand:calm@.5,-9.6,-140 | stairs=0 lamps n=6
+N He sighs, / knocks his king down, / and packs his little wooden pieces away.
+> square day cu@sam a-16 in | sam:stand:sad@0,-9.6,180 | stairs=0 lamps n=6
+> square day mid@sam a18 d1.05 | sam:give:sad@0,-9.6,180+rockdown | stairs=0 lamps n=6
+> square day full@sam a-20 d.9 | sam:carry:sad@0,-9.6,180+table | stairs=0 lamps n=6
+N The baker shakes his head. / The mayor says, / "The poor man lost his mind."
+> square day two@leo>sara a25 d1.2 | leo:stand:sad@-.5,-9.6,140 sara:cross:sad@.5,-9.6,-140 crowd:watch:worry | stairs=0 lamps n=7
+> square day cu@sara a-14 in | sara:talk:angry@0,-9.8,180! crowd:watch:worry | stairs=0 lamps n=7
+> square day mid@sara a16 | sara:talk:sad@0,-9.8,180! crowd:talk:worry | stairs=0 lamps n=8
+N Everyone in town watches him / lose to nothing / day after day.
+> square day low@crowd a-10 | crowd:watch:worry | stairs=0 lamps n=10
+> square day over@sam>leo d1.4 | sam:stand:sad@0,-9.6,180 leo:stand:worry@.5,-9.6,-140 crowd:watch:worry | stairs=0 lamps n=7
+> square day mid@sam a18 | sam:look:sad@0,-9.6,180 crowd:watch:worry | stairs=0 lamps n=7
+N They say grief makes people strange, / and Sam is the strangest of them all.
+> square day two@leo>sara a-30 f38 | leo:talk:worry@-.4,-9.6,130 sara:talk:worry@.4,-9.6,-130 crowd:talk:worry | stairs=0 lamps n=7
+> square day cu@sam a20 d1.25 | sam:stand:sad@0,-9.6,180 crowd:watch:worry | stairs=0 lamps n=7
+N So yesterday I walked up to his table / while he was packing his sack.
+> square day mid@mia a-20 d1.1 | mia:walk:calm@-.4,-9.6,150 sam:give:sad@.4,-9.6,-150+table | stairs=0 lamps n=6
+> square day cu@sam a16 in | sam:kneel:sad@0,-9.8,180+packedcase mia:watch:calm@.6,-9.6,-130 | stairs=0 lamps n=6
+N I picked up the black rook / that he had left behind.
+> square day cu@mia a-14 in | mia:hold:calm@0,-9.6,180+rock | stairs=0 lamps n=6
+> square day mid@sam a18 d1.1 | sam:gasp:shock@0,-9.6,180 mia:hold:calm@.6,-9.6,-130+rock | stairs=0 lamps n=6
+N I asked him, "Sam, why do you always lose to the empty chair?"
+> square day cu@mia a14 in | mia:talk:calm@0,-9.6,180! | stairs=0 lamps n=6
+N He smiled a tired smile / and whispered, "Because she never let me win."
+> square day cu@sam a12 in s.4 | sam:talk:tender@0,-9.6,180! | stairs=0 lamps n=6
+> square day over@sam>mia d1.3 | sam:talk:tender@-.4,-9.6,130! mia:stand:sad@.4,-9.6,-130 | stairs=0 lamps n=6
+N I thought it was just a sad old joke / from a lonely heart.
+> square day cu@mia a-14 in | mia:stand:sad@0,-9.6,180 | stairs=0 lamps n=6
+> square day mid@mia a18 d1.2 | mia:cross:sad@0,-9.6,180 | stairs=0 lamps n=6
+N Then I looked down at the board / before he wiped it clean.
+> square day cu@mia a16 in | mia:look:shock@0,-9.6,180 | stairs=0 lamps n=6
+> square day over@mia>sam d1.2 | mia:look:shock@-.4,-9.6,130+pad sam:stand:sad@.4,-9.6,-130 | stairs=0 lamps n=6
+
+#t503b|THE SECRET MOVE HE LEARNED TOO LATE
+cast: sam=grandpa:1 mia=girl:2 leo=baker:3 sara=mayor:4
+note: You let me win the las|Now it is your turn to|Your loving wife.
+cover: 0|0.5|THE MOVE|HE COPIED
+say: The game in the square was never what it looked like. One girl found out the truth.
+ask: What did the old man's board really show?
+N The town thought Sam played a ghost, / but I stayed to watch / the very next game.
+> room day est:window f56 in | sam:sit:calm@bed mia:peek:calm@win | stairs=0
+> square day cu@mia a14 in | mia:stand:calm@0,-9.6,180 | stairs=0 lamps n=6
+> square day mid@sam a-16 d1.15 | sam:sit:calm@0,-9.6,180 mia:watch:calm@.6,-9.6,-130 | stairs=0 lamps n=6
+N Sam set up the board again / right outside / his small white house.
+> room day est:window f42 out | sam:carry:calm@599.4,.4,0+table | stairs=0
+> path day mid@sam a20 d1.2 | sam:walk:calm@-.6,-24,0+table | stairs=0 lamps
+> square day full@sam a-24 d.8 | sam:give:calm@0,-9.6,180+table | stairs=0 lamps n=6
+N He sat down in his usual chair / and stared / across the empty space.
+> square day mid@sam a18 d1.05 | sam:sit:calm@0,-9.6,180 | stairs=0 lamps n=6
+> square day cu@sam a-14 in | sam:look:calm@0,-9.6,180 | stairs=0 lamps n=6
+> square day over@sam>leo d1.3 | sam:look:calm@0,-9.6,180 leo:stand:calm@.5,-9.6,-140 | stairs=0 lamps n=7
+N He did not touch his white pieces. / He waited / for a long time.
+> square day cu@sam a16 in | sam:sit:calm@0,-9.6,180+pad | stairs=0 lamps n=6
+> square day mid@sam a-12 d1.2 | sam:stand:calm@0,-9.6,180 | stairs=0 lamps n=6
+> square day xcu@sam a-10 in | sam:stand:calm@0,-9.6,180 | stairs=0 lamps n=6
+N And then I saw his hand / move the black piece, / exactly the way / she used to do.
+> square day cu@mia a14 in | mia:watch:shock@0,-9.6,180 | stairs=0 lamps n=6
+> square day over@sam>mia d1.1 | sam:give:calm@-.4,-9.6,130+pad mia:stand:calm@.4,-9.6,-130 | stairs=0 lamps n=6
+> square day cu@sam a-16 in | sam:look:tender@0,-9.6,180 | stairs=0 lamps n=6
+> square day mid@sam in a16 | sam:look:tender@0,-9.6,180 | stairs=0 lamps n=6
+N He picked up the small wooden horse / and jumped it / over his line.
+> square day mid@sam a18 d1.05 | sam:hold:calm@0,-9.6,180+rock | stairs=0 lamps n=6
+> square day cu@sam a12 in | sam:give:calm@0,-9.6,180+rock | stairs=0 lamps n=6
+> square day over@sam>mia d1.2 | sam:look:calm@-.4,-9.6,130+pad mia:stand:calm@.4,-9.6,-130 | stairs=0 lamps n=6
+N It was her favorite opening move. / The one she used / every Sunday.
+> square day cu@mia a-14 in | mia:look:tender@0,-9.6,180 | stairs=0 lamps n=6
+> square day mid@sam a16 | sam:look:tender@0,-9.6,180 | stairs=0 lamps n=6
+> square day two@mia>sam a40 f38 | mia:watch:tender@-.4,-9.6,130 sam:look:tender@.4,-9.6,-130 | stairs=0 lamps n=6
+N Sam was not playing against her. / He was playing / as her.
+> square day cu@sam a-12 in | sam:stand:tender@0,-9.6,180 | stairs=0 lamps n=6
+> square day over@sam>leo d1.3 | sam:look:tender@0,-9.6,180 leo:stand:calm@.5,-9.6,-140 | stairs=0 lamps n=6
+> square day xcu@sam a10 in | sam:look:tender@0,-9.6,180 | stairs=0 lamps n=6
+N He moved for his wife / the way she would, / step by step, / game by game.
+> square day mid@sam a16 d1.1 | sam:give:tender@0,-9.6,180+pad | stairs=0 lamps n=6
+> square day cu@sam a-14 in | sam:look:tender@0,-9.6,180 | stairs=0 lamps n=6
+> square day over@sam>mia d1.2 | sam:hold:tender@-.4,-9.6,130+pad mia:stand:calm@.4,-9.6,-130 | stairs=0 lamps n=6
+> square day two@mia>sam a40 f38 | mia:watch:tender@-.4,-9.6,130 sam:look:tender@.4,-9.6,-130 | stairs=0 lamps n=6
+N I asked him softly, / "Did she ever let you win?"
+> square day cu@mia a14 in | mia:talk:tender@0,-9.6,180! | stairs=0 lamps n=6
+> square day over@mia>sam d1.3 | mia:talk:tender@-.4,-9.6,130! sam:stand:tender@.4,-9.6,-130 | stairs=0 lamps n=6
+N Sam stopped moving. / He pulled a folded paper / from beneath the wooden board.
+> square day cu@sam a16 in | sam:stop:tender@0,-9.6,180 | stairs=0 lamps n=6
+> square day mid@sam a-12 d1.15 | sam:give:tender@0,-9.6,180+paper | stairs=0 lamps n=6
+> square day over@sam>mia d1.2 | sam:hold:tender@-.4,-9.6,130+paper mia:stand:tender@.4,-9.6,-130 | stairs=0 lamps n=6
+N He handed it to me, / and his old fingers / shook in the sun.
+> square day two@sam>mia a40 f38 | sam:give:tender@-.4,-9.6,130+paper mia:hold:shock@.4,-9.6,-130 | stairs=0 lamps n=6
+> square day cu@sam a-14 in s.4 | sam:stand:tender@0,-9.6,180 | stairs=0 lamps n=6
+> square day xcu@sam a10 in s.5 | sam:stand:cry@0,-9.6,180 | stairs=0 lamps n=6
+N I opened the paper / and read her handwriting.
+> square day cu@mia a14 in | mia:hold:shock@0,-9.6,180+paper | stairs=0 lamps n=6
+> square day over@mia>sam d1.2 | mia:look:shock@-.4,-9.6,130+paper sam:stand:tender@.4,-9.6,-130 | stairs=0 lamps n=6
+N "You let me win the last game. / Now play the black pieces."
+> room night est:paper f28 in | mia:stand:tender@599.4,-.3,0 | tablerings stairs=0 lamps n=6
+> square day cu@mia a16 in | mia:talk:tender@0,-9.6,180! | tablerings stairs=0 lamps n=6
+N Sam wiped a tear, / moved his white pawn forward, / and finally won.
+> square day cu@sam a14 in | sam:stand:tender@0,-9.6,180 | stairs=0 lamps n=6
+> square day mid@sam a-16 d1.1 | sam:give:happy@0,-9.6,180+pad | stairs=0 lamps n=6
+> square day cu@sam a16 d1.15 s.4 | sam:cheer:laugh@0,-9.6,180 | stairs=0 lamps n=6
+
+#t504a|SHE COUNTS THE SPOONS EVERY VISIT
+cast: mia=girl:1 rose=woman:2 leo=man:3
+note: One silver spoon missi|Table set for four.|Always count the famil
+cover: 0|0.5|SHE COUNTS|THE SPOONS
+say: Every week she comes over and counts the silver. We thought she was just being mean.
+ask: Why would a mother-in-law count the spoons every single time she visits?
+next: is next on this page
+N My husband's mother / walks up our path / every Tuesday. / She carries a small black bag.
+> path day full@rose a20 d.85 | rose:walk:calm@-.6,-24,180+suitcase | stairs=0
+> path day cu@rose a-16 in | rose:walk:calm@-.6,-24,180+suitcase | stairs=0
+> path day low@rose a18 d1.35 | rose:walk:calm@-.6,-24,180+suitcase | stairs=0
+> path day low@rose d1.35 a-18 | rose:walk:calm@-.6,-24,180+suitcase | stairs=0
+N She opens our front door / without a knock / and walks straight to the table.
+> room day est:window in | rose:stand:calm@599.55,2.5,0 | stairs=0
+> room day cu@rose a14 in | rose:walk:calm@599.4,.5,0 | stairs=0
+> room day mid@rose a-18 d.85 | rose:walk:calm@599.5,-.3,0 | stairs=0
+N She opens the drawer / and takes out every spoon. / She lines them up on the wood.
+> room day cu@rose a20 in | rose:hold:calm@599.4,.4,0 | stairs=0
+> room day mid@rose a-22 d.85 | rose:hold:calm@599.5,-.3,0 | stairs=0
+> room day xcu@rose a12 in | rose:hold:calm@599.5,.4,0 | stairs=0
+N She counts them out loud. / One, two, three, four, five. / Then she puts them back.
+> room day cu@rose a-14 in | rose:talk:calm@599.5,.4,0! | stairs=0
+> room day mid@rose a16 d.85 | rose:talk:calm@599.5,-.3,0! | stairs=0
+> room day cu@rose a18 in | rose:down:calm@599.5,.4,0 | stairs=0
+N The town says she is greedy. / The neighbors whisper / she is checking her silver.
+> square day low@crowd a10 | crowd:gasp:worry | stairs=0 n=8
+> square day cu@crowd a18 in | crowd:watch:worry | stairs=0 n=7
+> square day mid@crowd a-20 | crowd:mix:worry | stairs=0 n=6
+N My husband looks down / and says nothing at all. / He tells me to let her be.
+> room day cu@leo a16 in | leo:down:sad@599.4,.4,0 | stairs=0
+> room day mid@leo a-18 d.85 | leo:talk:sad@599.5,-.3,0! | stairs=0
+> room day cu@leo a14 in | leo:talk:calm@599.4,.4,0! | stairs=0
+N I hated those visits / and the way her eyes / moved over my clean plates.
+> room day cu@mia a-16 in | mia:stand:angry@599.4,.4,0 | stairs=0
+> room day mid@mia a18 d.85 | mia:cross:angry@599.5,-.3,0 | stairs=0
+> room day xcu@mia a12 in | mia:watch:angry@599.4,.4,0 | stairs=0
+N So last Tuesday / I hid one silver spoon / deep inside a flour sack.
+> room day cu@mia a-18 in | mia:hold:worry@599.4,.4,0 | stairs=0
+> room day mid@mia a20 d.85 | mia:hold:worry@599.5,-.3,0 | stairs=0
+> room day xcu@mia a-12 in | mia:down:worry@599.4,.4,0+paper | stairs=0
+N Rose walked in / at two o'clock sharp. / She sat by the window / and pulled out her notepad.
+> room day mid@rose a-16 d.85 in | rose:walk:calm@599.5,-.3,0 | stairs=0
+> room day cu@rose a14 in | rose:sit:calm@bed | stairs=0
+> room day xcu@rose a-10 in | rose:hold:calm@599.4,.4,0+pad | stairs=0
+> room day xcu@rose in a10 | rose:hold:calm@599.4,.4,0+pad | stairs=0
+N She walked to the table, / pulled open the wooden drawer, / and laid out the spoons.
+> room day mid@rose a18 d.85 in | rose:walk:calm@599.5,-.3,0 | stairs=0
+> room day cu@rose a-16 in | rose:hold:calm@599.4,.4,0 | stairs=0
+> room day mid@rose a20 d.85 | rose:hold:calm@599.5,-.3,0 | stairs=0
+N One, two, three, four. / She stopped right there. / Her old hands started to shake.
+> room day cu@rose a-14 in | rose:hold:calm@599.4,.4,0! | stairs=0
+> room day mid@rose a16 d.85 | rose:stop:shock@599.5,-.3,0 | stairs=0
+> room day xcu@rose a-10 in | rose:hands:shock@599.4,.4,0 | stairs=0
+N I smiled inside. / Now she would see / she was wrong about everything.
+> room day cu@mia a18 in | mia:stand:happy@599.4,.4,0 | stairs=0
+> room day mid@mia a-20 d.85 | mia:talk:happy@599.5,-.3,0! | stairs=0
+> room day cu@mia a14 in | mia:hold:happy@599.4,.4,0 | stairs=0
+N And the older woman started crying / right there by the table.
+> room day cu@rose a-16 in | rose:stand:cry@599.4,.4,0 | stairs=0
+> room day mid@rose a18 d.85 | rose:down:cry@599.5,-.3,0 | stairs=0
+
+#t504b|WHY SHE COUNTS THE SILVER SPOONS
+cast: mia=girl:1 rose=woman:2 leo=man:3
+note: One silver spoon missi|Table set for four.|Always count the famil
+cover: 0|0.5|THE HIDDEN|TRUE REASON
+say: We thought we knew why she checked the silver. We were completely wrong.
+ask: What was she actually counting when she lined up those spoons?
+N She looked at my husband / with tears in her eyes / and pointed at the empty space.
+> room day over@rose>leo d1.35 | rose:look:cry@599.45,2.3,0 leo:stand:worry@599.7,6.6,180 | stairs=0
+> room day cu@rose a16 in | rose:talk:cry@599.4,.4,0! | stairs=0
+> room day mid@rose a-18 d.85 | rose:point:cry@599.5,-.3,0 | stairs=0
+N "Where is the fifth spoon?" she asked. / My husband went white. / He looked at me in fear.
+> room day cu@rose a14 in | rose:talk:cry@599.4,.4,0! | stairs=0
+> room day cu@leo a-16 in | leo:gasp:shock@599.4,.4,0 | stairs=0
+> room day two@leo>mia a-50 d.8 f40 | leo:look:worry@598.62,-.3,50 mia:talk:worry@599.4,-.3,-50! | stairs=0
+N I felt bad. / I went to the flour sack, / pulled out the missing spoon, / and put it back on the wood.
+> room day cu@mia a18 in | mia:talk:sad@599.4,.4,0! | stairs=0
+> room day mid@mia a-20 d.85 | mia:walk:sad@599.5,-.3,0 | stairs=0
+> room day cu@mia a14 in | mia:hold:tender@599.4,.4,0 | stairs=0
+> room day mid@mia a-16 d.85 | mia:give:tender@599.5,-.3,0 | stairs=0
+N Rose picked it up / and held it to her chest. / "A family is like a table," she whispered.
+> room day cu@rose a16 in | rose:hold:tender@599.4,.4,0 | stairs=0
+> room day mid@rose a-18 d.85 | rose:hug:tender@599.5,-.3,0 | stairs=0
+> room day xcu@rose a12 in | rose:talk:tender@599.4,.4,0! | stairs=0
+N "You count the spoons / so you know who is still here / to share the bread."
+> room day cu@rose a-14 in | rose:talk:tender@599.4,.4,0! | stairs=0
+> room day mid@rose a16 d.85 | rose:talk:tender@599.5,-.3,0! | stairs=0
+> room day xcu@rose a-10 in | rose:hold:tender@599.4,.4,0 | stairs=0
+N Years ago, / she lost two little children / to a terrible sickness / in this very house.
+> room day est:window in | rose:stand:sad@599.55,2.5,0 | stairs=0 flashback
+> room day cu@rose a18 in | rose:stand:cry@599.4,.4,0 | stairs=0 flashback
+> room day mid@rose a-20 d.85 | rose:down:cry@599.5,-.3,0 | stairs=0 flashback
+> room day cu@rose d.85 a20 | rose:down:cry@599.5,-.3,0 | stairs=0 flashback
+N Ever since that dark day, / she counts the places at every table / to make sure no one is forgotten.
+> room day cu@rose a16 in | rose:talk:tender@599.4,.4,0 | stairs=0 flashback
+> room day mid@rose a-18 d.85 | rose:hold:tender@599.5,-.3,0 | stairs=0 flashback
+> room day cu@rose a14 in | rose:talk:tender@599.4,.4,0 | stairs=0 flashback
+N She did not care about silver. / She only cared about us.
+> room day cu@mia a-16 in | mia:hold:tender@599.4,.4,0 | stairs=0
+> room day mid@mia a18 d.85 | mia:down:tender@599.5,-.3,0 | stairs=0
+N My husband dropped his head / and hugged his mother tight / right there in the kitchen.
+> room day cu@leo a14 in | leo:down:cry@599.4,.4,0 | stairs=0
+> room day two@leo>rose a-50 d.8 f40 | leo:hug:tender@598.62,-.3,50 rose:hug:tender@599.38,-.3,-50 | stairs=0
+> room day mid@leo a-18 d.85 | leo:hug:tender@599.5,-.3,0 | stairs=0
+N I put my hand / over her old trembling fingers / and asked her to stay for dinner.
+> room day cu@mia a16 in | mia:hold:tender@599.4,.4,0 | stairs=0
+> room day two@mia>rose a-50 d.8 f40 | mia:give:tender@598.62,-.3,50 rose:hold:tender@599.38,-.3,-50 | stairs=0
+> room day cu@mia a-14 in | mia:talk:happy@599.4,.4,0! | stairs=0
+N She smiled through her tears / and nodded yes.
+> room day cu@rose a18 in | rose:stand:happy@599.4,.4,0 | stairs=0
+> room day mid@rose a-20 d.85 | rose:talk:happy@599.5,-.3,0! | stairs=0
+N She came to our house to count spoons. / She left with her whole family.
+> room day mid@rose a16 d.85 in | rose:stand:happy@599.5,-.3,0 | stairs=0
+> room day two@mia>rose a-50 d.8 f40 | mia:hold:happy@598.62,-.3,50 rose:hold:happy@599.38,-.3,-50 | stairs=0
