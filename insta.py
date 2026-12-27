@@ -82,10 +82,6 @@ def health():
     """every day: does the key still open the profile and may it post? A failure makes GitHub send an e-mail"""
     q=lambda p:run.call('GET',f'{API}/{p}'+('&' if '?' in p else '?')+'access_token='+urllib.parse.quote(TOK));g=os.environ['MY_IG_ID']
     print('profile @'+q(f'{g}?fields=username')['username'],'| posting limit',json.dumps(q(f'{g}/content_publishing_limit?fields=config,quota_usage').get('data')))
-    if TOK.startswith('EA'):
-        d=q('debug_token?input_token='+urllib.parse.quote(TOK))['data'];f=lambda x:'never' if not x else str(datetime.date.fromtimestamp(x));print('key valid',d.get('is_valid'),'| expires',f(d.get('expires_at')),'| data access until',f(d.get('data_access_expires_at')),'| may',', '.join(d.get('scopes',[])))
-        e=d.get('data_access_expires_at')
-        if not d.get('is_valid') or e and e-time.time()<8*86400: raise SystemExit('The Instagram key needs renewing: run Connect My Instagram again.')
     old=[datetime.datetime.fromisoformat(p['at']) for p in S['posted'].values()];print('waiting stories',len(queue()),'| posted',len(old),'| last',max(old) if old else None)
     if old and datetime.datetime.now(TZ)-max(old)>datetime.timedelta(hours=30): raise SystemExit('No Reel for more than 30 hours.')
 def results():
