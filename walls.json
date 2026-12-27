@@ -7,7 +7,8 @@
 "love is just text me when you get home",
 "i kept your seat i knew you would",
 "two cups one long story",
-"we were strangers for the last time that day"
+"we were strangers for the last time that day",
+"one of us is late one of us waits"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -57,6 +58,12 @@
 "kind": "S",
 "at": "2026-12-27T10:19-05:00",
 "facebook": "1596053073580738_122095850931606816"
+},
+"2026-12-27-3": {
+"line": "One of us is late. One of us waits.",
+"kind": "P",
+"at": "2026-12-27T14:03-05:00",
+"facebook": "1596053073580738_122095994631606816"
 }
 },
 "looks": [
@@ -210,7 +217,28 @@
 "v": "Algieba"
 }
 }
+},
+{
+"set": "rain",
+"c": {
+"M": {
+"key": "HairSample_Female/Sendagaya_Shibu/dark",
+"h": "Sendagaya_Shibu",
+"hc": "dark",
+"s": 4,
+"n": "Anna",
+"v": "Achernar"
+},
+"L": {
+"key": "Sakurada_Fumiriya/HairSample_Male/honey",
+"h": "HairSample_Male",
+"hc": "honey",
+"s": 2,
+"n": "James",
+"v": "Iapetus"
+}
+}
 }
 ],
-"n": 8
+"n": 9
 }
