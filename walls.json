@@ -4,7 +4,8 @@
 "same table same you",
 "i still order for two old habits love you",
 "you bring the talk i bring the quiet",
-"love is just text me when you get home"
+"love is just text me when you get home",
+"i kept your seat i knew you would"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -36,6 +37,12 @@
 "kind": "S",
 "at": "2026-12-26T17:05-05:00",
 "facebook": "1596053073580738_122095308933606816"
+},
+"2026-12-26-5": {
+"line": "I kept your seat. I knew you would.",
+"kind": "P",
+"at": "2026-12-26T20:07-05:00",
+"facebook": "1596053073580738_122095374849606816"
 }
 },
 "looks": [
@@ -143,7 +150,28 @@
 "v": "Achird"
 }
 }
+},
+{
+"set": "station",
+"c": {
+"M": {
+"key": "HairSample_Female/Sendagaya_Shino/dark",
+"h": "Sendagaya_Shino",
+"hc": "dark",
+"s": 0,
+"n": "Lucy",
+"v": "Aoede"
+},
+"L": {
+"key": "HairSample_Male/HairSample_Male/coffee",
+"h": "HairSample_Male",
+"hc": "coffee",
+"s": 5,
+"n": "Theo",
+"v": "Charon"
+}
+}
 }
 ],
-"n": 5
+"n": 6
 }
