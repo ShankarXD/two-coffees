@@ -1,6 +1,6 @@
 name: Write stories for my Instagram
 on:
-  schedule: [{cron: '6 8,13,20 * * *'}]
+  schedule: [{cron: '2 8,14,22 * * *'}]
   workflow_dispatch:
     inputs:
       max: {description: 'How many new stories', default: '6'}

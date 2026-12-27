@@ -72,17 +72,21 @@ def judge(b):
 what_happened: two sentences, only from what is said. contradictions: facts that do not agree, or anything in line 1 that the ending does not explain, else "". confusing: any line a twelve-year-old would not follow on first hearing, else "". same_as_earlier: title of an earlier story with the same secret, else "". Whole numbers 1 to 10: hook, curiosity, originality, emotion (feeling or laughter), twist (surprising and fair), logic, natural_speech, pictures, ending, overall. 8 means publish today. Do not be kind. note: exactly what to change, at most 120 words.""",.2,VER));s={k:int(j[k]) for k in MARKS};f=[str(j.get(k) or '') for k in('contradictions','confusing')]
     if any(len(x)>12 and not re.match(r'(none|no |n/a|nothing)',x,re.I) for x in f): s['logic']=min(s['logic'],7)
     return s,' '.join(f+[str(j.get('note') or '')]).strip(),str(j.get('same_as_earlier') or '').strip()
-def write(c,n,say=print):
-    b=skeleton(W.js(W.ask(tell(c),.95,FORM)),n);G=[W.grams(W.spoken(x)) for x in stories()]
-    for go in range(4):
+def write(c,n,say=print,keep=lambda b:None,b=None):
+    # what is finished is kept, so a run that hits the free limit goes on from there next time
+    drawn=bool(b and '\n>' in b)
+    if not b: b=skeleton(W.js(W.ask(tell(c),.95,FORM)),n);keep(b)
+    s={k:8 for k in MARKS};G=[W.grams(W.spoken(x)) for x in stories()]
+    for go in range(0 if drawn else 4):
         s,note,same=judge(b);low=[k for k in MARKS if s[k]<8];say('  scores',s)
         if any(same.lower().strip('".')==W.title(x).lower() for x in stories()): raise W.Bad('too close to '+same)
         if not low: break
         if go==3: raise W.Bad('still below 8: '+', '.join(low))
-        say('  rewrite:',note[:220]);b=skeleton(W.js(W.ask(tell(c)+'\n\nYOUR LAST VERSION WAS SENT BACK\n\n'+words(b)+'\n\nSCORES, all must reach 8: '+json.dumps(s)+'\nTHE EDITOR SAYS: '+note+'\n\nSolve the cause, keep what works, give the complete JSON.',.8,FORM)),n)
+        say('  rewrite:',note[:220]);b=skeleton(W.js(W.ask(tell(c)+'\n\nYOUR LAST VERSION WAS SENT BACK\n\n'+words(b)+'\n\nSCORES, all must reach 8: '+json.dumps(s)+'\nTHE EDITOR SAYS: '+note+'\n\nSolve the cause, keep what works, give the complete JSON.',.8,FORM)),n);keep(b)
     if any(len(g&W.grams(W.spoken(b)))>3 for g in G): raise W.Bad('repeats sentences of an earlier story')
     ex='A COMPLETE REFERENCE STORY (use none of its events)\n\n'+random.choice(hand())
-    b=tidy(W.ask('You are the director of narrated 3D films with toy-like people.\n\n'+guide()+'\n\n'+ex+'\n\nYOUR TASK. Put one > line under each N line for every piece of it. Keep the words. Set cover: to the shot with the strongest face. Answer with the complete story as plain text in this format, nothing else.\n\n'+b,.7),n,b)
+    if not drawn: b=tidy(W.ask('You are the director of narrated 3D films with toy-like people.\n\n'+guide()+'\n\n'+ex+'\n\nYOUR TASK. Put one > line under each N line for every piece of it. Keep the words. Set cover: to the shot with the strongest face. Answer with the complete story as plain text in this format, nothing else.\n\n'+b,.7),n,b)
+    if '\n>' in b: keep(b)
     for go in range(4):
         P=problems(b)
         if not P: return b,s
@@ -124,12 +128,12 @@ def main():
                 except W.Bad as e: print('no new ideas:',e)
                 C=[c for c in concepts() if c['id'].lower() not in done and c['id'] not in N['tried']]
             if not C: break
-            last=[N['made'][k]['cat'] for k in list(N['made'])[-3:]];c=max(C,key=lambda c:c['score']-15*(c['cat'] in last));n=f"u{max([499]+[int(k[1:]) for k in N['made']])+1}";print(n,c['id'],flush=True)
+            last=[N['made'][k]['cat'] for k in list(N['made'])[-3:]];d=N.get('draft') or {};c=next((x for x in C if x['id']==d.get('concept')),None) or max(C,key=lambda c:c['score']-15*(c['cat'] in last));d=d if d.get('concept')==c['id'] else {};n=f"u{max([499]+[int(k[1:]) for k in N['made']])+1}";print(n,c['id'],flush=True)
             try:
-                b,s=write(c,n,lambda *q:print(*q,flush=True));t=open(BANK).read().rstrip() if os.path.exists(BANK) else '';W.store(BANK,(t+'\n\n' if t else '')+b+'\n');N['made'][n]=dict(concept=c['id'],cat=c['cat'],scores=s);made+=1;print('  accepted',flush=True)
+                b,s=write(c,n,lambda *q:print(*q,flush=True),lambda b:N.update(draft=dict(concept=c['id'],text=b)),re.sub(r'^#u\d+',f'#{n}',d['text']) if d.get('text') else None);t=open(BANK).read().rstrip() if os.path.exists(BANK) else '';W.store(BANK,(t+'\n\n' if t else '')+b+'\n');N['made'][n]=dict(concept=c['id'],cat=c['cat'],scores=s);made+=1;print('  accepted',flush=True)
                 if a.show: print(b)
             except W.Bad as e: N['dropped'][c['id']]=str(e);print('  thrown away:',e,flush=True)
-            N['tried'].append(c['id']);save()
+            N['tried'].append(c['id']);N.pop('draft',None);save()
     except W.Quota as e: print('Stopping for now:',e)
     save();print(made,'new,',len(insta.queue()),'waiting,',W.CALLS[0],'requests')
 if __name__=='__main__': main()
