@@ -1,0 +1,123 @@
+#u500|THE BOY WITH ONE SHOE
+voice: Aoede
+note: LEFT SHOES ONLY|MOW LAWN: MILLER|RED SNEAKER?
+cast: leo=kid:17 amy=girl:17 miller=grandpa:70 sam=kido:10~leo
+cover: 25|0.5|ONLY THE LEFT|A WEIRD REQUEST
+say: I spent my Saturday asking the neighbors for their single left shoes.
+ask: Why would anyone want a suitcase full of half-pairs?
+N I only take the left ones. / My suitcase is full of sneakers, / but not one right foot.
+> street day cu@leo a-14 in | leo:look:smirk@-600,1.4,0! |
+> street day full@leo a-20 d.8 in | leo:kneel:calm@-600,1.4,0+opencase |
+> street day mid@leo a16 | leo:down:sad@-600,1.4,0+packedcase! |
+N Neighbors call me a prankster. / Amy offered her old Jordans, / but I gave the right one back.
+> street day two@amy>leo a-50 d.85 f40 | amy:talk:laugh@-600.42,1.5,45 leo:stand:smirk@-599.6,1.5,-45! |
+> street day two@amy>leo a-50 d.85 f40 in | amy:give:happy@-600.42,1.5,45 leo:hold:calm@-599.6,1.5,-45 |
+> street day cu@leo a14 in | leo:give:smirk@-600,1.4,0! |
+N "Just the left," I said. / She looked at the single shoe. / "This is useless now."
+> street day cu@leo a-12 in | leo:talk:smirk@-600,1.4,0! |
+> street day cu@amy a14 in | amy:down:worry@-600,1.4,0 |
+> street day two@amy>leo a-50 d.85 f40 | amy:talk:angry@-600.42,1.5,45! leo:hold:calm@-599.6,1.5,-45 |
+N I shrugged and checked my paper. / Miller made me wash his car / for one hiking boot.
+> room day est:paper in |  |
+> home day two@miller>leo a-50 d.85 f40 | miller:point:angry@598.62,-.3,50! leo:hold:calm@599.38,-.3,-50+bucketdown |
+> home day mid@miller a14 in | miller:talk:calm@599.5,-.3,0! |
+N He thought he was scamming me. / I didn't care. / I just needed options.
+> home day cu@miller a-16 in | miller:laugh:smirk@599.4,.2,0! |
+> home day mid@leo a14 | leo:shrug:happy@599.5,-.3,0! |
+> home day cu@leo a-12 in | leo:look:calm@599.4,.2,0! |
+N By sunset, I had / ten different styles in the bag. / I headed home and went upstairs.
+> street sunset mid@leo a16 in | leo:walk:happy@-600,1.4,0+packedcase |
+> street sunset cu@leo a-14 | leo:look:happy@-600,1.4,0+packedcase |
+> street sunset full@leo a-20 d.8 out | leo:run:happy@-601.5,1.6,70+packedcase |
+N Sam was sitting on the bed. / His pant leg was pinned up. / He looked at the suitcase.
+> room night est:bed in | sam:sitsad:calm@bed |
+> room night cu@sam a-14 in | sam:look:sad@599.4,.4,0 |
+> room night mid@sam a14 d.85 | sam:watch:worry@599.4,-.3,0 |
+N I opened it up. / "Did you find the red one?" / he asked.
+> room night two@sam>leo a-50 d.8 f40 | sam:sit:calm@598.62,-.3,50 leo:kneel:happy@599.38,-.3,-50+opencase |
+> room night cu@sam a14 in | sam:talk:tender@599.4,.4,0! |
+> room night cu@sam a-12 | sam:look:worry@599.4,.4,0! |
+N I pulled it out. / He held it like a trophy. / "I look good, Leo."
+> room night mid@leo a16 in | leo:give:happy@599.5,-.3,0 |
+> room night cu@sam a-14 in | sam:hold:happy@599.4,.4,0+trophy |
+> room night two@sam>leo a-50 d.8 f40 in | sam:talk:laugh@598.62,-.3,50! leo:watch:happy@599.38,-.3,-50 |
+N People see a pile of junk / that can't walk. / But Sam sees a new person.
+> street day mid@miller a-14 in | miller:point:angry@-600,1.4,0 |
+> street day cu@amy a14 | amy:shrug:worry@-600,1.4,0 |
+> room night cu@sam a-16 in | sam:look:happy@599.4,.4,0 |
+N He might have one foot, / but he's got the biggest closet / in the state.
+> room night mid@sam a14 d.85 | sam:sit:happy@599.4,-.3,0 |
+> room night full@leo a-20 d.8 in | leo:kneel:happy@599.4,-.3,0+opencase |
+> room night mid@sam a-16 in | sam:cheer:happy@599.4,-.3,0 |
+N Now he's the only kid / who gets to / be someone new every day.
+> room night cu@sam a14 in | sam:laugh:happy@599.4,.4,0 |
+> room night two@sam>leo a-50 d.8 f40 | sam:sit:happy@598.62,-.3,50 leo:stand:happy@599.38,-.3,-50 |
+> room night two@sam>leo a-50 d.8 f38 in | sam:wave:happy@598.62,-.3,50! leo:wave:happy@599.38,-.3,-50 |
+
+#u501|THE CLOCK THAT SKIPS BIRTHDAYS
+cast: tom=teen:18 sam=dad:52 liz=mom:45
+note: Age 50 traded for Mom|Age 51 traded for Mom|Age 52 traded for Mom
+cover: 4|0.5|LOST DAYS|SECRET PRICE
+say: A teenager wakes up to find a whole day missing from his life and discovers his father is the one who took it.
+ask: Would you give up your own birthday to save someone you love?
+voice: Aoede
+N I went to bed / on the ninth. / I woke up / on the eleventh.
+> room night est:bed in |  |
+> room night cu@tom a14 | tom:bed:sleep@bed |
+> room night cu@tom a-14 | tom:gasp:shock@bed |
+> room night mid@tom a12 | tom:sit:shock@599.4,.2,0 |
+N My calendar / had a hole / right through / the tenth.
+> home day mid@tom a-14 | tom:look:worry@599.4,.2,0+pad |
+> room night est:paper in |  |
+> room night cu@tom a14 | tom:down:cry@599.4,.2,0+pad |
+> room night mid@tom a12 | tom:stand:worry@599.4,.2,0 |
+N I asked dad. / He just stared / at the brass gears / on his desk.
+> home day two@tom>sam a-44 f40 | tom:talk:worry@599.9,.3,40! sam:look:calm@600.9,.3,-40 |
+> room night cu@sam a14 | sam:look:calm@599.4,.2,0 |
+> room night mid@sam a-14 | sam:look:calm@599.4,.2,0+desk |
+> room night cu@sam a12 | sam:look:tender@599.4,.2,0 |
+N He held / a heavy hammer / and a pocket watch / that did not tick.
+> room night mid@sam a14 | sam:hold:calm@599.4,.2,0+hammer |
+> room night cu@sam a-14 | sam:hold:calm@599.4,.2,0+hammer |
+> room night xcu@sam a12 | sam:look:calm@599.4,.2,0+desk |
+> room night cu@sam a-14 | sam:look:tender@599.4,.2,0 |
+N I found / a locked box / hidden away / beneath his bed.
+> room night mid@tom a-14 | tom:kneel:worry@599.4,.2,0 |
+> room night cu@tom a14 | tom:look:shock@599.4,.2,0 |
+> room night mid@tom a-14 | tom:kneel:shock@599.4,.2,0 |
+> room night cu@tom a12 | tom:look:shock@599.4,.2,0 |
+N Inside were / dozens of paper slips / with my lost age / written in ink.
+> room night est:paper in |  |
+> room night cu@tom a14 | tom:look:shock@599.4,.2,0+paper |
+> room night xcu@tom a-14 | tom:look:cry@599.4,.2,0+paper |
+> room night mid@tom a12 | tom:down:cry@599.4,.2,0 |
+N Dad walked in / holding a single flower / and a small silver ring.
+> room night mid@sam a14 | sam:walk:calm@599.4,.2,0 |
+> room night two@tom>sam a-44 f40 | tom:stand:shock@599.9,.3,40 sam:hold:tender@600.9,.3,-40+flowers |
+> room night cu@sam a12 | sam:hold:tender@599.4,.2,0+ring |
+N He looked twenty years older / than he did / yesterday morning.
+> room night cu@sam a14 | sam:look:tender@599.4,.2,0#AGE_72 |
+> room night xcu@sam a-14 | sam:look:sad@599.4,.2,0 |
+> room night mid@sam a12 | sam:look:tender@599.4,.2,0 |
+N He did not take my day / to hurt me.
+> room night cu@tom a14 | tom:look:cry@599.4,.2,0 |
+> room night two@tom>sam a-44 f40 | tom:look:cry@599.9,.3,40 sam:look:tender@600.9,.3,-40 |
+N He traded his own youth / so mom could stay / one more day.
+> room night two@tom>sam a-44 f40 | tom:look:cry@599.9,.3,40 sam:talk:tender@600.9,.3,-40! |
+> home day mid@liz a14 | liz:stand:happy@599.4,.2,0 |
+> room night cu@sam a12 | sam:look:tender@599.4,.2,0 |
+N Every year / he gives a piece / of his life away.
+> room night mid@sam a14 | sam:hold:tender@599.4,.2,0 |
+> room night cu@sam a-14 | sam:look:tender@599.4,.2,0 |
+> room night cu@tom a12 | tom:look:cry@599.4,.2,0 |
+N Now I am eighteen. / And the clock / stopped ticking.
+> room night cu@tom a14 | tom:look:shock@599.4,.2,0#18 |
+> room night mid@sam a-14 | sam:hold:calm@599.4,.2,0 |
+> room night cu@sam a12 | sam:look:calm@599.4,.2,0 |
+N He handed me / the brass hammer / with a tired smile.
+> room night two@tom>sam a-44 f40 | tom:give:shock@599.9,.3,40 sam:give:tender@600.9,.3,-40+hammer |
+> room night cu@tom a14 | tom:hold:shock@599.4,.2,0+hammer |
+> room night cu@sam a-12 | sam:look:tender@599.4,.2,0 |
+N This year / he takes my age.
+> room night two@tom>sam a-44 f40 | tom:hug:tender@599.9,.3,40 sam:hug:tender@600.9,.3,-40 |
+> room night cu@tom a-14 | tom:look:tender@599.4,.2,0! |
