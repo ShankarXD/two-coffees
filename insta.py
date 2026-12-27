@@ -4,7 +4,7 @@ import os,sys,json,re,random,subprocess,datetime,urllib.parse,time,hashlib
 from zoneinfo import ZoneInfo
 for k in('FB_PAGE_ID','FB_PAGE_TOKEN','FB_USER_TOKEN'): os.environ.pop(k,None);os.environ['TOWN_FILES']='usa.txt usa_bank.txt'
 import run,tvoice
-API='https://graph.instagram.com/v25.0';BOX='insta_key.enc';F='insta_state.json';BANKS=['usa.txt','usa_bank.txt'];TZ=ZoneInfo('America/New_York')
+BOX='insta_key.enc';F='insta_state.json';BANKS=['usa.txt','usa_bank.txt'];TZ=ZoneInfo('America/New_York')
 S=dict(posted={},used=[],bad={},per_day=1,trial=False,key='');S.update(json.load(open(F)) if os.path.exists(F) else {})
 def box(d,x): # the renewed key is kept locked; only GitHub's secret MY_IG_BOX opens it
     return subprocess.run(['openssl','enc','-aes-256-cbc','-pbkdf2','-iter','200000','-a','-A',*(['-d'] if d else []),'-pass','env:MY_IG_BOX'],input=x,capture_output=True,text=True,check=True).stdout.strip()
@@ -17,7 +17,7 @@ def key():
     return k
 mark=lambda k:hashlib.sha256(k.encode()).hexdigest()[:12]
 SLOTS=[(19,0),(12,0)];LEAD=40   # New York time: the evening first, noon only when per_day is 2
-TOK=run.TOK=key()
+TOK=run.TOK=key();API='https://graph.'+('facebook' if TOK.startswith('EA') else 'instagram')+'.com/v25.0'   # two kinds of key, two addresses
 def blocks(): return [b for f in BANKS for b in tvoice.blocks(f)]
 def ident(b): return b[1:].split('|')[0]
 def used(): return {i.rstrip('ab') if i[-1] in 'ab' else i for i in S['used']}
@@ -92,6 +92,7 @@ def results():
 def main():
     A=sys.argv;arg=run.arg
     if '--renew' in A:
+        if TOK.startswith('EA'): run.call('GET',f"{API}/{os.environ['MY_IG_ID']}?fields=username&access_token="+urllib.parse.quote(TOK));print('key works');return
         if ready() and (datetime.date.today()-datetime.date.fromisoformat(S.get('renewed','2026-01-01'))).days>=6: renew()
         return
     if '--results' in A: return results() if ready() else print('Not connected yet.')
