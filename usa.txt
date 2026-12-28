@@ -5,7 +5,7 @@ cover: 9|0.5|HE LET ME WIN|FOR 10 YEARS
 say: My dad is the worst gamer in history. Then I saw who holds first place on every machine in the arcade.
 ask: What did your dad pretend to be bad at?
 N My dad is the worst gamer / in the history of games.
-> arcade night two@kid>dad a-22 d.95 f40 in | kid:cheer:laugh@599.02,.4,12 dad:play:shock@599.78,.3,-8+joystick | n=0
+> arcade night two@kid>dad a-8 d1.35 f40 e.35 in | kid:cheer:laugh@599.08,.1,8 dad:shrug:shock@599.74,-.1,-6 |
 > arcade night cu@dad a14 in | dad:play:worry@599.4,.2,0+joystick |
 N Every Saturday, / he took me to the arcade. / Every Saturday, I destroyed him.
 > arcade night est:arcade in | |
@@ -49,7 +49,7 @@ N I took him back to the arcade. / "One real game," I said. / "Right hand."
 > arcade night cu@dad a-14 in | dad:hold:smirk@599.4,.2,0+joystick |
 N I lost. / Forty to nothing. / Best night of my life.
 > arcade night two@me>dad a-20 d.95 f40 in | me:play:shock@599.02,.3,12+joystick dad:play:laugh@599.78,.3,-8+joystick |
-> arcade night mid@dad a16 | dad:cheer:laugh@599.5,-.3,0#40_-_0 | confetti
+> arcade night mid@dad a16 | dad:cheer:laugh@599.5,-.3,0#40_-_0 |
 > arcade night mid@me a-14 in | me:laugh:laugh@599.5,-.3,0 | confetti
 N We play every Saturday again. / I still haven't won. / And it turns out... / I never did.
 > arcade night two@me>dad a-30 d.95 f40 in | me:laugh:laugh@599.02,.3,30 dad:cross:smirk@599.78,.3,-25 |

@@ -45,7 +45,7 @@ if __name__=='__main__':
             for w,g in zip(tk,wt): W.append((w,u/tot*d,(u+g)/tot*d));u+=g
             cut.append((a,W))
     # speed: one part is 50 to 60 seconds
-    gap=.16;tail=1.9 if J['part']==1 else 1.5;snd=sum(len(a) for a,_ in cut)/SR;sp=max(1,snd/(59-tail-gap*len(cut)));sp=min(sp,1.18)
+    gap=.16;tail=1.9 if J['part']==1 else 1.5;snd=sum(len(a) for a,_ in cut)/SR;sp=max(1,snd/((51 if idn[0]=='u' else 59)-tail-gap*len(cut)));sp=min(sp,1.18)
     if sp>1.01:
         for i,(a,W) in enumerate(cut): sf.write('out/_a.wav',a,SR);subprocess.run(['ffmpeg','-y','-v','error','-i','out/_a.wav','-af',f'atempo={sp:.4f}','out/_b.wav'],check=True);b,_=sf.read('out/_b.wav');cut[i]=(b,[(w,s/sp,e/sp) for w,s,e in W])
     if snd/sp+gap*len(cut)+tail<50 and idn[0]!='u': gap=min(.42,(50.5-tail-snd/sp)/len(cut))
