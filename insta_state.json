@@ -47,6 +47,6 @@
  ],
  "bad": {},
  "per_day": 3,
- "trial": true,
+ "trial": false,
  "key": ""
 }
