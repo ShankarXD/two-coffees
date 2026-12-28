@@ -74,7 +74,7 @@ def post(i,mp4,jpg):
         link=f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()}/covers/{i}.jpg"
     except Exception as e: print('no cover link:',run.clean(repr(e))[:120])
     def up(extra):
-        m=run.call('POST',f'{API}/{ig}/media',dict(media_type='REELS',upload_type='resumable',caption=caption(J)[:2150],share_to_feed='true',access_token=TOK,**extra))
+        m=run.call('POST',f'{API}/{ig}/media',dict(media_type='REELS',upload_type='resumable',caption=caption(J)[:2150],share_to_feed='false',access_token=TOK,**extra))
         run.call('POST',m.get('uri') or f"https://rupload.facebook.com/ig-api-upload/{run.CFG['graph_version']}/{m['id']}",headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {size}','Content-Type: application/octet-stream'],file=mp4)
         for _ in range(75):
             s=run.call('GET',f"{API}/{m['id']}?fields=status_code,status&access_token={urllib.parse.quote(TOK)}")
@@ -172,4 +172,7 @@ def main():
     if wrong and S.get('stopped',{}).get(day,0)<2: # not shown to anybody; the writer repairs it and the next story takes this place
         S.setdefault('wrong',{})[i]=dict(text=sha(next(b for b in blocks() if ident(b)==i)),note=wrong);S['stopped']={day:S.get('stopped',{}).get(day,0)+1};store(f'{i} held back: words and pictures differ');return
     v,u=post(i,mp4,jpg);S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);store(f'Instagram: {i} {tvoice.load(i)["title"]}')
+    # Reels tab only: the main grid is for the owner's own photos. What Instagram made of it is written down
+    try: S['posted'][k]['grid']=run.call('GET',f"{API}/{v}?fields=is_shared_to_feed&access_token={urllib.parse.quote(TOK)}").get('is_shared_to_feed');store(f'{i}: on the photo grid: '+str(S['posted'][k]['grid']))
+    except Exception as e: print('grid not known:',run.clean(repr(e))[:120])
 if __name__=='__main__': main()
