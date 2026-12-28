@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
+      - run: python3 insta.py --stats
+        continue-on-error: true
       - run: python3 insta.py --health
       - if: inputs.film != ''
         uses: actions/download-artifact@v4

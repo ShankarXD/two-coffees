@@ -85,6 +85,22 @@ def health():
     print('profile @'+q(f'{g}?fields=username')['username'],'| posting limit',json.dumps(q(f'{g}/content_publishing_limit?fields=config,quota_usage').get('data')))
     old=[datetime.datetime.fromisoformat(p['at']) for p in S['posted'].values()];print('waiting stories',len(queue()),'| posted',len(old),'| last',max(old) if old else None)
     if old and datetime.datetime.now(TZ)-max(old)>datetime.timedelta(hours=30): raise SystemExit('No Reel for more than 30 hours.')
+def stats():
+    """what every Reel did so far, and who the followers are: printed only"""
+    g=os.environ['MY_IG_ID'];q=lambda p:run.call('GET',f'{API}/{p}'+('&' if '?' in p else '?')+'access_token='+urllib.parse.quote(TOK))
+    ids={v['id']:v for v in S['posted'].values()};L=q(f'{g}/media?fields=id,caption,media_type,media_product_type,timestamp,like_count,comments_count&limit=30').get('data',[])
+    for i,v in ids.items():
+        if i not in {m['id'] for m in L}: L.append(dict(id=i,caption='[not in list] '+v['story'],timestamp=v['at']))
+    for m in L:
+        o={}
+        for k in('views','reach','likes','comments','shares','saved','ig_reels_avg_watch_time','reels_skip_rate','total_interactions'):
+            try: d=q(f"{m['id']}/insights?metric={k}")['data'][0];o[k]=d['values'][0]['value'] if 'values' in d else d.get('total_value')
+            except Exception as e: o[k]='-'
+            if k=='views' and o[k]=='-' : break
+        print('STAT',ids.get(m['id'],{}).get('story','own '),m['timestamp'][:16],m.get('media_product_type'),repr((m.get('caption') or '')[:34]),json.dumps(o),flush=True)
+    for p in('reach&period=day&metric_type=total_value&breakdown=follow_type,media_product_type','views&period=day&metric_type=total_value&breakdown=follow_type,media_product_type','follower_demographics&period=lifetime&metric_type=total_value&breakdown=country','follower_demographics&period=lifetime&metric_type=total_value&breakdown=age'):
+        try: b=q(f'{g}/insights?metric={p}')['data'][0]['total_value']['breakdowns'][0].get('results',[]);print('WHO',p.split('&')[0],p.split('=')[-1],sorted([(r['value'],*r['dimension_values']) for r in b],reverse=True)[:9])
+        except Exception as e: print('WHO not given',p[:30],run.clean(e)[:160])
 def results():
     """numbers of every Reel about two days after it was posted"""
     P='insta_learn.json';d=json.load(open(P)) if os.path.exists(P) else dict(reels={},lessons='',learned=0);now=datetime.datetime.now(TZ)
@@ -103,6 +119,7 @@ def main():
         if TOK.startswith('EA'): run.call('GET',f"{API}/{os.environ['MY_IG_ID']}?fields=username&access_token="+urllib.parse.quote(TOK));print('key works');return
         if ready() and (datetime.date.today()-datetime.date.fromisoformat(S.get('renewed','2026-01-01'))).days>=6: renew()
         return
+    if '--stats' in A: return stats() if ready() else print('Not connected yet.')
     if '--health' in A: return health() if ready() else print('Not connected yet.')
     if '--probe' in A: post(arg('--probe'),f"out/{arg('--probe')}.mp4",f"out/{arg('--probe')}.jpg");return
     if '--publish' in A: # a film that is already made, outside the normal times
