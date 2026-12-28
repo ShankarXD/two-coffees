@@ -53,3 +53,214 @@ N This year, on the ninth, / I opened the clock myself.
 N It was the best birthday / I never had.
 > ward night two@amy>mom a-60 d.95 f42 in | amy:give:laugh@599.5,-1.9,70+lantern mom:bed:laugh@bed#^+1_YEAR | lantern=4
 > ward night cu@amy a12 in | amy:laugh:laugh@599.4,.2,0 | confetti
+
+#u502|MY DAD'S SECRET THURSDAY NIGHT CLUB
+cast: leo=teen:1 dad=dad:2~leo mia=girl:3~leo sam=man:4
+cover: 17|0.5|EVERY THURSDAY,|HE WEARS A MASK.
+say: Every Thursday night, a dad sneaks out in a mask and walks to the arcade. His son follows him into a room full of tough men holding pink notebooks.
+about: a dad, his son and a secret at the arcade
+ask: What is your dad secretly soft about?
+N Every Thursday night, / my dad puts on a mask / and sneaks out.
+> home night mid@dad a14 | dad:sneak:calm@599.4,-.3,0 |
+> home night cu@dad a-14 in | dad:talk:calm@599.4,.2,0 |
+> home night full@dad a14 d.85 in | dad:sneak:calm@599.5,-.3,0 |
+N He walks fast / down to the neon game arcade.
+> street night full@dad a-20 d.85 | dad:run:calm@-601.5,1.6,70 |
+> arcade night est:arcade |  |
+N I followed him inside. / Twelve tough dads sat in a circle.
+> arcade night mid@leo a14 in | leo:sneak:worry@599.4,-.3,0 |
+> arcade night full@sam a-14 d.8 in | sam:sit:calm@599.5,-.3,0 dad:sit:calm@598.6,-.3,0 | n=12
+N Every man wore a mask / and held a pink notebook.
+> arcade night mid@dad a-14 | dad:chair:calm@599.4,-.3,0+notebook |
+> arcade night cu@sam a14 in | sam:chair:calm@599.4,.2,0+notebook |
+N I thought they were planning a robbery / or a fight club.
+> arcade night cu@leo a-14 in | leo:gasp:shock@599.4,.2,0 |
+> arcade night mid@leo a14 | leo:look:worry@599.4,-.3,0 |
+N Then their leader stood up / and held a hairbrush.
+> arcade night full@sam a-14 d.85 in | sam:stand:calm@599.5,-.3,0 |
+> arcade night cu@sam a14 in | sam:hold:calm@599.4,.2,0 |
+N "Gentlemen," he whispered softly. / "Tonight we master the braid."
+> arcade night mid@sam a-14 | sam:talk:calm@599.4,-.3,0! |
+> arcade night xcu@sam a10 in | sam:talk:happy@599.4,.2,0! |
+N My dad pulled out a doll head / and started weaving hair fast.
+> arcade night mid@dad a14 d.85 in | dad:chair:calm@599.4,-.3,0 |
+> arcade night cu@dad a-14 in | dad:hands:happy@599.4,.2,0 |
+N He panicked twice / over a tiny hair clip.
+> arcade night xcu@dad a10 in | dad:gasp:shock@599.4,.2,0 |
+> arcade night cu@dad a-14 | dad:hands:worry@599.4,.2,0 |
+N Mom works night shifts, / so my sister wanted braids.
+> home night mid@mia a14 | mia:sitsad:sad@599.4,-.3,0 |
+> home night cu@mia a-14 in | mia:talk:sad@599.4,.2,0! |
+N Dad was too proud to ask for help, / so he joined the class.
+> home day mid@dad a-14 | dad:hipshand:angry@599.4,-.3,0 |
+> arcade night full@dad a14 d.85 in | dad:sit:happy@599.5,-.3,0 |
+N Next day in the high school hallway, / my sister walked in.
+> school day est:school |  |
+> school day full@mia a-14 d.85 in | mia:walk:happy@599.5,-.3,0 |
+N She had the best braid in school.
+> school day cu@mia a14 in | mia:look:happy@599.4,.2,0 |
+N Everyone stared in surprise. / She just smiled.
+> school day mid@leo a-14 | leo:gasp:shock@599.4,-.3,0 |
+> school day cu@mia a14 in | mia:laugh:happy@599.4,.2,0 |
+N "My dad is in a secret club."
+> school day xcu@mia a-8 in | mia:talk:smirk@599.4,.2,0! |
+
+#u503|A HUNDRED WORDS A DAY
+cast: leo=teen:16 dad=dad:40~leo emma=bride:22~leo
+cover: 0|0.5|HE SAVED EVERY|WORD FOR HER
+say: Dad stopped speaking the day my sister got engaged. For an entire year, we never heard his voice.
+ask: If you had to save all your words for one person, who would it be?
+N Every morning at sunrise, / one hundred words are added to our counter.
+> street sunrise wide@leo a16 | leo:look:calm@-600,1.4,0#100 dad:stand:calm@-599,1.5,0#36000 | lamps
+> street sunrise cu@leo a-14 in | leo:gasp:happy@-600,1.4,0#^100 |
+N A glowing number / floats over our heads and ticks down.
+> street day cu@leo a14 in | leo:look:calm@-600,1.4,0#100 |
+> street day mid@leo a-14 | leo:talk:calm@-600,1.4,0#100/$82! |
+N Most people run out by noon, / but Dad stopped talking a year ago.
+> street day mid@leo a16 | leo:talk:worry@-600,1.4,0#0! |
+> street day mid@dad a-16 in | dad:stand:calm@-600,1.4,0#36000 |
+N The day Emma got engaged, / Dad locked his lips / and put his voice away.
+> square day two@emma>dad a50 f38 | emma:cheer:happy@-.42,-9.6,130+ring dad:look:calm@.42,-9.6,-130#36000 | stairs=0
+> square day cu@dad a-14 in | dad:stand:calm@0,-9.6,180#36000 | stairs=0
+> square day mid@dad a14 | dad:down:sad@0,-9.6,180#36000 | stairs=0
+N At our diner, / he wrote his order on a pad.
+> diner day est:diner in | dad:sit:calm@599.4,-.3,0#36000 |
+> diner day mid@dad a-14 in | dad:hold:calm@599.4,-.3,0+pad#36000 |
+N We thought grief / had made him cold, / because he never even said goodnight.
+> home day cu@leo a14 in | leo:look:sad@599.4,.2,0#45 |
+> home day mid@dad a-14 | dad:sit:sad@599.4,-.3,0#36000 |
+> home night cu@dad a14 in | dad:look:sad@599.4,.2,0#36000 | asleep
+N His counter kept climbing / until it hit thirty-six thousand.
+> home day mid@dad a-14 in | dad:stand:calm@599.4,.2,0#10000/$25000 |
+> home day cu@dad a14 in | dad:look:calm@599.4,.2,0#36000 |
+N Tonight was Emma's wedding / in the old town square.
+> square night wide@emma in | emma:dance:happy@0,-9.6,180 | stairs=0 confetti
+> square night two@emma>dad a50 f38 | emma:look:happy@-.42,-9.6,130 dad:watch:tender@.42,-9.6,-130#36000 | stairs=0
+N When the music stopped, / Dad sat beside her / and finally opened his mouth.
+> square night mid@emma a-14 in | emma:look:calm@0,-9.6,180 | stairs=0
+> square night two@dad>emma a50 f38 | dad:sit:tender@-.42,-9.6,130#36000 emma:sit:happy@.42,-9.6,-130 | stairs=0
+> square night cu@dad a-14 in | dad:talk:tender@0,-9.6,180#36000! | stairs=0
+N He talked for four hours / into the quiet night.
+> square night mid@dad a14 in | dad:talk:happy@0,-9.6,180#20000! | stairs=0
+> square night cu@emma a-14 in | emma:look:happy@0,-9.6,180 | stairs=0
+N He told every story / our mom never got to finish.
+> square night cu@dad a14 in | dad:talk:happy@0,-9.6,180#5000! | stairs=0
+> square night cu@emma a-14 in | emma:look:cry@0,-9.6,180 | stairs=0
+N When the sun came up, / his counter dropped to three.
+> square sunrise wide@dad in | dad:stand:tender@-.42,-9.6,130#3 emma:stand:happy@.42,-9.6,-130 | stairs=0
+> square sunrise cu@dad a14 in | dad:look:tender@0,-9.6,180#3 | stairs=0
+N He held Emma's hands / and whispered the last of it. / "I love you."
+> square sunrise two@dad>emma a50 f38 | dad:hands:tender@-.42,-9.6,130#3 emma:hands:happy@.42,-9.6,-130 | stairs=0
+> square sunrise cu@dad a-14 in | dad:talk:tender@0,-9.6,180#3! | stairs=0
+> square sunrise xcu@dad a10 in | dad:talk:tender@0,-9.6,180#0! | stairs=0
+
+#u504|MY MOM HAS FORTY THOUSAND LIES
+voice: Aoede
+cast: mia=girl:1 ann=mom:2~mia kay=teacher:3
+wear: mia=pink-dress ann=blue-shirt kay=white-shirt,black-skirt
+cover: 5|0.5|41,000 LIES|OVER HER HEAD
+say: Every person in town has a floating count of every lie they have ever spoken. My mother had the highest number anyone had ever seen.
+ask: What is the kindest lie someone has ever told you?
+about: a girl, her mother and a lie
+N Every person in town / has a floating number / counting their lies.
+> square day high | crowd:walk:calm | stairs=0 n=8
+> square day wide | crowd:walk:calm#$12,$5,$42 | stairs=0 n=10
+> square day low | crowd:walk:calm#$100,$230,$11 | stairs=0 n=7
+N Kids have twelve. / My teacher has ninety-four.
+> school day wide | crowd:look:calm#$12 |
+> school day mid@kay a-15 | kay:talk:calm@599.4,.2,0#$94! |
+N My mom had forty-one thousand. / People in the square avoided her.
+> square day mid@ann a-50 | ann:walk:sad@0,-8,180#$41,000 | stairs=0
+> square day wide@ann a160 | ann:stand:sad@0,-9.6,180#$41,000 crowd:watch:worry#$10,$50 | stairs=0 n=8
+N They called her a liar. / I was ashamed.
+> square day high | crowd:laughpoint:laugh#$55,$22 | stairs=0 n=5
+> square day cu@mia a-20 | mia:down:sad@0,-9.6,180 | stairs=0
+N Every night, / I saw her count / go up by three.
+> room night est:window |  | asleep
+> room night mid@ann a20 | ann:stand:calm@599.4,.2,0#$41,000 |
+> room night xcu@ann a-10 in | ann:stand:calm@599.4,.2,0#$41,000/$41,003 |
+N I thought she kept / dark secrets from me.
+> room night cu@mia a14 | mia:look:worry@599.4,.2,0 |
+> room night cu@mia a-16 | mia:look:sad@599.4,.2,0 | dark=.3
+N On my birthday, / we sat at the kitchen table / with one cupcake.
+> home day est:home |  |
+> home day two@mia>ann a-45 f40 | mia:sit:happy@598.62,-.3,50 ann:sit:tender@599.38,-.3,-50 |
+> home day cu@mia a-10 | mia:sit:happy@598.62,-.3,50+tray |
+N I gave her half. / She pushed it back.
+> home day mid@mia a14 | mia:give:tender@599.4,.2,0+tray |
+> home day mid@ann a-15 | ann:stop:tender@599.4,.2,0 |
+N "I already ate," she said. / Her number clicked up.
+> home day cu@ann a-12 | ann:talk:tender@599.4,.2,0#$41,003! |
+> home day xcu@ann a10 | ann:talk:tender@599.4,.2,0#$41,003/$41,004! |
+N She gave me new shoes. / "They were cheap," she whispered.
+> home day mid@ann a-14 | ann:give:tender@599.4,.2,0+gift |
+> home day cu@ann a12 | ann:talk:tender@599.4,.2,0#$41,004/$41,005! |
+N When her back hurt, / she smiled and said, / "I feel great."
+> home day mid@ann a20 | ann:hipshand:sad@599.4,.2,0#$41,005 |
+> home day mid@ann a-10 | ann:talk:happy@599.4,.2,0#$41,005! |
+> home day cu@ann a8 | ann:talk:happy@599.4,.2,0#$41,005/$41,006! |
+N Every lie she told / was to give me / what she couldn't afford.
+> home day cu@mia a-14 | mia:look:tender@599.4,.2,0 |
+> home day two@mia>ann a-45 f40 | mia:hug:tender@598.62,-.3,50 ann:hug:tender@599.38,-.3,-50 |
+> home day cu@ann a12 | ann:look:tender@599.4,.2,0#$41,006 |
+N That night, she handed me / the last piece of bread. / I pushed it back.
+> home night mid@ann a15 | ann:give:tender@599.4,.2,0 |
+> home night cu@ann a-10 | ann:look:tender@599.4,.2,0#$41,006 |
+> home night mid@mia a14 | mia:stop:tender@599.4,.2,0 |
+N "I'm full," I said. / Over my head, / my first number appeared.
+> home night cu@mia a-12 | mia:talk:tender@599.4,.2,0! |
+> home night xcu@mia a10 | mia:talk:tender@599.4,.2,0! |
+> home night mid@mia a-15 in | mia:look:shock@599.4,.2,0#^$1 |
+
+#u505|ELEVEN MINUTES OF AIR
+cast: leo=kid:10 sam=kid:6~leo dad=dad:38~leo mom=mom:36~leo
+wear: leo=blue-shirt sam=yellow-shirt dad=navy-suit mom=pink-dress
+cover: 0|0.5|ELEVEN MINUTES|LEFT TO BREATHE
+say: Two brothers sit in the dark counting down eleven precious minutes of air. Their mother weeps outside as the clock ticks away.
+ask: What would you do with your very last minute?
+about: two brothers, a cardboard submarine and a goodbye
+N We only had eleven minutes / of oxygen left.
+> room night mid@leo a-14 | leo:sit:worry@598.62,-.3,50 sam:sit:worry@599.38,-.3,-50 | dark=.3
+> room night cu@leo a14 in | leo:look:worry@599.4,.4,0#11_MIN | dark=.3
+N My little brother sat in the dark / clutching his lantern.
+> room night mid@sam a-18 | sam:sit:worry@599.4,-.3,0+lantern | lantern=4 dark=.3
+> room night cu@sam a16 in | sam:hold:worry@599.4,.4,0+lantern | lantern=4 dark=.3
+N "Is the submarine sinking, Leo?" / he whispered.
+> room night two@sam>leo a-44 f40 | sam:talk:worry@598.62,-.3,50! leo:look:worry@599.38,-.3,-50 | dark=.3
+> room night xcu@sam a12 in | sam:look:worry@599.4,.4,0! | dark=.3
+N I checked the ticking timer / taped to the wall. / Nine minutes left.
+> room night mid@leo a-14 | leo:look:worry@599.4,-.3,0 | dark=.3
+> room night cu@leo a18 in | leo:look:worry@599.4,.4,0 | dark=.3
+> room night mid@leo a14 | leo:look:sad@599.4,-.3,0#9_MIN | dark=.3
+N Outside our heavy hatch, / Mom was quietly crying / at the kitchen table.
+> home night wide@mom a-20 d1.2 | mom:sit:cry@599.4,-.3,0 | dark=.2
+> home night cu@mom a14 in | mom:look:cry@599.4,.2,0! | dark=.2
+> home night mid@mom a-14 | mom:overhead:sad@599.4,-.3,0+table | dark=.2
+N "We are deep underwater," / I whispered back, / "so keep breathing slow."
+> room night two@leo>sam a-44 f40 | leo:talk:calm@598.62,-.3,50! sam:look:worry@599.38,-.3,-50 | dark=.3
+> room night cu@leo a16 in | leo:look:calm@599.4,.4,0! | dark=.3
+> room night mid@sam a-14 | sam:look:worry@599.4,-.3,0 | dark=.3
+N He held his blanket close. / "Is Dad coming down / to save us?"
+> room night mid@sam a14 in | sam:hands:worry@599.4,-.3,0 | dark=.3
+> room night cu@sam a-18 | sam:talk:sad@599.4,.4,0! | dark=.3
+> room night mid@sam a12 in | sam:look:sad@599.4,-.3,0 | dark=.3
+N I looked at the numbers. / Three minutes. / One minute left.
+> room night cu@leo a-14 | leo:look:sad@599.4,.4,0 | dark=.3
+> room night mid@leo a18 in | leo:look:sad@599.4,-.3,0#3_MIN | dark=.3
+> room night cu@leo a-12 | leo:look:sad@599.4,.4,0#1_MIN | dark=.3
+N Then the top of our box opened, / and bright sunlight hit our eyes.
+> room day wide@leo a20 d1.1 | leo:look:shock@598.62,-.3,50 sam:look:shock@599.38,-.3,-50 |
+> room day xcu@sam a-12 in | sam:gasp:shock@599.4,.4,0 |
+N Dad stood in his uniform, / a packed suitcase by his boots.
+> room day full@dad a14 d.8 | dad:stand:tender@599.4,-.3,0 |
+> room day mid@dad a-16 | dad:hold:sad@599.4,-.3,0+suitcase |
+N His taxi to the airport / was idling in the driveway.
+> street day wide a-30 d1.2 | dad:stand:sad@-601.5,1.6,70 |
+> street day cu@dad a14 in | dad:look:sad@-600,1.4,0 |
+N "Mind if I spend my last minute / on the ocean floor with you?"
+> room day mid@dad a18 in | dad:talk:tender@599.4,-.3,0! |
+> room day cu@dad a-14 | dad:look:tender@599.4,.2,0! |
+N He squeezed into the cardboard box, / pulled the lid shut, / and held us tight.
+> room day full@dad a12 d.85 | dad:kneel:tender@599.4,-.3,0+packedcase |
+> room night mid@leo a-14 | leo:look:happy@599.4,-.3,0 | dark=.3
+> room night two@dad>leo a-44 f40 | dad:hug:tender@598.62,-.3,50 leo:hug:happy@599.38,-.3,-50 | dark=.3
