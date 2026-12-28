@@ -13,7 +13,8 @@
 "you are my first call you are my last text",
 "nothing special happened it was perfect",
 "some seats are only yours",
-"i saved you the window i saved you the last bite"
+"i saved you the window i saved you the last bite",
+"he noticed the cold cup she noticed him noticing"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -99,6 +100,12 @@
 "kind": "P",
 "at": "2026-12-28T13:56-05:00",
 "facebook": "1596053073580738_122096757639606816"
+},
+"2026-12-28-4": {
+"line": "He noticed the cold cup. She noticed him noticing.",
+"kind": "S",
+"at": "2026-12-28T17:06-05:00",
+"facebook": "1596053073580738_122096894751606816"
 }
 },
 "looks": [
@@ -378,7 +385,28 @@
 "v": "Schedar"
 }
 }
+},
+{
+"set": "park",
+"c": {
+"M": {
+"key": "HairSample_Female/Sendagaya_Shino/blonde",
+"h": "Sendagaya_Shino",
+"hc": "blonde",
+"s": 0,
+"n": "Rosa",
+"v": "Erinome"
+},
+"L": {
+"key": "AvatarSample_C/AvatarSample_C/dark",
+"h": "AvatarSample_C",
+"hc": "dark",
+"s": 0,
+"n": "Felix",
+"v": "Zubenelgenubi"
+}
+}
 }
 ],
-"n": 14
+"n": 15
 }
