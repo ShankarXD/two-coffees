@@ -1,3 +1,174 @@
+#u011|MY DAD LOST TO ME FOR TEN YEARS
+cast: dad=dad:6 me=gamer:4~dad kid=kidz:6~dad owner=rockgran:2
+about: a dad, his son and a secret at the arcade
+cover: 9|0.5|HE LET ME WIN|FOR 10 YEARS
+say: My dad is the worst gamer in history. Then I saw who holds first place on every machine in the arcade.
+ask: What did your dad pretend to be bad at?
+N My dad is the worst gamer / in the history of games.
+> arcade night two@kid>dad a-22 d.95 f40 in | kid:cheer:laugh@599.02,.4,12 dad:play:shock@599.78,.3,-8+joystick | n=0
+> arcade night cu@dad a14 in | dad:play:worry@599.4,.2,0+joystick |
+N Every Saturday, / he took me to the arcade. / Every Saturday, I destroyed him.
+> arcade night est:arcade in | |
+> arcade night full@kid a18 d.85 in | kid:run:laugh@599.6,-1.2,0 |
+> arcade night two@kid>dad a-40 d.95 f40 in | kid:laughpoint:laugh@599.02,.2,55 dad:down:sad@599.78,.2,-40+joystick |
+N Ten years. Five hundred games. / He never won one.
+> arcade night cu@kid a-16 in | kid:cross:smirk@599.4,.2,0 |
+> arcade night mid@dad a16 | dad:shrug:happy@599.5,-.3,0#0_WINS |
+N He always played left-handed. / He said it was his lucky hand. / It was not.
+> arcade night mid@dad a-18 in | dad:play:smirk@599.5,-.3,0+joystick |
+> arcade night cu@dad a14 | dad:talk:happy@599.4,.2,0! |
+> arcade night mid@kid a-14 in | kid:laugh:laugh@599.5,-.3,0 |
+N When I turned sixteen, I told him, / "Find somebody your own level." / He just nodded.
+> arcade day mid@me a16 in | me:shrug:smirk@599.5,-.3,0 |
+> arcade day cu@me a-14 in | me:talk:smirk@599.4,.2,0! |
+> arcade day cu@dad a16 in | dad:down:sad@599.4,.2,0 |
+N Last week I went back alone. / And I saw who was in first place. / On every machine.
+> arcade night full@me a158 d.85 in | me:walk:calm@599.6,.6,180 |
+> arcade night xcu@me a-12 in | me:look:shock@599.4,.2,0 |
+> arcade night mid@owner a16 in | owner:point:smirk@599.5,-.3,0#1ST:_DAD |
+N "That's your father," said the owner. / "Nobody has ever beaten him."
+> arcade night cu@owner a-16 in | owner:talk:happy@599.4,.2,0! |
+> arcade night two@me>owner a-44 d.95 f40 | me:stand:shock@599.02,.2,45 owner:cross:smirk@599.78,.2,-45! |
+N "I beat him every week," I said. / She laughed. / "Honey. Which hand did he use?"
+> arcade night cu@me a14 in | me:talk:worry@599.4,.2,0! |
+> arcade night mid@owner a-16 | owner:laugh:laugh@599.5,-.3,0 |
+> arcade night xcu@owner a12 in | owner:talk:smirk@599.4,.2,0! |
+N I ran home. / "Dad, why did you let me win?"
+> street night full@me a-18 d.85 | me:run:cry@-601.5,1.6,70 |
+> home night two@me>dad a-46 d.95 f40 in | me:shout:cry@599.02,.2,45! dad:stand:tender@599.78,.2,-45 |
+N He said, "The year Mom left, / you stopped smiling. / Then one Saturday, you beat me."
+> home night cu@dad a14 in | dad:talk:sad@599.4,.2,0! |
+> home night cu@kid a-14 in | kid:down:sad@599.4,.2,0 | flashback
+> arcade night mid@kid a14 in | kid:cheer:laugh@599.5,-.3,0 | flashback confetti
+N "And you laughed. / So I kept losing."
+> arcade night cu@kid a-12 in | kid:laugh:laugh@599.4,.2,0 | flashback
+> home night xcu@dad a12 in | dad:talk:tender@599.4,.2,0! |
+N I took him back to the arcade. / "One real game," I said. / "Right hand."
+> arcade night two@me>dad a0 d.95 f40 out | me:walk:happy@599.1,-1.4,0 dad:walk:worry@600,-1.4,0 |
+> arcade night cu@me a14 in | me:talk:smirk@599.4,.2,0! |
+> arcade night cu@dad a-14 in | dad:hold:smirk@599.4,.2,0+joystick |
+N I lost. / Forty to nothing. / Best night of my life.
+> arcade night two@me>dad a-20 d.95 f40 in | me:play:shock@599.02,.3,12+joystick dad:play:laugh@599.78,.3,-8+joystick |
+> arcade night mid@dad a16 | dad:cheer:laugh@599.5,-.3,0#40_-_0 | confetti
+> arcade night mid@me a-14 in | me:laugh:laugh@599.5,-.3,0 | confetti
+N We play every Saturday again. / I still haven't won. / And it turns out... / I never did.
+> arcade night two@me>dad a-30 d.95 f40 in | me:laugh:laugh@599.02,.3,30 dad:cross:smirk@599.78,.3,-25 |
+> arcade night cu@dad a14 | dad:play:laugh@599.4,.2,0+joystick |
+> arcade night cu@me a-14 in | me:stand:tender@599.4,.2,0 |
+> arcade night two@me>dad a-48 d.95 f40 out | me:hug:happy@599.15,.2,60 dad:hug:tender@599.65,.2,-60 | confetti
+
+#u012|HALF THE SCHOOL OWES MY SISTER MONEY
+cast: sis=girl:2 me=skater:7~sis shop=candy:3 lunch=waitress:10 tyler=hero:2 mia=girl:9
+wear: me=pink-shirt mia=green-shirt,red-skirt
+about: a nine-year-old, a notebook and a very big secret
+note: PAGE ONE|MY SISTER|$31.50
+cover: 0|0.5|SHE IS NINE|WE ALL OWE HER
+say: My sister is nine, and half the school owes her money. I thought she was in trouble, until I opened her notebook.
+ask: Who in your family would do this?
+N My sister is nine. / And half the school / owes her money.
+> school day cu@sis a14 in | sis:cross:smirk@599.4,.2,0 |
+> school day full@crowd a10 d.95 in | crowd:watch:worry#$12,$9,$31,$4,$18 | n=8
+> school day mid@sis a-16 in | sis:hold:smirk@599.5,-.3,0+notebook |
+N Every morning, she's first in line / at the candy shop. / She buys one box.
+> candy morning est:candy in | |
+> candy morning two@sis>shop a-46 d.95 f40 in | sis:stand:calm@599.02,.2,45 shop:give:happy@599.78,.2,-45+jar |
+> candy morning cu@sis a14 in | sis:hold:smirk@599.4,.2,0+lollipop |
+N Then she sells it by the lockers. / And writes down names. / And numbers.
+> school day two@sis>mia a-46 d.95 f40 | sis:give:calm@599.02,.2,45+lollipop mia:give:happy@599.78,.2,-45 |
+> school day mid@sis a16 in | sis:hold:smirk@599.5,-.3,0+notebook#MIA:_$9 |
+> school day cu@sis a-14 in | sis:look:smirk@599.4,.2,0 |
+N Yesterday a kid in a cape / walked up to her, crying. / "I'll pay you back," he said.
+> school day full@tyler a14 d.8 in | tyler:walk:cry@599.6,-1.6,0 |
+> school day two@tyler>sis a-46 d.95 f40 | tyler:down:cry@599.02,.2,45 sis:cross:calm@599.78,.2,-45 |
+> school day cu@tyler a14 in | tyler:talk:cry@599.4,.2,0! |
+N I thought, / "My sister is a gangster."
+> school day mid@me a-14 in | me:peek:worry@599.5,-.3,0 |
+> school day xcu@me a12 in | me:gasp:shock@599.4,.2,0 |
+N So I followed her. / She emptied her pockets / in front of the lunch lady.
+> school day full@me a20 d.85 | me:sneak:worry@599.2,-1.6,20 |
+> school day two@sis>lunch a-46 d.95 f40 in | sis:give:calm@599.02,.2,45+coin lunch:hold:tender@599.78,.2,-45 |
+> school day cu@lunch a-14 in | lunch:look:tender@599.4,.2,0 |
+N "Who is it for today?" / the lunch lady asked. / My sister opened the notebook.
+> school day cu@lunch a14 | lunch:talk:tender@599.4,.2,0! |
+> school day cu@me a-16 in | me:peek:worry@599.4,.2,0 |
+> school day mid@sis a14 in | sis:hold:calm@599.5,-.3,0+notebook |
+N "Tyler, twelve dollars. / Mia, nine. / Their lunch money ran out."
+> school day mid@tyler a16 in | tyler:down:sad@599.5,-.3,0#$12/^PAID | flashback
+> school day mid@mia a-16 in | mia:down:sad@599.5,-.3,0#$9/^PAID | flashback
+> school day xcu@sis a10 in | sis:talk:tender@599.4,.2,0! |
+N They weren't scared of her. / She was buying / everybody's lunch.
+> school day cu@me a14 in | me:stand:cry@599.4,.2,0 |
+> school day mid@lunch a-14 | lunch:give:happy@599.5,-.3,0+tray |
+> school day full@crowd a-10 d.95 in | crowd:cheer:laugh#^PAID,^PAID,^PAID,^PAID,^PAID | n=8 confetti
+N That night I asked her why. / She turned to page one. / The first name was mine.
+> room night two@me>sis a-50 d.95 f40 in | me:talk:worry@598.62,-.3,50! sis:hold:calm@599.38,-.3,-50+notebook |
+> room night est:paper in | |
+> room night xcu@me a12 in | me:gasp:cry@599.4,.4,0 |
+N "You told Mom you weren't hungry," she said. / "For a whole month. / You're a terrible liar."
+> room night cu@sis a-14 in | sis:talk:tender@599.4,.4,0! |
+> school day mid@me a16 in | me:down:sad@599.5,-.3,0 | flashback
+> room night cu@sis a14 | sis:cross:smirk@599.4,.4,0! |
+N She has paid for four hundred lunches. / Nobody has to pay her back.
+> candy morning mid@sis a14 in | sis:cheer:laugh@599.5,-.3,0+lollipop | confetti
+> school day full@crowd a10 d.95 | crowd:wave:laugh | n=8
+N Except me. / I ate a lollipop.
+> room night cu@sis a-12 in | sis:give:angry@599.4,.4,0 |
+> room night mid@me a14 in | me:hold:worry@599.5,-.3,0+lollipop#OWES_$1 |
+
+#u013|THE MACHINE SAID I WOULD LOSE HER
+cast: me=man:33 zoe=artist:2 uncle=dad:21 seller=ringmaster:1
+about: two best friends and a fortune machine that is never wrong
+wear: me=blue-shirt,red-cap
+note: YOUR FORTUNE|YOU WILL|LOSE HER
+cover: 1|0.5|IT SAID I WOULD|LOSE HER TONIGHT
+say: The fortune machine at our summer fair is never wrong. That night, it told me I would lose my best friend.
+ask: Would you want to know your fortune?
+N A machine told me / I'd lose my best friend / that night.
+> fair night est:fortune in | me:look:worry@-601.8,-.7,-60 |
+> fair night cu@me a14 in | me:gasp:shock@-600,1.4,0+card#LOSE_HER |
+> fair night mid@zoe a-16 in | zoe:wave:laugh@-600,1.4,0+cottoncandy |
+N You have to understand. / That fortune machine / is never wrong.
+> fair night est:fair in | |
+> fair night est:wheel in | |
+> fair night est:fortune out | zoe:look:smirk@-601.8,-.7,-60 |
+N It told my uncle he'd lose his hat. / A goat ate it.
+> fair day mid@uncle a14 in | uncle:shrug:worry@-600,1.4,0#LOSE_HAT |
+> fair day cu@uncle a-14 in | uncle:gasp:shock@-600,1.4,0 |
+N And Zoe was my best friend / since we were six.
+> fair night two@me>zoe a-46 d.95 f40 in | me:laugh:laugh@-600.38,1.5,45 zoe:laugh:laugh@-599.62,1.5,-45+cottoncandy |
+> fair night cu@zoe a14 in | zoe:hold:happy@-600,1.4,0+cottoncandy |
+N So I guarded her all night. / I tasted her cotton candy first. / I scared off the balloon guy.
+> fair night full@me a18 d.8 in | me:stop:worry@-600,1.4,0 |
+> fair night cu@me a-14 in | me:hold:worry@-600,1.4,0+cottoncandy |
+> fair night two@me>seller a-46 d.95 f40 | me:shout:angry@-600.38,1.5,45! seller:gasp:shock@-599.62,1.5,-45+balloons |
+N "What is wrong with you?" she said. / So I showed her the card.
+> fair night cu@zoe a-14 in | zoe:talk:angry@-600,1.4,0! |
+> fair night two@me>zoe a-46 d.95 f40 in | me:give:worry@-600.38,1.5,45+card zoe:look:worry@-599.62,1.5,-45 |
+N She read it twice. / She got very quiet. / And then she kissed me.
+> fair night cu@zoe a14 in | zoe:hold:worry@-600,1.4,0+card |
+> fair night xcu@zoe a-10 in | zoe:stand:tender@-600,1.4,0 |
+> fair night two@zoe>me a-60 d.9 f38 in | zoe:hug:tender@-600.25,1.5,60 me:hug:shock@-599.75,1.5,-60 | fireflies confetti
+N The machine was right. / I lost my best friend. / I got a girlfriend.
+> fair night est:fortune in | me:cheer:laugh@-601.8,-.7,10 |
+> fair night cu@me a14 in | me:stand:happy@-600,1.4,0 |
+> fair night two@me>zoe a0 d1.05 f40 out | me:walk:laugh@-600.45,.2,0 zoe:walk:laugh@-599.55,.2,0+balloons | fireflies
+N Five years later, / the card said, / "Tonight you lose your girlfriend."
+> fair sunset est:wheel in | |
+> fair sunset mid@me a14 in | me:hold:calm@-600,1.4,0+card#LOSE_HER |
+> fair sunset two@me>zoe a-46 d.95 f40 in | me:hold:calm@-600.38,1.5,45+card zoe:gasp:shock@-599.62,1.5,-45 |
+N Zoe panicked. / I didn't. / I had a ring in my pocket.
+> fair sunset cu@zoe a-14 in | zoe:gasp:worry@-600,1.4,0 |
+> fair sunset cu@me a14 in | me:cross:smirk@-600,1.4,0 |
+> fair sunset two@me>zoe a-46 d.95 f40 in | me:kneel:tender@-600.38,1.5,45+ring zoe:gasp:cry@-599.62,1.5,-45 | fireflies
+N Last night, / we tried it one more time. / "You will lose a lot of sleep."
+> fair night full@crowd a12 d1 in | crowd:cheer:laugh | n=8 confetti
+> fair night two@me>zoe a-46 d.95 f40 in | me:give:happy@-600.38,1.5,45+coin zoe:laugh:laugh@-599.62,1.5,-45 |
+> fair night cu@me a14 in | me:talk:worry@-600,1.4,0+card#LOSE_SLEEP! |
+N I laughed. / Zoe didn't. / "Twins," she said.
+> fair night mid@me a-14 | me:laugh:laugh@-600,1.4,0 |
+> fair night cu@zoe a14 in | zoe:stand:smirk@-600,1.4,0 |
+> fair night xcu@zoe a-10 in | zoe:talk:happy@-600,1.4,0#x2! |
+
 #u001|MR. FOUR DOLLARS
 cast: dad=dad:6 ben=kid:3~dad doc=doctor:2 qb=qb:4 girl=girl:5 boy=man:9 teen=teen:7 nurse=nurse:3
 cover: 5|0.5|MY DAD IS|WORTH $4
@@ -241,6 +412,8 @@ N "Thank you, Walter."
 
 #u005|MY NEW LAB PARTNER IS 74
 cast: me=man:5 pa=grandpa:3 coach=coach:3 kay=teen:6 ma=grandma:5~kay
+wear: kay=blue-dress ma=blue-dress
+about: a grandpa, a prom ticket and a promise he owes since 1969
 cover: 1|0.5|THE NEW KID|IS 74
 say: My grandpa just enrolled in my high school. I wanted to disappear, until I found out why he never finished.
 ask: Is there a promise it's not too late for you to keep?
@@ -458,6 +631,63 @@ N And Kevin / already had / a wristband.
 > beach day mid@kev a14 in | kev:shrug:smirk@-600,1.6,0#ROOM_204 | 
 > beach day xcu@me a-8 in | me:look:angry@-600,1.6,0 | 
 > beach day full@kev a16 d.9 | kev:run:shock@-601.5,1.6,80#ROOM_204 | 
+
+#u014|MY NEW LAB PARTNER IS 74
+cast: me=man:5 pa=grandpa:3 coach=coach:3 kay=teen:6 ma=grandma:5~kay
+wear: kay=blue-dress ma=blue-dress
+about: a grandpa, a prom ticket and a promise he owes since 1969
+cover: 1|0.5|THE NEW KID|IS 74
+say: My grandpa just enrolled in my high school. I wanted to disappear, until I found out why he never finished.
+ask: Is there a promise it's not too late for you to keep?
+N Monday morning. / The new kid walks into class. / He's seventy-four.
+> school day est:school in | | 
+> school day full@pa a14 d.85 in | pa:walk:smirk@599.6,-1.4,0#74 | 
+> school day mid@pa a-14 in | pa:hipshand:smirk@599.6,-.2,0#74 | 
+N He's also my grandpa.
+> school day xcu@me a10 in | me:gasp:shock@599.5,-.2,0 | 
+N He got detention on day one, / for fixing the principal's car / without asking.
+> school day two@coach>pa a-44 f40 | coach:shout:angry@599,-.2,45! pa:shrug:smirk@599.9,-.2,-45 | 
+> street day full@pa a18 d.85 | pa:hammer:happy@-600,1.6,0+hammer | 
+> street day cu@coach a-14 in | coach:gasp:shock@-600,1.6,0 | 
+N He raised his hand / on every single question. / "I was there," he said. / It was history class.
+> school day mid@pa a14 | pa:overhead:happy@599.6,-.2,0 | 
+> school day mid@me a-14 in | me:hands:worry@599.6,-.2,0 | 
+> school day cu@pa a12 | pa:talk:smirk@599.6,-.2,0! | 
+> school day mid@crowd a10 d.8 | crowd:laugh:laugh | n=6
+N By Friday, / he was the most popular kid in school. / And I was "Walter's grandson."
+> school day full@pa a-14 d.85 in | pa:dance:laugh@599.6,-.2,0 crowd:cheer:laugh | n=7 confetti
+> school day mid@pa a14 | pa:hipshand:laugh@599.6,-.2,0+trophy | confetti
+> school day cu@me a-12 in | me:cross:angry@599.6,-.2,0 | 
+N I finally lost it. / "Why are you doing this to me?"
+> home night two@me>pa a-46 f40 | me:shout:angry@599,.2,45! pa:stand:sad@599.8,.2,-45 | 
+> home night cu@me a14 in | me:shout:angry@599.4,.2,0! | 
+N He went quiet. / And he pulled out a ticket. / Senior prom. Nineteen sixty-nine.
+> home night cu@pa a-14 in | pa:down:sad@599.4,.2,0 | 
+> home night mid@pa a14 in | pa:give:tender@599.4,.2,0+tickets | 
+> home night cu@pa a16 | pa:look:tender@599.4,.2,0+tickets#1969 | 
+N "I asked the prettiest girl in school," he said. / "She said yes. / She bought a blue dress."
+> school sunset two@me>kay a-44 f40 | me:give:tender@599,-.2,45+flowers kay:gasp:happy@599.9,-.2,-45 | flashback
+> school sunset cu@kay a-14 in | kay:look:laugh@599.6,-.2,0+flowers | flashback
+> street sunset full@kay a14 d.85 in | kay:wave:happy@-600,1.4,0 | flashback
+N "Then my dad got sick. / I quit school that week, / and went to work."
+> ward night mid@me a14 in | me:down:sad@599.4,-.4,60 | flashback
+> school night full@me a160 d.85 | me:walk:sad@599.6,-.2,170+suitcase | flashback
+> path sunset full@me a-20 d.85 | me:walk:sad@-1,-27,180+hammer | flashback
+N "She stood outside that gym / for three hours. / I never even called."
+> street night full@kay a14 d.9 in | kay:stand:sad@-600,1.4,0+flowers | rain flashback
+> street night cu@kay a-12 in | kay:down:cry@-600,1.4,0 | rain flashback
+> home night cu@pa a14 in | pa:look:cry@599.4,.2,0 | 
+N "So what happened to her?" / He laughed. / "I married her."
+> home night cu@me a-14 | me:talk:worry@599.4,.2,0! | 
+> home night cu@pa a12 in | pa:laugh:laugh@599.4,.2,0 | 
+> home night full@ma a14 d.85 in | ma:cross:smirk@600.6,-1.6,-10 | 
+N "But I still owe her a dance. / And only students can buy tickets."
+> home night mid@pa a-14 in | pa:hold:tender@599.4,.2,0+tickets! | 
+> home night cu@me a12 in | me:look:cry@599.4,.2,0 | 
+N Prom night. / The doors opened. / Grandma was wearing the blue dress.
+> school night est:school in | | confetti
+> school night full@pa a14 d.85 in | pa:gasp:shock@599.6,-.2,0+flowers | confetti
+> school night two@pa>ma a-46 d.8 f40 in | pa:dance:cry@599.1,-.2,48 ma:dance:laugh@599.8,-.2,-48 | confetti fireflies
 
 #u009|A STRANGER MAKES MY COFFEE
 voice: Charon

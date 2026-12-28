@@ -9,6 +9,10 @@ def load(idn,f=None):
         l=l.strip()
         if l.startswith('cast:'):
             for c in l[5:].split(): k,v=c.split('=');v,_,like=v.partition('~');r,_,s=v.partition(':');J['cast'][k]=dict(role=r,seed=int(s or 1),**({'like':like} if like else {}))
+        elif l.startswith('wear:'):
+            import wear
+            for k,L in wear.parse(l[5:]).items(): J['cast'][k]['look']=wear.look(L)
+        elif l.startswith('about:'): J['about']=l[6:].strip()
         elif l.startswith('note:'): J['note']=l[5:].strip().split('|')
         elif l.startswith('cover:'): a=l[6:].strip().split('|');J['cover']=dict(shot=int(a[0]),at=float(a[1]),text=a[2:])
         elif re.match(r'(say|ask):',l): J[l[:3]]=l[4:].strip()
@@ -44,7 +48,7 @@ if __name__=='__main__':
     gap=.16;tail=1.9 if J['part']==1 else 1.5;snd=sum(len(a) for a,_ in cut)/SR;sp=max(1,snd/(59-tail-gap*len(cut)));sp=min(sp,1.18)
     if sp>1.01:
         for i,(a,W) in enumerate(cut): sf.write('out/_a.wav',a,SR);subprocess.run(['ffmpeg','-y','-v','error','-i','out/_a.wav','-af',f'atempo={sp:.4f}','out/_b.wav'],check=True);b,_=sf.read('out/_b.wav');cut[i]=(b,[(w,s/sp,e/sp) for w,s,e in W])
-    if snd/sp+gap*len(cut)+tail<50: gap=min(.42,(50.5-tail-snd/sp)/len(cut))
+    if snd/sp+gap*len(cut)+tail<50 and idn[0]!='u': gap=min(.42,(50.5-tail-snd/sp)/len(cut))
     t=.08;wav=[];J['lines']=[];J['words']=[];J['shots']=[];n=len(cut)
     for i,(q,(a,W)) in enumerate(zip(J['beats'],cut)):
         d=len(a)/SR;wav.append((t,a));k=0;st=[]

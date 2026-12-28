@@ -97,6 +97,7 @@ jobs:
           MY_IG_ID: ${{ secrets.MY_IG_ID }}
           MY_IG_TOKEN: ${{ secrets.MY_IG_TOKEN }}
           MY_IG_BOX: ${{ secrets.MY_IG_BOX }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY: ${{ inputs.dry }}
           ID: ${{ needs.prepare.outputs.id }}
         run: if [ -n "$DRY" ]; then python3 insta.py --id "$ID" --finish 8 --test; else python3 insta.py --id "$ID" --finish 8; fi

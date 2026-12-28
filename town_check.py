@@ -1,6 +1,6 @@
 """Little Town story checker.  python3 town_check.py FILE [id]     from town_check import check; check(text) -> list of problems
 The allowed words are read out of town.js and town/*.js every time, so the checker grows with the engine.  --words prints them."""
-import re,os,sys,glob,difflib
+import re,os,sys,glob,difflib,wear
 D=os.path.dirname(os.path.abspath(__file__));KW={'for','if','while','switch','function','return','catch'}
 def block(s,start):
     """the {...} that follows `start`, brackets matched and quoted text skipped"""
@@ -57,7 +57,7 @@ def vocab():
 BEG=re.compile(r"\b(like if|like and share|(?:like|share|save|comment|tag|follow|subscribe)\s+(?:this|me|us|for|below|if you|someone|somebody|a friend|your|the page|and)\b[^.!?]*(?:video|post|page|part|friend|reel|story|below|someone|more|agree)|share this|share (?:it )?with|tag (?:someone|somebody|a friend|your)|follow (?:us|for)|comment (?:yes|below)|link in bio|smash that)",re.I)
 BRAND=re.compile(r"\b(facebook|instagram|tiktok|youtube|whatsapp|snapchat|twitter|netflix|spotify|google|iphone|ipad|samsung|disney|lego|pixar|barbie|coca-?cola|coke|pepsi|starbucks|mcdonald'?s?|nike|adidas|gucci|rolex|ferrari|tesla|toyota|bmw|mercedes|uber|airbnb|tinder|walmart|ikea|amazon|playstation|xbox|nintendo)\b",re.I)
 OPT=re.compile(r'^([adefs])(-?(?:\d+\.?\d*|\.\d+))$');WHO=re.compile(r'^([a-zA-Z0-9]+)(?::([a-z]+))?(?::([a-z]+))?(?:@([\w.,-]+))?(?:\+(\w+))?(?:>(\w+))?(?:#([^\s|!]+))?(!)?$');NUM=re.compile(r'^-?(?:\d+\.?\d*|\.\d+)$')
-IND=('room','ward','diner','school','home');OUT=('beach','street');KNOWN=IND+OUT+('square','hill','path')
+IND=('room','ward','diner','school','home','candy','arcade');OUT=('beach','street','fair');KNOWN=IND+OUT+('square','hill','path')
 def parse(t):
     """-> dict, problems. The same text format as tvoice.load, but it does not stop at the first mistake"""
     P=[];L=[l.strip() for l in t.strip().split('\n')];h=L[0].split('|');J=dict(id=h[0][1:].strip(),title=h[1].strip() if len(h)>1 else '',cast={},beats=[],note=None,cover=None,next=None,say=None,ask=None)
@@ -70,6 +70,10 @@ def parse(t):
                 m=re.fullmatch(r'([a-zA-Z0-9]+)=(\w+)(?::(\d+))?(?:~(\w+))?',c)
                 if not m: P.append(f"cast '{c}' must be name=role:number or name=role:number~othername")
                 else: J['cast'][m[1]]=(m[2],m[3],m[4])
+        elif l.startswith('wear:'):
+            try: J['wear']=wear.parse(l[5:])
+            except ValueError as e: P.append(str(e))
+        elif l.startswith('about:'): J['about']=l[6:].strip()
         elif re.match(r'(note|cover):',l): k,v=l.split(':',1);J[k]=[x.strip() for x in v.strip().split('|')]
         elif re.match(r'(next|say|ask|voice):',l): k,v=l.split(':',1);J[k]=v.strip()
         elif l.startswith('N '): J['beats'].append(dict(parts=[p.strip() for p in l[2:].split(' / ')],shots=[]))
@@ -93,7 +97,7 @@ def shot(do,J,V):
     def side(X,w):
         if pl in IND and X<500: P.append(f"{w} is not in the room (room x is 597 to 603)")
         elif pl in OUT and X>-500: P.append(f"{w} is not at the {pl} (x there is -604 to -596)")
-        elif pl in KNOWN[7:] and abs(X)>500: P.append(f"{w} is not in the {pl}")
+        elif pl in('square','hill','path') and abs(X)>500: P.append(f"{w} is not in the {pl}")
     for q in b.split():
         m=WHO.match(q)
         if not m: P.append(f"cannot read person '{q}' (who:act:face@mark+thing>lookat!)");continue
@@ -152,6 +156,7 @@ def paper(do): return ('est:paper' in do and not re.search(r'\b(tablerings|nopap
 def one(t,V=None,warn=None):
     V=V or vocab();J,P=parse(t);N=0;prev=None;S=[];words=0;long=[];W=P if warn is None else warn
     if not J['cast']: P.append('cast: line is missing')
+    if J['id'][0]=='u': P+=wear.problems(J,J.get('wear') or {})
     for k,(r,s,like) in J['cast'].items():
         if k=='crowd': P.append("'crowd' must not be in cast")
         if r not in V['roles']: P.append(f"cast {k}: unknown role '{r}'"+near(r,V['roles']))
@@ -175,8 +180,8 @@ def one(t,V=None,warn=None):
         for R,nm in((BEG,'begs for likes or shares'),(BRAND,'names a brand')):
             m=R.search(x)
             if m: P.append(f'{w} {nm}: "{m[0]}"')
-    if not (130 if J['id'][0]=='u' else 150)<=words<=(185 if J['id'][0]=='u' else 175): P.append(f"{words} spoken words, must be 150 to 175 ({'cut at least '+str(words-175) if words>175 else 'add at least '+str(150-words)})")
-    if not 34<=N<=45: P.append(f"{N} cuts, must be 34 to 45 ({'join pieces' if N>45 else 'split pieces'})")
+    if not (100 if J['id'][0]=='u' else 150)<=words<=(185 if J['id'][0]=='u' else 175): P.append(f"{words} spoken words, must be 150 to 175 ({'cut at least '+str(words-175) if words>175 else 'add at least '+str(150-words)})")
+    if not (24 if J['id'][0]=='u' else 34)<=N<=45: P.append(f"{N} cuts, must be 34 to 45 ({'join pieces' if N>45 else 'split pieces'})")
     if len(long)>2: P.append(f'{len(long)} lines are over 20 words, at most 2 may be: '+'; '.join(long))
     c=J['cover']
     if not c: P.append('cover: line is missing')

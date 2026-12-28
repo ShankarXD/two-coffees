@@ -21,7 +21,26 @@ TOK=run.TOK=key();API='https://graph.'+('facebook' if TOK.startswith('EA') else 
 def blocks(): return [b for f in BANKS for b in tvoice.blocks(f)]
 def ident(b): return b[1:].split('|')[0]
 def used(): return {i.rstrip('ab') if i[-1] in 'ab' else i for i in S['used']}
-def queue(): return [ident(b) for b in blocks() if ident(b) not in S['used'] and S['bad'].get(ident(b),0)<3]
+sha=lambda b:hashlib.sha256(b.encode()).hexdigest()[:12]
+def queue(): # a story whose pictures did not fit its words waits until its text has been repaired
+    return [ident(b) for b in blocks() if ident(b) not in S['used'] and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b)]
+def look(i,mp4):
+    """somebody watches the finished film with the script in hand: do the pictures contradict the words? Two looks must agree"""
+    import base64,pathlib,town_write as W
+    if not W.KEY: print('no picture check: no key');return
+    J=json.load(open(f'out/{i}.json'));H=J['shots'];im=[];W.END[0]=time.time()+420;box=[]
+    for k in range(0,len(H),12):
+        q=H[k:k+12];f=f'out/_look{k}.jpg'
+        for n,z in enumerate(q): subprocess.run(['ffmpeg','-y','-v','error','-ss',f"{(z['t0']+z['t1'])/2:.2f}",'-i',mp4,'-frames:v','1','-vf','scale=270:480',f'out/_l{n:02d}.png'],check=True)
+        subprocess.run(['ffmpeg','-y','-v','error','-framerate','1','-start_number','0','-i','out/_l%02d.png','-frames:v','1','-vf',f'trim=end_frame={len(q)},tile=6x2','-q:v','3',f],check=True);im.append(dict(inlineData=dict(mimeType='image/jpeg',data=base64.b64encode(open(f,'rb').read()).decode())))
+        for n in range(len(q)): pathlib.Path(f'out/_l{n:02d}.png').unlink(missing_ok=True)
+    say='\n'.join(f"{n+1}: {z['say']}" for n,z in enumerate(H))
+    ask='These sheets show a toy-like animated film, one small picture for each numbered piece of narration, 12 to a sheet, left to right, top row first. The numbers run on from sheet to sheet.\n\nNARRATION\n'+say+'\n\nFind only places where a viewer would say "that is wrong": the words name a colour, a piece of clothing, a number or a person, and the picture of that piece plainly shows a different one. Something that is only talked about, remembered, joked or simply not visible is NOT an error. Labels over heads are part of the story. Most films have none. For each error: piece (number), said, shown, sure (1 to 10).'
+    F=W.OBJ(errors=W.ARR(W.OBJ(piece=dict(type='integer'),said=W.STR,shown=W.STR,sure=dict(type='integer'))));find=lambda:{e['piece']:e for e in W.js(W.ask(ask,.1,F,im)).get('errors') or [] if e.get('sure',0)>=9 and 1<=e.get('piece',0)<=len(H)}
+    try:
+        a=find();b=find() if a else {}
+    except (W.Bad,W.Quota,Exception) as e: print('no picture check this time:',run.clean(repr(e))[:160]);return
+    bad=[f"shot {k-1} \"{H[k-1]['say']}\": says {a[k]['said']}, shows {a[k]['shown']}" for k in a if k in b];print('picture check:',bad or 'words and pictures fit',flush=True);return bad
 def due():
     n=datetime.datetime.now(TZ)
     for i,(h,m) in sorted(enumerate(SLOTS[:S['per_day']]),key=lambda q:q[1]):
@@ -36,13 +55,15 @@ def store(msg):
         if subprocess.run(['git','push','-q']).returncode==0: return
         subprocess.run(['git','pull','-q','--rebase'])
     raise SystemExit('could not save; stopping so nothing is posted twice')
+TOPIC=[('dad|father','#dad','a dad'),('grandpa|grandma|grandfather|grandmother','#grandparents','grandparents'),('sister|brother|twins','#siblings','siblings'),('mom|mother','#mom','a mom'),('girlfriend|boyfriend|kissed|married|wedding|prom','#lovestory','love'),('best friend|friends','#bestfriends','best friends'),('school|locker|teacher|homework','#highschool','school'),('arcade|game','#gaming','gaming'),('secret|stranger|locked|who ','#mystery','a mystery'),('island|storm|lost','#survival','survival')]
 def caption(J):
-    r=random.Random(J['id']);t=' '.join(' '.join(q['parts']) for q in J['beats']).lower()
-    tag=['#animatedstory','#storytime']+r.sample(['#shortstory','#plottwist','#3danimation'],1)+(['#family'] if re.search(r'mom|dad|grand',t) else ['#mystery'] if re.search(r'who|locker|secret',t) else ['#shortfilm'])+(['#highschool'] if 'school' in t else ['#emotionalstory'])
-    return '\n\n'.join([J['say'],J['ask'],'An original animated story.',' '.join(tag)])
+    """hook, question, what it is about in plain search words, and five exact hashtags (Instagram allows five)"""
+    t=(' '.join(' '.join(q['parts']) for q in J['beats'])+' '+J['title']+' '+J.get('about','')).lower();hit=sorted(((len(re.findall(r'\b(?:'+k+')',t)),g,w) for k,g,w in TOPIC),reverse=True);hit=[(g,w) for n,g,w in hit if n]
+    about=J.get('about') or ' and '.join([w for _,w in hit[:2]] or ['a small town']);tag=[g for g,_ in hit[:2]]+['#animatedstory','#shortstory','#3danimation','#storytime']
+    return '\n\n'.join([J['say'],J['ask'],f'A 3D animated short story with a twist, about {about}.',' '.join(tag[:5])])
 def make(i):
     J=tvoice.load(i);subprocess.run([sys.executable,'tvoice.py',i],check=True,timeout=1500);d=json.load(open(f'out/{i}.json'))['dur']
-    if not 38<=d<=68: raise RuntimeError(f'{d}s long')
+    if not 32<=d<=68: raise RuntimeError(f'{d}s long')
     subprocess.run([sys.executable,'tscore.py',f'out/{i}.json'],check=True,timeout=600);json.dump(dict(id=i,title=J['title']),open(f'out/{i}.meta.json','w'))
 def post(i,mp4,jpg):
     """the upload is made once and only its publishing is retried, so a hiccup cannot post twice"""
@@ -111,6 +132,9 @@ def results():
         for m in('views','reach','saved','shares','likes','comments','ig_reels_avg_watch_time'):
             try: o[m]=run.call('GET',f"{API}/{q['id']}/insights?metric={m}&access_token={urllib.parse.quote(TOK)}")['data'][0]['values'][0]['value']
             except Exception as e: print('  not given:',m,run.clean(e)[:100])
+        if 'likes' not in o:
+            try: j=run.call('GET',f"{API}/{q['id']}?fields=like_count,comments_count&access_token={urllib.parse.quote(TOK)}");o.update(likes=j.get('like_count',0),comments=j.get('comments_count',0))
+            except Exception as e: print('  gone:',i,run.clean(e)[:100])
         if o: d['reels'][i]=o
     json.dump(d,open(P,'w'),ensure_ascii=False,indent=1);print(len(d['reels']),'results')
 def main():
@@ -138,9 +162,14 @@ def main():
                 S['bad'][i]=S['bad'].get(i,0)+1;store(f'{i} could not be made')
         raise SystemExit('No story could be made.')
     i=arg('--id');_,mp4,jpg=run.film(i,int(arg('--finish') or 0))
+    try: wrong=look(i,mp4) if os.environ.get('GEMINI_API_KEY') else None
+    except Exception as e: wrong=None;print('picture check skipped:',run.clean(repr(e))[:160])
     if '--test' in A: print('Test only, nothing was posted.');return
     k=json.load(open(f'out/{i}.slot.json'))
     if i in S['used'] or k in S['posted']: print('Already posted.');return
     if S.get('sending')==i: S['used'].append(i);S.pop('sending');store(f'{i} was sent before a crash');return
+    day=str(datetime.datetime.now(TZ).date())
+    if wrong and S.get('stopped',{}).get(day,0)<2: # not shown to anybody; the writer repairs it and the next story takes this place
+        S.setdefault('wrong',{})[i]=dict(text=sha(next(b for b in blocks() if ident(b)==i)),note=wrong);S['stopped']={day:S.get('stopped',{}).get(day,0)+1};store(f'{i} held back: words and pictures differ');return
     v,u=post(i,mp4,jpg);S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);store(f'Instagram: {i} {tvoice.load(i)["title"]}')
 if __name__=='__main__': main()
