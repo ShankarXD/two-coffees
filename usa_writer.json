@@ -28,7 +28,9 @@
   "The Unspoken Apology",
   "The Ultimate Shortcut",
   "The Echo of Tomorrow",
-  "The Shadow's Shadow"
+  "The Shadow's Shadow",
+  "The Mailbox With No House",
+  "Everyone Remembers My Brother"
  ],
  "made": {
   "u500": {
@@ -155,11 +157,13 @@
   "The Unspoken Apology": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Ultimate Shortcut": "still too weak: hook, send_it, originality, emotion, twist, logic, ending, overall, originality",
   "The Echo of Tomorrow": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
-  "The Shadow's Shadow": "still too weak: hook, send_it, originality, emotion, twist, logic, natural_speech, ending, overall"
+  "The Shadow's Shadow": "still too weak: hook, send_it, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Mailbox With No House": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "Everyone Remembers My Brother": "still too weak: hook, send_it, originality, emotion, twist, logic, pictures, ending, overall"
  },
  "again": 1,
  "draft": {
-  "concept": "The Mailbox With No House",
-  "text": "#u506|THE MAILBOX IN THE FIELD\ncast: leo=kid:12 gran=grandma:74\nnote: Wish you were here|The street is quiet|We miss you\ncover: 0|0.5|LETTERS ARRIVE|NO HOUSE HERE\nsay: Every day a letter drops into an empty field. But nobody lives there.\nask: Who is the mail going to?\nN There is a red mailbox / standing alone in the tall grass / with no house around it.\nN Every Tuesday morning / my dad drives past it / and drops a heavy letter inside.\nN I asked him who reads them / when nobody is home / to open the metal door.\nN He just smiled at me / and gripped the steering wheel / without saying a single word.\nN So I walked out there alone / and pulled out a stack of paper / tied with yellow string.\nN Each envelope was addressed / to my grandmother / who moved across town last spring.\nN The whole neighborhood kept writing / to the spot where our front porch / used to stand.\nN My dad had been collecting them / to save her from crying / every single night.\nN I looked at her kitchen table / where she sat staring out / at the empty road.\nN I handed her the heavy bundle / and watched her tired hands / untie the yellow string.\nN She picked up a pen / and wrote one final note / on a clean white card.\nN \"We are coming home soon,\" / she whispered softly / with a smile."
+  "concept": "My Reflection Is Late",
+  "text": "#u506|MY DAUGHTER'S LATE REFLECTION\nvoice: Aoede\ncast: mom=mom:30 lily=kido:4 mia=kido:4~lily doctor=doctor:45\ncover: 0|0.5|HER REFLECTION...|IS LAGGING.\nsay: My daughter's reflection is taking a second to catch up. The doctor says it is finally time for them to meet.\nask: Have you ever seen something that did not look right in a mirror?\nN My daughter's reflection is late. / Every single morning, / Lily waves at it.\nN But the girl inside / takes a second to wave back.\nN \"She's sleepy, Mommy.\" / She presses a lollipop to the glass.\nN The other girl just stares / before she finally reaches out.\nN I told Lily it was magic. / The glass was just old.\nN But it was a window. / Behind it was her twin, Mia.\nN Mia had been in a coma. / She was barely moving.\nN The doctors said her brain / was trying to find its way.\nN Lily didn't know about tubes. / She thought her reflection was playing.\nN Yesterday, Lily did a spin / and then stopped to wait.\nN But the girl on the other side / didn't wait at all.\nN She spun around / at the same time / with a huge smile.\nN I didn't see a reflection. / I saw her coming back.\nN Lily touched the glass / and she whispered, / \"I caught you.\""
  }
 }
