@@ -48,5 +48,6 @@
  "bad": {},
  "per_day": 3,
  "trial": false,
- "key": ""
+ "key": "",
+ "sending": "u011"
 }
