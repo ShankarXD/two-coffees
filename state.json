@@ -20,7 +20,8 @@
 "t003a",
 "t004a",
 "t003b",
-"t004b"
+"t004b",
+"t005a"
 ],
 "posted": {
 "1-1": {
@@ -167,9 +168,22 @@
 "facebook": "1693107192611529",
 "instagram": null,
 "cover": 1
+},
+"5-3": {
+"story": "t005a",
+"at": "2026-12-28T15:41-05:00",
+"facebook": "2352361938886574",
+"instagram": null,
+"cover": 1
 }
 },
-"series": {},
+"series": {
+"t005": {
+"cast": null,
+"video": "2352361938886574",
+"text": "He walked two days through the rain to bring the bride a wedding gift. It was a door, and everyone laughed until they saw the back of it.\n\nWhy do you think he brought her that door?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #marriage #couple #animatedstory #shortstory"
+}
+},
 "looks": [
 {
 "M": {
@@ -244,6 +258,5 @@
 }
 }
 ],
-"tries": {},
-"sending": "t005a"
+"tries": {}
 }
