@@ -9,7 +9,8 @@
 "two cups one long story",
 "we were strangers for the last time that day",
 "one of us is late one of us waits",
-"two chairs no empty evenings"
+"two chairs no empty evenings",
+"you are my first call you are my last text"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -71,6 +72,12 @@
 "kind": "S",
 "at": "2026-12-27T17:05-05:00",
 "facebook": "1596053073580738_122096122029606816"
+},
+"2026-12-27-5": {
+"line": "You are my first call. You are my last text.",
+"kind": "P",
+"at": "2026-12-27T19:58-05:00",
+"facebook": "1596053073580738_122096188185606816"
 }
 },
 "looks": [
@@ -266,7 +273,28 @@
 "v": "Schedar"
 }
 }
+},
+{
+"set": "station",
+"c": {
+"M": {
+"key": "Darkness_Shibu/Victoria_Rubin/blonde",
+"h": "Victoria_Rubin",
+"hc": "blonde",
+"s": 1,
+"n": "Julia",
+"v": "Aoede"
+},
+"L": {
+"key": "Sakurada_Fumiriya/HairSample_Male/wine",
+"h": "HairSample_Male",
+"hc": "wine",
+"s": 4,
+"n": "Noah",
+"v": "Umbriel"
+}
+}
 }
 ],
-"n": 10
+"n": 11
 }
