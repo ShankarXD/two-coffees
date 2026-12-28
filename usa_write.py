@@ -12,10 +12,13 @@ WHAT MAKES THEM WORK
 - The first line is the strange thing itself, already happening. No greeting, no introduction.
 - The viewer forms a wrong idea early, from fair clues. Every 5 to 8 seconds something new is learned, decided or lost.
 - We SEE it. People act with their hands. A feeling that an action can show is never named.
+- Whole spoken sentences. A cut " / " stands between complete phrases of about 3 to 8 words, never inside a phrase.
+- The rule of the world costs somebody something, and we see who pays.
 - Exact, small, funny details. At least one laugh, also in a sad story.
 - The twist explains line 1 completely, was in plain sight, and shows a person we judged wrongly in a new way. Then one last step further: a final line that is short, quotable and gives the first line a new meaning.
 - A rule of the world, if there is one, is said once, is simple, and is never broken.
 WHAT RUINS THEM
+- Chopped-up fragments, poetic riddles, a last line that needs explaining, an ending without any hope or laugh.
 - Morals said out loud, motivational talk, billionaires in disguise, abandoned houses, dreams, coincidence, twists nobody could guess even looking back, an ending that does not answer the beginning.
 - Politics, religion, crime, violence, sex, self-harm, real people, brands, asking for likes, shares or follows."""
 S,ARR,OBJ=W.STR,W.ARR,W.OBJ
@@ -49,6 +52,7 @@ def guide():
     g=re.sub(r'est NAMES:.*',"est NAMES: street, porch and bus for place street · diner · school · ward and photos (a wall of framed photographs) for place ward · home · window, inwin, bed, paper for place room only (every note is shown as: room day est:paper in | | )",g)
     return g+"""
 MORE PLACES (x near 600, just like room, one person @599.4,.2,0 close, @599.5,-.3,0 mid or full): ward (hospital, a bed @bed), diner, school (hallway), home (living room). street: one @-600,1.4,0 · two a@-600.42,1.5,45 b@-599.6,1.5,-45 with two@a>b a-50 d.85 f40 · walking along the sidewalk @-601.5,1.6,70
+Everybody has two arms and two legs. Somebody who cannot stand or walk is always shown in bed (@bed) or close up (cu), never standing.
 In room, ward, diner, school, home and street use two@a>b with a NEGATIVE angle, a on the left facing 45, b on the right facing -45. No stairs= is needed.
 LABELS OVER A HEAD: add #TEXT at the end of a person, before !: dad:stand:sad@599.4,.2,0#$4 · _ is a space · #$4/$3 changes during the shot · ~ makes it red, ^ green · crowd takes a list: crowd:watch:calm#$90K,$2M,$75K"""
 def tidy(t,n,old):
@@ -69,7 +73,7 @@ def tidy(t,n,old):
 def judge(b):
     r=random.choice(hand());j=W.js(W.ask('You are the strictest story editor of an animation studio for American viewers. You turn most stories down.\n\nThis one was made, it is an 8 to 9 everywhere:\n\n'+words(r)+'\n\nThis one was refused, a 2 to 3 everywhere:\n\n'+W.WEAK+'\n\nEARLIER STORIES: '+'; '.join(W.title(x)+': '+W.head(x,'say') for x in stories()[-200:])+'\n\nJUDGE THIS ONE\n\n'+words(b)+"""
 
-what_happened: two sentences, only from what is said. contradictions: facts that do not agree, or anything in line 1 that the ending does not explain, else "". confusing: any line a twelve-year-old would not follow on first hearing, else "". same_as_earlier: title of an earlier story with the same secret, else "". Whole numbers 1 to 10: hook, curiosity, originality, emotion (feeling or laughter), twist (surprising and fair), logic, natural_speech, pictures, ending, overall. 8 means publish today. Do not be kind. note: exactly what to change, at most 120 words.""",.2,VER));s={k:int(j[k]) for k in MARKS};f=[str(j.get(k) or '') for k in('contradictions','confusing')]
+what_happened: two sentences, only from what is said. contradictions: facts that do not agree, or anything in line 1 that the ending does not explain, else "". confusing: any line a twelve-year-old would not follow on first hearing, else "". same_as_earlier: title of an earlier story ONLY if somebody who saw it would guess this ending in advance because the hidden fact is the same one; a similar feeling, a kind parent or a similar setting is not enough, else "". Whole numbers 1 to 10: hook, curiosity, originality, emotion (feeling or laughter), twist (surprising and fair), logic, natural_speech, pictures, ending, overall. 8 means publish today. Do not be kind. note: exactly what to change, at most 120 words.""",.2,VER));s={k:int(j[k]) for k in MARKS};f=[str(j.get(k) or '') for k in('contradictions','confusing')]
     if any(len(x)>12 and not re.match(r'(none|no |n/a|nothing)',x,re.I) for x in f): s['logic']=min(s['logic'],7)
     return s,' '.join(f+[str(j.get('note') or '')]).strip(),str(j.get('same_as_earlier') or '').strip()
 def write(c,n,say=print,keep=lambda b:None,b=None):
@@ -78,10 +82,12 @@ def write(c,n,say=print,keep=lambda b:None,b=None):
     if not b: b=skeleton(W.js(W.ask(tell(c),.95,FORM)),n);keep(b)
     s={k:8 for k in MARKS};G=[W.grams(W.spoken(x)) for x in stories()]
     for go in range(0 if drawn else 4):
-        s,note,same=judge(b);low=[k for k in MARKS if s[k]<8];say('  scores',s)
-        if any(same.lower().strip('".')==W.title(x).lower() for x in stories()): raise W.Bad('too close to '+same)
+        s,note,same=judge(b);low=[k for k in MARKS if s[k]<(8 if k in('hook','ending','overall') else 7)];rep=any(same.lower().strip('".')==W.title(x).lower() for x in stories());say('  scores',s)
+        cut=len(W.spoken(b).replace('/',' ').split())/max(1,W.spoken(b).count(' / ')+W.spoken(b).count('\n')+1)
+        if cut<3.3: low.append('natural_speech');note+=' The lines are chopped into fragments: write whole sentences and cut less often.'
+        if rep: low.append('originality');note+=f' The hidden fact is the same as in "{same}": change what is really going on.'
         if not low: break
-        if go==3: raise W.Bad('still below 8: '+', '.join(low))
+        if go==2 or go==0 and sum(v<6 for v in s.values())>=5: raise W.Bad('still too weak: '+', '.join(low))
         say('  rewrite:',note[:220]);b=skeleton(W.js(W.ask(tell(c)+'\n\nYOUR LAST VERSION WAS SENT BACK\n\n'+words(b)+'\n\nSCORES, all must reach 8: '+json.dumps(s)+'\nTHE EDITOR SAYS: '+note+'\n\nSolve the cause, keep what works, give the complete JSON.',.8,FORM)),n);keep(b)
     if any(len(g&W.grams(W.spoken(b)))>3 for g in G): raise W.Bad('repeats sentences of an earlier story')
     ex='A COMPLETE REFERENCE STORY (use none of its events)\n\n'+random.choice(hand())
@@ -117,6 +123,10 @@ def main():
     A=argparse.ArgumentParser();A.add_argument('--keep',type=int,default=21);A.add_argument('--max',type=int,default=2);A.add_argument('--minutes',type=float,default=70);A.add_argument('--show',action='store_true');a=A.parse_args()
     if not W.KEY: print('No Gemini key.');return
     W.END[0]=time.time()+a.minutes*60;N=dict(tried=[],made={},dropped={});N.update(json.load(open(NOTE)) if os.path.exists(NOTE) else {});made=0;save=lambda:W.store(NOTE,json.dumps(N,ensure_ascii=False,indent=1))
+    if not N.get('again'):
+        for k,v in list(N['dropped'].items()):
+            if v.startswith('too close') or v.count(',')<4: N['tried'].remove(k);del N['dropped'][k]
+        N['again']=1
     done={W.title(b).lower() for b in hand()}|{t.lower() for t in N['tried']}|{'the number over grandpa','the man at table nine','the phone rings at 3:15'}
     try:
         try: study(N)

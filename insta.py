@@ -70,6 +70,7 @@ def post(i,mp4,jpg):
             print('  way',k+1,'did not work:',run.clean(e)[:300],flush=True)
             if k==len(ways)-1 or '"code": 190' in str(e): raise
     if os.environ.get('PROBE'): print('TEST OK: Instagram took the film with these settings:',{k:v for k,v in ways[k].items() if k!='cover_url'},'cover',bool(ways[k].get('cover_url')),'- nothing published');return m,None
+    S['sending']=i;store(f'{i} is going out')   # written down first: a crash can lose a Reel, never repeat one
     v=run.retry(lambda:run.call('POST',f'{API}/{ig}/media_publish',dict(creation_id=m,access_token=TOK))['id'])
     try: u=run.call('GET',f'{API}/{v}?fields=permalink&access_token={urllib.parse.quote(TOK)}').get('permalink')
     except Exception: u=None
@@ -107,7 +108,7 @@ def main():
     if '--publish' in A: # a film that is already made, outside the normal times
         i=arg('--publish');k=f"{datetime.datetime.now(TZ).date()}-x-{i}"
         if i in S['used'] or not ready(): print('Already posted, or not connected.');return
-        v,u=post(i,f'out/{i}.mp4',f'out/{i}.jpg');S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);print('posted',u or v);store(f'Instagram: {i}');return
+        v,u=post(i,f'out/{i}.mp4',f'out/{i}.jpg');S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);store(f'Instagram: {i}');return
     if '--results' in A: return results() if ready() else print('Not connected yet.')
     if '--check' in A: k=due();print('connected',ready(),'| due',k,'| waiting',len(queue()));run.out(go=int(bool(k and ready() and queue())));return
     os.makedirs('out',exist_ok=True);want=arg('--dry') or arg('--now')
@@ -123,5 +124,6 @@ def main():
     if '--test' in A: print('Test only, nothing was posted.');return
     k=json.load(open(f'out/{i}.slot.json'))
     if i in S['used'] or k in S['posted']: print('Already posted.');return
-    v,u=post(i,mp4,jpg);S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);print('posted',u or v);store(f'Instagram: {i} {tvoice.load(i)["title"]}')
+    if S.get('sending')==i: S['used'].append(i);S.pop('sending');store(f'{i} was sent before a crash');return
+    v,u=post(i,mp4,jpg);S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);store(f'Instagram: {i} {tvoice.load(i)["title"]}')
 if __name__=='__main__': main()

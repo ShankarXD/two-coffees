@@ -190,10 +190,13 @@ def main():
     if idn:
         d,i=json.load(open(f'out/{idn}.slot.json'))
         if f'{d}-{i}' in state['posted'] or idn in state['used']: print('Already posted.');return
+        if state.get('sending')==idn: state['used'].append(idn);state['posted'][f'{d}-{i}']=dict(story=idn,at=now.isoformat(timespec='minutes'),facebook=None,unsure=1);state.pop('sending');save(f'{idn} was sent before a crash, not sent again');print('Sent before a crash.');return
         try: s,mp4,jpg=film(idn,int(arg('--finish')))
         except Exception as e: print('film failed:',clean(repr(e))[:300],flush=True);failed(idn,2 if PART(idn)!=2 else 3);save(f'{idn} given up');raise SystemExit('Film failed.')
     else: idn=prepare(slot=i);s,mp4,jpg=film(idn)
-    ig=retry(ig_id) if CFG.get('instagram') else None;c=caption(s)  # Facebook only: a linked Instagram may be somebody's own profile;rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
+    # Facebook only: a linked Instagram may be somebody's own profile
+    ig=retry(ig_id) if CFG.get('instagram') else None;c=caption(s);rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
+    state['sending']=idn;save(f'{idn} is going out')   # written down BEFORE the upload: a crash can lose a reel, never repeat one
     for name,fn in(('facebook',lambda:facebook(mp4,c)),('instagram',lambda:instagram(mp4,c,ig,900) if ig else None)):
         try: rec[name]=fn();print(name,rec[name],flush=True)
         except Exception as e: err.append(f'{name}: {clean(e)}')
@@ -203,6 +206,7 @@ def main():
             if cover(rec['facebook'],jpg): rec['cover']=1;break
     if rec.get('facebook') or rec.get('instagram'): state['posted'][f'{d}-{i}']=rec;state['used'].append(idn);k=s.get('castrec');series(idn,s,c,rec)
     if (rec.get('facebook') or rec.get('instagram')) and k: state['looks']=(state.get('looks',[])+[{w:{q:k[w][q] for q in('key','h','hc','s','n','v')} for w in'ML'}] if PART(idn)!=2 else state.get('looks',[]))[-30:];rec['cast']=k['M']['n']+' + '+k['L']['n']
+    state.pop('sending',None)
     if err: state['last_error']=err
     else: state.pop('last_error',None)
     state.get('tries',{}).pop(idn,None)

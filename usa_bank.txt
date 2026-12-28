@@ -30,94 +30,82 @@ N By sunset, I had / ten different styles in the bag. / I headed home and went u
 > street sunset cu@leo a-14 | leo:look:happy@-600,1.4,0+packedcase |
 > street sunset full@leo a-20 d.8 out | leo:run:happy@-601.5,1.6,70+packedcase |
 N Sam was sitting on the bed. / His pant leg was pinned up. / He looked at the suitcase.
-> room night est:bed in | sam:sitsad:calm@bed |
-> room night cu@sam a-14 in | sam:look:sad@599.4,.4,0 |
-> room night mid@sam a14 d.85 | sam:watch:worry@599.4,-.3,0 |
+> room night mid@sam a14 d1.1 in | sam:bed:calm@bed | 
+> room night cu@sam a-14 d1.1 in | sam:bed:sad@bed | 
+> room night mid@sam a10 d1.1 in | sam:bed:worry@bed | 
 N I opened it up. / "Did you find the red one?" / he asked.
-> room night two@sam>leo a-50 d.8 f40 | sam:sit:calm@598.62,-.3,50 leo:kneel:happy@599.38,-.3,-50+opencase |
-> room night cu@sam a14 in | sam:talk:tender@599.4,.4,0! |
-> room night cu@sam a-12 | sam:look:worry@599.4,.4,0! |
+> room night two@leo>sam a-58 d.95 f42 | leo:give:happy@599.5,-1.9,70 sam:bed:calm@bed | 
+> room night cu@sam a-18 d1.1 in | sam:bed:tender@bed! | 
+> room night mid@sam a14 d1.1 in | sam:bed:worry@bed! | 
 N I pulled it out. / He held it like a trophy. / "I look good, Leo."
 > room night mid@leo a16 in | leo:give:happy@599.5,-.3,0 |
-> room night cu@sam a-14 in | sam:hold:happy@599.4,.4,0+trophy |
-> room night two@sam>leo a-50 d.8 f40 in | sam:talk:laugh@598.62,-.3,50! leo:watch:happy@599.38,-.3,-50 |
+> room night cu@sam a-14 d1.1 in | sam:bed:happy@bed | 
+> room night two@leo>sam a-58 d.95 f42 | leo:stand:happy@599.5,-1.9,70 sam:bed:laugh@bed! | 
 N People see a pile of junk / that can't walk. / But Sam sees a new person.
 > street day mid@miller a-14 in | miller:point:angry@-600,1.4,0 |
 > street day cu@amy a14 | amy:shrug:worry@-600,1.4,0 |
-> room night cu@sam a-16 in | sam:look:happy@599.4,.4,0 |
+> room night mid@sam a10 d1.1 in | sam:bed:happy@bed | 
 N He might have one foot, / but he's got the biggest closet / in the state.
-> room night mid@sam a14 d.85 | sam:sit:happy@599.4,-.3,0 |
+> room night cu@sam a-18 d1.1 in | sam:bed:happy@bed | 
 > room night full@leo a-20 d.8 in | leo:kneel:happy@599.4,-.3,0+opencase |
-> room night mid@sam a-16 in | sam:cheer:happy@599.4,-.3,0 |
+> room night mid@sam a14 d1.1 in | sam:bed:happy@bed | 
 N Now he's the only kid / who gets to / be someone new every day.
-> room night cu@sam a14 in | sam:laugh:happy@599.4,.4,0 |
-> room night two@sam>leo a-50 d.8 f40 | sam:sit:happy@598.62,-.3,50 leo:stand:happy@599.38,-.3,-50 |
-> room night two@sam>leo a-50 d.8 f38 in | sam:wave:happy@598.62,-.3,50! leo:wave:happy@599.38,-.3,-50 |
+> room night cu@sam a-14 d1.1 in | sam:bed:happy@bed | 
+> room night two@leo>sam a-58 d.95 f42 | leo:stand:happy@599.5,-1.9,70 sam:bed:happy@bed | 
+> room night two@leo>sam a-58 d.95 f42 | leo:stand:happy@599.5,-1.9,70 sam:bed:happy@bed! | 
 
 #u501|THE CLOCK THAT SKIPS BIRTHDAYS
-cast: tom=teen:18 sam=dad:52 liz=mom:45
-note: Age 50 traded for Mom|Age 51 traded for Mom|Age 52 traded for Mom
-cover: 4|0.5|LOST DAYS|SECRET PRICE
-say: A teenager wakes up to find a whole day missing from his life and discovers his father is the one who took it.
-ask: Would you give up your own birthday to save someone you love?
+cast: amy=teen:18 dad=dad:52~amy mom=mom:45~amy
+note: DAY 9|Day 10 is|MISSING
+cover: 1|0.5|MY BIRTHDAY|NEVER COMES
+say: Every year I go to sleep the night before my birthday and wake up the day after it. This year I stayed awake to see who takes it.
+ask: Would you give up all your birthdays for someone you love?
 voice: Aoede
-N I went to bed / on the ninth. / I woke up / on the eleventh.
-> room night est:bed in |  |
-> room night cu@tom a14 | tom:bed:sleep@bed |
-> room night cu@tom a-14 | tom:gasp:shock@bed |
-> room night mid@tom a12 | tom:sit:shock@599.4,.2,0 |
-N My calendar / had a hole / right through / the tenth.
-> home day mid@tom a-14 | tom:look:worry@599.4,.2,0+pad |
-> room night est:paper in |  |
-> room night cu@tom a14 | tom:down:cry@599.4,.2,0+pad |
-> room night mid@tom a12 | tom:stand:worry@599.4,.2,0 |
-N I asked dad. / He just stared / at the brass gears / on his desk.
-> home day two@tom>sam a-44 f40 | tom:talk:worry@599.9,.3,40! sam:look:calm@600.9,.3,-40 |
-> room night cu@sam a14 | sam:look:calm@599.4,.2,0 |
-> room night mid@sam a-14 | sam:look:calm@599.4,.2,0+desk |
-> room night cu@sam a12 | sam:look:tender@599.4,.2,0 |
-N He held / a heavy hammer / and a pocket watch / that did not tick.
-> room night mid@sam a14 | sam:hold:calm@599.4,.2,0+hammer |
-> room night cu@sam a-14 | sam:hold:calm@599.4,.2,0+hammer |
-> room night xcu@sam a12 | sam:look:calm@599.4,.2,0+desk |
-> room night cu@sam a-14 | sam:look:tender@599.4,.2,0 |
-N I found / a locked box / hidden away / beneath his bed.
-> room night mid@tom a-14 | tom:kneel:worry@599.4,.2,0 |
-> room night cu@tom a14 | tom:look:shock@599.4,.2,0 |
-> room night mid@tom a-14 | tom:kneel:shock@599.4,.2,0 |
-> room night cu@tom a12 | tom:look:shock@599.4,.2,0 |
-N Inside were / dozens of paper slips / with my lost age / written in ink.
-> room night est:paper in |  |
-> room night cu@tom a14 | tom:look:shock@599.4,.2,0+paper |
-> room night xcu@tom a-14 | tom:look:cry@599.4,.2,0+paper |
-> room night mid@tom a12 | tom:down:cry@599.4,.2,0 |
-N Dad walked in / holding a single flower / and a small silver ring.
-> room night mid@sam a14 | sam:walk:calm@599.4,.2,0 |
-> room night two@tom>sam a-44 f40 | tom:stand:shock@599.9,.3,40 sam:hold:tender@600.9,.3,-40+flowers |
-> room night cu@sam a12 | sam:hold:tender@599.4,.2,0+ring |
-N He looked twenty years older / than he did / yesterday morning.
-> room night cu@sam a14 | sam:look:tender@599.4,.2,0#AGE_72 |
-> room night xcu@sam a-14 | sam:look:sad@599.4,.2,0 |
-> room night mid@sam a12 | sam:look:tender@599.4,.2,0 |
-N He did not take my day / to hurt me.
-> room night cu@tom a14 | tom:look:cry@599.4,.2,0 |
-> room night two@tom>sam a-44 f40 | tom:look:cry@599.9,.3,40 sam:look:tender@600.9,.3,-40 |
-N He traded his own youth / so mom could stay / one more day.
-> room night two@tom>sam a-44 f40 | tom:look:cry@599.9,.3,40 sam:talk:tender@600.9,.3,-40! |
-> home day mid@liz a14 | liz:stand:happy@599.4,.2,0 |
-> room night cu@sam a12 | sam:look:tender@599.4,.2,0 |
-N Every year / he gives a piece / of his life away.
-> room night mid@sam a14 | sam:hold:tender@599.4,.2,0 |
-> room night cu@sam a-14 | sam:look:tender@599.4,.2,0 |
-> room night cu@tom a12 | tom:look:cry@599.4,.2,0 |
-N Now I am eighteen. / And the clock / stopped ticking.
-> room night cu@tom a14 | tom:look:shock@599.4,.2,0#18 |
-> room night mid@sam a-14 | sam:hold:calm@599.4,.2,0 |
-> room night cu@sam a12 | sam:look:calm@599.4,.2,0 |
-N He handed me / the brass hammer / with a tired smile.
-> room night two@tom>sam a-44 f40 | tom:give:shock@599.9,.3,40 sam:give:tender@600.9,.3,-40+hammer |
-> room night cu@tom a14 | tom:hold:shock@599.4,.2,0+hammer |
-> room night cu@sam a-12 | sam:look:tender@599.4,.2,0 |
-N This year / he takes my age.
-> room night two@tom>sam a-44 f40 | tom:hug:tender@599.9,.3,40 sam:hug:tender@600.9,.3,-40 |
-> room night cu@tom a-14 | tom:look:tender@599.4,.2,0! |
+N I went to bed on the ninth. / I woke up on the eleventh.
+> room night mid@amy a14 d.95 in | amy:bed:sleep@bed#DAY_9 | 
+> room day cu@amy a-12 in | amy:bed:shock@bed#~DAY_11 | 
+N My birthday is the tenth. / It happens every year. / No cake. No tenth.
+> room day mid@amy a14 | amy:sit:worry@599.4,.2,0#DAY_11 | 
+> room day est:paper in | | 
+> home day full@amy a-16 d.85 in | amy:cross:sad@599.4,-.2,0 | 
+N I asked my friends. / I asked my teacher. / Nobody ever noticed it was gone.
+> school day mid@amy a14 | amy:hands:worry@599.6,-.2,0! | 
+> school day mid@crowd a10 d.8 in | crowd:shrug:calm | n=6
+> school day cu@amy a-14 in | amy:down:sad@599.6,-.2,0 | 
+N So this year, / I drank four coffees, / and I stayed awake.
+> diner night mid@amy a14 in | amy:chair:smirk@600.2,.5,-20 | 
+> diner night cu@amy a-14 | amy:chair:shock@600.2,.5,-10 | 
+> room night cu@amy a12 in | amy:look:shock@599.4,.2,0 | dark=.2
+N Eleven fifty-nine. / I heard steps. / It was my dad.
+> room night xcu@amy a8 in | amy:look:worry@599.4,.2,0#11:59 | dark=.2
+> home night full@dad a-18 d.85 in | dad:sneak:worry@599.2,-.6,30 | dark=.2
+> home night cu@dad a14 in | dad:look:sad@599.4,.2,0+lantern | lantern=2
+N He opened our old clock, / and he took something out. / It was glowing.
+> home night mid@dad a150 in | dad:give:calm@599.6,-2.2,180 | dark=.2
+> home night cu@dad a-14 | dad:hold:tender@599.4,.2,0+lantern#DAY_10 | lantern=5
+> home night mid@amy a12 | amy:gasp:shock@600.4,.2,-20 | dark=.2
+N I followed him across town, / all the way / to my mother's hospital room.
+> street night full@dad a18 d.85 | dad:run:worry@-601.6,1.6,70+lantern | lantern=5
+> street night mid@amy a-24 in | amy:sneak:worry@-601,1.8,70 | 
+> ward night est:ward in | mom:bed:sleep@bed | 
+N He put my birthday / in her hands. / And she opened her eyes.
+> ward night mid@dad a-150 d.95 in | dad:give:tender@599.45,-1.9,80+lantern#DAY_10 mom:bed:sleep@bed | lantern=4
+> ward night cu@mom a14 d1.1 in | mom:bed:sleep@bed#^+1_YEAR | 
+> ward night cu@mom a-10 d1.1 in | mom:bed:happy@bed#^+1_YEAR | 
+N One birthday / buys her one more year. / He had used up all of his own.
+> ward night cu@dad a14 | dad:talk:sad@599.4,.2,0! | 
+> ward night mid@mom a12 d1.1 | mom:bed:laugh@bed | 
+> ward night cu@dad a-14 in | dad:down:cry@599.4,.2,0#~0_LEFT | 
+N "I was going to tell you," he said. / "I'm so sorry."
+> ward night two@dad>amy a-46 f40 | dad:talk:cry@599,.3,45! amy:look:cry@599.8,.3,-45 | 
+> ward night cu@dad a12 in | dad:talk:cry@599.4,.2,0! | 
+N I thought about seventeen cakes / I never got. / Then I looked at Mom.
+> ward night cu@amy a-14 in | amy:look:sad@599.4,.2,0 | 
+> ward night xcu@amy a8 in | amy:down:cry@599.4,.2,0 | 
+> ward sunset mid@mom a14 d1.1 in | mom:bed:laugh@bed | 
+N This year, on the ninth, / I opened the clock myself.
+> home night full@amy a14 d.85 in | amy:walk:smirk@599.6,-1.2,0 | 
+> home night cu@amy a-14 in | amy:hold:tender@599.4,.2,0+lantern#DAY_10 | lantern=5
+N It was the best birthday / I never had.
+> ward night two@amy>mom a-60 d.95 f42 in | amy:give:laugh@599.5,-1.9,70+lantern mom:bed:laugh@bed#^+1_YEAR | lantern=4
+> ward night cu@amy a12 in | amy:laugh:laugh@599.4,.2,0 | confetti

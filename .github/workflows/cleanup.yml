@@ -1,0 +1,15 @@
+name: Find double Reels
+on:
+  workflow_dispatch:
+    inputs:
+      delete: {description: 'yes = remove the copies for good', default: 'no'}
+permissions: {contents: read}
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - env: {FB_PAGE_ID: '${{ secrets.FB_PAGE_ID }}', FB_PAGE_TOKEN: '${{ secrets.FB_PAGE_TOKEN }}', D: '${{ inputs.delete }}'}
+        run: if [ "$D" = yes ]; then python3 cleanup.py --delete; else python3 cleanup.py; fi
