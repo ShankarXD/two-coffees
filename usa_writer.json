@@ -68,7 +68,19 @@
   "The Mug That Never Empties",
   "The Jacket That Hugs Back",
   "The Alarm That Bites",
-  "The Plant That Hates Pop Music"
+  "The Plant That Hates Pop Music",
+  "The Bench That Sells Secrets",
+  "The Tip Jar That Talks Back",
+  "The Key That Opens Nothing",
+  "The Clock With Thirteen Hours",
+  "The Shadow That Orders Lunch",
+  "The Phone That Only Rings Once",
+  "The Pen That Refuses Lies",
+  "The Sweater That Changes Color",
+  "The Toast That Always Lands Butter-Side Up",
+  "The Fridge That Stores Tomorrow",
+  "The Footsteps in the Ceiling",
+  "The Stranger in Every Photo"
  ],
  "made": {
   "u500": {
@@ -289,6 +301,23 @@
     "ending": 9,
     "overall": 8
    }
+  },
+  "u513": {
+   "concept": "The Stranger in Every Photo",
+   "cat": "C",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 7,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -347,7 +376,25 @@
   "The Mug That Never Empties": "still too weak: originality, twist, logic, ending, overall",
   "The Jacket That Hugs Back": "still too weak: curiosity",
   "The Alarm That Bites": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
-  "The Plant That Hates Pop Music": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall"
+  "The Plant That Hates Pop Music": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Bench That Sells Secrets": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Tip Jar That Talks Back": "still too weak: send_it, twist, ending, overall",
+  "The Key That Opens Nothing": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Clock With Thirteen Hours": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "The Shadow That Orders Lunch": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Phone That Only Rings Once": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "The Pen That Refuses Lies": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Sweater That Changes Color": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Toast That Always Lands Butter-Side Up": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Fridge That Stores Tomorrow": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality",
+  "The Footsteps in the Ceiling": "still too weak: send_it, curiosity, originality, emotion, twist, logic, ending, overall"
  },
- "again": 1
+ "again": 1,
+ "mends": {
+  "u504": 1
+ },
+ "draft": {
+  "concept": "The Floor That Hates Shoes",
+  "text": "#u514|THE KITCHEN OIL DISASTER\ncast: ben=man:12 leo=kid:8\ncover: 0|0.5|SLIPPERY FLOORS|CAT MASTERMIND\nsay: My roommate and I kept wiping out in the hallway until we found the furry culprit.\nask: Would your pet do this to you?\nN Why does the apartment hallway / suddenly turn into an ice rink? / A guy in a bright red tracksuit / slides past the door.\nN My roommate Leo tried to walk to the kitchen / and landed flat on his back / with a loud crash.\nN I grabbed the kitchen counter / to save my lunch / and went spinning like a top.\nN Was our landlord testing / some bizarre new flooring material / without telling us first?\nN Every step in sneakers meant instant disaster / and a wild ride / down the narrow board.\nN Then I looked down / and spotted a trail of golden oil / leaking from the pantry.\nN Our fat ginger cat sat by the rug / batting an empty cooking oil bottle / across the floor.\nN He loved watching us slide / like penguins on ice / every single morning.\nN Then I saw his tiny notepad / resting on the shelf. / He was giving us scores.\nN My slide was a six. / Leo got a solid eight. / The cat is brutal."
+ }
 }

@@ -182,7 +182,7 @@ N Every night, / I saw her count / go up by three.
 N I thought she kept / dark secrets from me.
 > room night cu@mia a14 | mia:look:worry@599.4,.2,0 |
 > room night cu@mia a-16 | mia:look:sad@599.4,.2,0 | dark=.3
-N On my birthday, / we sat at the kitchen table / with one cupcake.
+N On my birthday, / we sat at the kitchen table / with cupcakes.
 > home day est:home |  |
 > home day two@mia>ann a-45 f40 | mia:sit:happy@598.62,-.3,50 ann:sit:tender@599.38,-.3,-50 |
 > home day cu@mia a-10 | mia:sit:happy@598.62,-.3,50+tray |
@@ -616,3 +616,54 @@ N He pressed play / and finally smiled.
 > home day mid@hall a14 | hall:stand:tender@599.4,.2,0+pad |
 > home day cu@hall a-12 | hall:look:happy@599.4,.2,0+pad |
 about: boy copies old phone recording neighbor
+
+#u513|THE STRANGER IN EVERY PHOTO
+cast: leo=teen:1 max=teen:2 dan=dad:3
+about: childhood photos revealing a funny family secret
+wear: leo=blue-shirt max=green-shirt dan=red-shirt,purple-cap
+note: FAMILY ALBUM|TEN YEARS|OUR DAD
+cover: 1|0.5|WHO IS THAT|IN PURPLE?
+say: Every childhood photo had the exact same mystery man in the background.
+ask: Who is the most unexpected person in your family photos?
+voice: Aoede
+N In every single childhood photo / of our family trips, / there is a blurry guy / in a bright purple hat.
+> ward night est:photos in |  |
+> beach day two@leo>max a-46 d.95 f40 in | leo:look:worry@-600.38,1.5,45 max:look:worry@-599.62,1.5,-45 |
+> street day mid@dan a14 in | dan:stand:happy@-600,1.4,0 |
+> fair day est:wheel in | dan:stand:happy@-601.8,-.7,-60 |
+N At the summer fair by the big wheel, / there he was. / At the beach / and the candy shop, / always waiting in the back.
+> fair day est:fair in |  |
+> beach day cu@leo a14 in | leo:gasp:shock@-600,1.4,0 |
+> candy day two@leo>dan a-46 d.95 f40 in | leo:look:worry@598.62,-.3,50 dan:look:calm@599.38,-.3,-50 |
+> candy day cu@dan a-14 in | dan:stand:happy@599.4,-.3,0 |
+> candy day mid@dan in a14 | dan:stand:happy@599.4,-.3,0 |
+N Is someone stalking my family / across state lines? / My twin brother just laughed / and ate another lollipop.
+> home night mid@leo a14 in | leo:talk:worry@599.4,-.3,0+paper! |
+> home night cu@max a-14 in | max:laugh:laugh@599.4,-.3,0+lollipop |
+> home night two@leo>max a-46 d.95 f40 in | leo:look:worry@598.62,-.3,50 max:laugh:happy@599.38,-.3,-50+lollipop |
+> home night cu@max a14 in | max:talk:happy@599.4,-.3,0+lollipop! |
+N So I checked every album / from our road trips. / Ten years of vacations, / and the same man appeared.
+> home night est:home in |  |
+> home night cu@leo a-14 in | leo:point:worry@599.4,-.3,0+notebook |
+> ward night est:photos in |  |
+> ward night cu@dan a14 in | dan:stand:tender@599.4,-.3,0 |
+N Then my brother pointed / at the next roller coaster ride. / We watched Dad hand us the tickets / and sprint away.
+> fair day cu@max a-14 in | max:point:happy@-600,1.4,0! |
+> fair day two@leo>dan a-46 d.95 f40 in | leo:look:shock@-600.38,1.5,45 dan:give:happy@-599.62,1.5,-45+card |
+> fair day mid@dan a14 in | dan:run:happy@-600,1.4,0 |
+> fair day wide@dan a18 d1.3 in | dan:run:happy@-600,1.4,0 |
+N He ran ahead through the crowd / faster than anyone alive. / To stand at the finish line / and wave us over.
+> fair day full@crowd a12 d1 in | crowd:watch:calm | n=8
+> fair day wide@dan a-16 d1.3 in | dan:run:happy@-600,1.4,0 |
+> fair day est:wheel in | dan:wave:happy@-601.8,-.7,-60 |
+> fair day two@leo>max a-46 d.95 f40 in | leo:look:happy@-600.38,1.5,45 max:wave:happy@-599.62,1.5,-45 |
+N The stranger in the purple hat / wasn't a ghost / or a stalker. / It was just Dad.
+> home night cu@leo a14 in | leo:talk:tender@599.4,-.3,0! |
+> home night cu@max a14 in | max:talk:tender@599.4,-.3,0! |
+> home night cu@dan a14 in | dan:stand:happy@599.4,-.3,0 |
+> home night two@leo>dan a-46 d.95 f40 in | leo:hug:tender@598.62,-.3,50 dan:hug:tender@599.38,-.3,-50 |
+N Now we are packing our suitcases / for our next road trip. / And we bought matching hats / for all three of us.
+> home day mid@leo a14 in | leo:kneel:happy@599.4,-.3,0+packedcase |
+> home day mid@max a14 in | max:kneel:happy@599.4,-.3,0+packedcase |
+> home day two@leo>max a-46 d.95 f40 in | leo:stand:happy@598.62,-.3,50 max:stand:happy@599.38,-.3,-50 |
+> home day mid@dan a14 in | dan:stand:happy@599.4,-.3,0 | confetti
