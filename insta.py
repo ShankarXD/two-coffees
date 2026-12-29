@@ -78,16 +78,26 @@ def post(i,mp4,jpg):
     ig=os.environ['MY_IG_ID'];J=tvoice.load(i);size=os.path.getsize(mp4);link=None
     try: # the drawn cover has to stand at a public address for a moment
         os.makedirs('covers',exist_ok=True);subprocess.run(['cp',jpg,f'covers/{i}.jpg'],check=True)
-        for c in(['git','add','covers'],['git','commit','-qm',f'cover {i}'],['git','pull','-q','--rebase'],['git','push','-q']): subprocess.run(c,check=c[1]!='commit')
+        for c in(['git','add','covers'],['git','commit','-qm',f'cover {i}']): subprocess.run(c)
+        for n in range(6): # another job may save in the same second
+            subprocess.run(['git','pull','-q','--rebase'])
+            if subprocess.run(['git','push','-q']).returncode==0: break
+            time.sleep(2+n)
+        else: raise RuntimeError('cover could not be saved')
         link=f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()}/covers/{i}.jpg"
     except Exception as e: print('no cover link:',run.clean(repr(e))[:120])
+    made=[] # a slow upload is not thrown away: it is asked again together with the next one
     def up(extra):
         m=run.call('POST',f'{API}/{ig}/media',dict(media_type='REELS',upload_type='resumable',caption=caption(J)[:2150],share_to_feed='false',access_token=TOK,**extra))
         run.call('POST',m.get('uri') or f"https://rupload.facebook.com/ig-api-upload/{run.CFG['graph_version']}/{m['id']}",headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {size}','Content-Type: application/octet-stream'],file=mp4)
+        made.append(m['id'])
         for _ in range(75):
-            s=run.call('GET',f"{API}/{m['id']}?fields=status_code,status&access_token={urllib.parse.quote(TOK)}")
-            if s.get('status_code')=='FINISHED': return m['id']
-            if s.get('status_code') in('ERROR','EXPIRED'): raise RuntimeError(run.clean(s))
+            for c in list(made):
+                s=run.call('GET',f"{API}/{c}?fields=status_code,status&access_token={urllib.parse.quote(TOK)}")
+                if s.get('status_code')=='FINISHED': return c
+                if s.get('status_code') in('ERROR','EXPIRED'):
+                    made.remove(c)
+                    if c==m['id']: raise RuntimeError(run.clean(s))
             time.sleep(8)
         raise RuntimeError('Instagram is still processing')
     ways=[dict(is_ai_generated='true',cover_url=link)] if link else [];ways+=[dict(is_ai_generated='true',thumb_offset=900),dict(thumb_offset=900)];m=None
