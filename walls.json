@@ -14,7 +14,8 @@
 "nothing special happened it was perfect",
 "some seats are only yours",
 "i saved you the window i saved you the last bite",
-"he noticed the cold cup she noticed him noticing"
+"he noticed the cold cup she noticed him noticing",
+"ask me again tomorrow same answer always you"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -106,6 +107,12 @@
 "kind": "S",
 "at": "2026-12-28T17:06-05:00",
 "facebook": "1596053073580738_122096894751606816"
+},
+"2026-12-28-5": {
+"line": "Ask me again tomorrow. Same answer, always you.",
+"kind": "P",
+"at": "2026-12-28T20:09-05:00",
+"facebook": "1596053073580738_122096997051606816"
 }
 },
 "looks": [
@@ -406,7 +413,28 @@
 "v": "Zubenelgenubi"
 }
 }
+},
+{
+"set": "station",
+"c": {
+"M": {
+"key": "AvatarSample_A/Vivi/brown",
+"h": "Vivi",
+"hc": "brown",
+"s": 5,
+"n": "Zoe",
+"v": "Kore"
+},
+"L": {
+"key": "AvatarSample_C/HairSample_Male/auburn",
+"h": "HairSample_Male",
+"hc": "auburn",
+"s": 1,
+"n": "Owen",
+"v": "Achird"
+}
+}
 }
 ],
-"n": 15
+"n": 16
 }
