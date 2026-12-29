@@ -16,7 +16,7 @@ def key():
     if k and os.environ.get('GITHUB_ACTIONS'): print('::add-mask::'+k,flush=True)
     return k
 mark=lambda k:hashlib.sha256(k.encode()).hexdigest()[:12]
-SLOTS=[(19,0),(12,0),(21,30),(8,30),(15,30),(17,15)];LEAD=40   # New York time, best hours first; per_day says how many are used
+SLOTS=[(20,0),(12,0),(16,0),(8,0),(22,0),(10,0)];LEAD=80;GAP=run.GAP   # New York time, best hours first; per_day says how many are used
 TOK=run.TOK=key();API='https://graph.'+('facebook' if TOK.startswith('EA') else 'instagram')+'.com/v25.0'   # two kinds of key, two addresses
 def blocks(): return [b for f in BANKS for b in tvoice.blocks(f)]
 def ident(b): return b[1:].split('|')[0]
@@ -41,8 +41,10 @@ def look(i,mp4):
         a=find();b=find() if a else {}
     except (W.Bad,W.Quota,Exception) as e: print('no picture check this time:',run.clean(repr(e))[:160]);return
     bad=[f"shot {k-1} \"{H[k-1]['say']}\": says {a[k]['said']}, shows {a[k]['shown']}" for k in a if k in b];print('picture check:',bad or 'words and pictures fit',flush=True);return bad
+def last_out(): return max((datetime.datetime.fromisoformat(v['at']) for v in S['posted'].values() if v.get('at')),default=datetime.datetime(2020,1,1,tzinfo=TZ))
 def due():
     n=datetime.datetime.now(TZ)
+    if last_out()+GAP>n+datetime.timedelta(minutes=LEAD): return   # the last Reel gets its two hours first
     for i,(h,m) in sorted(enumerate(SLOTS[:S['per_day']]),key=lambda q:q[1]):
         t=n.replace(hour=h,minute=m,second=0,microsecond=0);k=f'{n.date()}-{i+1}'
         if t-datetime.timedelta(minutes=LEAD)<=n<=t+datetime.timedelta(hours=4) and k not in S['posted']: return k
@@ -171,6 +173,8 @@ def main():
     day=str(datetime.datetime.now(TZ).date())
     if wrong and S.get('stopped',{}).get(day,0)<2: # not shown to anybody; the writer repairs it and the next story takes this place
         S.setdefault('wrong',{})[i]=dict(text=sha(next(b for b in blocks() if ident(b)==i)),note=wrong);S['stopped']={day:S.get('stopped',{}).get(day,0)+1};store(f'{i} held back: words and pictures differ');return
+    q=re.fullmatch(r'(\d+-\d+-\d+)-(\d)',k or '')
+    if q: h,m=SLOTS[int(q[2])-1];run.hold(datetime.datetime.combine(datetime.date.fromisoformat(q[1]),datetime.time(h,m),TZ),last_out)
     v,u=post(i,mp4,jpg);S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);store(f'Instagram: {i} {tvoice.load(i)["title"]}')
     # Reels tab only: the main grid is for the owner's own photos. What Instagram made of it is written down
     try: S['posted'][k]['grid']=run.call('GET',f"{API}/{v}?fields=is_shared_to_feed&access_token={urllib.parse.quote(TOK)}").get('is_shared_to_feed');store(f'{i}: on the photo grid: '+str(S['posted'][k]['grid']))

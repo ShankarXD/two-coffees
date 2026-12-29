@@ -1,4 +1,4 @@
-"""Couple wallpapers for the Two Coffees page: five picture posts a day between the reels. Pairs are one picture cut into two matching phones.
+"""Couple wallpapers for the Two Coffees page: four picture posts a day, each two hours after a reel. Pairs are one picture cut into two matching phones.
 python3 wall.py          post what is due     --check   is anything due     --dry N   draw the next N without posting     --write   top up the lines"""
 import datetime,json,os,random,re,subprocess,sys,time,pathlib,struct
 import run as R, cast as CAST
@@ -20,8 +20,9 @@ def due(now):
     k=None
     for i,h in enumerate(CFG['walls'],1):
         hh,mm=map(int,h.split(':'));at=now.replace(hour=hh,minute=mm,second=0,microsecond=0)
-        if at-datetime.timedelta(minutes=5)<=now<=at+datetime.timedelta(hours=2): k=f'{now.date()}-{i}'
-    return None if not k or k in W['posted'] else k
+        if at-datetime.timedelta(minutes=25)<=now<=at+datetime.timedelta(minutes=40): k=f'{now.date()}-{i}'
+    if not k or k in W['posted'] or R.last_out()+R.GAP>now+datetime.timedelta(minutes=25): return None
+    return None if R.state['start'] and R.missing(now,0) else k   # a reel that is late goes first, a wallpaper never crowds it
 def choose():
     """next line of the wanted kind; when a kind runs dry take any other; when all are used, the oldest line comes back with new people in a new place"""
     n=W['n'];want=ORDER[n%len(ORDER)];B=bank();new=[l for l in B if norm(l[1]+' '+l[2]) not in set(W['used'])]
@@ -101,6 +102,7 @@ def main():
     R.connect()
     if not(R.PAGE and R.TOK): print('no key');return
     l=choose();F=build(l);W['used']=[u for u in W['used'] if u!=norm(l[1]+' '+l[2])]+[norm(l[1]+' '+l[2])];rec=dict(line=l[1]+' '+l[2],kind=l[0],at=now.isoformat(timespec='minutes'));text=caption(l);W['n']+=1
+    if '--now' not in sys.argv: R.hold(R.clock(CFG['walls'][int(k.split('-')[-1])-1],now));rec['at']=datetime.datetime.now(TZ).isoformat(timespec='minutes')
     rec['facebook']=post(F,text);W['posted'][k]=rec;save(f'Wallpaper {k}: {rec["line"]}')
     try: print('link',R.call('GET',f"{R.API}/{rec['facebook']}?fields=permalink_url&access_token={R.urllib.parse.quote(R.TOK)}")['permalink_url'],flush=True)
     except Exception: print('posted',rec['facebook'])

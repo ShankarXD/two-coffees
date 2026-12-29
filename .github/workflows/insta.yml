@@ -80,7 +80,7 @@ jobs:
     needs: [prepare, render]
     if: ${{ always() && needs.prepare.result == 'success' && needs.prepare.outputs.go == '1' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 160
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ inputs.dry && github.ref || 'main' }}"}

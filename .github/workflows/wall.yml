@@ -11,7 +11,7 @@ concurrency: {group: "wall${{ inputs.dry && '-test' || '' }}", cancel-in-progres
 jobs:
   wall:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ inputs.dry && github.ref || 'main' }}"}

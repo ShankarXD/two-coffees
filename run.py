@@ -149,11 +149,28 @@ def series(idn,s,c,rec):
     if not(o and o.get('video') and rec.get('facebook')): return
     try: call('POST',f"{API}/{o['video']}",dict(description=o['text'].replace('Part 2 is next on this page.',f"Part 2: https://www.facebook.com/reel/{rec['facebook']}"),access_token=TOK));print('part 1 now links to part 2',flush=True)
     except Exception as e: print('part 1 link not added:',clean(e),flush=True)
+# breathing room: nothing new on the page until the last post has had about two hours to itself
+GAP=datetime.timedelta(minutes=CFG.get('gap_minutes',115))
+def fresh(f):
+    """the newest saved copy: reels and wallpapers are made by separate jobs"""
+    try: subprocess.run(['git','fetch','-q','origin','main'],check=True,timeout=90,capture_output=True);return json.loads(subprocess.run(['git','show','FETCH_HEAD:'+f],capture_output=True,text=True,check=True).stdout)
+    except Exception: return json.load(open(f)) if os.path.exists(f) else {}
+def last_out(): return max((datetime.datetime.fromisoformat(v['at']) for f in(ST,'walls.json') for v in fresh(f).get('posted',{}).values() if v.get('at')),default=datetime.datetime(2020,1,1,tzinfo=TZ))
+def clock(h,day): hh,mm=map(int,h.split(':'));return day.replace(hour=hh,minute=mm,second=0,microsecond=0)
+def hold(at,last=last_out):
+    """everything is ready: wait for the exact time, and for the last post to have had its two hours"""
+    for _ in range(3):
+        t=max(at,last()+GAP);w=(t-datetime.datetime.now(TZ)).total_seconds()
+        if w<=0: return
+        print(f'ready, waiting {w/60:.0f} min until {t:%H:%M} New York time',flush=True);time.sleep(min(w,5400))
 def due(now):
+    if last_out()+GAP>now+datetime.timedelta(minutes=CFG['lead_minutes']): return []   # too close to the last post, a later check takes it
+    return missing(now,CFG['lead_minutes'])
+def missing(now,lead):
     d=(now.date()-datetime.date.fromisoformat(state['start'])).days+1;o=[]
     for i,h in enumerate(CFG['slots'][:CFG['per_day']],1):
         hh,mm=map(int,h.split(':'));at=now.replace(hour=hh,minute=mm,second=0,microsecond=0)
-        if at-datetime.timedelta(minutes=CFG['lead_minutes'])<=now and f'{d}-{i}' not in state['posted']: o.append((d,i))
+        if at-datetime.timedelta(minutes=lead)<=now and f'{d}-{i}' not in state['posted']: o.append((d,i))
     return o
 def connect():
     """No Page key saved: take the Page's key from the owner's long-lived one, fresh each run."""
@@ -195,6 +212,7 @@ def main():
         except Exception as e: print('film failed:',clean(repr(e))[:300],flush=True);failed(idn,2 if PART(idn)!=2 else 3);save(f'{idn} given up');raise SystemExit('Film failed.')
     else: idn=prepare(slot=i);s,mp4,jpg=film(idn)
     # Facebook only: a linked Instagram may be somebody's own profile
+    if isinstance(i,int) and i and '--dry' not in sys.argv: hold(clock(CFG['slots'][i-1],datetime.datetime.combine(datetime.date.fromisoformat(state['start'])+datetime.timedelta(days=d-1),datetime.time(12),TZ)));now=datetime.datetime.now(TZ)
     ig=retry(ig_id) if CFG.get('instagram') else None;c=caption(s);rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
     state['sending']=idn;save(f'{idn} is going out')   # written down BEFORE the upload: a crash can lose a reel, never repeat one
     for name,fn in(('facebook',lambda:facebook(mp4,c)),('instagram',lambda:instagram(mp4,c,ig,900) if ig else None)):
