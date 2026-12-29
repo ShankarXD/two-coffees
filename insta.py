@@ -75,7 +75,7 @@ def make(i):
     subprocess.run([sys.executable,'tscore.py',f'out/{i}.json'],check=True,timeout=600);json.dump(dict(id=i,title=J['title']),open(f'out/{i}.meta.json','w'))
 def post(i,mp4,jpg):
     """the upload is made once and only its publishing is retried, so a hiccup cannot post twice"""
-    ig=os.environ['MY_IG_ID'];J=tvoice.load(i);size=os.path.getsize(mp4);link=None
+    ig=os.environ['MY_IG_ID'];J=tvoice.load(i);link=None
     try: # the drawn cover has to stand at a public address for a moment
         os.makedirs('covers',exist_ok=True);subprocess.run(['cp',jpg,f'covers/{i}.jpg'],check=True)
         for c in(['git','add','covers'],['git','commit','-qm',f'cover {i}']): subprocess.run(c)
@@ -86,29 +86,42 @@ def post(i,mp4,jpg):
         else: raise RuntimeError('cover could not be saved')
         link=f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()}/covers/{i}.jpg"
     except Exception as e: print('no cover link:',run.clean(repr(e))[:120])
-    made=[] # a slow upload is not thrown away: it is asked again together with the next one
-    def up(extra):
-        m=run.call('POST',f'{API}/{ig}/media',dict(media_type='REELS',upload_type='resumable',caption=caption(J)[:2150],share_to_feed='false',access_token=TOK,**extra))
-        run.call('POST',m.get('uri') or f"https://rupload.facebook.com/ig-api-upload/{run.CFG['graph_version']}/{m['id']}",headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {size}','Content-Type: application/octet-stream'],file=mp4)
-        made.append(m['id'])
-        for _ in range(75):
-            for c in list(made):
-                s=run.call('GET',f"{API}/{c}?fields=status_code,status&access_token={urllib.parse.quote(TOK)}")
-                if s.get('status_code')=='FINISHED': return c
-                if s.get('status_code') in('ERROR','EXPIRED'):
-                    made.remove(c)
-                    if c==m['id']: raise RuntimeError(run.clean(s))
-            time.sleep(8)
-        raise RuntimeError('Instagram is still processing')
-    ways=[dict(is_ai_generated='true',cover_url=link)] if link else [];ways+=[dict(is_ai_generated='true',thumb_offset=900),dict(thumb_offset=900)];m=None
-    # trial: only people who do not follow the profile see it; Instagram shares it with the followers by itself when it does well
-    if S.get('trial'): ways=[dict(w,trial_params=json.dumps(dict(graduation_strategy='SS_PERFORMANCE'))) for w in ways]
-    for k,w in enumerate(ways):
-        try: m=up(w);break
+    # Instagram sometimes hangs on a heavy file. So a light copy (still 1080 x 1920, 60 frames a second) goes first; when it is not
+    # ready after some minutes another copy follows. The first one that is ready is published, the others are left to expire.
+    end=['-c:a','aac','-b:a','128k','-ar','48000','-use_editlist','0','-movflags','+faststart'];made=[]
+    def copy(light):
+        f=f'out/{i}.ig{int(light)}.mp4'
+        try:
+            if not os.path.exists(f): subprocess.run(['ffmpeg','-y','-v','error','-i',mp4]+(['-c:v','libx264','-preset','medium','-crf','20','-maxrate','8M','-bufsize','16M','-profile:v','high','-level','4.2','-pix_fmt','yuv420p','-bf','2','-g','120','-flags','+cgop'] if light else ['-c:v','copy'])+end+[f],check=True,timeout=1500)
+            return f
+        except Exception as e: print('  copy as it is:',run.clean(repr(e))[:120],flush=True);return mp4
+    def up(f,extra):
+        p=dict(media_type='REELS',is_ai_generated='true',upload_type='resumable',caption=caption(J)[:2150],share_to_feed='false',access_token=TOK,**extra)
+        if S.get('trial'): p['trial_params']=json.dumps(dict(graduation_strategy='SS_PERFORMANCE')) # only people who do not follow the profile see it first
+        m=run.call('POST',f'{API}/{ig}/media',p)
+        run.call('POST',m.get('uri') or f"https://rupload.facebook.com/ig-api-upload/{run.CFG['graph_version']}/{m['id']}",headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {os.path.getsize(f)}','Content-Type: application/octet-stream'],file=f);return m['id']
+    def wait(rounds): # few questions, because Instagram counts them
+        for n in range(rounds):
+            time.sleep(15)
+            for c in list(made) if n%4==3 else made[-1:]:
+                try: t=run.call('GET',f"{API}/{c}?fields=status_code,status&access_token={urllib.parse.quote(TOK)}")
+                except Exception as e:
+                    print('  no answer:',run.clean(e)[:120],flush=True);time.sleep(90 if 'request limit' in str(e) else 5);continue
+                if t.get('status_code')=='FINISHED': return c
+                if t.get('status_code') in('ERROR','EXPIRED'): print('  refused:',run.clean(t)[:200],flush=True);made.remove(c)
+            if not made: return
+    m=None;pic=dict(cover_url=link) if link else dict(thumb_offset=900)
+    for k,(light,extra) in enumerate([(True,pic),(False,pic),(True,dict(thumb_offset=900))]):
+        f=copy(light)
+        try: made.append(up(f,extra));print('  copy',k+1,'sent',round(os.path.getsize(f)/1e6),'MB',flush=True)
         except Exception as e:
-            print('  way',k+1,'did not work:',run.clean(e)[:300],flush=True)
-            if k==len(ways)-1 or '"code": 190' in str(e): raise
-    if os.environ.get('PROBE'): print('TEST OK: Instagram took the film with these settings:',{k:v for k,v in ways[k].items() if k!='cover_url'},'cover',bool(ways[k].get('cover_url')),'- nothing published');return m,None
+            print('  copy',k+1,'not taken:',run.clean(e)[:300],flush=True)
+            if '"code": 190' in str(e): raise
+            if 'request limit' in str(e): time.sleep(240)
+        m=wait(20 if k<2 else 28) if made else None
+        if m: break
+    if not m: raise RuntimeError('Instagram is still processing')
+    if os.environ.get('PROBE'): print('TEST OK: Instagram took copy',k+1,'cover',bool(link),'- nothing published');return m,None
     S['sending']=i;store(f'{i} is going out')   # written down first: a crash can lose a Reel, never repeat one
     v=run.retry(lambda:run.call('POST',f'{API}/{ig}/media_publish',dict(creation_id=m,access_token=TOK))['id'])
     try: u=run.call('GET',f'{API}/{v}?fields=permalink&access_token={urllib.parse.quote(TOK)}').get('permalink')
