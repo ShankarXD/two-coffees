@@ -23,7 +23,8 @@
 "t004b",
 "t005a",
 "t005b",
-"t006a"
+"t006a",
+"t006b"
 ],
 "posted": {
 "1-1": {
@@ -191,15 +192,16 @@
 "facebook": "1183887537670890",
 "instagram": null,
 "cover": 1
+},
+"6-1": {
+"story": "t006b",
+"at": "2026-12-29T11:00-05:00",
+"facebook": "2577151273085146",
+"instagram": null,
+"cover": 1
 }
 },
-"series": {
-"t006": {
-"cast": null,
-"video": "1183887537670890",
-"text": "My parents had stopped talking. So I stole their wedding rings and gave them something to look for together. Then the rings were gone.\n\nWho do you think took the rings?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #marriage #relationships #animatedstory #shortstory"
-}
-},
+"series": {},
 "looks": [
 {
 "M": {
@@ -372,6 +374,5 @@
 81,
 "2026-12-29"
 ]
-},
-"sending": "t006b"
+}
 }
