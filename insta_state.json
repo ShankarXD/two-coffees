@@ -56,6 +56,12 @@
    "link": "https://www.instagram.com/reel/Dhg92NvqEdz/",
    "at": "2026-12-28T21:07-05:00",
    "grid": false
+  },
+  "2026-12-29-2": {
+   "story": "u504",
+   "id": "18135152378488636",
+   "link": "https://www.instagram.com/reel/Dhi2JJTsKhd/",
+   "at": "2026-12-29T14:39-05:00"
   }
  },
  "used": [
@@ -67,7 +73,8 @@
   "u006",
   "u011",
   "u012",
-  "u013"
+  "u013",
+  "u504"
  ],
  "bad": {},
  "per_day": 3,
@@ -157,6 +164,5 @@
  },
  "stopped": {
   "2026-12-29": 1
- },
- "sending": "u504"
+ }
 }
