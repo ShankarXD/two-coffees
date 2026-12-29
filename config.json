@@ -1,1 +1,1 @@
-{"page": "Two Coffees", "graph_version": "v25.0", "timezone": "America/New_York", "per_day": 5, "slots": ["07:00", "11:00", "15:00", "19:00", "23:00"], "lead_minutes": 80, "walls": ["09:00", "13:00", "17:00", "21:00"], "gap_minutes": 115}
+{"page": "Two Coffees", "graph_version": "v25.0", "timezone": "America/New_York", "per_day": 3, "slots": ["11:00", "16:00", "21:00"], "lead_minutes": 80, "walls": ["07:00"], "gap_minutes": 235}

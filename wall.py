@@ -1,4 +1,4 @@
-"""Couple wallpapers for the Two Coffees page: four picture posts a day, each two hours after a reel. Pairs are one picture cut into two matching phones.
+"""Couple wallpapers for the Two Coffees page: one picture post a day, in the morning, hours before the first reel. Pairs are one picture cut into two matching phones.
 python3 wall.py          post what is due     --check   is anything due     --dry N   draw the next N without posting     --write   top up the lines"""
 import datetime,json,os,random,re,subprocess,sys,time,pathlib,struct
 import run as R, cast as CAST

@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from parse import parse
 import cast as CAST
 import tvoice as TOWN
+import viral
 isT=lambda i:i[0]=='t' # Little Town: narrated 3D stories with many characters
 BASE=lambda i:i[:-1] if i[0] in'pqt' else i
 PART=lambda i:{'a':1,'b':2}[i[-1]] if i[0] in'pqt' else 0
@@ -70,10 +71,18 @@ def cover(v,jpg):
 def queue():
     t='\n'.join(open(f).read() for f in('series.txt','hand.txt','stories.txt') if os.path.exists(f))
     return [b for b in TOWN.blocks() if b[1:].split('|')[0] not in state['used']]+[b.strip() for b in re.split(r'\n(?=#)','\n'+t) if b.strip() and b.strip()[1:].split('|')[0] not in state['used']]
+def pitch(b):
+    """what a viewer gets to know in the first seconds"""
+    L=b.split('\n');g=lambda k:next((l[len(k):].strip() for l in L if l.startswith(k)),'');return f"{L[0].split('|')[1]}. First words: \"{g('N ').replace(' / ',' ')}\" {g('say:')}"
+def rate():
+    """score the stories that wait, with what earlier ones really did on the page"""
+    try: import learn;L=learn.ranked(learn.load());proof=learn.table(L[:5]+L[-5:] if len(L)>9 else L)
+    except Exception: proof=''
+    if viral.rate([(BASE(b[1:].split('|')[0]),pitch(b)) for b in queue() if b[1]=='t' and PART(b[1:].split('|')[0])==1],state.setdefault('viral',{}),'"Two Coffees", emotional 3D stories about love and family on Facebook',proof): save('Viral scores')
 def ordered(slot):
     """Part 2 always follows its Part 1 in the very next slot. New two-part stories start in slots 1, 2 and 4; slots 3 and 5 carry a complete story unless a Part 2 is waiting. Little Town stories come first in every slot; the older style only fills in when none is left."""
     Q=queue();I={b[1:].split('|')[0]:b for b in Q};n=len(CFG['slots'][:CFG['per_day']]);two=[i for i in I if PART(i)==2 and BASE(i)+'a' in state['used']]
-    town=[i for i in I if isT(i) and PART(i)==1 and BASE(i)+'b' in I][:3]
+    town=sorted([i for i in I if isT(i) and PART(i)==1 and BASE(i)+'b' in I],key=lambda i:-viral.score(state.get('viral',{}),BASE(i)))[:3]   # the highest viral score first
     one=[i for i in I if PART(i)==1 and BASE(i)+'b' in I and not isT(i)];sg=[i for i in I if not PART(i)];rest=one[:3]+sg[:3] if slot in(1,2,4) else sg[:3]+one[:3]
     return [I[i] for i in two[:1]+town+rest]
 TAGS=dict(family='#family #familystory #siblings'.split(),friends='#friendship #bestfriends #friendshipstory'.split(),sad='#sadstory #heartbreak #grief #missingyou'.split(),warm='#marriage #secondchance #loveadvice #reallove'.split(),more='#shortstory #animatedstory #storytime #couple'.split())
@@ -93,6 +102,9 @@ def caption(s):
 def prepare(want=None,slot=1):
     """pick the next story, cast it, record the voices and the music. Everything the film needs is then in out/"""
     pathlib.Path('out').mkdir(exist_ok=True);pathlib.Path('stories').mkdir(exist_ok=True);n0=len(state['used'])
+    if not want:
+        try: rate()
+        except Exception as e: print('no viral scores:',clean(repr(e))[:100],flush=True)
     todo=ordered(slot) if not want else [x for x in queue() if x[1:].startswith(want+'|')]
     for b in todo:
         idn=b[1:].split('|')[0]

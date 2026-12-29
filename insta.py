@@ -3,7 +3,7 @@ python3 insta.py --check | --prepare [--dry ID | --now ID] | --id ID --finish 8 
 import os,sys,json,re,random,subprocess,datetime,urllib.parse,time,hashlib
 from zoneinfo import ZoneInfo
 for k in('FB_PAGE_ID','FB_PAGE_TOKEN','FB_USER_TOKEN'): os.environ.pop(k,None);os.environ['TOWN_FILES']='usa.txt usa_bank.txt'
-import run,tvoice
+import run,tvoice,viral
 BOX='insta_key.enc';F='insta_state.json';BANKS=['usa.txt','usa_bank.txt'];TZ=ZoneInfo('America/New_York')
 S=dict(posted={},used=[],bad={},per_day=1,trial=False,key='');S.update(json.load(open(F)) if os.path.exists(F) else {})
 def box(d,x): # the renewed key is kept locked; only GitHub's secret MY_IG_BOX opens it
@@ -16,12 +16,18 @@ def key():
     if k and os.environ.get('GITHUB_ACTIONS'): print('::add-mask::'+k,flush=True)
     return k
 mark=lambda k:hashlib.sha256(k.encode()).hexdigest()[:12]
-SLOTS=[(20,0),(12,0),(16,0),(8,0),(22,0),(10,0)];LEAD=80;GAP=run.GAP   # New York time, best hours first; per_day says how many are used
+SLOTS=[(21,0),(11,0),(16,0)];LEAD=80;GAP=run.GAP   # New York time, best hours first; per_day says how many are used
 TOK=run.TOK=key();API='https://graph.'+('facebook' if TOK.startswith('EA') else 'instagram')+'.com/v25.0'   # two kinds of key, two addresses
 def blocks(): return [b for f in BANKS for b in tvoice.blocks(f)]
 def ident(b): return b[1:].split('|')[0]
 def used(): return {i.rstrip('ab') if i[-1] in 'ab' else i for i in S['used']}
 sha=lambda b:hashlib.sha256(b.encode()).hexdigest()[:12]
+def best(): # the highest viral score first
+    B={ident(b):b for b in blocks()};Q=queue()
+    try:
+        if viral.rate([(i,run.pitch(B[i])) for i in Q],S.setdefault('viral',{}),'an Instagram profile with 3D animated short stories with a twist, for people aged 16 to 35'): store('Viral scores')
+    except Exception as e: print('no viral scores:',run.clean(repr(e))[:100])
+    return sorted(Q,key=lambda i:-viral.score(S.get('viral',{}),i))
 def queue(): # a story whose pictures did not fit its words waits until its text has been repaired
     return [ident(b) for b in blocks() if ident(b) not in S['used'] and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b)]
 def look(i,mp4):
@@ -45,7 +51,7 @@ def last_out(): return max((datetime.datetime.fromisoformat(v['at']) for v in S[
 def due():
     n=datetime.datetime.now(TZ)
     if last_out()+GAP>n+datetime.timedelta(minutes=LEAD): return   # the last Reel gets its two hours first
-    for i,(h,m) in sorted(enumerate(SLOTS[:S['per_day']]),key=lambda q:q[1]):
+    for i,(h,m) in sorted(enumerate(SLOTS[:min(3,S['per_day'])]),key=lambda q:q[1]):
         t=n.replace(hour=h,minute=m,second=0,microsecond=0);k=f'{n.date()}-{i+1}'
         if t-datetime.timedelta(minutes=LEAD)<=n<=t+datetime.timedelta(hours=4) and k not in S['posted']: return k
 def ready(): return bool(TOK and os.environ.get('MY_IG_ID') and not S.get('paused'))
@@ -156,7 +162,7 @@ def main():
     if '--check' in A: k=due();print('connected',ready(),'| due',k,'| waiting',len(queue()));run.out(go=int(bool(k and ready() and queue())));return
     os.makedirs('out',exist_ok=True);want=arg('--dry') or arg('--now')
     if '--prepare' in A:
-        for i in [want] if want else queue():
+        for i in [want] if want else best():
             try: make(i);json.dump(want and f"{datetime.date.today()}-x-{i}" or due(),open(f'out/{i}.slot.json','w'));run.out(id=i);return
             except Exception as e:
                 print('skipped',i,run.clean(repr(e))[:300],flush=True)
