@@ -29,7 +29,7 @@ def best(): # the highest viral score first
     except Exception as e: print('no viral scores:',run.clean(repr(e))[:100])
     return sorted(Q,key=lambda i:-viral.score(S.get('viral',{}),i))
 def queue(): # a story whose pictures did not fit its words waits until its text has been repaired
-    return [ident(b) for b in blocks() if ident(b) not in S['used'] and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b)]
+    return [ident(b) for b in blocks() if ident(b) not in S['used'] and ident(b) not in {p['story'] for p in S.get('pending',[])} and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b)]
 def look(i,mp4):
     """somebody watches the finished film with the script in hand: do the pictures contradict the words? Two looks must agree"""
     import base64,pathlib,town_write as W
@@ -53,7 +53,7 @@ def due():
     if last_out()+GAP>n+datetime.timedelta(minutes=LEAD): return   # the last Reel gets its two hours first
     for i,(h,m) in sorted(enumerate(SLOTS[:min(3,S['per_day'])]),key=lambda q:q[1]):
         t=n.replace(hour=h,minute=m,second=0,microsecond=0);k=f'{n.date()}-{i+1}'
-        if t-datetime.timedelta(minutes=LEAD)<=n<=t+datetime.timedelta(hours=4) and k not in S['posted']: return k
+        if t-datetime.timedelta(minutes=LEAD)<=n<=t+datetime.timedelta(hours=4) and k not in S['posted'] and k not in {p['slot'] for p in S.get('pending',[])}: return k
 def ready(): return bool(TOK and os.environ.get('MY_IG_ID') and not S.get('paused'))
 def store(msg):
     json.dump(S,open(F,'w'),ensure_ascii=False,indent=1)
@@ -73,6 +73,34 @@ def make(i):
     J=tvoice.load(i);subprocess.run([sys.executable,'tvoice.py',i],check=True,timeout=1500);d=json.load(open(f'out/{i}.json'))['dur']
     if not 32<=d<=68: raise RuntimeError(f'{d}s long')
     subprocess.run([sys.executable,'tscore.py',f'out/{i}.json'],check=True,timeout=600);json.dump(dict(id=i,title=J['title']),open(f'out/{i}.meta.json','w'))
+class Later(Exception):
+    """Instagram has the film but is not done with it: a later check publishes it"""
+def go_live(i,m):
+    ig=os.environ['MY_IG_ID'];S['sending']=i;store(f'{i} is going out')   # written down first: a crash can lose a Reel, never repeat one
+    v=run.retry(lambda:run.call('POST',f'{API}/{ig}/media_publish',dict(creation_id=m,access_token=TOK))['id'])
+    try: u=run.call('GET',f'{API}/{v}?fields=permalink&access_token={urllib.parse.quote(TOK)}').get('permalink')
+    except Exception: u=None
+    return v,u
+def status(c): return run.call('GET',f"{API}/{c}?fields=status_code,status&access_token={urllib.parse.quote(TOK)}")
+def settle():
+    """films that Instagram was still preparing: the first copy that is ready is published. True: something changed"""
+    now=datetime.datetime.now(TZ)
+    for p in list(S.get('pending',[])):
+        i,k=p['story'],p['slot'];age=now-datetime.datetime.fromisoformat(p['at'])
+        def drop(msg): S['pending'].remove(p);store(msg)
+        if i in S['used'] or k in S['posted']: drop(f'{i}: already out');continue
+        if S.get('sending')==i: S['used'].append(i);S.pop('sending');drop(f'{i} was sent before a crash');continue
+        left=[];done=None
+        for c in p['ids']:
+            try: t=status(c)
+            except Exception as e: print('  no answer:',run.clean(e)[:160]);left.append(c);continue
+            print('  copy',p['ids'].index(c)+1,t.get('status_code'),str(t.get('status'))[:160],flush=True)
+            if t.get('status_code')=='FINISHED': done=done or c
+            if t.get('status_code') not in('ERROR','EXPIRED'): left.append(c)
+        if done:
+            if now-last_out()<datetime.timedelta(minutes=60): print('ready, but the last Reel is younger than an hour');continue
+            v,u=go_live(i,done);S['posted'][k]=dict(story=i,id=v,link=u,at=now.isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);drop(f'Instagram: {i} (was waiting)');return True
+        if not left or age>datetime.timedelta(hours=20): drop(f'{i}: Instagram never finished it')
 def post(i,mp4,jpg):
     """the upload is made once and only its publishing is retried, so a hiccup cannot post twice"""
     ig=os.environ['MY_IG_ID'];J=tvoice.load(i);link=None
@@ -104,9 +132,10 @@ def post(i,mp4,jpg):
         for n in range(rounds):
             time.sleep(15)
             for c in list(made) if n%4==3 else made[-1:]:
-                try: t=run.call('GET',f"{API}/{c}?fields=status_code,status&access_token={urllib.parse.quote(TOK)}")
+                try: t=status(c)
                 except Exception as e:
                     print('  no answer:',run.clean(e)[:120],flush=True);time.sleep(90 if 'request limit' in str(e) else 5);continue
+                if n%8==0: print('  ',t.get('status_code'),str(t.get('status'))[:120],flush=True)
                 if t.get('status_code')=='FINISHED': return c
                 if t.get('status_code') in('ERROR','EXPIRED'): print('  refused:',run.clean(t)[:200],flush=True);made.remove(c)
             if not made: return
@@ -120,13 +149,10 @@ def post(i,mp4,jpg):
             if 'request limit' in str(e): time.sleep(240)
         m=wait(20 if k<2 else 28) if made else None
         if m: break
-    if not m: raise RuntimeError('Instagram is still processing')
+    if not m and made: raise Later(list(made))
+    if not m: raise RuntimeError('Instagram took no copy')
     if os.environ.get('PROBE'): print('TEST OK: Instagram took copy',k+1,'cover',bool(link),'- nothing published');return m,None
-    S['sending']=i;store(f'{i} is going out')   # written down first: a crash can lose a Reel, never repeat one
-    v=run.retry(lambda:run.call('POST',f'{API}/{ig}/media_publish',dict(creation_id=m,access_token=TOK))['id'])
-    try: u=run.call('GET',f'{API}/{v}?fields=permalink&access_token={urllib.parse.quote(TOK)}').get('permalink')
-    except Exception: u=None
-    return v,u
+    return go_live(i,m)
 def renew():
     """a key lives 60 days; it is renewed every week, so it never runs out"""
     j=run.call('GET','https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token='+urllib.parse.quote(TOK));k=j['access_token'];print('::add-mask::'+k) if os.environ.get('GITHUB_ACTIONS') else None
@@ -182,7 +208,11 @@ def main():
         if i in S['used'] or not ready(): print('Already posted, or not connected.');return
         v,u=post(i,f'out/{i}.mp4',f'out/{i}.jpg');S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);store(f'Instagram: {i}');return
     if '--results' in A: return results() if ready() else print('Not connected yet.')
-    if '--check' in A: k=due();print('connected',ready(),'| due',k,'| waiting',len(queue()));run.out(go=int(bool(k and ready() and queue())));return
+    if '--check' in A:
+        try: ready() and settle()
+        except SystemExit: raise
+        except Exception as e: print('waiting film:',run.clean(repr(e))[:300],flush=True)
+        k=due();print('connected',ready(),'| due',k,'| waiting',len(queue()));run.out(go=int(bool(k and ready() and queue())));return
     os.makedirs('out',exist_ok=True);want=arg('--dry') or arg('--now')
     if '--prepare' in A:
         for i in [want] if want else best():
@@ -204,7 +234,10 @@ def main():
         S.setdefault('wrong',{})[i]=dict(text=sha(next(b for b in blocks() if ident(b)==i)),note=wrong);S['stopped']={day:S.get('stopped',{}).get(day,0)+1};store(f'{i} held back: words and pictures differ');return
     q=re.fullmatch(r'(\d+-\d+-\d+)-(\d)',k or '')
     if q: h,m=SLOTS[int(q[2])-1];run.hold(datetime.datetime.combine(datetime.date.fromisoformat(q[1]),datetime.time(h,m),TZ),last_out)
-    v,u=post(i,mp4,jpg);S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);store(f'Instagram: {i} {tvoice.load(i)["title"]}')
+    try: v,u=post(i,mp4,jpg)
+    except Later as e:
+        S.setdefault('pending',[]).append(dict(story=i,slot=k,ids=e.args[0],at=datetime.datetime.now(TZ).isoformat(timespec='minutes')));store(f'{i}: Instagram is still preparing it');print('Instagram is still preparing it; the next checks publish it');return
+    S['posted'][k]=dict(story=i,id=v,link=u,at=datetime.datetime.now(TZ).isoformat(timespec='minutes'));S['used'].append(i);S.pop('sending',None);print('posted',u or v);store(f'Instagram: {i} {tvoice.load(i)["title"]}')
     # Reels tab only: the main grid is for the owner's own photos. What Instagram made of it is written down
     try: S['posted'][k]['grid']=run.call('GET',f"{API}/{v}?fields=is_shared_to_feed&access_token={urllib.parse.quote(TOK)}").get('is_shared_to_feed');store(f'{i}: on the photo grid: '+str(S['posted'][k]['grid']))
     except Exception as e: print('grid not known:',run.clean(repr(e))[:120])
