@@ -264,3 +264,297 @@ N He squeezed into the cardboard box, / pulled the lid shut, / and held us tight
 > room day full@dad a12 d.85 | dad:kneel:tender@599.4,-.3,0+packedcase |
 > room night mid@leo a-14 | leo:look:happy@599.4,-.3,0 | dark=.3
 > room night two@dad>leo a-44 f40 | dad:hug:tender@598.62,-.3,50 leo:hug:happy@599.38,-.3,-50 | dark=.3
+
+#u506|THE NOTES ON THE KITCHEN TABLE
+voice: Aoede
+cast: mom=waitress:1 kid=teen:2
+wear: mom=blue-apron kid=pink-shirt
+note: Eat the soup mom|It is still hot|Go to sleep
+cover: 1|0.5|HOT MEALS|NO MEMORY
+say: She kept finding fresh food on her table every night with no memory of cooking it.
+ask: Who leaves food for you when you are tired?
+N I walked into my kitchen / at midnight. / A fresh bowl of soup sat on the table.
+> home night cu@mom a14 in | mom:look:worry@599.4,.2,0 |
+> home night mid@mom a-14 d.85 | mom:walk:worry@599.5,-.3,0 |
+> home night mid@mom a16 | mom:stop:shock@599.4,.2,0 |
+N I touched the ceramic bowl. / It was steaming hot. / I had no memory of making it.
+> home night cu@mom a-12 in | mom:down:worry@599.4,.2,0 |
+> home night cu@mom a14 | mom:stand:shock@599.4,.2,0 |
+> home night cu@mom a-16 in | mom:look:cry@599.4,.2,0 |
+N Last Tuesday it was pasta. / On Thursday it was grilled cheese. / Each time with a small note.
+> home night est:paper in |  |
+> home night cu@mom a12 | mom:look:worry@599.4,.2,0 |
+> home night cu@mom a-14 in | mom:down:calm@599.4,.2,0+paper |
+N I sat at the wooden table / and looked at the handwriting. / It was messy and rushed.
+> home night mid@mom a14 d.85 | mom:sit:calm@599.5,-.3,0 |
+> home night cu@mom a-12 | mom:look:worry@599.4,.2,0+paper |
+> home night cu@mom a16 in | mom:down:worry@599.4,.2,0+paper#MESSY! |
+N I thought my mind was failing. / I thought I was sleepwalking / and cooking without knowing.
+> home night cu@mom a-14 in | mom:look:shock@599.4,.2,0 |
+> home night cu@mom a12 | mom:stand:worry@599.4,.2,0 |
+> home night cu@mom a-16 in | mom:down:cry@599.4,.2,0 |
+N I went to the doctor / and ran every test. / My memory was fine.
+> ward day mid@mom a14 d.85 | mom:sit:calm@599.5,-.3,0 |
+> ward day cu@mom a-14 in | mom:talk:calm@599.4,.2,0! |
+> ward day cu@mom a12 | mom:look:happy@599.4,.2,0#FINE! |
+N So who cooked the food? / I set my phone on the counter / and recorded the dark room.
+> home night cu@mom a-16 in | mom:talk:worry@599.4,.2,0! |
+> home night cu@mom a14 | mom:down:calm@599.4,.2,0+phone |
+> home night est:window in |  | asleep
+N The recording light blinked. / The kitchen door creaked open.
+> home night cu@mom a-14 in | mom:look:shock@599.4,.2,0+phone#~REC |
+> home night wide@kid a-12 | kid:walk:calm@599.4,-.3,0 | lamps
+N A small figure walked to the stove. / She turned on the flame / and stirred the pot.
+> home night mid@kid a14 d.85 | kid:walk:calm@599.5,-.3,0 |
+> home night cu@kid a-14 | kid:down:calm@599.4,.2,0 |
+> home night mid@kid a16 | kid:stand:calm@599.5,-.3,0 |
+N It was my daughter Mia. / She had flour on her apron.
+> home night cu@kid a-12 in | kid:look:shock@599.4,.2,0#MIA |
+> home night cu@kid a14 | kid:look:sad@599.4,.2,0 |
+N She wrote a new note / and placed it by the bowl. / She yawned and rubbed her face.
+> home night mid@kid a14 d.85 | kid:stand:calm@599.5,-.3,0+paper |
+> home night cu@kid a-12 | kid:give:calm@599.4,.2,0+paper |
+> home night cu@kid a16 in | kid:stand:sad@599.4,.2,0 |
+N I walked out of the shadows / and held her tight. / She whispered.
+> home night two@mom>kid a-46 d.85 f40 | mom:walk:shock@598.62,-.3,50 kid:stop:shock@599.38,-.3,-50 |
+> home night two@mom>kid a-44 f40 | mom:hug:tender@598.62,-.3,50 kid:hug:cry@599.38,-.3,-50 |
+> home night two@kid>mom a-44 f40 | kid:talk:tender@598.62,-.3,50 mom:look:tender@599.38,-.3,-50 |
+N "You look tired, Mom. / I wanted to help."
+> home night cu@mom a-14 in | mom:down:cry@599.4,.2,0 |
+> home night two@kid>mom a-44 f40 | kid:talk:tender@598.62,-.3,50#HELP! mom:look:tender@599.38,-.3,-50 |
+about: a mother, a tired daughter, late night soup, secret notes
+
+#u507|THE ONE DOLLAR SORRY MACHINE
+voice: Aoede
+cast: mia=girl:21 leo=man:23
+note: I am sorry|It was my fault|Friends again
+cover: 6|0.5|FOR ONE DOLLAR|SAYS SORRY
+say: She wanted a machine to speak the words she was too proud to say.
+ask: Have you ever rehearsed an apology in your head?
+about: a girl, a boy, a candy shop machine
+N For one dollar, / this machine will say sorry / for you.
+> candy morning cu@mia a14 in | mia:hold:calm@599.4,.2,0+money |
+> candy morning mid@mia a-14 | mia:point:calm@599.5,-.3,0 |
+> candy morning xcu@mia a6 in | mia:talk:tender@599.4,.2,0! |
+N People lined up / in the bright candy shop / with heavy coins.
+> candy day two@mia>leo a-50 d.8 f40 | mia:stand:calm@598.62,-.3,50 leo:stand:calm@599.38,-.3,-50 |
+> candy day est:candy |  |
+> candy day mid@leo a14 in | leo:hold:calm@599.5,-.3,0+money |
+N A man got a neat paper / that fixed his wedding.
+> candy day cu@leo a-14 in | leo:look:happy@599.4,.2,0+paper |
+> candy day xcu@leo a10 in | leo:laugh:happy@599.4,.2,0+paper |
+N A teen got a note / and hugged his mom.
+> candy morning mid@leo a14 in | leo:hug:happy@599.5,-.3,0+paper |
+> candy morning cu@leo a-14 | leo:look:tender@599.4,.2,0 |
+N Then it was my turn. / I dropped my coin / in the slot.
+> candy day cu@mia a14 in | mia:look:worry@599.4,.2,0 |
+> candy day mid@mia a-14 in | mia:down:worry@599.5,-.3,0+money |
+> candy day cu@mia a8 in | mia:point:worry@599.4,.2,0+money |
+N I typed three years / of stubborn pride / about the worst fight of our lives.
+> candy day cu@mia a14 in | mia:look:sad@599.4,.2,0+pad |
+> candy day mid@mia a-14 | mia:down:sad@599.5,-.3,0 |
+> candy day xcu@mia a6 in | mia:look:cry@599.4,.2,0 |
+N The red light flashed. / The slot stayed shut. / No paper came out.
+> candy day cu@mia a14 in | mia:gasp:shock@599.4,.2,0#ERROR |
+> candy day mid@mia a-14 | mia:stop:shock@599.5,-.3,0 |
+> candy day cu@mia a-12 in | mia:look:sad@599.4,.2,0 |
+N Behind me, Leo crossed his arms / with a heavy wrench in his hand.
+> candy day two@leo>mia a-50 d.8 f40 | leo:cross:calm@598.62,-.3,50+hammer mia:look:shock@599.38,-.3,-50 |
+> candy day cu@leo a14 in | leo:look:calm@599.4,.2,0+hammer |
+N He tapped the glowing glass / with his thumb.
+> candy day mid@leo a-14 in | leo:point:tender@599.5,-.3,0 |
+> candy day cu@leo a14 | leo:talk:tender@599.4,.2,0! |
+N "It is not jammed, Mia. / It is out of paper."
+> candy day cu@leo a-14 in | leo:talk:tender@599.4,.2,0! |
+> candy day cu@leo a14 | leo:point:tender@599.4,.2,0! |
+N He pointed at my mouth. / "Then you'll have to do it."
+> candy day two@leo>mia a-50 d.8 f40 | leo:point:tender@598.62,-.3,50! mia:look:shock@599.38,-.3,-50 |
+> candy day cu@leo a-14 in | leo:talk:happy@599.4,.2,0! |
+N I looked at the floor. / Then I looked at him.
+> candy day cu@mia a14 in | mia:down:sad@599.4,.2,0 |
+> candy day cu@mia a-14 in | mia:look:tender@599.4,.2,0 |
+N "I practiced in line."
+> candy day cu@mia a14 in | mia:laugh:tender@599.4,.2,0! |
+
+#u508|THE FOURTH PLATE ON THE TABLE
+voice: Aoede
+cast: mom=mom:1 leo=kid:2 mia=girl:3
+wear: mom=red-dress leo=blue-shirt mia=yellow-shirt
+cover: 2|0.5|FOUR PLATES|THREE CHAIRS
+say: My mom sets four plates for dinner every night even though there are only three of us.
+ask: Who do you share your dinner with?
+about: a mom, her kids, a table, dinner, and sharing
+N My mom sets four plates on the table / every single night. / There are only three of us.
+> home day mid@mom a-14 d.8 | mom:stand:calm@599.4,.2,0+table |
+> home day two@leo>mia a-45 f40 | leo:sit:calm@598.6,-.3,30 mia:sit:calm@599.4,-.3,-30 |
+> home day cu@leo a14 | leo:look:worry@599.4,.2,0 |
+N She places a bowl / on the fourth spot. / She fills it with hot soup.
+> home day mid@mom a16 | mom:stand:tender@599.4,.2,0+table |
+> home day cu@mom a-10 in | mom:down:calm@599.4,.2,0 |
+> home day mid@mom a14 d.9 | mom:hands:tender@599.4,.4,0 |
+N Leo asks who it is for. / Mom just smiles / and stirs the pot.
+> home day cu@leo a-12 in | leo:look:worry@599.4,.2,0 |
+> home day cu@mom a14 | mom:stand:tender@599.4,.2,0 |
+> home day mid@mom a-16 | mom:hands:calm@599.4,.4,0 |
+N We all think she misses my dad. / We all think she expects him back. / We stay quiet.
+> home night cu@mia a14 | mia:look:sad@599.4,.2,0 |
+> home night two@leo>mia a-40 f40 | leo:down:sad@598.6,-.3,30 mia:down:sad@599.4,-.3,-30 |
+> home night mid@leo a16 | leo:sit:sad@598.6,-.3,30 |
+N Then I watch her pack extra sandwiches / in paper bags. / She sets them by the door.
+> home night cu@mom a-14 | mom:down:tender@599.4,.2,0+pad |
+> home night cu@mom a12 | mom:hands:tender@599.4,.2,0+pad |
+> home night full@mom a-20 d.85 | mom:stop:tender@599.4,-.6,0+doorby |
+N She walks out to the street / and rings the bright bell. / She calls out loud.
+> street sunset full@mom a18 d.85 | mom:walk:tender@-601.5,1.6,70 |
+> square sunset mid@mom a-14 | mom:bell:calm@0,-9.6,180 | n=7
+> street sunset cu@mom a12 | mom:shout:happy@-600,1.4,0 |
+N And kids come running from the block. / Kids with empty hands / and tired eyes.
+> street sunset wide@mom a-30 f32 | mom:stand:happy@-600,1.4,0 crowd:run:happy@path | n=8
+> street sunset mid@mia a16 | mia:hands:sad@-600.4,1.4,0 |
+> street sunset cu@leo a-12 | leo:look:sad@-600,1.4,0 |
+N The fourth plate isn't for a ghost. / It is for whoever is hungry.
+> home night mid@mom a-14 | mom:stand:tender@599.4,.2,0+table |
+> home night cu@mom a16 | mom:look:tender@599.4,.2,0 |
+N Tonight there is a line at our door.
+> street night wide@mom a-25 f35 | mom:stand:tender@-600,1.4,0 crowd:walk:calm@path | n=9
+
+#u509|THE TUNNEL NEXT DOOR
+cast: leo=kid:12 sam=teen:13 dan=dad:45
+note: Dig here|Meet me|Under grass
+cover: 0|0.5|DIGGING DOWN|MEETING UP
+say: Two neighbors find a way past their feuding fathers underground.
+ask: What is the longest you have gone without speaking to a neighbor?
+voice: Aoede
+N I was digging a hole in the backyard / when I heard someone dig back. / I stopped my shovel.
+> home day full@leo a16 d.85 in | leo:dig:calm@599.4,-.4,0+holedown |
+> home day cu@leo a-14 in | leo:gasp:shock@599.4,.2,0+holedown |
+> home day mid@leo a12 | leo:stop:calm@599.4,.2,0+holedown |
+N The dirt shifted below. / Two quick knocks hit the bottom / like a secret code.
+> home day cu@leo a16 in | leo:down:worry@599.4,.2,0+holedown |
+> home day xcu@leo a-12 in | leo:look:shock@599.4,.2,0+holedown |
+> home day mid@leo a14 | leo:hold:tender@599.4,.2,0+holedown |
+N I leaned down close. / "Who is there?" / I asked the dark.
+> home day cu@leo a-16 in | leo:down:calm@599.4,.2,0+holedown |
+> home day xcu@leo a14 in | leo:shrug:shock@599.4,.2,0+holedown |
+> home day cu@leo a12 | leo:talk:calm@599.4,.2,0+holedown! |
+N A muffled voice shouted back. / "Pass me the bucket down!" / Through the narrow opening.
+> home day cu@leo a16 in | leo:gasp:shock@599.4,.2,0+holedown |
+> home day mid@leo a-14 in | leo:give:tender@599.4,.2,0+bucketdown! |
+> home day cu@leo a12 | leo:down:calm@599.4,.2,0+holedown |
+N I dropped a plastic bucket down / into the dark opening. / It got pulled right out of sight.
+> home day mid@leo a-16 in | leo:give:calm@599.4,.2,0+bucketdown |
+> home day cu@leo a14 in | leo:down:worry@599.4,.2,0+holedown |
+> home day xcu@leo a-12 | leo:gasp:shock@599.4,.2,0+holedown |
+N Dirt flew up into the air. / A pair of dirty sneakers popped through. / Sam poked his head out smiling.
+> home day full@leo a16 d.85 in | leo:dig:shock@599.4,-.4,0+holedown |
+> home day mid@sam a-14 in | sam:stand:happy@601.2,.2,0 |
+> home day cu@sam a12 in | sam:stand:happy@601.2,.2,0! |
+N Our dads hadn't spoken since nineteen-ninety. / So we built our own bridge / right under the grass.
+> home day mid@dan a14 in | dan:stand:angry@600.6,.2,0 |
+> home day two@leo>sam a-46 d.85 f40 | leo:talk:tender@599.4,.1,45 sam:look:happy@600.2,.1,-45 |
+> home day full@leo a18 d.85 in | leo:walk:happy@599,-.4,60+paper |
+N Both dads walked out with coffee mugs / and stared down the hole / in total silence.
+> home day mid@dan a14 in | dan:stand:angry@599.4,.2,0 |
+> home day mid@dan a14 in | dan:down:angry@599.4,.2,0 |
+> home day cu@dan a-14 | dan:look:worry@599.4,.2,0 |
+N Sam looked up at them / and smiled. / "Need any help with the fence?"
+> home day cu@sam a16 in | sam:look:tender@601.2,.2,0 |
+> home day cu@sam a-14 in | sam:stand:happy@601.2,.2,0 |
+> home day cu@sam a12 | sam:talk:happy@601.2,.2,0! |
+
+#u510|OUR HOUSE GHOST HATES BUYERS
+cast: leo=kid:12 mia=girl:14 max=man:30
+about: a clumsy house ghost who protects our home
+wear: leo=blue-shirt mia=red-dress max=black-suit
+note: SOLD|FOR SALE|PRICE DROP
+cover: 1|0.5|WORST GHOST|BEST FRIEND
+say: A terrible ghost keeps scaring people away from our house.
+ask: Would your sibling protect your home?
+voice: Aoede
+N Our house has a ghost. / He is terrible at it. / A sheet got stuck in the front door.
+> home day mid@leo a14 in | leo:look:calm@599.4,-.3,0 |
+> home day cu@max a-14 in | max:stand:worry@599.4,-.3,0 |
+> home day full@max a18 d.8 in | max:gasp:shock@599.4,-.3,0+door |
+N He rattled a chain. / It hit a flower pot. / He tripped over a garden hose.
+> home day mid@max a-14 | max:stand:angry@599.4,-.3,0+lantern |
+> home day cu@max a14 | max:gasp:shock@599.4,-.3,0+flowersdown |
+> home day full@max a-18 d.8 | max:down:worry@599.4,-.3,0 |
+N A rich man in a suit walked up the path. / He held a clipboard. / He looked at the price tag.
+> path day two@max>leo a-46 d.95 f40 | max:walk:calm@-.95,-24,180 leo:look:calm@-.05,-24,180+pad |
+> path day cu@max a14 | max:hold:calm@-.6,-24,180+pad |
+> path day mid@max a-14 | max:look:worry@-.6,-24,180+card#PRICE_DROP |
+N Our ghost jumped out from the porch. / He shook a broom in the air. / He tripped on his own sheet.
+> home day mid@max a-14 | max:stand:shock@599.4,-.3,0+broom |
+> home day cu@max a14 | max:overhead:angry@599.4,-.3,0+broom |
+> home day full@max a-18 d.8 | max:down:shock@599.4,-.3,0 |
+N The rich man turned around fast. / He dropped his clipboard. / He ran down the street.
+> street day cu@max a14 | max:gasp:shock@-600,1.4,0 |
+> street day full@max a-18 d.8 | max:down:shock@-600,1.4,0+pad |
+> street day wide@max a0 d1.3 | max:run:shock@-600,1.6,70 |
+N I thought our ghost was just clumsy. / Then he winked at me through the glass.
+> home day cu@leo a14 in | leo:look:worry@599.4,-.3,0 |
+> home day est:window in | max:peek:smirk@599.55,2.5,0 |
+N I followed him to the attic. / He hid a stack of real estate papers. / Every house price dropped by half.
+> room day two@leo>max a-50 d.8 f40 | leo:look:calm@598.62,-.3,50 max:stand:happy@599.38,-.3,-50+paper |
+> room day cu@max a14 | max:give:happy@599,1.4,0+paper |
+> room day mid@max a-14 | max:hold:happy@599,1.4,0+card#PRICE_DROP |
+N He scared away every single buyer. / So my parents could afford the mortgage.
+> street day two@max>leo a-50 d.85 f40 | max:shout:angry@-600.42,1.5,45 leo:stand:happy@-599.6,1.5,-45 |
+> home day two@leo>mia a-50 d.85 f40 | leo:stand:happy@598.62,-.3,50 mia:stand:happy@599.38,-.3,-50 |
+N Today the sign changed from for sale to sold. / He floated down the stairs with a balloon.
+> home day mid@leo a-14 | leo:look:happy@599.4,-.3,0+card#SOLD |
+> home day full@max a18 d.8 | max:down:happy@599.4,-.3,0+balloons | stairs=0
+N He held out a hand for a high five.
+> home day two@leo>max a-50 d.85 f40 | leo:give:happy@598.62,-.3,50 max:give:happy@599.38,-.3,-50 |
+
+#u511|THE RESTAURANT WITH NO PRICES
+cast: rosie=waitress:1 paul=man:2 leo=kid:3~paul
+about: a diner with no prices and a surprising tip
+wear: rosie=pink-dress paul=grey-suit leo=red-shirt
+note: PAID|NINETEEN|EIGHTY-EIGHT
+cover: 1|0.5|PAY WHAT YOU|HE PAID A PENNY
+say: At Rosie's diner, there are no prices on the menu. You pay what you think the food is worth.
+ask: Would you confront someone who left a terrible tip?
+voice: Aoede
+N At Rosie's diner, / there are no prices on the menu. / You pay what you think the food is worth.
+> diner day est:diner in |  |
+> diner day two@paul>rosie a-46 d.95 f40 in | paul:sit:calm@598.62,-.3,50 rosie:talk:happy@599.38,-.3,-50+pad |
+> diner day cu@rosie a14 in | rosie:hold:happy@599.4,-.3,0+pad |
+N Rosie was three weeks behind on rent. / We all knew she might lose the place.
+> diner day mid@rosie a-14 in | rosie:stand:worry@599.4,-.3,0 |
+> diner day cu@leo a14 in | leo:look:worry@599.4,-.3,0 |
+N A rich man walked in / in a sharp suit. / He ordered the steak and eggs.
+> diner day full@paul a18 in | paul:walk:calm@599.4,-.3,0 |
+> diner day cu@paul a-14 in | paul:stand:calm@599.4,-.3,0 |
+> diner day two@rosie>paul a-46 d.95 f40 in | rosie:talk:happy@598.62,-.3,50 paul:talk:calm@599.38,-.3,-50 |
+N He ate every bite. / Then he dropped a single coin / onto the shiny tray.
+> diner day mid@paul a14 in | paul:sit:calm@599.4,-.3,0 |
+> diner day two@paul>rosie a-46 d.95 f40 in | paul:give:calm@598.62,-.3,50+coin rosie:hold:shock@599.38,-.3,-50+tray |
+> diner day cu@rosie a-14 in | rosie:hold:shock@599.4,-.3,0+tray |
+N One shiny penny. / The whole diner went dead quiet. / Rosie just smiled and took the tray.
+> diner day xcu@rosie a10 in | rosie:look:shock@599.4,-.3,0+coin |
+> diner day full@crowd a0 d1.2 | crowd:watch:worry | n=6
+> diner day mid@rosie a-14 in | rosie:stand:tender@599.4,-.3,0+tray |
+N I glared at him. / "How can you pay a penny / for the best meal in town?"
+> diner day cu@leo a14 in | leo:look:angry@599.4,-.3,0 |
+> diner day two@leo>paul a-46 d.95 f40 in | leo:shout:angry@598.62,-.3,50! paul:look:calm@599.38,-.3,-50 |
+> diner day cu@leo a-14 in | leo:talk:angry@599.4,-.3,0! |
+N He didn't even look up. / He just stood and walked out / into the bright street.
+> diner day cu@paul a14 in | paul:sit:calm@599.4,-.3,0 |
+> diner day mid@paul a-14 in | paul:stop:calm@599.4,-.3,0 |
+> street day full@paul a18 in | paul:walk:calm@-601.5,1.6,70 |
+N Rosie wiped down the counter. / She picked up the tiny coin / and turned the paper slip over.
+> diner day mid@rosie a14 in | rosie:stand:calm@599.4,-.3,0 |
+> diner day cu@rosie a-14 in | rosie:hold:calm@599.4,-.3,0+coin |
+> diner day cu@rosie a10 in | rosie:hold:tender@599.4,-.3,0+paper |
+N I looked at what was written. / "Paid, nineteen eighty-eight."
+> diner day cu@leo a-14 in | leo:look:shock@599.4,-.3,0 |
+> diner day cu@rosie a14 in | rosie:talk:happy@599.4,-.3,0+paper#PAID! |
+N Rosie laughed softly / and pointed at the old brick wall. / "That man washed dishes here / when he had nothing."
+> diner day cu@rosie a-14 in | rosie:laugh:happy@599.4,-.3,0 |
+> diner day mid@rosie a14 in | rosie:point:happy@599.4,-.3,0 |
+> diner day cu@rosie a-14 in | rosie:talk:tender@599.4,-.3,0! |
+> diner day mid@rosie in a14 | rosie:talk:tender@599.4,-.3,0! |
+N "He bought this building this morning / just to hand me the keys."
+> diner day two@leo>rosie a-46 d.95 f40 in | leo:gasp:shock@598.62,-.3,50 rosie:give:happy@599.38,-.3,-50! |
+> diner day two@leo>rosie d.95 f40 in a-46 | leo:gasp:shock@598.62,-.3,50 rosie:give:happy@599.38,-.3,-50! |

@@ -30,7 +30,24 @@
   "The Echo of Tomorrow",
   "The Shadow's Shadow",
   "The Mailbox With No House",
-  "Everyone Remembers My Brother"
+  "Everyone Remembers My Brother",
+  "My Reflection Is Late",
+  "The Umbrella That Knows",
+  "The Honesty Bench",
+  "The Apology Machine",
+  "The Leftover Toast",
+  "Letters to Nowhere",
+  "The Third Coffee Cup",
+  "The Bus With One Seat Taken",
+  "He Waves at Two A.M.",
+  "My Coach Never Learned My Name",
+  "She Kept Setting Four Plates",
+  "The Hole in the Backyard",
+  "The Coat That Remembers",
+  "The Door That Only Opens for Kids",
+  "The World's Worst Ghost",
+  "The Quiet Car",
+  "The Restaurant With No Prices"
  ],
  "made": {
   "u500": {
@@ -132,6 +149,108 @@
     "ending": 9,
     "overall": 8
    }
+  },
+  "u506": {
+   "concept": "The Umbrella That Knows",
+   "cat": "D",
+   "scores": {
+    "hook": 8,
+    "send_it": 9,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 7,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u507": {
+   "concept": "The Apology Machine",
+   "cat": "F",
+   "scores": {
+    "hook": 8,
+    "send_it": 9,
+    "curiosity": 7,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 7,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u508": {
+   "concept": "She Kept Setting Four Plates",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u509": {
+   "concept": "The Hole in the Backyard",
+   "cat": "G",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u510": {
+   "concept": "The World's Worst Ghost",
+   "cat": "E",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 7,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u511": {
+   "concept": "The Restaurant With No Prices",
+   "cat": "F",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 9,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -159,11 +278,18 @@
   "The Echo of Tomorrow": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Shadow's Shadow": "still too weak: hook, send_it, originality, emotion, twist, logic, natural_speech, ending, overall",
   "The Mailbox With No House": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
-  "Everyone Remembers My Brother": "still too weak: hook, send_it, originality, emotion, twist, logic, pictures, ending, overall"
+  "Everyone Remembers My Brother": "still too weak: hook, send_it, originality, emotion, twist, logic, pictures, ending, overall",
+  "My Reflection Is Late": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Honesty Bench": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Leftover Toast": "1 mistakes left: u508: 21 cuts, must be 34 to 45 (split pieces)",
+  "Letters to Nowhere": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall, originality",
+  "The Third Coffee Cup": "still too weak: hook, send_it, curiosity, originality, twist, logic, natural_speech, ending, overall, originality",
+  "The Bus With One Seat Taken": "still too weak: originality, twist, logic, ending, overall",
+  "He Waves at Two A.M.": "still too weak: originality",
+  "My Coach Never Learned My Name": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Coat That Remembers": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Door That Only Opens for Kids": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall",
+  "The Quiet Car": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall"
  },
- "again": 1,
- "draft": {
-  "concept": "My Reflection Is Late",
-  "text": "#u506|MY DAUGHTER'S LATE REFLECTION\nvoice: Aoede\ncast: mom=mom:30 lily=kido:4 mia=kido:4~lily doctor=doctor:45\ncover: 0|0.5|HER REFLECTION...|IS LAGGING.\nsay: My daughter's reflection is taking a second to catch up. The doctor says it is finally time for them to meet.\nask: Have you ever seen something that did not look right in a mirror?\nN My daughter's reflection is late. / Every single morning, / Lily waves at it.\nN But the girl inside / takes a second to wave back.\nN \"She's sleepy, Mommy.\" / She presses a lollipop to the glass.\nN The other girl just stares / before she finally reaches out.\nN I told Lily it was magic. / The glass was just old.\nN But it was a window. / Behind it was her twin, Mia.\nN Mia had been in a coma. / She was barely moving.\nN The doctors said her brain / was trying to find its way.\nN Lily didn't know about tubes. / She thought her reflection was playing.\nN Yesterday, Lily did a spin / and then stopped to wait.\nN But the girl on the other side / didn't wait at all.\nN She spun around / at the same time / with a huge smile.\nN I didn't see a reflection. / I saw her coming back.\nN Lily touched the glass / and she whispered, / \"I caught you.\""
- }
+ "again": 1
 }
