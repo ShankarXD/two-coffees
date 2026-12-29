@@ -42,6 +42,12 @@
    "link": "https://www.instagram.com/reel/Dhf-cM6vbKw/",
    "at": "2026-12-28T11:53-05:00",
    "grid": false
+  },
+  "2026-12-28-1": {
+   "story": "u012",
+   "id": "18153069676559695",
+   "link": "https://www.instagram.com/reel/DhgwH_UBkX2/",
+   "at": "2026-12-28T19:07-05:00"
   }
  },
  "used": [
@@ -51,11 +57,11 @@
   "u004",
   "u005",
   "u006",
-  "u011"
+  "u011",
+  "u012"
  ],
  "bad": {},
  "per_day": 3,
  "trial": false,
- "key": "",
- "sending": "u012"
+ "key": ""
 }
