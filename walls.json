@@ -15,7 +15,8 @@
 "some seats are only yours",
 "i saved you the window i saved you the last bite",
 "he noticed the cold cup she noticed him noticing",
-"ask me again tomorrow same answer always you"
+"ask me again tomorrow same answer always you",
+"come early stay late"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -113,6 +114,12 @@
 "kind": "P",
 "at": "2026-12-28T20:09-05:00",
 "facebook": "1596053073580738_122096997051606816"
+},
+"2026-12-29-1": {
+"line": "Come early. Stay late.",
+"kind": "C",
+"at": "2026-12-29T07:00-05:00",
+"facebook": "1596053073580738_122097442461606816"
 }
 },
 "looks": [
@@ -434,7 +441,11 @@
 "v": "Achird"
 }
 }
+},
+{
+"set": "rooftop",
+"c": null
 }
 ],
-"n": 16
+"n": 17
 }
