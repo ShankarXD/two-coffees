@@ -558,3 +558,61 @@ N Rosie laughed softly / and pointed at the old brick wall. / "That man washed d
 N "He bought this building this morning / just to hand me the keys."
 > diner day two@leo>rosie a-46 d.95 f40 in | leo:gasp:shock@598.62,-.3,50 rosie:give:happy@599.38,-.3,-50! |
 > diner day two@leo>rosie d.95 f40 in a-46 | leo:gasp:shock@598.62,-.3,50 rosie:give:happy@599.38,-.3,-50! |
+
+#u512|THE FIFTY DOLLAR CALL
+cast: sam=kid:14 hall=man:78
+note: PAID|MARY|LISTEN
+cover: 4|0.5|HIS MONTHLY BILL|A DEAD VOICE
+say: A boy finds out why his elderly neighbor keeps paying a phone bill for nobody.
+ask: Would you keep paying for a voice you lost?
+voice: Aoede
+N Every single month, / Mr. Hall pays fifty dollars / for a phone nobody answers.
+> street day full@sam a10 d.8 in | sam:walk:calm@-601.5,1.6,70 |
+> home day mid@hall a-14 | hall:stand:sad@599.4,.2,0+phone |
+> home day cu@hall a12 | hall:look:sad@599.4,.2,0 |
+N The heavy landline / sits on his wooden desk / and never rings.
+> home day est:home |  |
+> home day mid@hall a14 | hall:chair:calm@599.4,.2,0+phone |
+> home day xcu@hall a-10 | hall:look:calm@599.4,.2,0 |
+N I thought he was just confused / by how modern phones work.
+> street day cu@sam a-14 | sam:look:calm@-600,1.4,0 |
+> street day mid@sam a14 | sam:talk:calm@-600,1.4,0 |
+N Yesterday he left his front door open / by mistake.
+> home day est:home |  |
+> home day full@hall a14 d.85 in | hall:stand:calm@599.4,.2,0 |
+N I walked inside / to hand him his mail / and heard him pressing buttons.
+> home day full@sam a-20 d.85 | sam:walk:calm@599.4,-.3,0 |
+> home day two@sam>hall a-44 f40 | sam:give:calm@599.9,.3,40+letter hall:talk:calm@600.9,.3,-40 |
+> home day cu@hall a14 | hall:stand:tender@599.4,.2,0+phone |
+N He dialed his own old number / on a small phone.
+> home day mid@hall a-14 | hall:stand:tender@599.4,.2,0+phone |
+> home day cu@hall a12 | hall:look:tender@599.4,.2,0+phone |
+N A soft recorded voice answered / from ten years ago.
+> home day est:home |  |
+> home day mid@hall a14 | hall:stand:tender@599.4,.2,0+phone |
+N "Hi, you reached Mary and Arthur. / Leave a message after the tone."
+> home day two@sam>hall a-44 f40 | sam:stand:shock@599.9,.3,40 hall:stand:tender@600.9,.3,-40+phone |
+> home day cu@hall a14 | hall:talk:tender@599.4,.2,0+phone! |
+N Tears fell on his shirt / as he whispered, / "I miss you, Mary."
+> home day cu@hall a12 | hall:down:cry@599.4,.2,0+phone |
+> home day xcu@hall a-8 | hall:look:cry@599.4,.2,0 |
+> home day mid@hall a14 | hall:talk:cry@599.4,.2,0+phone! |
+N The phone company said the recording vanishes / the day he stops paying.
+> street day est:street |  |
+> street day mid@sam a-14 | sam:talk:calm@-600,1.4,0 |
+N Fifty dollars every month / just to hear her say his name.
+> home day mid@hall a14 | hall:stand:sad@599.4,.2,0+phone |
+> home day cu@hall a-12 | hall:look:tender@599.4,.2,0 |
+N So I took my laptop / and copied her voice file.
+> home day mid@sam a-14 | sam:stand:calm@599.4,.2,0+pad |
+> home day cu@sam a12 | sam:look:calm@599.4,.2,0+pad |
+N I put a tiny memory chip / right into his palm.
+> home day two@sam>hall a-44 f40 | sam:give:happy@599.9,.3,40+card hall:talk:happy@600.9,.3,-40 |
+> home day cu@hall a14 | hall:look:happy@599.4,.2,0+card |
+N "She left you one last message / at the very end," I said.
+> home day mid@sam a-14 | sam:talk:happy@599.4,.2,0! |
+> home day cu@hall a12 | hall:look:tender@599.4,.2,0 |
+N He pressed play / and finally smiled.
+> home day mid@hall a14 | hall:stand:tender@599.4,.2,0+pad |
+> home day cu@hall a-12 | hall:look:happy@599.4,.2,0+pad |
+about: boy copies old phone recording neighbor

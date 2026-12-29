@@ -47,7 +47,28 @@
   "The Door That Only Opens for Kids",
   "The World's Worst Ghost",
   "The Quiet Car",
-  "The Restaurant With No Prices"
+  "The Restaurant With No Prices",
+  "The Last Voicemail",
+  "The Floor is Actually Lava",
+  "The Last Five Percent",
+  "The Soup That Always Cools",
+  "The Shadow That Walks Ahead",
+  "The Chair That Knows My Secrets",
+  "The Mirror That Lags Behind",
+  "The Door That Hates Whispers",
+  "The Floor That Counts Steps",
+  "The Umbrella That Floats Away",
+  "The Map That Shrinks",
+  "The Clock That Runs Backward",
+  "The Pen That Refuses to Write Lies",
+  "The Shoes That Only Walk Up",
+  "The Elevator Goes to Yesterday",
+  "The Bridge That Asks a Question",
+  "The Woman Who Knew My Order",
+  "The Mug That Never Empties",
+  "The Jacket That Hugs Back",
+  "The Alarm That Bites",
+  "The Plant That Hates Pop Music"
  ],
  "made": {
   "u500": {
@@ -251,6 +272,23 @@
     "ending": 8,
     "overall": 8
    }
+  },
+  "u512": {
+   "concept": "The Last Voicemail",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 9,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 7,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 9,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -289,7 +327,27 @@
   "My Coach Never Learned My Name": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
   "The Coat That Remembers": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Door That Only Opens for Kids": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall",
-  "The Quiet Car": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall"
+  "The Quiet Car": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Floor is Actually Lava": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Last Five Percent": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Soup That Always Cools": "still too weak: hook, send_it, curiosity, originality, emotion, twist, natural_speech, pictures, ending, overall",
+  "The Shadow That Walks Ahead": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Chair That Knows My Secrets": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Mirror That Lags Behind": "1 mistakes left: u513: 19 cuts, must be 34 to 45 (split pieces)",
+  "The Door That Hates Whispers": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "The Floor That Counts Steps": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Umbrella That Floats Away": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Map That Shrinks": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Clock That Runs Backward": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality",
+  "The Pen That Refuses to Write Lies": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Shoes That Only Walk Up": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Elevator Goes to Yesterday": "still too weak: logic, originality",
+  "The Bridge That Asks a Question": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "The Woman Who Knew My Order": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "The Mug That Never Empties": "still too weak: originality, twist, logic, ending, overall",
+  "The Jacket That Hugs Back": "still too weak: curiosity",
+  "The Alarm That Bites": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Plant That Hates Pop Music": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall"
  },
  "again": 1
 }
