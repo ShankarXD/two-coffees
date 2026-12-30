@@ -811,3 +811,111 @@ N I hung up the phone. / Ten minutes later, / the doorbell rang.
 > home morning cu@mia a14 in | mia:down:happy@599.6,-.3,0+phone |
 > home morning mid@dan a-16 | dan:stand:calm@599.4,-.2,0 |
 > street morning two@dan>mia a-45 f40 | dan:walk:happy@-600,1.4,0 mia:stand:happy@-599.6,1.5,-45 |
+
+#u517|THE PERFECTIONIST'S POTATO
+voice: Aoede
+cast: ben=dad:58 ana=woman:28~ben little=kid:5~ana
+wear: ben=white-shirt,black-pants ana=navy-suit,black-glasses little=pink-dress
+note: Her first blueprint.|My only|perfect thing.
+cover: 0|0.5|THE CRITIC'S MUG|A PERFECT FLAW
+say: My dad is a world-class architect who demands perfection. So why does he drink from a lumpy, leaking ceramic mug every morning?
+about: a daughter, her father and a ceramic potato
+ask: Do you have something imperfect that you would never trade for the world?
+N My dad is drinking espresso / from a lumpy potato / that leaks on his shirt.
+> home morning mid@ben a14 | ben:sit:calm@599.4,-.3,0+jar#POTATO |
+> home morning cu@ben a-14 in | ben:hold:calm@599.4,.2,0+jar |
+> home morning xcu@ben a12 | ben:look:worry@599.4,.2,0 |
+N He is an architect / who thinks my designs / are structurally unsound.
+> home morning full@ben a-14 | ben:point:angry@599.5,-.3,0+pad#BLUEPRINT |
+> home morning two@ana>ben a-44 f40 | ana:hold:worry@598.62,-.3,50+notebook ben:cross:angry@599.38,-.3,-50 |
+> home morning cu@ben a14 in | ben:talk:angry@599.4,.2,0! |
+N He even called my project / "cowardly and weak."
+> home morning cu@ana a-14 | ana:look:sad@599.4,.2,0 |
+> home morning mid@ben a14 in | ben:shout:angry@599.4,-.3,0! |
+N "That mug is a disaster," I said. / "Let me buy you porcelain."
+> home morning two@ana>ben a-44 f40 | ana:talk:angry@598.62,-.3,50! ben:look:calm@599.38,-.3,-50+jar |
+> home morning cu@ana a-14 in | ana:talk:smirk@599.4,.2,0! |
+N He just grunted / and wiped a stain / off his leather journal.
+> home morning cu@ben a14 | ben:talk:calm@599.4,.2,0! |
+> home morning mid@ben a-14 in | ben:down:calm@599.4,-.3,0+jar |
+> home morning xcu@ben a12 | ben:look:calm@599.4,.2,0+notebook |
+N I found the photo / in his heavy metal toolbox.
+> room day cu@ana a-14 | ana:look:shock@599.4,.2,0+paper |
+> room day mid@ana a14 | ana:kneel:shock@599.5,-.3,0+opencase |
+N It's me at five, / holding a clay lump / like a holy relic.
+> street sunrise full@little a-14 | little:hold:happy@-600,1.4,0+jar | flashback
+> street sunrise cu@little a14 in | little:look:happy@-600,1.4,0+jar | flashback
+> street sunrise xcu@little a-12 | little:laugh:happy@-600,1.4,0+jar | flashback
+N On the back, he wrote: / "Her first blueprint. / My only perfect thing."
+> room day est:paper in |  |
+> room day cu@ana a14 | ana:look:tender@599.4,.2,0+letter |
+> room day xcu@ana a-8 in | ana:look:cry@599.4,.2,0+letter |
+N I spent weeks / making a matching plate.
+> home day mid@ana a-14 | ana:kneel:calm@599.5,-.3,0+tray |
+> home day cu@ana a14 in | ana:hold:happy@599.4,.2,0+tray |
+N He held it up / and sighed through his nose.
+> home day mid@ben a-14 | ben:hold:calm@599.4,-.3,0+tray |
+> home day cu@ben a14 in | ben:look:calm@599.4,.2,0 |
+N "The glaze is amateur / and the weight is unbalanced."
+> home day cu@ben a-14 | ben:talk:angry@599.4,.2,0! |
+> home day two@ben>ana a-44 f40 | ben:point:angry@598.62,-.3,50! ana:look:worry@599.38,-.3,-50 |
+N He scraped his toast / onto the lumpy plate. / "It will have to do."
+> home day mid@ben a14 | ben:down:calm@599.4,-.3,0+tray |
+> home day cu@ben a-14 in | ben:look:calm@599.4,.2,0+tray |
+> home day two@ben>ana a-44 f40 | ben:talk:calm@598.62,-.3,50! ana:look:tender@599.38,-.3,-50 |
+N He's still the harshest critic / that I know.
+> home day cu@ben a14 | ben:look:angry@599.4,.2,0 |
+> home day cu@ana a-14 in | ana:look:happy@599.4,.2,0 |
+N He just knows / that some things / don't need a blueprint.
+> home morning two@ben>ana a-44 f40 | ben:sit:calm@598.62,-.3,50+jar ana:sit:happy@599.38,-.3,-50+tray |
+> home morning cu@ben a-14 in | ben:look:tender@599.4,.2,0+jar |
+> home morning wide@ben a14 | ben:sit:calm@599.5,-.3,0+jar | asleep
+
+#u518|THE BLACKED OUT PAGE
+cast: leo=teen:1 rose=grandma:2
+note: Toll House Cookies|Preheat to 375|Two cups of chips
+wear: leo=blue-shirt rose=green-apron
+about: a grandson, his grandma, and a secret recipe book
+cover: 3|0.5|GRANDMA'S SECRET|PAGE BLACKED OUT
+say: Grandma hid one single page in her old cookbook with thick black marker.
+ask: What family secret was she really hiding from everyone?
+N Every cookie grandma baked / tasted great. / So I asked for her recipe book.
+> home day two@leo>rose a-46 d.95 f40 in | leo:talk:happy@599.02,.2,45! rose:give:tender@599.78,.2,-45+notebook |
+> home day cu@rose a14 in | rose:talk:tender@599.4,.2,0! |
+> home day cu@leo a-14 in | leo:stand:happy@599.4,.2,0! |
+N She handed me the heavy leather binder / with a warning smile. / One page was completely blacked out with marker.
+> home day mid@rose a16 in | rose:give:tender@599.5,-.3,0+notebook |
+> home day cu@rose a-16 in | rose:talk:smirk@599.4,.2,0! |
+> room night est:paper in |  |
+N I traced the thick ink / with my finger. / "What are you hiding here?" I asked.
+> room night cu@leo a16 in | leo:look:calm@599.4,.2,0+paper |
+> room night xcu@leo a-14 in | leo:stand:calm@599.4,.2,0+paper |
+> room night cu@leo a16 in | leo:talk:worry@599.4,.2,0+paper! |
+N Her label floating in the air / read forty years of magic. / She just laughed and walked away.
+> room night cu@leo a14 in | leo:stand:calm@599.4,.2,0#40_YEARS |
+> room night mid@leo a-16 in | leo:look:happy@599.5,-.3,0#MAGIC |
+> home day mid@rose a16 in | rose:laugh:laugh@599.5,-.3,0 |
+N I held the heavy book under the kitchen lamp / late at night. / I held a razor blade to the edge of the page.
+> home day mid@leo a-16 d.85 in | leo:hold:calm@599.5,-.3,0+notebook |
+> room night cu@leo a14 in | leo:look:calm@599.4,.2,0+notebook |
+> room night xcu@leo a-16 in | leo:hold:shock@599.4,.2,0+card |
+N I peeled back the dark marker tape / very slowly. / My heart beat fast in the quiet room.
+> room night cu@leo a14 in | leo:look:shock@599.4,.2,0+paper |
+> room night xcu@leo a16 in | leo:look:worry@599.4,.2,0+paper |
+> room night cu@leo a14 in | leo:gasp:shock@599.4,.2,0! |
+N I expected ancient potion notes / or a stolen bakery formula. / Instead, bold letters stared right back at me.
+> room night cu@leo a16 in | leo:look:shock@599.4,.2,0+paper |
+> room night mid@leo a-14 in | leo:look:shock@599.5,-.3,0+paper |
+> room night xcu@leo a16 in | leo:look:shock@599.4,.2,0+paper |
+N It was the Toll House cookie recipe / printed right off the back / of the chocolate chip package.
+> room night cu@leo a-14 in | leo:look:shock@599.4,.2,0+paper |
+> room night mid@leo a16 in | leo:look:happy@599.5,-.3,0+paper |
+> room night xcu@leo a-14 in | leo:look:happy@599.4,.2,0+paper |
+N Grandma walked in with a tray of fresh dough / and caught me red-handed. / She grinned and handed me a wooden spoon.
+> home day two@leo>rose a-46 d.95 f40 in | leo:look:shock@599.02,.2,45+paper rose:stand:happy@599.78,.2,-45+tray |
+> home day cu@rose a14 in | rose:talk:happy@599.4,.2,0+tray! |
+> home day two@leo>rose a-44 d.95 f40 in | leo:talk:happy@599.02,.2,45 rose:give:tender@599.78,.2,-45 |
+N "Best recipe ever printed," she whispered. / We laughed until our stomachs hurt / right there on the kitchen floor.
+> home day cu@rose a-16 in | rose:talk:happy@599.4,.2,0! |
+> home day two@leo>rose a-46 d.95 f40 in | leo:laugh:laugh@599.02,.2,45 rose:laugh:laugh@599.78,.2,-45 |
+> home day full@leo a158 d.85 in | leo:sit:happy@599.5,-1.2,0 |

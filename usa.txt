@@ -759,54 +759,54 @@ say: In our town you can see how many goodbyes you have left with someone. My gr
 ask: Who would you never say goodbye to?
 N Everybody I know / has a number over their head. / It's how many goodbyes we have left.
 > street day full@crowd a10 d.8 in | crowd:wave:happy#812,95,1204,33 | n=7
-> street day mid@me a-14 in | me:look:calm@-600,1.4,0 | 
-> street day cu@neigh a14 | neigh:wave:happy@-600,1.4,0#95 | 
+> street day mid@me a-14 in | me:look:calm@-600,1.4,0 |
+> street day cu@neigh a14 | neigh:wave:happy@-600,1.4,0#95 |
 N Mom has nine thousand. / My best friend has four hundred. / Then we drove to Grandpa's.
-> home day mid@mom a-14 | mom:wave:laugh@599.4,.2,0#9,000 | 
-> school day mid@bud a14 | bud:wave:laugh@599.6,-.2,0#400 | 
-> street day full@pa a14 d.85 in | pa:wave:laugh@-600,1.2,0#2 | 
+> home day mid@mom a-14 | mom:wave:laugh@599.4,.2,0#9000 |
+> school day mid@bud a14 | bud:wave:laugh@599.6,-.2,0#400 |
+> street day full@pa a14 d.85 in | pa:wave:laugh@-600,1.2,0#2 |
 N Two.
-> street day cu@pa a-12 in | pa:look:happy@-600,1.2,0#2 | 
+> street day cu@pa a-12 in | pa:look:happy@-600,1.2,0#2 |
 N I couldn't breathe. / We had lunch. / Then Mom said, "Say goodbye."
-> street day xcu@me a10 in | me:gasp:shock@-600,1.4,0 | 
-> home day two@me>pa a-44 f40 | me:chair:cry@599.9,.3,40 pa:chair:laugh@600.9,.3,-40#2 | 
-> home day mid@mom a14 | mom:talk:calm@599.4,.2,0! | 
+> street day xcu@me a10 in | me:gasp:shock@-600,1.4,0 |
+> home day two@me>pa a-44 f40 | me:chair:cry@599.9,.3,40 pa:chair:laugh@600.9,.3,-40#2 |
+> home day mid@mom a14 | mom:talk:calm@599.4,.2,0! |
 N "Bye, Grandpa." / And I watched it change.
-> street sunset cu@me a-14 | me:wave:cry@-600,1.4,0! | 
-> street sunset cu@pa a14 in | pa:wave:tender@-600,1.2,0#2/~1 | 
+> street sunset cu@me a-14 | me:wave:cry@-600,1.4,0! |
+> street sunset cu@pa a14 in | pa:wave:tender@-600,1.2,0#2/~1 |
 N One. / One goodbye left. / Forever.
-> street sunset xcu@pa a-8 in | pa:look:tender@-600,1.2,0#~1 | 
-> street sunset cu@me a12 in | me:down:cry@-600,1.4,0 | 
-> room night mid@me a14 in | me:sitsad:cry@599.4,.2,0 | 
+> street sunset xcu@pa a-8 in | pa:look:tender@-600,1.2,0#~1 |
+> street sunset cu@me a12 in | me:down:cry@-600,1.4,0 |
+> room night mid@me a14 in | me:sitsad:cry@599.4,.2,0 |
 N I cried all night. / Then I read the rule again. / And I sat up.
-> room night cu@me a-14 in | me:down:cry@599.4,.2,0 | 
-> room night est:paper in | | 
-> room night cu@me a12 in | me:gasp:smirk@599.4,.2,0 | 
+> room night cu@me a-14 in | me:down:cry@599.4,.2,0 |
+> room night est:paper in |  |
+> room night cu@me a12 in | me:gasp:smirk@599.4,.2,0 |
 N It doesn't count days. / It doesn't count visits. / It counts goodbyes.
-> room night mid@me a-14 | me:point:smirk@599.4,.2,0! | 
-> room night cu@me a14 | me:talk:happy@599.4,.2,0! | 
-> room night xcu@me a-8 in | me:look:smirk@599.4,.2,0 | 
+> room night mid@me a-14 | me:point:smirk@599.4,.2,0! |
+> room night cu@me a14 | me:talk:happy@599.4,.2,0! |
+> room night xcu@me a-8 in | me:look:smirk@599.4,.2,0 |
 N So next Sunday, I had lunch with Grandpa. / And when Mom said, "Say goodbye," / I looked at him.
-> home day two@me>pa a-44 f40 | me:chair:laugh@599.9,.3,40 pa:chair:laugh@600.9,.3,-40#~1 | 
-> home day mid@mom a14 | mom:talk:calm@599.4,.2,0! | 
-> street day cu@me a-14 in | me:look:smirk@-600,1.4,0 | 
+> home day two@me>pa a-44 f40 | me:chair:laugh@599.9,.3,40 pa:chair:laugh@600.9,.3,-40#~1 |
+> home day mid@mom a14 | mom:talk:calm@599.4,.2,0! |
+> street day cu@me a-14 in | me:look:smirk@-600,1.4,0 |
 N "I'll be right back," / I said.
-> street day mid@me a14 in | me:talk:smirk@-600,1.4,0! | 
-> street day full@me a-20 d.85 | me:run:laugh@-601,1.6,-70 | 
+> street day mid@me a14 in | me:talk:smirk@-600,1.4,0! |
+> street day full@me a-20 d.85 | me:run:laugh@-601,1.6,-70 |
 N The number didn't move.
-> street day cu@pa a12 in | pa:shrug:smirk@-600,1.2,0#~1 | 
+> street day cu@pa a12 in | pa:shrug:smirk@-600,1.2,0#~1 |
 N And Grandpa winked. / Because he knew too.
-> street day xcu@pa a-8 in | pa:look:smirk@-600,1.2,0#~1 | 
-> street day mid@pa a14 | pa:laugh:laugh@-600,1.2,0#~1 | 
+> street day xcu@pa a-8 in | pa:look:smirk@-600,1.2,0#~1 |
+> street day mid@pa a14 | pa:laugh:laugh@-600,1.2,0#~1 |
 N "Be right back" at Christmas. / "Be right back" at his birthday. / "Be right back" at the hospital.
 > home night two@me>pa a-44 f40 | me:wave:laugh@599,.3,40+gift pa:wave:laugh@599.9,.3,-40#~1 | confetti
 > diner day two@me>pa a-44 f40 | me:wave:laugh@599,.3,40 pa:cheer:laugh@599.9,.3,-40+gift#~1 | confetti
-> ward day mid@pa a14 d1.1 in | pa:bed:happy@bed#~1 | 
+> ward day mid@pa a14 d1.1 in | pa:bed:happy@bed#~1 |
 N That was six years ago. / He's ninety-one now. / His number is still one.
-> street day full@pa a14 d.85 in | pa:dance:laugh@-600,1.2,0#91_YEARS_OLD | 
-> street day cu@pa a-12 | pa:hipshand:smirk@-600,1.2,0#~1 | 
-> street sunset two@me>pa a-46 d.85 f40 | me:hug:laugh@-600.4,1.4,50 pa:hug:laugh@-599.65,1.4,-50#^1 | 
+> street day full@pa a14 d.85 in | pa:dance:laugh@-600,1.2,0#91_YEARS_OLD |
+> street day cu@pa a-12 | pa:hipshand:smirk@-600,1.2,0#~1 |
+> street sunset two@me>pa a-46 d.85 f40 | me:hug:laugh@-600.4,1.4,50 pa:hug:laugh@-599.65,1.4,-50#^1 |
 N And we are never, / ever, / going to use it.
-> street sunset two@me>pa a180 d1.25 | me:walk:happy@-600.5,1.4,0 pa:walk:happy@-599.6,1.4,0#^1 | 
-> street sunset cu@pa a14 in | pa:look:tender@-600,1.2,0#^1 | 
+> street sunset two@me>pa a180 d1.25 | me:walk:happy@-600.5,1.4,0 pa:walk:happy@-599.6,1.4,0#^1 |
+> street sunset cu@pa a14 in | pa:look:tender@-600,1.2,0#^1 |
 > street night full@pa a14 d1.1 out | pa:wave:laugh@-599.5,1.2,0#^1 me:wave:laugh@-600.5,1.4,0 | fireflies

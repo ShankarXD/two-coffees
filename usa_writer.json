@@ -97,7 +97,24 @@
   "The Sweater That Shrinks Lies",
   "The Voice in the Mirror",
   "The Shadow That Smiled Back",
-  "The Mug That Never Cools"
+  "The Mug That Never Cools",
+  "The Yellow Sticky Note on Desk 4",
+  "The Midnight Lawn Mower",
+  "The Locker With Two Locks",
+  "The Quietest Guy at the Gym",
+  "The Neighbor Who Paints Rocks",
+  "The Double Booked Desk",
+  "The Free Lemonade Stand",
+  "The Borrowed Lawn Mower",
+  "The Parking Meter Neighbor",
+  "Stuck in the Car Wash",
+  "The Lost Trail Marker",
+  "Dad's Secret Coffee Mug",
+  "The Yellow Line in the Kitchen",
+  "The Seven-Second Stoplight",
+  "The Coin Drop at Midnight",
+  "The Unsent Birthday Card",
+  "Grandma's Mystery Recipe"
  ],
  "made": {
   "u500": {
@@ -386,6 +403,40 @@
     "ending": 8,
     "overall": 8
    }
+  },
+  "u517": {
+   "concept": "Dad's Secret Coffee Mug",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 7,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 7,
+    "logic": 9,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u518": {
+   "concept": "Grandma's Mystery Recipe",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -469,10 +520,30 @@
   "The Bench That Tells Secrets": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Voice in the Mirror": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Shadow That Smiled Back": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
-  "The Mug That Never Cools": "still too weak: originality, twist, logic, natural_speech, ending, overall, originality"
+  "The Mug That Never Cools": "still too weak: originality, twist, logic, natural_speech, ending, overall, originality",
+  "The Yellow Sticky Note on Desk 4": "still too weak: hook, send_it",
+  "The Midnight Lawn Mower": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Locker With Two Locks": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Quietest Guy at the Gym": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Neighbor Who Paints Rocks": "still too weak: hook, send_it",
+  "The Double Booked Desk": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, pictures, ending, overall",
+  "The Free Lemonade Stand": "still too weak: hook, send_it, originality, emotion, twist, natural_speech, ending, overall",
+  "The Borrowed Lawn Mower": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, pictures, ending, overall",
+  "The Parking Meter Neighbor": "still too weak: hook, send_it, curiosity, originality, emotion, twist, natural_speech, pictures, ending, overall",
+  "Stuck in the Car Wash": "still too weak: hook, send_it, curiosity, originality, emotion, twist, ending, overall",
+  "The Lost Trail Marker": "still too weak: hook, send_it, curiosity, originality, emotion, twist, natural_speech, pictures, ending, overall",
+  "The Yellow Line in the Kitchen": "still too weak: hook, send_it, curiosity, originality, emotion, twist, ending, overall",
+  "The Seven-Second Stoplight": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Coin Drop at Midnight": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall",
+  "The Unsent Birthday Card": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality"
  },
  "again": 1,
  "mends": {
-  "u504": 1
+  "u504": 1,
+  "u010": 1
+ },
+ "draft": {
+  "concept": "The Cat's Daily Audit",
+  "text": "#u519|THE CATS DAILY AUDIT\ncast: leo=man:1 cat=hero:2\nnote: ERROR 404|CRASH LOG|SAVED\ncover: 0|0.5|SMART PET|BUDGET CRASH\nsay: My cat only jumps on my desk when I open my monthly budget.\nask: Does your pet help you or ruin your work?\nN My cat Barnaby only jumps on my desk / when I open my monthly budget spreadsheet. / He walks across the keys / and types five pages of Zs.\nN I try to push him off / with a gentle hand. / He just digs his paws deeper / into the plastic desk. / The screen fills with letters.\nN My boss calls me on the phone / and asks for the final numbers. / I look at the wall of Zs / and start to sweat.\nN Then the old laptop freezes tight / with a loud error chime. / The faulty software shuts itself down / and saves my current draft.\nN Barnaby looks up at me / with green eyes. / He gives a tiny soft purr / and taps the mouse pad twice.\nN He closed my laptop at five sharp / and saved my weekend plans."
  }
 }
