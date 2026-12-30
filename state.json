@@ -27,7 +27,8 @@
 "t006b",
 "t010a",
 "t010b",
-"t022a"
+"t022a",
+"t022b"
 ],
 "posted": {
 "1-1": {
@@ -223,15 +224,16 @@
 "facebook": "3419177314935657",
 "instagram": null,
 "cover": 1
+},
+"7-2": {
+"story": "t022b",
+"at": "2026-12-30T16:00-05:00",
+"facebook": "1825749171864423",
+"instagram": null,
+"cover": 1
 }
 },
-"series": {
-"t022": {
-"cast": null,
-"video": "3419177314935657",
-"text": "At my sister's wedding, the whole town turned its back on her. Even our mom. There was only one rule.\n\nWhy do you think nobody was allowed to look at her?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #marriage #truelove #storytime #shortstory"
-}
-},
+"series": {},
 "looks": [
 {
 "M": {
@@ -404,6 +406,5 @@
 81,
 "2026-12-29"
 ]
-},
-"sending": "t022b"
+}
 }
