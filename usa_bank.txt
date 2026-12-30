@@ -919,3 +919,68 @@ N "Best recipe ever printed," she whispered. / We laughed until our stomachs hur
 > home day cu@rose a-16 in | rose:talk:happy@599.4,.2,0! |
 > home day two@leo>rose a-46 d.95 f40 in | leo:laugh:laugh@599.02,.2,45 rose:laugh:laugh@599.78,.2,-45 |
 > home day full@leo a158 d.85 in | leo:sit:happy@599.5,-1.2,0 |
+
+#u519|THE TWELVE YEAR BAKE OFF FRAUD
+cast: rose=grandma:12 ann=baker:12 leo=kid:1
+wear: rose=blue-bow ann=blue-bow
+note: 1st Place Bake-Off|1st Place Bake-Off|Total: $50.00
+cover: 0|0.5|BAKE OFF WARS|THE GRANDMAS
+say: Two neighborhood grandmothers have won the exact same blue ribbon for twelve years without baking a single thing.
+ask: Who is your favorite family competitor?
+N Grandma and Ann / have tied for first place / at the summer fair / for twelve years.
+> fair morning two@rose>ann a-45 d.95 f40 | rose:stand:angry@-600.4,1.5,45 ann:stand:angry@-599.6,1.5,-45 | stairs=0
+> fair morning cu@rose a14 in | rose:talk:angry@-600,1.4,0 | stairs=0
+> fair morning cu@ann a-14 in | ann:talk:angry@-600,1.4,0 | stairs=0
+> fair morning est:fair in |  | stairs=0
+N Their cookies / are completely identical / down to every single chip.
+> home morning mid@rose a16 in | rose:stand:calm@599.5,-.3,0 |
+> home morning cu@rose a-14 in | rose:down:calm@599.4,.2,0 |
+> home morning xcu@rose a12 in | rose:look:tender@599.4,.2,0 |
+N When they meet in public / they glare at each other / like sworn enemies.
+> street day two@rose>ann a-45 d.85 f40 | rose:walk:angry@-601.2,1.6,70 ann:walk:angry@-600,1.6,70 |
+> street day cu@rose a16 in | rose:look:angry@-600,1.4,0 |
+> street day cu@ann a-16 in | ann:look:angry@-600,1.4,0 |
+N Grandma guards her kitchen / with a heavy padlock / and hides a thick notebook.
+> home morning mid@rose a18 in | rose:stand:worry@599.5,-.3,0+doorby |
+> home morning cu@rose a-14 in | rose:hold:worry@599.4,.2,0+pad |
+> home morning xcu@rose a12 in | rose:down:worry@599.4,.2,0+notebook |
+N "Ann is a total thief," / she always told me / while holding a wooden spoon.
+> home morning cu@rose a14 in | rose:talk:angry@599.4,.2,0! |
+> home morning mid@leo a-16 in | leo:stand:shock@599.5,-.3,0 |
+> home morning cu@rose a16 in | rose:point:angry@599.4,.2,0! |
+N "She wants my secret recipe / more than anything else / in this whole town."
+> home morning cu@rose a14 in | rose:talk:angry@599.4,.2,0! |
+> home morning cu@rose a16 in | rose:talk:tender@599.4,.2,0! |
+> home morning xcu@rose a-12 in | rose:down:tender@599.4,.2,0 |
+N So last midnight / I went to the store / to get some fresh milk.
+> street night full@leo a-18 d.85 | leo:walk:calm@-601.5,1.6,70 |
+> candy night est:candy in |  |
+> candy night cu@leo a16 in | leo:look:calm@599.4,.2,0 |
+N I saw Ann / in the freezer aisle / grabbing two logs of frozen dough.
+> candy night mid@ann a18 in | ann:stand:shock@599.5,-.3,0 |
+> candy night cu@ann a-14 in | ann:hold:shock@599.4,.2,0+gift |
+> candy night cu@leo a-16 in | leo:look:shock@599.4,.2,0 |
+N I thought I caught her / but then suddenly / my grandma walked right up.
+> candy night cu@leo a14 in | leo:talk:shock@599.4,.2,0! |
+> candy night mid@rose a-16 in | rose:walk:calm@599.5,-.3,0 |
+> candy night two@rose>ann a-45 d.95 f40 | rose:stand:calm@599.02,.2,45 ann:stand:shock@599.78,.2,-45 |
+N She didn't even yell / at her arch rival / in the middle of the store.
+> candy night cu@rose a16 in | rose:talk:calm@599.4,.2,0! |
+> candy night cu@ann a-14 in | ann:talk:calm@599.4,.2,0 |
+> candy night two@rose>ann a-40 d.95 f40 | rose:stand:calm@599.02,.2,45 ann:stand:calm@599.78,.2,-45 |
+N She just handed Ann / a fifty cent coupon / for their favorite brand.
+> candy night mid@rose a18 in | rose:give:calm@599.5,-.3,0+paper |
+> candy night cu@ann a-16 in | ann:hold:happy@599.4,.2,0+paper |
+> candy night xcu@ann a-12 in | ann:down:happy@599.4,.2,0+paper |
+N "The judges are suckers," / Grandma whispered loudly / as they split the bill.
+> candy night cu@rose a14 in | rose:talk:happy@599.4,.2,0! |
+> candy night cu@ann a-14 in | ann:talk:happy@599.4,.2,0! |
+> candy night two@rose>ann a-45 d.95 f40 | rose:give:happy@599.02,.2,45 ann:hold:happy@599.78,.2,-45 |
+N They share the prize money / and the grocery cost / for every single show.
+> candy night mid@rose a16 in | rose:hold:happy@599.5,-.3,0+money |
+> candy night mid@ann a-16 in | ann:hold:happy@599.5,-.3,0+money |
+> fair day est:fair in |  | stairs=0
+N The secret ingredient / isn't love or time. / It is pure marketing.
+> home morning cu@rose a16 in | rose:talk:happy@599.4,.2,0! |
+> home morning cu@ann a-14 in | ann:talk:happy@599.4,.2,0! |
+> home morning two@rose>ann a-45 d.95 f40 | rose:hug:happy@599.02,.2,45 ann:hug:happy@599.78,.2,-45 | confetti

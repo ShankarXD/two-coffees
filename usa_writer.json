@@ -114,7 +114,9 @@
   "The Seven-Second Stoplight",
   "The Coin Drop at Midnight",
   "The Unsent Birthday Card",
-  "Grandma's Mystery Recipe"
+  "Grandma's Mystery Recipe",
+  "The Cat's Daily Audit",
+  "The Secret Recipe Swap"
  ],
  "made": {
   "u500": {
@@ -437,6 +439,23 @@
     "ending": 8,
     "overall": 8
    }
+  },
+  "u519": {
+   "concept": "The Secret Recipe Swap",
+   "cat": "E",
+   "scores": {
+    "hook": 8,
+    "send_it": 9,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 7,
+    "twist": 9,
+    "logic": 8,
+    "natural_speech": 9,
+    "pictures": 8,
+    "ending": 9,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -535,7 +554,8 @@
   "The Yellow Line in the Kitchen": "still too weak: hook, send_it, curiosity, originality, emotion, twist, ending, overall",
   "The Seven-Second Stoplight": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Coin Drop at Midnight": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall",
-  "The Unsent Birthday Card": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality"
+  "The Unsent Birthday Card": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality",
+  "The Cat's Daily Audit": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall"
  },
  "again": 1,
  "mends": {
@@ -543,7 +563,7 @@
   "u010": 1
  },
  "draft": {
-  "concept": "The Cat's Daily Audit",
-  "text": "#u519|THE CATS DAILY AUDIT\ncast: leo=man:1 cat=hero:2\nnote: ERROR 404|CRASH LOG|SAVED\ncover: 0|0.5|SMART PET|BUDGET CRASH\nsay: My cat only jumps on my desk when I open my monthly budget.\nask: Does your pet help you or ruin your work?\nN My cat Barnaby only jumps on my desk / when I open my monthly budget spreadsheet. / He walks across the keys / and types five pages of Zs.\nN I try to push him off / with a gentle hand. / He just digs his paws deeper / into the plastic desk. / The screen fills with letters.\nN My boss calls me on the phone / and asks for the final numbers. / I look at the wall of Zs / and start to sweat.\nN Then the old laptop freezes tight / with a loud error chime. / The faulty software shuts itself down / and saves my current draft.\nN Barnaby looks up at me / with green eyes. / He gives a tiny soft purr / and taps the mouse pad twice.\nN He closed my laptop at five sharp / and saved my weekend plans."
+  "concept": "The Doorbell Rings at Midnight",
+  "text": "#u520|THE MIDNIGHT DOORBELL\nvoice: Aoede\ncast: mia=teen:16 leo=kid:8\nnote: MISSING|BUDDY|REWARD\ncover: 0|0.5|MIDNIGHT RING|EMPTY PORCH\nsay: Every night at twelve the doorbell rings, but nobody is ever standing outside.\nask: Who do you think keeps pressing the button?\nN The porch light clicks on / and my little brother hides under the rug.\nN A yellow wooden front door / in a bright blue house / with a glowing brass doorbell.\nN Every single night / at exactly twelve / the loud chime echoes through the hall.\nN I open the door fast / and look left and right / across the quiet suburb street.\nN Not a single person is walking / on the dark sidewalk / under the streetlamp.\nN \"It is a ghost,\" / my little brother whispers / from beneath his fluffy rug.\nN So I stay up late / holding a heavy flashlight / sitting right by the living room sofa.\nN The chime rings again / sharp and loud / making my heart jump.\nN I peek around the corner / and watch our friendly stray cat / strolling down the hallway.\nN A small wireless doorbell button / is firmly taped / right under the cat collar.\nN It is the collar of our dog / who passed away last winter.\nN We bring the stray inside / and finally get to sleep."
  }
 }
