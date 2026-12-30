@@ -16,7 +16,8 @@
 "i saved you the window i saved you the last bite",
 "he noticed the cold cup she noticed him noticing",
 "ask me again tomorrow same answer always you",
-"come early stay late"
+"come early stay late",
+"slow evenings with the right person"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -120,6 +121,12 @@
 "kind": "C",
 "at": "2026-12-29T07:00-05:00",
 "facebook": "1596053073580738_122097442461606816"
+},
+"2026-12-30-1": {
+"line": "Slow evenings with the right person.",
+"kind": "S",
+"at": "2026-12-30T07:00-05:00",
+"facebook": "1596053073580738_122098239159606816"
 }
 },
 "looks": [
@@ -445,7 +452,28 @@
 {
 "set": "rooftop",
 "c": null
+},
+{
+"set": "beach",
+"c": {
+"M": {
+"key": "AvatarSample_A/Victoria_Rubin/wine",
+"h": "Victoria_Rubin",
+"hc": "wine",
+"s": 2,
+"n": "Leah",
+"v": "Autonoe"
+},
+"L": {
+"key": "Sakurada_Fumiriya/AvatarSample_C/chestnut",
+"h": "AvatarSample_C",
+"hc": "chestnut",
+"s": 0,
+"n": "Nathan",
+"v": "Iapetus"
+}
+}
 }
 ],
-"n": 17
+"n": 18
 }
