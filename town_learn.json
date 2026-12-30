@@ -35,8 +35,53 @@
    "watch": 15369,
    "social": 0,
    "hours": 43
+  },
+  "t003b": {
+   "views": 6316,
+   "likes": 91,
+   "comments": 0,
+   "plays": 5263,
+   "watch": 17222,
+   "social": 1,
+   "hours": 52
+  },
+  "t004b": {
+   "views": 5717,
+   "likes": 54,
+   "comments": 0,
+   "plays": 5019,
+   "watch": 14238,
+   "social": 0,
+   "hours": 48
+  },
+  "t005a": {
+   "views": 5832,
+   "likes": 59,
+   "comments": 0,
+   "plays": 4904,
+   "watch": 14485,
+   "social": 0,
+   "hours": 45
+  },
+  "t005b": {
+   "views": 5854,
+   "likes": 58,
+   "comments": 0,
+   "plays": 5106,
+   "watch": 11321,
+   "social": 0,
+   "hours": 42
+  },
+  "t006a": {
+   "views": 8318,
+   "likes": 102,
+   "comments": 0,
+   "plays": 6661,
+   "watch": 20221,
+   "social": 1,
+   "hours": 40
   }
  },
- "lessons": "",
- "learned": 0
+ "lessons": "- Start the first line with an immediate, singular action or impossible contradiction; avoid recurring habitual routines like 'Every night' or 'Every Sunday'.\n- Title stories with a direct first-person confession, a clear question, or an absurd physical action to secure high play counts.\n- Focus premises on sudden family transgressions or mysterious social interactions rather than slow elderly tragedy and illness.\n- Present a vivid, visual paradox in sentence one (e.g., carrying a door, a blind person waving) to sustain watch time above 14 seconds.",
+ "learned": 9
 }
