@@ -667,3 +667,147 @@ N Now we are packing our suitcases / for our next road trip. / And we bought mat
 > home day mid@max a14 in | max:kneel:happy@599.4,-.3,0+packedcase |
 > home day two@leo>max a-46 d.95 f40 in | leo:stand:happy@598.62,-.3,50 max:stand:happy@599.38,-.3,-50 |
 > home day mid@dan a14 in | dan:stand:happy@599.4,-.3,0 | confetti
+
+#u514|THE SIDEWAYS BEACH UMBRELLA
+cast: ben=dad:28 sam=man:26
+cover: 4|0.5|WHY IS HE|HOLDING IT?
+say: A brother stands in the pouring rain holding a yellow sunshade completely sideways against the wall.
+ask: What would you do for something left behind?
+wear: ben=yellow-shirt sam=red-shirt
+about: two brothers standing in the rain with a sunshade
+N My brother stands on the suburb street / in the middle of a heavy storm. / He holds a sunshade horizontally.
+> street storm full@ben a-40 d.85 in | ben:hold:sad@-600,1.4,0+closed | rain
+> street storm mid@ben a14 | ben:hold:sad@-600,1.4,0+closed | rain
+> street storm cu@ben a-20 | ben:hold:sad@-600,1.4,0+closed | rain
+N It points straight at the brick wall / like a bright shield. / How is it defying gravity?
+> street storm mid@ben a30 | ben:hold:calm@-600,1.4,0+closed | rain
+> street storm cu@ben a-10 | ben:hold:calm@-600,1.4,0+closed | rain
+> street storm wide@ben a0 d1.3 | ben:hold:calm@-600,1.4,0+closed | rain
+N People stop and stare / at the strange floating canopy. / Did a freak wind tunnel form right here?
+> street storm full@ben a20 | ben:hold:worry@-600,1.4,0+closed crowd:watch:worry | rain n=4
+> street storm mid@ben a-30 | ben:hold:worry@-600,1.4,0+closed crowd:watch:shock | rain n=4
+> street storm cu@ben a15 | ben:hold:worry@-600,1.4,0+closed | rain
+N I walked closer / to inspect the magical floating umbrella. / That is when he turned his head.
+> street storm two@sam>ben a-45 f40 | sam:walk:shock@-600.42,1.5,45 ben:hold:shock@-599.6,1.5,-45+closed | rain
+> street storm mid@sam a14 in | sam:look:shock@-600,1.4,0 | rain
+> street storm cu@ben a-14 | ben:look:shock@-600,1.4,0+closed | rain
+N It was my brother Ben, / soaking wet from head to toe. / He looked completely serious.
+> street storm cu@ben a14 in | ben:look:calm@-600,1.4,0+closed | rain
+> street storm mid@ben a-20 | ben:down:sad@-600,1.4,0+closed | rain
+> street storm cu@ben a10 | ben:look:tender@-600,1.4,0+closed | rain
+N I looked down at the handle. / It was not an umbrella shaft at all. / It was our late mother's beach sunshade pole.
+> street storm mid@sam a-14 in | sam:down:shock@-600,1.4,0 | rain
+> street storm cu@sam a16 | sam:look:cry@-600,1.4,0 | rain
+> street storm mid@ben a20 | ben:hold:tender@-600,1.4,0+closed | rain
+N He held it sideways / just to block the blinding horizontal rain / from hitting her memorial plaque.
+> street storm mid@ben a-14 in | ben:hold:tender@-600,1.4,0+closed | rain
+> street storm cu@ben a14 | ben:down:tender@-600,1.4,0+closed | rain
+> street storm wide@ben a0 d1.2 | ben:hold:tender@-600,1.4,0+closed | rain
+N I pulled out my proper umbrella / and stepped under his clumsy shield. / He just blinked back his tears.
+> street storm mid@sam a14 in | sam:hold:tender@-600,1.4,0+opencase | rain
+> street storm two@sam>ben a-45 f40 | sam:hold:tender@-600.42,1.5,45 ben:hold:tender@-599.6,1.5,-45+closed | rain
+> street storm cu@ben a-12 | ben:gasp:cry@-600,1.4,0+closed | rain
+N We share one shelter / and stand in the rain.
+> street storm two@sam>ben a-45 f40 | sam:hold:tender@-600.42,1.5,45 ben:hold:tender@-599.6,1.5,-45+opencase | rain
+> street storm two@sam>ben f40 a-45 | sam:hold:tender@-600.42,1.5,45 ben:hold:tender@-599.6,1.5,-45+opencase | rain
+
+#u515|THE THIRTY YEAR PARKING WAR
+voice: Charon
+cast: art=man:80 bob=man:81
+note: RESERVED|FOR MY|ENEMY
+cover: 2|0.5|TWO TRUCKS|ONE SPOT
+say: Two old neighbors fought over a single parking spot every morning for three decades.
+ask: Would you miss your worst enemy if they stopped fighting you?
+N They had been fighting over this exact parking spot / since nineteen ninety four.
+> street morning est:street f32 |  |
+> street morning two@art>bob a-48 f40 | art:stand:angry@-600.42,1.5,45 bob:stand:angry@-599.6,1.5,-45 |
+N Two big trucks / nose to nose / on our quiet street.
+> street morning full@art a18 d.85 | art:stop:angry@-600,1.4,0 |
+> street morning full@bob a-16 d.85 | bob:stop:angry@-600,1.4,0 |
+> street morning est:street f28 |  |
+N Art and Bob / ran out every single morning / in their slippers.
+> street morning full@art a-24 | art:run:angry@-601.5,1.6,70 |
+> street morning full@bob a22 | bob:run:angry@-601.5,1.6,70 |
+> street morning two@art>bob a-42 f40 | art:stand:angry@-600.42,1.5,45 bob:stand:angry@-599.6,1.5,-45 |
+N Art waved a broom / while Bob shook a traffic cone / over who got there first.
+> street morning mid@art a14 | art:point:angry@-600,1.4,0+broom |
+> street morning mid@bob a-14 | bob:shrug:angry@-600,1.4,0 |
+> street morning two@art>bob a-45 f40 | art:shrug:angry@-600.42,1.5,45 bob:point:angry@-599.6,1.5,-45 |
+N They yelled about leaf blowers / and bad parallel parking / until the mailman walked past.
+> street morning cu@art a16 | art:shout:angry@-600,1.4,0 |
+> street morning cu@bob a-16 | bob:shout:angry@-600,1.4,0 |
+> street morning wide@art a20 | art:look:shock@-600,1.4,0 |
+N Every single day / for thirty whole years.
+> street dawn mid@art a12 | art:stand:angry@-600,1.4,0 |
+> street night mid@bob a-12 | bob:stand:angry@-600,1.4,0 |
+N Then Art turned eighty / and sold his truck.
+> home morning cu@art a14 | art:stand:calm@599.4,.2,0 |
+> street morning full@art a-18 | art:walk:calm@-601.5,1.6,70 |
+N We thought Bob had finally won / the great war.
+> street morning mid@bob a16 | bob:laugh:happy@-600,1.4,0 |
+> street morning est:street f30 |  |
+N Instead / Bob drove his own truck / sideways across the street.
+> street morning mid@bob a-14 | bob:stop:shock@-600,1.4,0 |
+> street morning full@bob a20 d.9 | bob:run:angry@-601.5,1.6,70 |
+> street morning wide@bob a-25 | bob:stand:angry@-600,1.4,0 |
+N Right outside the empty spot / to block everyone else.
+> street morning mid@bob a15 | bob:point:angry@-600,1.4,0 |
+> street morning est:street f34 |  |
+N He walked over / and put a cardboard sign / on the pavement.
+> street morning full@bob a-20 | bob:walk:calm@-601.5,1.6,70 |
+> street morning mid@bob a12 | bob:down:calm@-600,1.4,0+headboard |
+> street morning xcu@bob a10 | bob:stand:tender@-600,1.4,0 |
+N Reserved for my enemy.
+> room day est:paper f20 in |  |
+
+#u516|THE SWEATER THAT KNOWS
+voice: Aoede
+cast: dan=dad:12 mia=girl:7
+wear: dan=green-sweater mia=pink-shirt
+cover: 4|0.5|DAD'S SWEATER|IS SHRINKING
+say: My dad's favorite green sweater shrank two whole sizes the moment he called me.
+ask: Have you ever caught your parent in a funny lie?
+about: a dad, his daughter and a shrinking sweater
+N My dad put on his green sweater / and called me on the phone. / "I am eating so well," he said.
+> home morning mid@dan a14 in | dan:stand:happy@599.4,-.2,0+phone |
+> home morning cu@dan a-12 | dan:talk:happy@599.6,-.3,0+phone |
+> home morning mid@dan a16 | dan:stand:calm@599.4,-.2,0+phone |
+N The wool pulled tight across his chest. / "I just had a big bowl of kale / with fresh lemon juice."
+> home morning mid@dan a-14 in | dan:stand:worry@599.4,-.2,0+phone |
+> home morning cu@dan a12 | dan:talk:worry@599.6,-.3,0+phone |
+> home morning xcu@dan a8 | dan:gasp:shock@599.6,-.3,0+phone |
+N The collar choked his neck. / His face turned bright red. / He gasped for air.
+> home morning cu@dan a-16 | dan:stand:angry@599.6,-.3,0+phone |
+> home morning xcu@dan a12 | dan:gasp:angry@599.6,-.3,0+phone |
+> home morning mid@dan a-14 | dan:down:shock@599.4,-.2,0+phone |
+N "Dad, are you having a heart attack? / Your arms are pinned to your sides!"
+> home morning cu@dan a16 in | dan:talk:shock@599.6,-.3,0+phone |
+> home morning mid@dan a-12 | dan:stand:worry@599.4,-.2,0+phone |
+N He coughed and shook his head. / "I also ran three miles today / right before breakfast."
+> home morning mid@dan a14 in | dan:down:worry@599.4,-.2,0+phone |
+> home morning cu@dan a-14 | dan:talk:worry@599.6,-.3,0+phone |
+> home morning mid@dan a16 | dan:stand:calm@599.4,-.2,0+phone |
+N The sleeves snapped up to his elbows. / He looked like a stuffed toy.
+> home morning mid@dan a-16 in | dan:stand:shock@599.4,-.2,0+phone |
+> home morning cu@dan a12 | dan:look:worry@599.6,-.3,0+phone |
+N I finally lost my patience. / "What are you hiding from me? / Tell me the truth right now!"
+> home morning cu@mia a14 in | mia:talk:angry@599.6,-.3,0+phone |
+> home morning cu@dan a-14 | dan:look:worry@599.6,-.3,0+phone |
+> home morning cu@mia a12 | mia:talk:angry@599.6,-.3,0+phone |
+N Dad groaned and dropped his phone on the kitchen table. / "I had cold pizza for breakfast."
+> home morning mid@dan a16 in | dan:down:sad@599.4,-.2,0+phone |
+> home morning mid@dan a-14 | dan:give:sad@599.4,-.2,0+table |
+N "And three chocolate donuts. / And a soda."
+> home morning cu@dan a-12 in | dan:talk:sad@599.6,-.3,0 |
+> home morning mid@dan a14 | dan:stand:tender@599.4,-.2,0 |
+N The green sweater instantly popped back / to its normal cozy size. / He let out a huge sigh.
+> home morning mid@dan a14 in | dan:stand:happy@599.4,-.2,0 |
+> home morning full@dan a-14 d.85 | dan:stand:happy@599.4,-.2,0 |
+> home morning cu@dan a12 | dan:gasp:happy@599.6,-.3,0 |
+N "I promised your mom I would be good," he whispered. / I smiled through the screen.
+> home morning cu@dan a-14 in | dan:talk:tender@599.6,-.3,0 |
+> home morning cu@mia a14 | mia:look:happy@599.6,-.3,0+phone |
+N I hung up the phone. / Ten minutes later, / the doorbell rang.
+> home morning cu@mia a14 in | mia:down:happy@599.6,-.3,0+phone |
+> home morning mid@dan a-16 | dan:stand:calm@599.4,-.2,0 |
+> street morning two@dan>mia a-45 f40 | dan:walk:happy@-600,1.4,0 mia:stand:happy@-599.6,1.5,-45 |

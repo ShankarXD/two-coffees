@@ -80,7 +80,24 @@
   "The Toast That Always Lands Butter-Side Up",
   "The Fridge That Stores Tomorrow",
   "The Footsteps in the Ceiling",
-  "The Stranger in Every Photo"
+  "The Stranger in Every Photo",
+  "The Floor That Hates Shoes",
+  "The Chair That Predicts Naps",
+  "The Plant That Hates Mondays",
+  "The Mountain of Lost Keys",
+  "The Map That Leads to Pizza",
+  "The Painting That Follows You",
+  "The Umbrella That Floats Sideways",
+  "The Phone That Only Rings for Truth",
+  "The Elevator That Demands a Song",
+  "The Missing Left Sock Basket",
+  "The Dog That Pays for Treats",
+  "The Bench That Tells Secrets",
+  "Two Trucks, One Parking Spot",
+  "The Sweater That Shrinks Lies",
+  "The Voice in the Mirror",
+  "The Shadow That Smiled Back",
+  "The Mug That Never Cools"
  ],
  "made": {
   "u500": {
@@ -318,6 +335,57 @@
     "ending": 9,
     "overall": 8
    }
+  },
+  "u514": {
+   "concept": "The Umbrella That Floats Sideways",
+   "cat": "D",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u515": {
+   "concept": "Two Trucks, One Parking Spot",
+   "cat": "E",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 7,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u516": {
+   "concept": "The Sweater That Shrinks Lies",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 7,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -387,14 +455,24 @@
   "The Sweater That Changes Color": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Toast That Always Lands Butter-Side Up": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Fridge That Stores Tomorrow": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality",
-  "The Footsteps in the Ceiling": "still too weak: send_it, curiosity, originality, emotion, twist, logic, ending, overall"
+  "The Footsteps in the Ceiling": "still too weak: send_it, curiosity, originality, emotion, twist, logic, ending, overall",
+  "The Floor That Hates Shoes": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Chair That Predicts Naps": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Plant That Hates Mondays": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Mountain of Lost Keys": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Map That Leads to Pizza": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Painting That Follows You": "still too weak: hook, send_it, curiosity, originality, emotion, twist, natural_speech, pictures, ending, overall",
+  "The Phone That Only Rings for Truth": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Elevator That Demands a Song": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Missing Left Sock Basket": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Dog That Pays for Treats": "1 mistakes left: u515: 3 lines are over 20 words, at most 2 may be: \"Every morning at nine, our dog walks up to our c",
+  "The Bench That Tells Secrets": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Voice in the Mirror": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Shadow That Smiled Back": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Mug That Never Cools": "still too weak: originality, twist, logic, natural_speech, ending, overall, originality"
  },
  "again": 1,
  "mends": {
   "u504": 1
- },
- "draft": {
-  "concept": "The Floor That Hates Shoes",
-  "text": "#u514|THE KITCHEN OIL DISASTER\ncast: ben=man:12 leo=kid:8\ncover: 0|0.5|SLIPPERY FLOORS|CAT MASTERMIND\nsay: My roommate and I kept wiping out in the hallway until we found the furry culprit.\nask: Would your pet do this to you?\nN Why does the apartment hallway / suddenly turn into an ice rink? / A guy in a bright red tracksuit / slides past the door.\nN My roommate Leo tried to walk to the kitchen / and landed flat on his back / with a loud crash.\nN I grabbed the kitchen counter / to save my lunch / and went spinning like a top.\nN Was our landlord testing / some bizarre new flooring material / without telling us first?\nN Every step in sneakers meant instant disaster / and a wild ride / down the narrow board.\nN Then I looked down / and spotted a trail of golden oil / leaking from the pantry.\nN Our fat ginger cat sat by the rug / batting an empty cooking oil bottle / across the floor.\nN He loved watching us slide / like penguins on ice / every single morning.\nN Then I saw his tiny notepad / resting on the shelf. / He was giving us scores.\nN My slide was a six. / Leo got a solid eight. / The cat is brutal."
  }
 }
