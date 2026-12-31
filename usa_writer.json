@@ -170,7 +170,26 @@
   "My Mom's Old Key",
   "My Roommate's Exact Countdown",
   "My Grandma's Closed Curtains",
-  "My Neighbor's Lit Match"
+  "My Neighbor's Lit Match",
+  "My Sister's Toll Booth",
+  "In My Town No Doors Lock Twice",
+  "The Five-Minute Borrow Ticket",
+  "The Rule of the Red Post-It",
+  "In My Dorm Room Water Freezes Upwards",
+  "My Uncle's Loud Clock",
+  "My Dad's Secret Mug",
+  "My Dad's Quiet Ledger",
+  "My Grandfather's Five-Pound Rule",
+  "The Twenty-Dollar Allowance Check",
+  "My Sister's Soundless Footsteps",
+  "My Dad's Invisible Watch",
+  "In My Town No Doors Open Twice",
+  "My Father's Speed Limit Coupon",
+  "My Grandma's Empty Teacup",
+  "My Brother's Heavy Backpack",
+  "The Suit in the Closet",
+  "In My Kitchen No Bread Rises",
+  "My Mom's Spare Lunchbox"
  ],
  "made": {
   "u500": {
@@ -646,6 +665,108 @@
     "ending": 9,
     "overall": 8
    }
+  },
+  "u528": {
+   "concept": "My Dad's Quiet Ledger",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 9,
+    "curiosity": 7,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u529": {
+   "concept": "My Grandfather's Five-Pound Rule",
+   "cat": "E",
+   "scores": {
+    "hook": 8,
+    "send_it": 9,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 9
+   }
+  },
+  "u530": {
+   "concept": "In My Town No Doors Open Twice",
+   "cat": "D",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 9,
+    "originality": 8,
+    "emotion": 7,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u531": {
+   "concept": "My Father's Speed Limit Coupon",
+   "cat": "C",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 9,
+    "natural_speech": 9,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u532": {
+   "concept": "In My Kitchen No Bread Rises",
+   "cat": "F",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 7,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u533": {
+   "concept": "My Mom's Spare Lunchbox",
+   "cat": "E",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -791,15 +912,24 @@
   "My Dad's Unused Ticket": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
   "My Partner's Left Shoe": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "My Grandma's Closed Curtains": "still too weak: hook, send_it, originality, emotion, twist, logic, ending, overall",
-  "My Neighbor's Lit Match": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall"
+  "My Neighbor's Lit Match": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall",
+  "My Sister's Toll Booth": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "In My Town No Doors Lock Twice": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Five-Minute Borrow Ticket": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Rule of the Red Post-It": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "In My Dorm Room Water Freezes Upwards": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall",
+  "My Uncle's Loud Clock": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, pictures, ending, overall",
+  "My Dad's Secret Mug": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, pictures, ending, overall",
+  "The Twenty-Dollar Allowance Check": "still too weak: send_it, originality, twist, overall, originality",
+  "My Sister's Soundless Footsteps": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "My Dad's Invisible Watch": "still too weak: hook, send_it, originality, logic, natural_speech, overall, originality",
+  "My Grandma's Empty Teacup": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality",
+  "My Brother's Heavy Backpack": "2 mistakes left: u532: shot 0 \"> room day cu@leo a14 | leo:stand:worry@bed+packedcase | est:bed\": unknown effect 'est",
+  "The Suit in the Closet": "still too weak: originality, twist, logic, ending, overall, originality"
  },
  "again": 1,
  "mends": {
   "u504": 1,
   "u010": 1
- },
- "draft": {
-  "concept": "My Sister's Toll Booth",
-  "text": "#u528|THE HOUSE TOLL\ncast: leo=teen:1 mia=kid:2~leo\nnote: three nickels|door fee|collar fund\ncover: 0|0.5|MY SISTER|CHARGES TOLLS\nsay: My little sister blocks every hallway and demands exact change just to let me reach the fridge.\nask: Have you ever had to pay your own sibling just to walk around your house?\nN My sister blocks the hallway. / She holds out a yellow plastic cup. / I owe three nickels just to reach the fridge.\nN She wears a red cap with a taped number two. / A heavy notebook rests on her wooden stool. / She checks every coin with a magnifying glass.\nN I dropped three shiny coins inside. / She shook her head and pointed at the wall. / Interest had doubled since breakfast.\nN \"Why are you doing this to me?\" / She did not blink. / She tapped the paper pinned behind her head.\nN It was not a game for profit. / She was saving every single coin for a very specific item downtown. / The antique shop window held our old dog's brass collar.\nN She collected forty dollars by noon. / Every single door in the house cost a different fee. / Even the bathroom had a meter.\nN I looked at her heavy metal jar. / It rattled with pennies from our piggy banks. / She had been doing the math for months.\nN She held up a single blue pen. / And pushed the ledger across the floor to me. / We were finally enough to bring him home.\nN I reached into my secret backpack. / I pulled out my extra change envelope. / I emptied every single coin onto her toll board."
  }
 }

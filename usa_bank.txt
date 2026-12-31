@@ -1342,3 +1342,345 @@ N I grabbed my glass of water. / Before his next timer could ring, / I smashed i
 > home morning cu@leo a16 in | leo:stand:shock@599.4,.2,0 |
 > home morning cu@sam a-14 | sam:stand:shock@599.4,.2,0 |
 > home morning mid@leo a18 in | leo:down:happy@599.5,-.3,0 |
+
+#u528|THE JARS BY THE WINDOW
+voice: Aoede
+cast: dad=dad:1 meg=girl:2
+note: TICKET TO THE COAST|TWO ADULTS|NO PHONES ALLOWED
+cover: 0|0.5|DAD DROPS A COIN|FOR MISSED CALLS
+say: A daughter finds dozens of heavy glass jars hidden in her father's kitchen.
+ask: Would you open them or leave them alone?
+about: a father, a daughter and jars of coins
+wear: dad=blue-shirt meg=red-dress
+N Dad drops a coin / into a heavy glass jar / on the kitchen table.
+> home day mid@dad a-14 d.9 | dad:give:tender@599.4,-.3,0+coin |
+> home day cu@dad a12 in | dad:give:tender@599.4,.3,0+jar |
+> home day low@dad a-10 | dad:stand:tender@599.4,-.3,0+table |
+N My name is on the label / with forty marks / for this week alone.
+> home day cu@meg a10 in | meg:look:worry@599.4,.2,0+paper |
+> home day mid@meg a-14 d.85 | meg:look:sad@599.4,-.3,0+notebook |
+> home day cu@meg a12 | meg:down:sad@599.4,.2,0 |
+N In our house, / every missed call / became a clinking weight.
+> home day two@dad>meg a-50 d.8 f40 | dad:stand:tender@598.62,-.3,50 meg:look:sad@599.38,-.3,-50 |
+> home day cu@dad a-14 in | dad:down:sad@599.4,-.3,0+phone |
+> home day cu@meg a16 | meg:look:worry@599.4,.3,0+jar |
+N I watched him through the glass / stacking quarters / late into the night.
+> room night est:window in |  |
+> home night mid@dad a12 d.9 | dad:stand:tender@599.4,-.3,0+money |
+> home night cu@meg a-14 in | meg:look:worry@599.4,.2,0 |
+N It felt like / a growing tax / for being too busy.
+> home night cu@meg a14 in | meg:down:cry@599.4,.2,0 |
+> home night two@dad>meg a-40 f40 | dad:stand:tender@598.62,-.3,50 meg:down:sad@599.38,-.3,-50 |
+> home night cu@meg a-12 in | meg:look:sad@599.4,.2,0+phone |
+N I finally went to find him / at the summer fair.
+> path day xcu@meg a0 | meg:walk:worry@-.6,-24,180 |
+> fair day wide@crowd a20 d.7 | crowd:walk:calm#$90K,$2M | n=8
+N He stood by the big wheel / holding two / cotton candies.
+> fair day est:wheel in |  |
+> fair day mid@dad a-14 d.9 | dad:stand:happy@-600,1.4,0+cottoncandy |
+> fair day cu@dad a12 in | dad:stand:happy@-600,1.4,0+cottoncandy |
+N "You reached sixty jars," he said, / handing me a ticket.
+> fair day two@dad>meg a-50 d.8 f40 | dad:talk:happy@-600.42,1.5,45! meg:look:shock@-599.6,1.5,-45 |
+> fair day cu@dad a-14 in | dad:talk:tender@-600,1.4,0! |
+N He wasn't tracking / my mistakes.
+> fair day cu@dad a-12 in | dad:stand:tender@-600,1.4,0 |
+> fair day cu@meg a14 | meg:look:shock@-600,1.4,0 |
+N He was saving every single cent / for the beach.
+> fair day mid@dad a14 in | dad:give:happy@-600,1.4,0+money |
+> fair day cu@meg a-14 in | meg:stand:happy@-600,1.4,0 |
+N My silence / didn't make him bitter.
+> beach day cu@dad a12 in | dad:stand:tender@-600,2.2,0 |
+> beach day cu@meg a-14 | meg:look:tender@-600,2.2,0 |
+N It bought us / the ocean.
+> beach day wide@meg a24 d.7 | meg:walk:happy@-600,2.2,0 |
+> beach day est:beach f24 in |  |
+
+#u529|THE FIVE POUND RULE
+cast: dan=grandpa:74 leo=teen:19
+note: FIVE POUNDS|MAX|WEIGHT
+cover: 3|0.5|FIVE POUNDS|MAX
+say: My grandpa weighs every bag on a produce scale before our bus rides.
+ask: What is the weirdest rule your grandparent ever made you follow?
+voice: Aoede
+about: a grandpa, a bus ride and a tape
+N My grandpa will only pack / five pounds of luggage. / He weighs his canvas bag / on a grocery scale / before every bus ride.
+> home morning mid@dan a-14 in | dan:stand:calm@600.4,.1,0+suitcase |
+> home morning cu@dan a14 | dan:down:calm@600.4,.1,0+suitcase |
+> home morning mid@dan a-12 in | dan:hold:calm@600.4,.1,0+suitcase |
+> home morning xcu@dan a8 | dan:down:calm@600.4,.1,0+suitcase |
+> street morning full@dan a-14 d.85 in | dan:walk:calm@-600,1.4,0+suitcase |
+N Yesterday he left / his warm winter coat behind / to bring an old plastic cassette tape.
+> home morning mid@dan a14 in | dan:stand:sad@600.4,.1,0+suitcase |
+> home morning cu@dan a-12 | dan:look:sad@600.4,.1,0 |
+> home morning xcu@dan a8 in | dan:give:happy@600.4,.1,0 |
+N At the tiny bus depot bench, / he checked the brass produce scale / three whole times.
+> street morning wide@dan a-14 d1.3 in | dan:sit:worry@-600,1.4,0+suitcase |
+> street morning mid@dan a14 | dan:down:worry@-600,1.4,0+suitcase |
+> street morning cu@dan a-12 in | dan:look:worry@-600,1.4,0 |
+N He adjusted a tiny luggage tag / that read five pounds max / with trembling fingers.
+> room morning est:paper in |  |
+> street morning cu@dan a14 in | dan:stand:tender@-600,1.4,0+suitcase |
+> street morning xcu@dan a-8 | dan:look:tender@-600,1.4,0#5_POUNDS_MAX |
+N I offered my heavy fleece jacket, / but he shook his head / and tapped his chest.
+> street morning two@leo>dan a-50 d.8 f38 in | leo:give:tender@-600.45,1.5,45 dan:shrug:tender@-599.6,1.5,-45 |
+> street morning cu@dan a14 | dan:shrug:sad@-600,1.4,0 |
+> street morning cu@dan a-12 in | dan:point:tender@-600,1.4,0 |
+N Passengers stared at us / while the bus rolled down / the bright suburb street.
+> street morning two@leo>dan a-45 f40 in | leo:watch:shock@-600.42,1.5,45 dan:watch:calm@-599.6,1.5,-45 | n=7 bus
+> street morning wide@dan a16 d1.3 out | dan:walk:calm@-600,1.4,0 | bus
+> street morning full@leo a-14 d.85 in | leo:walk:shock@-600,1.4,0 | bus
+N I thought he was just eccentric / in his old age, / obsessed with a silly rule.
+> street morning cu@leo a14 in | leo:look:worry@-600,1.4,0 |
+> street morning cu@leo a-12 | leo:shrug:worry@-600,1.4,0 |
+> street morning cu@leo a8 in | leo:look:sad@-600,1.4,0 |
+N Then he slipped the tape / into a worn player / and handed me the spare headphone.
+> street morning mid@dan a14 in | dan:give:tender@-600,1.4,0 |
+> street morning mid@dan a-14 | dan:hold:tender@-600,1.4,0 |
+> street morning two@leo>dan a-50 d.8 f38 in | leo:give:happy@-600.45,1.5,45 dan:give:happy@-599.6,1.5,-45 |
+N A soft voice sang out / from sixty years ago, / clear and sweet.
+> street morning cu@leo a14 in | leo:gasp:happy@-600,1.4,0 | notes
+> street morning cu@leo a-12 | leo:look:happy@-600,1.4,0 | notes flashback
+> street morning xcu@leo a8 in | leo:stand:happy@-600,1.4,0 | notes flashback
+N It was my grandma, / telling him to pack light / for their very first getaway.
+> street morning cu@leo a14 in | leo:look:tender@-600,1.4,0 | flashback
+> street morning mid@dan a-14 | dan:talk:tender@-600,1.4,0+suitcase | flashback
+> street morning two@leo>dan a-50 d.8 f38 in | leo:look:tender@-600.45,1.5,45 dan:talk:tender@-599.6,1.5,-45+suitcase | flashback
+N The five-pound limit / wasn't a random travel rule / at all.
+> street morning cu@dan a14 in | dan:laugh:happy@-600,1.4,0 |
+> street morning cu@leo a-12 | leo:laugh:happy@-600,1.4,0 |
+> street morning mid@dan a8 in | dan:stand:tender@-600,1.4,0 |
+N We shared my fleece jacket / the entire ride / while the music played softly.
+> street morning two@leo>dan a-50 d.7 f38 in | leo:hug:tender@-600.35,1.5,52 dan:hug:tender@-599.65,1.5,-52 | notes
+> street morning cu@leo a14 | leo:look:tender@-600,1.4,0 | notes
+> street morning cu@dan a-14 in | dan:look:tender@-600,1.4,0 | notes
+N You never need heavy luggage / when you carry the right memories.
+> street morning cu@leo a14 in | leo:stand:happy@-600,1.4,0 |
+> street morning cu@dan a-12 | dan:stand:tender@-600,1.4,0 |
+
+#u530|THE DOORS THAT CLOSE ONCE
+cast: leo=teen:12 mia=girl:7 post=man:3
+wear: leo=blue-shirt mia=red-dress post=grey-shirt
+note: BLUEPRINTS|Neighborhood|Puzzle Maker
+cover: 4|0.5|NO WAY OUT|USE WINDOWS
+say: Every door in our neighborhood vanishes forever the moment you shut it from the outside.
+ask: How do you leave your house if you can never use the front entrance again?
+about: a teen, his little sister and vanishing doors
+N In our town every front door disappears / the moment you shut it from the outside. / We only use windows.
+> street day full@leo a-14 d.8 | leo:stop:shock@-600.4,1.4,0+door | stairs=0
+> home day est:window in |  |
+> room day cu@leo a16 | leo:look:calm@599.4,.2,0 |
+N My mail carrier steps right through / our open living room window / because the front is wallpaper.
+> home day two@post>leo a-46 f40 | post:give:calm@598.7,-.3,30+pad leo:look:calm@599.6,-.3,-30 |
+> home day mid@post a14 | post:walk:calm@599.4,.6,0+pad |
+> street day full@leo a18 | leo:stand:worry@-600.4,1.4,0+doorby | stairs=0
+N I hand him a cold soda / through the glass frame. / He checks his clipboard.
+> home day two@leo>post a-50 f38 | leo:give:tender@598.62,-.3,50 post:hold:calm@599.38,-.3,-50+pad |
+> room day cu@leo a-12 in | leo:look:calm@599.4,.2,0 |
+> home day cu@post a14 | post:look:calm@599.4,.2,0+pad |
+N "One trip only," / he says. / "Make it count."
+> home day cu@post a-14 in | post:talk:calm@599.4,.2,0+pad! |
+> home day cu@leo a16 | leo:look:tender@599.4,.2,0 |
+> home day cu@post a12 | post:stand:calm@599.4,.2,0 |
+N My little sister forgot her backpack / and closed the back door.
+> street day full@mia a14 | mia:run:cry@-601,1.6,60 | stairs=0
+> street day xcu@mia a-16 in | mia:gasp:shock@-600,1.4,0 | stairs=0
+N The wooden frame / simply blinked out of existence.
+> street day mid@mia a-14 | mia:look:shock@-600,1.4,0+door | stairs=0
+> street day wide@mia a0 d1.3 | mia:stand:sad@-600,1.4,0 | stairs=0
+N She had to climb back inside / through my window / using a hose.
+> room day est:window in |  |
+> room night cu@mia a16 | mia:peek:cry@599.55,2.5,0 |
+> room night mid@mia a-14 in | mia:down:cry@599.4,-.2,0 |
+N We thought the town was under a curse / placed by angry mountain spirits.
+> hill dawn est:overlook f32 |  | stairs=0
+> hill dawn two@leo>mia a-50 | leo:stand:worry@-1.5,-53,50 mia:stand:cry@-.6,-53,-40 | n=7 stairs=0
+N Every house on the street / lacks a functional threshold.
+> street day est:street f32 |  | stairs=0
+> street day wide@leo a0 d1.3 | leo:stand:calm@-600,1.4,0+door | stairs=0
+N Even the local candy shop / requires customers to squeeze through / holding a lollipop.
+> candy day est:candy |  |
+> candy day mid@mia a14 | mia:give:happy@599.4,.6,0+lollipop |
+> candy day cu@mia a-16 in | mia:stand:happy@599.4,.2,0+lollipop |
+N Then I found the blueprints / taped inside the fuse box.
+> room night est:paper in |  |
+> room night cu@leo a14 | leo:hold:shock@599.4,.2,0+paper |
+N The suburb was built by my grandfather, / a retired puzzle maker.
+> home day mid@leo a16 | leo:stand:tender@599.4,.2,0+notebook |
+> home day cu@leo a-14 | leo:look:tender@599.4,.2,0 |
+N He stocked every basement / with fifty folding ladders.
+> home day mid@leo a14 | leo:down:happy@599.4,-.2,0 |
+> home day cu@leo a-16 in | leo:hold:happy@599.4,.2,0 |
+N He hated when neighbors walked away / without saying goodbye.
+> street day mid@leo a-14 | leo:look:sad@-600,1.4,0 | stairs=0
+> street day cu@leo a16 in | leo:stand:tender@-600,1.4,0 | stairs=0
+N So I grabbed a ladder / and tapped on my friend's glass.
+> home day mid@leo a14 | leo:hold:happy@599.4,.2,0 |
+> room day cu@mia a-16 in | mia:look:calm@599.55,2.5,0 |
+N "Open up, Mia. / Time to visit."
+> room day cu@leo a-14 in | leo:talk:happy@599.4,.2,0! |
+> room day cu@mia a16 | mia:laugh:happy@599.4,.2,0! |
+
+#u531|THE FRONT YARD CITATIONS
+cast: dan=dad:1 leo=man:2 sam=teen:3
+wear: dan=blue-shirt leo=black-jacket sam=green-shirt
+note: Gnome Overload|Lawn Height Fine|Couch on Porch
+cover: 0|0.5|BAD DRIVER|BIG SECRET
+say: My dad issues traffic style tickets for lawn infractions, until a biker hands him one back.
+ask: Have you ever witnessed your parents acting like total kids?
+N My dad issues paper tickets / for bad front lawns / in our suburb.
+> home morning cu@dan a14 in | dan:talk:smirk@599.4,.2,0+paper! |
+> street morning wide@dan a-18 d1.3 | dan:walk:calm@-600,1.4,0+paper |
+> home morning mid@dan a16 | dan:give:calm@599.5,-.3,0+paper |
+N If a house has messy hedges, / he slips a bright card / right in their door.
+> street morning est:street |  |
+> street morning cu@dan a-12 in | dan:give:tender@-600,1.4,0+paper |
+> street morning xcu@dan a16 | dan:stand:happy@-600,1.4,0+paper |
+N Today a heavy motorcycle / pulled up beside our station wagon / at a red light.
+> street morning two@dan>leo a-40 d.95 f40 | dan:stand:calm@-600.42,1.5,45 leo:stand:calm@-599.6,1.5,-45 |
+> street morning mid@dan a-16 | dan:look:shock@-600,1.4,0 |
+> street morning cu@leo a14 in | leo:sit:smirk@-600,1.4,0 |
+N The rider wore a dark helmet / and revved his loud engine / right at my window.
+> street morning cu@leo a-14 in | leo:talk:smirk@-600,1.4,0 |
+> street morning mid@leo a16 | leo:play:happy@-600,1.4,0 |
+> room morning cu@sam a12 in | sam:look:shock@599.4,.2,0 |
+N My dad did not blink. / He handed a card / out of his window.
+> street morning cu@dan a14 in | dan:look:calm@-600,1.4,0 |
+> street morning two@dan>leo a-45 d.90 | dan:give:smirk@-600.42,1.5,45 leo:carry:smirk@-599.6,1.5,-45+paper |
+> street morning xcu@dan a-12 | dan:talk:smirk@-600,1.4,0! |
+N The biker grabbed it, / laughed inside his visor, / and reached into his leather jacket.
+> street morning cu@leo a16 in | leo:hold:happy@-600,1.4,0+card |
+> street morning cu@leo a-14 | leo:laugh:laugh@-600,1.4,0 |
+> street morning mid@leo a18 in | leo:stand:smirk@-600,1.4,0 |
+N He pulled out a bright card / and slapped it on our windshield.
+> street morning cu@leo a12 in | leo:give:smirk@-600,1.4,0+card |
+> street morning two@dan>leo a-44 | dan:look:shock@-600.42,1.5,45 leo:give:happy@-599.6,1.5,-45+card |
+N I held my breath / waiting for a massive fight / right in the middle of traffic.
+> room morning cu@sam a14 in | sam:look:worry@599.4,2,0 |
+> street morning two@dan>leo a-40 d1.3 | dan:stand:worry@-600.42,1.5,45 leo:stand:calm@-599.6,1.5,-45 |
+> room morning xcu@sam a-12 | sam:gasp:shock@599.4,.2,0 |
+N Dad peeled the card off / and read the messy handwriting.
+> street morning mid@dan a16 in | dan:down:calm@-600,1.4,0+paper |
+> street morning cu@dan a-14 | dan:look:tender@-600,1.4,0+paper |
+N "Fine for excessive garden gnomes."
+> street morning cu@dan a14 in | dan:talk:smirk@-600,1.4,0+paper! |
+N Dad dropped his steering wheel / and started howling with laughter.
+> street morning cu@dan a-12 in | dan:down:laugh@-600,1.4,0 |
+> street morning mid@dan a16 | dan:laugh:laugh@-600,1.4,0 |
+N The biker took off his helmet / to reveal our next door neighbor.
+> street morning cu@leo a14 in | leo:stand:happy@-600,1.4,0 |
+> street morning mid@leo a-16 | leo:stand:calm@-600,1.4,0 |
+N They have been trading lawn tickets / since before I was even born.
+> street morning est:street |  |
+> street morning mid@dan a16 in | dan:talk:tender@-600,1.4,0! |
+N I spent fifteen minutes hiding my face / from my own godfather.
+> room morning mid@sam a16 in | sam:stand:worry@599.5,-.3,0 |
+> room morning cu@sam a-14 | sam:bed:cry@599.4,.2,0 |
+
+#u532|THE DOUGH THAT HEARS SECRETS
+voice: Aoede
+cast: mia=teen:1 sue=mom:2~mia
+cover: 4|0.5|DEAD YEAST|BIG SECRET
+say: My mom spent twenty years pretending to love her own bread recipe.
+ask: What secret do you hide from your family?
+about: a mom, her teen daughter and a giant magical dough
+N In my kitchen, / dough refuses to rise. / Unless my mom confesses an old secret.
+> home morning mid@mia a-14 in | mia:look:worry@599.5,-.4,0+tray |
+> home morning cu@sue a14 in | sue:look:cry@599.5,-.4,0 |
+> home morning two@mia>sue a-42 f40 | mia:talk:tender@598.8,-.3,40! sue:look:sad@599.7,-.3,-40 |
+N Today the loaf grew / three feet tall / in under a minute.
+> home morning wide@sue a20 d1.3 in | sue:gasp:shock@599.4,-1.2,0+tray |
+> home morning cu@sue a-14 | sue:look:shock@599.5,-.4,0 |
+> home morning low@sue a-10 e.3 | sue:look:worry@599.5,-.4,0 |
+N Sue stared at the massive yeast monster / crawling over the toaster. / She crossed her arms.
+> home morning mid@sue a14 | sue:look:shock@599.5,-.4,0+tray |
+> home morning cu@sue a-12 in | sue:look:worry@599.5,-.4,0 |
+> home morning mid@sue a-16 | sue:hipshand:angry@599.5,-.4,0 |
+N "Fine, I hate kneading," / she shouted at the counter. / And it grew another foot.
+> home morning cu@sue a14 in | sue:shout:angry@599.5,-.4,0! |
+> home morning two@mia>sue a-40 f40 | mia:point:happy@598.8,-.3,40 sue:shout:angry@599.7,-.3,-40! |
+> home morning high@sue a0 e.5 d1.3 | sue:look:shock@599.5,-.4,0 |
+N I held a bag of flour / and grinned. / "Keep going, Mom."
+> home morning mid@mia a-14 in | mia:hold:happy@599.5,-.4,0+pad |
+> home morning cu@mia a14 | mia:look:laugh@599.5,-.4,0 |
+> home morning two@mia>sue a-40 f40 | mia:talk:laugh@598.8,-.3,40! sue:look:worry@599.7,-.3,-40 |
+N "I lost the award ribbon / in nineteen-ninety / and bought a fake one."
+> home morning cu@sue a-14 in | sue:talk:sad@599.5,-.4,0! |
+> home morning mid@sue a16 | sue:look:cry@599.5,-.4,0+tray |
+> home morning cu@sue a-12 | sue:look:tender@599.5,-.4,0 |
+N The dough touched the ceiling. / Sue gasped / and covered her mouth.
+> home morning wide@sue a0 d1.3 | sue:look:shock@599.4,-1.2,0 |
+> home morning cu@sue a14 in | sue:gasp:shock@599.5,-.4,0 |
+> home morning xcu@sue a-8 | sue:look:shock@599.5,-.4,0 |
+N "I actually prefer store-bought bread," / she whispered / to the giant blob.
+> home morning cu@sue a14 in | sue:talk:tender@599.5,-.4,0! |
+> home morning mid@sue a-14 | sue:look:tender@599.5,-.4,0 |
+> home morning two@mia>sue a-40 f40 | mia:look:calm@598.8,-.3,40 sue:talk:tender@599.7,-.3,-40! |
+N The entire mass stopped moving. / We both stood there / in total silence.
+> home morning wide@mia a0 d1.3 | mia:look:calm@599.4,-1.2,0 |
+> home morning two@mia>sue a-40 f40 | mia:stand:calm@598.8,-.3,40 sue:stand:calm@599.7,-.3,-40 |
+> home morning est:home |  |
+N Then I laughed / and tossed a handful of flour / right at her hair.
+> home morning cu@mia a14 in | mia:laugh:laugh@599.5,-.4,0! |
+> home morning mid@mia a-16 | mia:give:laugh@599.5,-.4,0+pad |
+> home morning two@mia>sue a-40 f40 | mia:stand:laugh@598.8,-.3,40! sue:gasp:shock@599.7,-.3,-40 |
+N She threw a scoop back. / We ruined twenty minutes of cleaning / in five seconds.
+> home morning cu@sue a-14 in | sue:stand:happy@599.5,-.4,0! |
+> home morning two@mia>sue a-40 f40 | mia:laugh:laugh@598.8,-.3,40 sue:laugh:laugh@599.7,-.3,-40 |
+> home morning wide@mia a0 d1.3 | mia:cheer:laugh@599.4,-1.2,0 sue:cheer:laugh@600.4,-1.2,0 |
+N We ordered pizza.
+> home morning mid@mia a14 in | mia:stand:happy@599.5,-.4,0 |
+
+#u533|THE DASHBOARD SANDWICH RULE
+voice: Aoede
+cast: mom=mom:1 tim=teen:2 pete=guard:3
+wear: pete=yellow-jacket
+cover: 4|0.5|HOT LUNCH|TEN YEARS
+say: My mom left a spare sandwich on her hot dashboard every single day.
+about: a mom, a teen, a crossing guard and ten years of ham sandwiches
+ask: Who was the extra lunch actually for?
+N My mom packs two identical ham sandwiches every morning. / One goes into my backpack, / and the other sits untouched on her dashboard all day.
+> home morning mid@mom a14 | mom:talk:calm@599.4,.2,0+pad |
+> home morning cu@tim a-14 in | tim:look:calm@599.4,.2,0 |
+> home morning mid@mom a20 | mom:give:tender@599.4,.2,0 |
+N She has never taken a single bite / from that dashboard box. / It bakes under the glass.
+> home morning cu@mom a-12 | mom:talk:calm@599.4,.2,0 |
+> home morning mid@mom a30 d1.1 | mom:look:calm@599.4,.2,0 |
+> home morning xcu@mom a10 | mom:look:sleep@599.4,.2,0 |
+N Bright suburban driveway / inside a toy vehicle. / A plastic mom figurine sets a metal lunchbox / right beside the steering wheel.
+> home morning est:window in |  |
+> home morning cu@mom a16 | mom:give:calm@599.4,.2,0 |
+> home morning mid@mom a-20 | mom:hands:calm@599.4,.2,0 |
+> home morning cu@mom a20 | mom:hands:calm@599.4,.2,0 |
+N I asked her about it once. / She just tapped her nose / and started the engine.
+> home morning two@tim>mom a-46 f40 | tim:talk:calm@599.1,.5,45 mom:look:tender@599.9,.5,-45 |
+> home morning cu@mom a12 | mom:stand:happy@599.4,.2,0 |
+> home morning mid@mom a-14 in | mom:give:happy@599.4,.2,0 |
+N Every afternoon at three, / she parked by the old brick school. / She handed the hot box / through the open window.
+> school day est:school in |  |
+> school day full@mom a16 d1.1 | mom:walk:calm@599.4,-.4,0 |
+> school day two@mom>pete a-44 f40 | mom:give:tender@599.1,.5,45 pete:talk:happy@599.9,.5,-45 |
+> school day two@mom>pete f40 a-44 | mom:give:tender@599.1,.5,45 pete:talk:happy@599.9,.5,-45 |
+N To Pete the crossing guard. / He smiled and waved his stop sign. / They did this for ten straight years.
+> school day mid@pete a16 in | pete:talk:happy@599.5,.2,0 |
+> school day cu@pete a-14 | pete:wave:happy@599.4,.2,0 |
+> school day two@mom>pete a-46 f40 | mom:hands:tender@599.1,.5,45 pete:hands:happy@599.9,.5,-45 |
+N Then yesterday came. / Pete wore a brand new jacket / and carried a folded chair.
+> school day mid@pete a20 in | pete:talk:sad@599.5,.2,0 |
+> school day cu@pete a-16 | pete:talk:sad@599.4,.2,0 |
+> school day full@pete a10 d1.1 | pete:walk:sad@599.4,-.4,0 |
+N He told us he was finally moving south / to fish all day. / No more morning whistle.
+> school day two@tim>pete a-44 f40 | tim:look:sad@599.1,.5,45 pete:talk:happy@599.9,.5,-45! |
+> school day cu@pete a12 | pete:talk:tender@599.4,.2,0! |
+> school day cu@pete a-14 in | pete:stand:happy@599.4,.2,0! |
+N Mom drove us home in total silence. / She parked / and popped the latches.
+> home night mid@mom a16 | mom:down:sad@599.4,.2,0 |
+> home night full@mom a-20 d.8 | mom:walk:sad@599.2,-.4,20 |
+> home night cu@mom a14 in | mom:hands:tender@599.4,.2,0 |
+N She didn't hand the box to Pete. / She looked at me / and took a bite.
+> home night cu@mom a-12 | mom:talk:tender@599.4,.2,0 |
+> home night two@mom>tim a-46 f40 | mom:look:tender@599.1,.5,45 tim:look:shock@599.9,.5,-45 |
+> home night cu@mom a16 in | mom:stand:happy@599.4,.2,0! |
+N We shared the crusts. / Kindness doesn't stop / just because shifts change.
+> home night two@mom>tim a-44 f40 | mom:give:tender@599.1,.5,45 tim:talk:happy@599.9,.5,-45 |
+> home night mid@mom a-16 | mom:talk:tender@599.4,.2,0! |
+> home night cu@tim a14 in | tim:stand:tender@599.4,.2,0! |
