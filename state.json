@@ -29,7 +29,8 @@
 "t010b",
 "t022a",
 "t022b",
-"t502a"
+"t502a",
+"t502b"
 ],
 "posted": {
 "1-1": {
@@ -239,15 +240,16 @@
 "facebook": "2745160039251646",
 "instagram": null,
 "cover": 1
+},
+"8-1": {
+"story": "t502b",
+"at": "2026-12-31T11:00-05:00",
+"facebook": "2045273649477557",
+"instagram": null,
+"cover": 1
 }
 },
-"series": {
-"t502": {
-"cast": null,
-"video": "2745160039251646",
-"text": "She always smiled while we ate, but nobody looked at her hands.\n\nWhy did she always say no to food?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #relationships #marriage #shortstory #storytime"
-}
-},
+"series": {},
 "looks": [
 {
 "M": {
@@ -420,6 +422,5 @@
 81,
 "2026-12-29"
 ]
-},
-"sending": "t502b"
+}
 }
