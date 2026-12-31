@@ -151,7 +151,26 @@
   "My Sister's Silent Alarm",
   "The Chair That Records Secrets",
   "My Roommate's Exact Steps",
-  "In My Kitchen No Salt Falls"
+  "In My Kitchen No Salt Falls",
+  "My Neighborhood's Borrowed Chair",
+  "My Cousin's Heavy Backpack",
+  "My Mentor's Empty Desk",
+  "In My Town No Shadows Point South",
+  "Our Block's Open Fridge",
+  "My Brother's Heavy Map",
+  "My Coworker's Backwards Watch",
+  "In My Hallway No Echoes Stay",
+  "Our Street's Free Umbrella",
+  "The Dad Who Collects Wrong Answers",
+  "The Mug That Keeps Score",
+  "The Thief Who Left a Receipt",
+  "My Dad's Unused Ticket",
+  "My Boss's Missing Coffee",
+  "My Partner's Left Shoe",
+  "My Mom's Old Key",
+  "My Roommate's Exact Countdown",
+  "My Grandma's Closed Curtains",
+  "My Neighbor's Lit Match"
  ],
  "made": {
   "u500": {
@@ -576,6 +595,57 @@
     "ending": 9,
     "overall": 8
    }
+  },
+  "u525": {
+   "concept": "My Boss's Missing Coffee",
+   "cat": "E",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u526": {
+   "concept": "My Mom's Old Key",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 7,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u527": {
+   "concept": "My Roommate's Exact Countdown",
+   "cat": "C",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -705,11 +775,31 @@
   "THE MEMORY TRADER": "3 mistakes left: u524: shot 26 \"> room day cu@tom a16 in | tom:stand:shock@599.4,-.3,0 | s.5\": unknown effect 's.5'",
   "The Chair That Records Secrets": "15 mistakes left: u525: shot 9 \"> home night mid@leo a16 | leo:chair:worry@599.4,.4,0+desk+phone | lamps\": cannot read",
   "My Roommate's Exact Steps": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
-  "In My Kitchen No Salt Falls": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality"
+  "In My Kitchen No Salt Falls": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "My Neighborhood's Borrowed Chair": "still too weak: hook, send_it, originality, twist, logic, ending, overall",
+  "My Cousin's Heavy Backpack": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "My Mentor's Empty Desk": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "In My Town No Shadows Point South": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "Our Block's Open Fridge": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "My Brother's Heavy Map": "still too weak: hook, send_it, curiosity, originality, twist, logic, ending, overall",
+  "My Coworker's Backwards Watch": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "In My Hallway No Echoes Stay": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "Our Street's Free Umbrella": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Dad Who Collects Wrong Answers": "still too weak: hook, send_it, curiosity, originality, emotion, twist, natural_speech, pictures, ending, overall",
+  "The Mug That Keeps Score": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Thief Who Left a Receipt": "still too weak: send_it",
+  "My Dad's Unused Ticket": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "My Partner's Left Shoe": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "My Grandma's Closed Curtains": "still too weak: hook, send_it, originality, emotion, twist, logic, ending, overall",
+  "My Neighbor's Lit Match": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall"
  },
  "again": 1,
  "mends": {
   "u504": 1,
   "u010": 1
+ },
+ "draft": {
+  "concept": "My Sister's Toll Booth",
+  "text": "#u528|THE HOUSE TOLL\ncast: leo=teen:1 mia=kid:2~leo\nnote: three nickels|door fee|collar fund\ncover: 0|0.5|MY SISTER|CHARGES TOLLS\nsay: My little sister blocks every hallway and demands exact change just to let me reach the fridge.\nask: Have you ever had to pay your own sibling just to walk around your house?\nN My sister blocks the hallway. / She holds out a yellow plastic cup. / I owe three nickels just to reach the fridge.\nN She wears a red cap with a taped number two. / A heavy notebook rests on her wooden stool. / She checks every coin with a magnifying glass.\nN I dropped three shiny coins inside. / She shook her head and pointed at the wall. / Interest had doubled since breakfast.\nN \"Why are you doing this to me?\" / She did not blink. / She tapped the paper pinned behind her head.\nN It was not a game for profit. / She was saving every single coin for a very specific item downtown. / The antique shop window held our old dog's brass collar.\nN She collected forty dollars by noon. / Every single door in the house cost a different fee. / Even the bathroom had a meter.\nN I looked at her heavy metal jar. / It rattled with pennies from our piggy banks. / She had been doing the math for months.\nN She held up a single blue pen. / And pushed the ledger across the floor to me. / We were finally enough to bring him home.\nN I reached into my secret backpack. / I pulled out my extra change envelope. / I emptied every single coin onto her toll board."
  }
 }

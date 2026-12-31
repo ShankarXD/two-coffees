@@ -1217,3 +1217,128 @@ N I walked across the kitchen floor. / I took the brass key from her fingers. / 
 > diner night mid@leo a14 | leo:walk:calm@599.4,.3,0 | dark=.2
 > diner night two@leo>mia a-50 d.8 f40 | leo:carry:tender@598.62,-.3,50 mia:held:tender@599.38,-.3,-50+ring | dark=.2
 > diner night two@leo>mia a-50 d.8 f40 | leo:hold:happy@598.62,-.3,50 mia:hold:happy@599.38,-.3,-50+ring#TIME | dark=.2
+
+#u525|THE CHICKEN SUIT CLAUSE
+cast: dan=boss:12 leo=teen:5
+wear: dan=yellow-suit leo=blue-shirt
+note: DAY 365|FREE GAMES|FOR EVERY KID
+cover: 0|0.5|GIANT BIRD|AT THE ARCADE
+say: My boss has worn a massive chicken suit in the arcade every single day for a year. Nobody knew why.
+ask: Would you wear a ridiculous costume for a whole year to keep a promise?
+about: a boss in a chicken suit at the arcade
+N My boss wears a giant yellow chicken suit. / Right inside our neon game arcade. / Even in July.
+> arcade day mid@dan a14 in | dan:stand:calm@599.4,.2,0 |
+> arcade day wide@dan a-40 d1.3 | dan:walk:calm@600.5,-.3,0 |
+> arcade day cu@dan a12 | dan:stand:tender@599.4,.2,0 |
+N He walks past the pinball machines. / He helps kids fix stuck joysticks. / He never takes the head off.
+> arcade day full@dan a16 d.85 | dan:walk:calm@599.4,-.3,0 |
+> arcade day two@dan>leo a-50 d.8 f40 | dan:give:happy@598.62,-.3,50+joystick leo:play:happy@599.38,-.3,-50+joystick |
+> arcade day cu@dan a-12 | dan:stand:calm@599.4,.2,0 |
+N Why would any grown man sweat like that? / Everyone thinks he lost his mind. / Or joined some weird cult.
+> arcade day cu@dan a14 in | dan:shrug:worry@599.4,.2,0 |
+> arcade day wide@leo a20 | leo:talk:shock@599.4,.2,0 |
+> arcade day cu@dan a-14 | dan:stand:angry@599.4,.2,0 |
+N Then I looked at the framed paper on the wall. / Signed by his late daughter on New Year's Eve. / The annual free token pledge.
+> room day est:paper in |  |
+> room day cu@dan a12 | dan:look:tender@599.4,.2,0+paper |
+> room day mid@dan a-14 in | dan:hold:sad@599.4,.2,0+paper |
+N Her rule was simple. / Wear the bird suit for three hundred sixty-five days straight. / Or the kids lose the free games.
+> arcade day cu@dan a14 | dan:talk:calm@599.4,.2,0+paper |
+> arcade day full@dan a-16 d.85 | dan:stand:tender@599.4,.2,0 |
+> arcade day cu@leo a12 | leo:talk:worry@599.4,.2,0 |
+N Today is day three hundred sixty-five. / He was right at the finish line. / His beak was shaking from the heat.
+> arcade day mid@dan a14 in | dan:stand:happy@599.4,.2,0#$DAY_365 |
+> arcade day wide@dan a-20 d1.3 | dan:stand:tender@600.5,-.3,0 |
+> arcade day xcu@dan a8 | dan:gasp:shock@599.4,.2,0 |
+N I walked over with a cold soda. / I tapped the bright beak. / "Almost done, big guy."
+> arcade day full@leo a16 d.85 in | leo:walk:happy@599,-.4,60 |
+> arcade day two@leo>dan a-46 d.85 f40 | leo:point:happy@599.4,.1,45 dan:look:happy@600.2,.1,-45 |
+> arcade day cu@leo a-12 in | leo:talk:happy@599.4,.2,0! |
+N He opened the visor. / "Never break a promise to a child." / And he handed me the keys.
+> arcade day cu@dan a14 in | dan:talk:tender@599.4,.2,0! |
+> arcade day cu@dan a-14 | dan:talk:happy@599.4,.2,0! |
+> arcade day two@dan>leo a-46 d.85 f40 | dan:give:happy@598.62,-.3,50+money leo:hold:tender@599.38,-.3,-50 |
+
+#u526|THE KEY IN THE CLOUDS
+voice: Aoede
+cast: mom=mom:12 luna=teen:7
+wear: mom=grey-coat luna=blue-shirt
+note: Door 4B|First Month Rent|Paid
+cover: 3|0.5|THAT HEAVY KEY|UP IN THE AIR
+say: My mom grips a brass key on every single flight until her knuckles turn white.
+ask: What is the one small token that keeps you brave?
+about: a mother, a brass key and a brave beginning
+N My mom grips a brass key / during every single flight. / Her knuckles turn stark. / She tucks it inside her coat.
+> home morning cu@mom a14 in | mom:hold:worry@599.4,.2,0 |
+> home morning mid@mom a-14 in | mom:hold:worry@599.5,-.3,0 |
+> home morning xcu@mom a10 in | mom:down:worry@599.4,.2,0 |
+> home morning cu@mom a-12 in | mom:give:worry@599.4,.2,0 |
+N We sit near the window. / She stares at the clouds. / I watch her thumb rub the metal. / She never lets it go.
+> room day est:window in |  |
+> room day cu@mom a14 in | mom:look:worry@599.4,.2,0 |
+> room day two@luna>mom a-50 d.95 f40 in | luna:watch:tender@598.62,-.3,50 mom:hold:worry@599.38,-.3,-50 |
+> room day cu@mom a-16 in | mom:hold:tender@599.4,.2,0 |
+N I always thought it unlocked / something secret. / Like the oxygen tanks. / Or the pilot cabin door.
+> room day mid@luna a16 in | luna:talk:calm@599.5,-.3,0! |
+> room day cu@luna a-14 in | luna:look:shock@599.4,.2,0 |
+> room day cu@luna a12 in | luna:point:shock@599.4,.2,0 |
+> room day mid@luna in a-12 | luna:point:shock@599.4,.2,0 |
+N Then the plane landed. / We walked out into the bright town square. / She stopped by an empty lot.
+> square day full@luna a20 d.85 | luna:run:happy@0,-8,180 | stairs=0
+> square day two@mom>luna a-50 d.95 f40 | mom:walk:calm@-.42,-9.6,130 luna:walk:happy@.42,-9.6,-130 | stairs=0
+> square day full@mom a14 d.8 | mom:stop:tender@0,-9.6,180 | stairs=0
+N She held the key up to the empty air. / And she smiled.
+> square day cu@mom a-14 | mom:hold:happy@0,-9.6,180 | stairs=0
+> square day xcu@mom a12 | mom:talk:happy@0,-9.6,180! | stairs=0
+N This was door four b. / Her very first tiny room alone. / Back when she had zero dollars.
+> room day est:paper in |  |
+> room day mid@mom a14 in | mom:stand:tender@599.5,-.3,0 | flashback
+> room day cu@mom a-14 in | mom:look:tender@599.4,.2,0 | flashback
+N She kept the key to prove a simple rule. / Every scary new beginning / eventually turns into home.
+> room day cu@mom a16 in | mom:talk:tender@599.4,.2,0! |
+> hill day est:overlook f32 |  | stairs=0
+> hill day wide@mom a-10 d.95 | mom:cheer:happy@-1,-52,0 | stairs=0 confetti
+N I reached out my hand. / I took the cold metal. / And I put it right in my pocket.
+> room day mid@luna a14 in | luna:stand:tender@599.5,-.3,0! |
+> room day two@mom>luna a-50 d.95 f40 in | mom:give:tender@598.62,-.3,50 luna:hold:happy@599.38,-.3,-50 |
+> room day cu@luna a-12 in | luna:hold:happy@599.4,.2,0 |
+
+#u527|MY ROOMMATE HAS A BAD LUCK QUOTA
+cast: sam=man:1 leo=man:2
+note: three bad things|two drops|one spill
+wear: sam=blue-shirt leo=green-shirt
+cover: 0|0.5|THE TIMER|DROPS TOAST
+say: My roommate sets strict timers for every tiny household accident.
+ask: Have you ever tried to trick bad luck?
+N The timer on the kitchen counter beeps. / Sam drops his toast face down on purpose. / He opens his small notebook.
+> home morning cu@sam a14 in | sam:stand:calm@599.4,.2,0 |
+> home morning two@sam>leo a-40 d.95 f40 in | sam:down:tender@599.02,.2,45+notebook leo:watch:shock@599.78,.2,-45 |
+> home morning cu@sam a-14 in | sam:talk:calm@599.4,.2,0+notebook! |
+N Every morning at eight, / he logs a minor crash. / A spilled cup. A broken plate.
+> home morning est:home in |  |
+> home morning mid@sam a16 | sam:down:calm@599.5,-.3,0+notebook |
+> home morning cu@sam a18 in | sam:stand:calm@599.4,.2,0+notebook |
+N I asked him why. / He just pointed at the window. / "The universe takes a toll."
+> home morning two@leo>sam a-44 d.95 f40 | leo:talk:worry@599.02,.2,45! sam:stand:calm@599.78,.2,-45 |
+> home morning cu@sam a-14 in | sam:point:calm@599.4,.2,0 |
+> home morning cu@sam a16 in | sam:talk:tender@599.4,.2,0! |
+N If we do not pay the small tax, / it takes the big one. / I thought he lost his mind.
+> home morning cu@sam a-16 in | sam:talk:calm@599.4,.2,0! |
+> home morning cu@sam a14 | sam:talk:worry@599.4,.2,0! |
+> home morning cu@leo a16 in | leo:shrug:shock@599.4,.2,0 |
+N Until last Tuesday. / He missed his scheduled drop. / The stove caught fire five minutes later.
+> home morning est:home in |  |
+> home morning cu@sam a-14 in | sam:stand:shock@599.4,.2,0+notebook |
+> home morning mid@sam a16 in | sam:stand:shock@599.5,-.3,0 | fireflies
+N He looked at me with tired eyes. / "We missed our quota." / I stared at the notebook.
+> home morning two@sam>leo a-40 d.95 f40 in | sam:look:sad@599.02,.2,45 leo:watch:worry@599.78,.2,-45 |
+> home morning cu@sam a14 in | sam:talk:sad@599.4,.2,0! |
+> home morning cu@leo a-14 in | leo:look:shock@599.4,.2,0+notebook |
+N Every spilled milk. / Every stubbed toe. / Buying us another day.
+> home morning cu@sam a16 | sam:down:calm@599.4,.2,0 |
+> home morning cu@leo a14 in | leo:down:worry@599.4,.2,0 |
+> home morning cu@sam a-16 in | sam:stand:tender@599.4,.2,0 |
+N I grabbed my glass of water. / Before his next timer could ring, / I smashed it on the floor.
+> home morning cu@leo a16 in | leo:stand:shock@599.4,.2,0 |
+> home morning cu@sam a-14 | sam:stand:shock@599.4,.2,0 |
+> home morning mid@leo a18 in | leo:down:happy@599.5,-.3,0 |
