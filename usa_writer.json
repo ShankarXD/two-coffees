@@ -116,7 +116,42 @@
   "The Unsent Birthday Card",
   "Grandma's Mystery Recipe",
   "The Cat's Daily Audit",
-  "The Secret Recipe Swap"
+  "The Secret Recipe Swap",
+  "The Doorbell Rings at Midnight",
+  "The Mug That Judges My Coffee",
+  "The Floorboard That Tells the Truth",
+  "The Desk with Two Chairs",
+  "The Laundry Basket Expedition",
+  "The Refrigerator Light Mystery",
+  "The Plant That Hates Bad Songs",
+  "The Couch Cushion Search",
+  "THE CITY WHERE BREATHING COSTS A DIME",
+  "THE BURGLAR WHO LEFT A RECEIPT",
+  "THE RAIN THAT ERASES THE PAST",
+  "THE TALKING TOASTER REVOLUTION",
+  "Grandpa's Sunday Donut Run",
+  "The Half-Knitted Scarf",
+  "The Garage Door Sign",
+  "The Over-Prepared Camping Trip",
+  "Grandpa's Extra Pair of Shoes",
+  "The Alarm That Shouts My Secrets",
+  "The Unmatched Left Socks",
+  "The Tenant Who Never Leaves the Hallway",
+  "The Envelope Under the Kitchen Island",
+  "The Mirror That Lags Five Seconds",
+  "The Rule of the Yellow Sneaker",
+  "The Door That Requires a Joke",
+  "The Map That Shrinks at Noon",
+  "The Escalator That Goes Sideways",
+  "The Phone That Only Rings for Lies",
+  "The Microwave Countdown",
+  "Grandma's Secret Recipe Swap",
+  "THE PRICE OF MY BROTHER'S LAUGHTER",
+  "THE MEMORY TRADER",
+  "My Sister's Silent Alarm",
+  "The Chair That Records Secrets",
+  "My Roommate's Exact Steps",
+  "In My Kitchen No Salt Falls"
  ],
  "made": {
   "u500": {
@@ -456,6 +491,91 @@
     "ending": 9,
     "overall": 8
    }
+  },
+  "u520": {
+   "concept": "The Half-Knitted Scarf",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 9,
+    "originality": 8,
+    "emotion": 7,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u521": {
+   "concept": "The Mirror That Lags Five Seconds",
+   "cat": "C",
+   "scores": {
+    "hook": 9,
+    "send_it": 9,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 7,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u522": {
+   "concept": "Grandma's Secret Recipe Swap",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u523": {
+   "concept": "THE PRICE OF MY BROTHER'S LAUGHTER",
+   "cat": "E",
+   "scores": {
+    "hook": 9,
+    "send_it": 9,
+    "curiosity": 9,
+    "originality": 8,
+    "emotion": 9,
+    "twist": 9,
+    "logic": 8,
+    "natural_speech": 9,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 9
+   }
+  },
+  "u524": {
+   "concept": "My Sister's Silent Alarm",
+   "cat": "A",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -555,15 +675,41 @@
   "The Seven-Second Stoplight": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "The Coin Drop at Midnight": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, ending, overall",
   "The Unsent Birthday Card": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality",
-  "The Cat's Daily Audit": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall"
+  "The Cat's Daily Audit": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Doorbell Rings at Midnight": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Mug That Judges My Coffee": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Floorboard That Tells the Truth": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality",
+  "The Desk with Two Chairs": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Laundry Basket Expedition": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Refrigerator Light Mystery": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Plant That Hates Bad Songs": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Couch Cushion Search": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "THE CITY WHERE BREATHING COSTS A DIME": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "THE BURGLAR WHO LEFT A RECEIPT": "still too weak: ending",
+  "THE RAIN THAT ERASES THE PAST": "2 mistakes left: u520: shot 19 \"> room day two@kael>sarah a-46 f40 in | kael:talk:cry@599.1,-.2,45!+notebook sarah:lo",
+  "THE TALKING TOASTER REVOLUTION": "still too weak: send_it, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "Grandpa's Sunday Donut Run": "still too weak: hook, send_it, originality, emotion, twist, natural_speech, ending, overall, originality",
+  "The Garage Door Sign": "still too weak: originality",
+  "The Over-Prepared Camping Trip": "1 mistakes left: u521: shot 19 \"> home day est:window wide@sam a-20 | sam:look:sad@599.55,2.5,0 |\": camera 'wide@sam'",
+  "Grandpa's Extra Pair of Shoes": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Alarm That Shouts My Secrets": "still too weak: originality, twist, logic, ending, overall",
+  "The Unmatched Left Socks": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Tenant Who Never Leaves the Hallway": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Envelope Under the Kitchen Island": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Rule of the Yellow Sneaker": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Door That Requires a Joke": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Map That Shrinks at Noon": "still too weak: hook, send_it, originality, twist, logic, ending, overall, originality",
+  "The Escalator That Goes Sideways": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "The Phone That Only Rings for Lies": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Microwave Countdown": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "THE MEMORY TRADER": "3 mistakes left: u524: shot 26 \"> room day cu@tom a16 in | tom:stand:shock@599.4,-.3,0 | s.5\": unknown effect 's.5'",
+  "The Chair That Records Secrets": "15 mistakes left: u525: shot 9 \"> home night mid@leo a16 | leo:chair:worry@599.4,.4,0+desk+phone | lamps\": cannot read",
+  "My Roommate's Exact Steps": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "In My Kitchen No Salt Falls": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality"
  },
  "again": 1,
  "mends": {
   "u504": 1,
   "u010": 1
- },
- "draft": {
-  "concept": "The Doorbell Rings at Midnight",
-  "text": "#u520|THE MIDNIGHT DOORBELL\nvoice: Aoede\ncast: mia=teen:16 leo=kid:8\nnote: MISSING|BUDDY|REWARD\ncover: 0|0.5|MIDNIGHT RING|EMPTY PORCH\nsay: Every night at twelve the doorbell rings, but nobody is ever standing outside.\nask: Who do you think keeps pressing the button?\nN The porch light clicks on / and my little brother hides under the rug.\nN A yellow wooden front door / in a bright blue house / with a glowing brass doorbell.\nN Every single night / at exactly twelve / the loud chime echoes through the hall.\nN I open the door fast / and look left and right / across the quiet suburb street.\nN Not a single person is walking / on the dark sidewalk / under the streetlamp.\nN \"It is a ghost,\" / my little brother whispers / from beneath his fluffy rug.\nN So I stay up late / holding a heavy flashlight / sitting right by the living room sofa.\nN The chime rings again / sharp and loud / making my heart jump.\nN I peek around the corner / and watch our friendly stray cat / strolling down the hallway.\nN A small wireless doorbell button / is firmly taped / right under the cat collar.\nN It is the collar of our dog / who passed away last winter.\nN We bring the stray inside / and finally get to sleep."
  }
 }

@@ -984,3 +984,236 @@ N The secret ingredient / isn't love or time. / It is pure marketing.
 > home morning cu@rose a16 in | rose:talk:happy@599.4,.2,0! |
 > home morning cu@ann a-14 in | ann:talk:happy@599.4,.2,0! |
 > home morning two@rose>ann a-45 d.95 f40 | rose:hug:happy@599.02,.2,45 ann:hug:happy@599.78,.2,-45 | confetti
+
+#u520|THE CURSE OF ROW FORTY
+cast: mia=teen:12 leo=kid:8
+wear: mia=blue-scarf
+cover: 1|0.5|THE SCARF|DO NOT TOUCH
+say: My sister guards a half-knitted scarf on our couch like it holds state secrets.
+ask: Have you ever kept a mistake a secret just to save your pride?
+N My sister leaves a scarf / right in the middle of our living room couch / every single weekend. / Touch it, / and she loses her mind.
+> home day mid@mia a-14 in | mia:stand:calm@600.4,.1,0 |
+> home day full@mia a14 d.85 | mia:stand:calm@600.4,-.3,0 |
+> home day est:home in |  |
+> home day cu@leo a-12 in | leo:point:shock@600.4,.1,0! |
+> home day mid@mia a14 | mia:shout:angry@600.4,.1,0! |
+N A ball of yarn / sits on the sofa / with two wooden needles / stuck right through it.
+> home day est:home in |  |
+> home day mid@mia a-14 d.9 | mia:stand:calm@600.4,.1,0+pad |
+> home day cu@mia a14 | mia:stand:calm@600.4,.1,0+pad |
+> home day mid@mia a-14 | mia:stand:calm@600.4,.1,0+pad |
+N Nobody is allowed / to sit on that cushion. / Nobody is allowed / to move it an inch.
+> home day cu@leo a-12 in | leo:look:worry@600.4,.1,0 |
+> home day full@leo a14 d.85 | leo:sit:sad@600.4,-.3,0 |
+> home day cu@mia a-14 in | mia:stand:angry@600.4,.1,0 |
+> home day mid@mia a14 | mia:stop:angry@600.4,.1,0 |
+N Yesterday I picked it up / to fold the laundry underneath, / and she screamed across the house, / "Put that down right now."
+> home day two@leo>mia a-50 d.8 f40 | leo:give:shock@598.62,-.3,50 mia:gasp:shock@599.38,-.3,-50 |
+> home day mid@leo a14 in | leo:look:worry@600.4,.1,0 |
+> home day full@mia a14 d.85 | mia:shout:angry@600.4,-.3,0! |
+> home day cu@mia a-14 in | mia:shout:angry@600.4,.1,0! |
+N I thought she was protecting / some deep family heirloom / passed down through generations.
+> home day cu@leo a12 in | leo:look:calm@600.4,.1,0 |
+> home day mid@mia a-14 | mia:stand:tender@600.4,.1,0 |
+> home day est:home in |  |
+N So I finally asked her, / "Why keep this mess / in the way of everyone?"
+> home day two@leo>mia a-50 d.8 f40 | leo:talk:tender@598.62,-.3,50! mia:look:sad@599.38,-.3,-50 |
+> home day cu@leo a14 in | leo:talk:tender@600.4,.1,0! |
+> home day cu@mia a-12 | mia:look:sad@600.4,.1,0 |
+N She snatched the needles back / with a terrified look / and whispered, / "It is cursed."
+> home day mid@mia a14 in | mia:carry:shock@600.4,.1,0 |
+> home day cu@mia a-14 | mia:look:cry@600.4,.1,0 |
+> home day xcu@mia a8 in | mia:talk:cry@600.4,.1,0! |
+> home day cu@mia a-12 | mia:talk:worry@600.4,.1,0! |
+N I looked closer at the stitches / stopped right in the middle / of row forty.
+> home day cu@leo a14 in | leo:look:calm@600.4,.1,0 |
+> home day mid@mia a-14 d.85 | mia:stand:calm@600.4,-.3,0+pad |
+> home day xcu@mia a12 | mia:look:calm@600.4,.1,0+pad#ROW_40 |
+N It was not a memorial. / She dropped a single stitch / and had no idea how to fix it.
+> home day cu@leo a-14 in | leo:look:laugh@600.4,.1,0 |
+> home day mid@mia a14 | mia:stand:cry@600.4,.1,0+pad |
+> home day xcu@mia a-12 in | mia:talk:cry@600.4,.1,0#NO_IDEA |
+
+#u521|THE MIRROR THAT LAGS FIVE SECONDS
+voice: Aoede
+cast: mia=artist:12~ref ref=artist:12~mia
+wear: mia=yellow-sweater ref=yellow-sweater
+note: FIVE|SECONDS|LATER
+cover: 0|0.5|FIVE SECONDS|BEHIND ME
+say: My bathroom mirror started moving on its own time.
+ask: Would you trust your reflection if it stopped copying you?
+about: a girl, her lagging reflection and a mysterious mirror
+N My bathroom mirror / is running exactly five seconds behind me. / When I brush my teeth now
+> room day cu@mia a14 in | mia:stand:calm@599.4,.2,0#REFLEX |
+> room day mid@mia a-14 | mia:look:shock@599.5,-.3,0#DELAY |
+> room day cu@mia a16 in | mia:down:calm@599.4,.2,0#TEETH |
+N my reflection finishes breakfast / and waves goodbye. / It is standing by the sink
+> room day cu@ref a12 in | ref:stand:happy@599.4,.2,0#MEAL |
+> room day mid@ref a-16 | ref:wave:tender@599.5,-.3,0#BYE |
+> room day two@mia>ref a-50 d.8 f40 | mia:look:shock@598.62,-.3,50 ref:stand:calm@599.38,-.3,-50#SINK |
+N holding a packed suitcase / it never touched before. / Where is it going?
+> room day cu@ref a14 in | ref:hold:calm@599.4,.2,0+packedcase#TRIP |
+> room day mid@ref a-14 | ref:look:tender@599.5,-.3,0+packedcase |
+> room day cu@mia a-14 in | mia:look:worry@599.4,.2,0#WHERE? |
+N I tap the cold glass / with a wet finger. / The surface sends a shiver up my arm.
+> room day cu@mia a14 in | mia:point:calm@599.4,.2,0#TAP |
+> room day cu@mia a-16 | mia:stand:tender@599.4,.2,0#GLASS |
+> room day cu@mia a18 in | mia:gasp:shock@599.4,.2,0#SHIVER |
+N My double smiles back at me / with a sad little tilt of her head. / She opens the heavy glass door
+> room day cu@ref a14 in | ref:look:tender@599.4,.2,0#SMILE |
+> room day cu@ref a-14 | ref:look:sad@599.5,-.3,0#TILT |
+> room day mid@ref a16 in | ref:stand:calm@599.4,.2,0+door#OPEN |
+N that was never really there. / "Wait," I whispered to the empty room. / "You are leaving me behind."
+> room day cu@mia a-14 in | mia:look:shock@599.4,.2,0#VOID |
+> room day cu@mia a14 in | mia:shout:sad@599.4,.2,0#WAIT! |
+> room day cu@mia a-16 | mia:talk:cry@599.4,.2,0#BEHIND! |
+N She steps out onto the bathroom floor / in her bright yellow sweater. / And I am pulled forward
+> room day mid@ref a14 in | ref:walk:tender@599.5,-.3,0#STEP |
+> room day cu@ref a16 in | ref:look:happy@599.4,.2,0#SWEATER |
+> room day cu@mia a-14 in | mia:run:shock@599.4,.2,0#PULL |
+N into the cold empty frame. / The lights in the hallway click off one by one. / My turn to watch.
+> room day wide@mia a20 d1.3 out | mia:stand:shock@599.5,0,0#FRAME |
+> room day est:window in | mia:look:worry@599.55,2.5,0#DARK |
+> room day cu@mia a-14 in | mia:watch:calm@599.4,.2,0#MY_TURN |
+
+#u522|GRANDMA'S SECRET TIN
+voice: Aoede
+cast: mia=girl:12 rose=grandma:84
+note: Dear Mom, I baked toda|They taste just like y|I miss you so much.
+wear: mia=yellow-shirt rose=red-dress
+cover: 1|0.5|THE LOCKED TIN|NO RECIPE INSIDE
+say: My grandma guards her recipe tin like a dragon, but the truth inside broke my heart.
+ask: What is the most precious thing your grandparent hides from you?
+about: a girl, her grandma, a secret tin
+N Grandma guards her tin / like a fierce dragon / in the kitchen.
+> home day mid@rose a-14 d.85 in | rose:hipshand:angry@599.4,.2,0 |
+> home day cu@rose a14 | rose:look:angry@599.4,.2,0 |
+> home day wide@mia a20 | mia:watch:worry@599.5,-.3,0 |
+N She bakes fifty chocolate chip cookies / but hides the bowl / if anyone walks past.
+> home day mid@rose a-16 in | rose:hold:calm@599.4,.2,0+tray |
+> home day cu@rose a-12 | rose:down:calm@599.4,.2,0+tray |
+> home day two@mia>rose a-44 f40 | mia:peek:shock@598.62,-.3,50 rose:look:angry@599.38,-.3,-50 |
+N "It is an ancient family secret," / she always whispers / with a strict nod.
+> home day cu@rose a14 in | rose:talk:smirk@599.4,.2,0! |
+> home day mid@rose a-14 | rose:talk:calm@599.4,.2,0 |
+> home day cu@mia a12 | mia:stand:worry@599.5,-.3,0 |
+N We begged for the measurements / for ten whole years / without any luck.
+> home day two@mia>rose a-46 f40 | mia:talk:sad@598.62,-.3,50! rose:shrug:calm@599.38,-.3,-50 |
+> home day cu@mia a-14 in | mia:gasp:cry@599.5,-.3,0 |
+> home day cu@rose a14 | rose:talk:angry@599.4,.2,0 |
+N She claims the recipe / lives only in her head / and nowhere else.
+> home day cu@rose a14 in | rose:talk:calm@599.4,.2,0! |
+> home day mid@rose a-12 | rose:point:calm@599.4,.2,0 |
+> home day cu@mia a-14 | mia:look:sad@599.5,-.3,0 |
+N So one quiet afternoon / I decided to look / inside the locked metal box.
+> home day mid@mia a-14 in | mia:walk:worry@599.5,-.3,0 |
+> home day cu@mia a16 | mia:look:calm@599.5,-.3,0 |
+> home day xcu@mia a-12 | mia:down:worry@599.5,-.3,0 |
+N I picked the tiny latch / with a bobby pin / while she was out.
+> home day cu@mia a14 in | mia:down:tender@599.5,-.3,0 |
+> home day xcu@mia a-16 | mia:down:shock@599.5,-.3,0 |
+> home day cu@mia a12 | mia:down:happy@599.5,-.3,0 |
+N The heavy lid popped open / revealing no old parchment / or flour measurements.
+> home day cu@mia a16 in | mia:look:shock@599.5,-.3,0+opencase |
+> home day cu@mia a-14 | mia:down:sad@599.5,-.3,0+opencase |
+> home day xcu@mia a12 | mia:gasp:cry@599.5,-.3,0+opencase |
+N Just a stack of folded paper notes / written in a shaky, beautiful hand.
+> room day est:paper in |  |
+> home day cu@mia a-14 in | mia:down:tender@599.5,-.3,0+letter |
+N She walked right in / holding a wooden spoon / and caught me red-handed.
+> home day mid@rose a14 d.85 in | rose:walk:angry@599.4,.2,0+hammer |
+> home day two@mia>rose a-44 f40 | mia:gasp:shock@598.62,-.3,50 rose:look:angry@599.38,-.3,-50+hammer |
+> home day cu@mia a-16 | mia:down:cry@599.5,-.3,0 |
+N She did not even yell / at me / for snooping.
+> home day cu@rose a14 in | rose:look:calm@599.4,.2,0 |
+> home day cu@mia a-14 | mia:look:sad@599.5,-.3,0 |
+> home day two@mia>rose a-44 f40 | mia:look:cry@598.62,-.3,50 rose:look:tender@599.38,-.3,-50 |
+N Instead she sat down beside me / and handed me a letter / with a soft smile.
+> home day mid@rose a-16 in | rose:down:tender@599.4,.2,0 |
+> home day two@mia>rose a-46 f40 | mia:sit:sad@598.62,-.3,50 rose:give:tender@599.38,-.3,-50+letter |
+> home day cu@mia a14 | mia:look:shock@599.5,-.3,0+letter |
+N She could never read the words / she wrote to her own mother.
+> home day cu@rose a-14 in | rose:down:cry@599.4,.2,0 |
+> home day cu@mia a12 | mia:hug:cry@599.5,-.3,0 |
+
+#u523|THE FAIR TICKET BOOTH
+voice: Aoede
+cast: maya=girl:1 leo=kid:2
+note: AGE 14|AGE 10|AGE 8
+cover: 0|0.5|MY BROTHER|IS DYING
+say: Every time my brother laughs, I lose a year of my life at the fair.
+ask: Would you trade your age for a carnival ride?
+about: a brother, a fair and a shrinking age
+N My brother is dying. / Every time he laughs, / I lose a year of my life.
+> ward night est:ward in |  |
+> ward night mid@leo a-14 in | leo:bed:sad@bed |
+> ward night cu@maya a14 in | maya:down:cry@599.4,.2,0#16 |
+N We stood at the summer fair. / Leo pointed at the big wheel. / He started to giggle.
+> fair day est:wheel in |  |
+> fair day two@maya>leo a-44 f40 | maya:look:worry@-600.45,2.2,45 leo:point:happy@-599.65,2.2,-45+balloons |
+> fair day cu@leo a14 in | leo:laugh:happy@-600,2.2,0 |
+N A number floated over my head. / It dropped from sixteen / to fifteen.
+> fair day cu@maya a-14 in | maya:gasp:shock@-600,2.2,0#$16/$15 |
+> fair day cu@maya a16 d1.3 in | maya:down:cry@-600,2.2,0#$15 |
+> fair day cu@maya a12 in | maya:down:cry@-600,2.2,0#15 |
+N I handed a paper to the man. / The man stamped it. / Leo laughed again.
+> fair day two@maya>leo a-46 f40 | maya:give:tender@-600.45,2.2,45+paper leo:look:calm@-599.65,2.2,-45 |
+> fair day cu@maya a14 in | maya:look:worry@-600,2.2,0 |
+> fair day cu@leo a-14 in | leo:laugh:happy@-600,2.2,0#14 |
+N My shoes felt too big. / My jacket hung loose. / I was shrinking fast.
+> fair day cu@maya a14 in | maya:down:shock@-600,2.2,0#13 |
+> fair day mid@maya a-14 d1.3 in | maya:down:shock@-600,2.2,0#12 |
+> fair day cu@maya a12 in | maya:gasp:cry@-600,2.2,0#11 |
+N I thought I was saving him. / I thought every giggle / was a miracle.
+> fair day two@maya>leo a-44 f40 | maya:hug:tender@-600.45,2.2,45 leo:look:happy@-599.65,2.2,-45 |
+> fair day cu@maya a-14 in | maya:look:tender@-600,2.2,0#10 |
+> fair day cu@leo a14 in | leo:laugh:happy@-600,2.2,0 |
+N Then the man in the booth / handed us cotton candy. / And a refund.
+> fair day est:fortune in |  |
+> fair day two@maya>leo a-46 f40 | maya:look:shock@-600.45,2.2,45+cottoncandy leo:gasp:happy@-599.65,2.2,-45+cottoncandy |
+> fair day cu@maya a14 in | maya:gasp:shock@-600,2.2,0+money |
+N "Kids under ten ride free," he said. / "You just looked too old / to qualify."
+> room day est:paper in |  |
+> fair day cu@maya a-14 in | maya:talk:shock@-600,2.2,0#9! |
+> fair day cu@maya a12 in | maya:down:cry@-600,2.2,0#9 |
+
+#u524|THE CLOCK THAT NEVER MOVES
+note: CURFEW 12:00|TIME RESET|STAY SAFE
+cover: 0|0.5|MY SISTER|LOCKS TIME
+say: My sister knows the exact second I break curfew every single night.
+ask: How does she always catch you without looking?
+cast: mia=teen:1 leo=kid:2~mia
+wear: mia=blue-shirt leo=red-shirt
+about: a sister, a late curfew, and a clock
+N My sister locks her bedroom door at midnight. / She taps the wooden headboard three times. / The lamp flickers and dies.
+> room night mid@mia a-14 | mia:stand:calm@599.4,.3,0+doorby | lamps
+> room night cu@mia a14 | mia:hammer:tender@599.4,.3,0+headboard | lamps
+> room night cu@mia a-8 | mia:down:sleep@599.4,.3,0 |
+N I climb through the window. / My shoes hit the floor softly. / She is standing right there.
+> room night est:inwin | mia:peek:worry@599.55,2.5,0 |
+> room night cu@leo a14 | leo:down:shock@599.4,.3,0 |
+> room night two@mia>leo a-50 d.8 f40 | mia:look:angry@598.62,-.3,50 leo:look:worry@599.38,-.3,-50 |
+N She points her pen at the hallway wall clock. / The second hand freezes completely. / The house falls dead silent.
+> room night mid@mia a14 | mia:point:angry@599.4,.3,0+pad#12:00 |
+> room night cu@mia a-14 | mia:look:calm@599.4,.3,0#STOP |
+> room night wide@mia a20 d1.3 | mia:stand:calm@599.4,.3,0 |
+N I thought she had hidden cameras. / Or a tracker in my jacket pocket. / Every night it was the same trick.
+> home night cu@leo a-14 | leo:look:worry@599.4,.3,0 |
+> home night cu@leo a14 | leo:look:shock@599.4,.3,0+notebook |
+> home night mid@mia a14 | mia:stand:calm@599.4,.3,0 |
+N Then I crept down to the kitchen. / The grandfather clock was wide open. / The heavy brass pendulum rested in her hands.
+> diner night mid@leo a-14 | leo:sneak:shock@599.4,.3,0 | dark=.3
+> diner night full@mia a20 d.85 | mia:kneel:sad@599.4,.3,0+door | dark=.3
+> diner night cu@mia a-14 | mia:hold:tender@599.4,.3,0+ring | dark=.3
+N She didn't punish my late returns. / She turned the gears backward by hand. / So curfew would never arrive.
+> diner night cu@mia a14 | mia:look:sad@599.4,.3,0 | dark=.2
+> diner night cu@mia a-14 | mia:down:tender@599.4,.3,0 | dark=.2
+> diner night two@mia>leo a-50 d.8 f40 | mia:look:tender@598.62,-.3,50 leo:look:shock@599.38,-.3,-50 | dark=.2
+N The rules cost her hours of sleep. / I stood quietly in the dark doorway. / She never complained once.
+> diner night cu@mia a14 | mia:down:sleep@599.4,.3,0 | dark=.3
+> diner night over@leo>mia a-40 | leo:stand:shock@599.4,-.3,0 mia:look:sad@599.4,.5,180 | dark=.3
+> diner night cu@mia a-14 | mia:look:calm@599.4,.3,0 | dark=.3
+N I walked across the kitchen floor. / I took the brass key from her fingers. / And we wound the time together.
+> diner night mid@leo a14 | leo:walk:calm@599.4,.3,0 | dark=.2
+> diner night two@leo>mia a-50 d.8 f40 | leo:carry:tender@598.62,-.3,50 mia:held:tender@599.38,-.3,-50+ring | dark=.2
+> diner night two@leo>mia a-50 d.8 f40 | leo:hold:happy@598.62,-.3,50 mia:hold:happy@599.38,-.3,-50+ring#TIME | dark=.2
