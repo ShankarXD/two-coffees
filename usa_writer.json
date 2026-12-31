@@ -189,7 +189,32 @@
   "My Brother's Heavy Backpack",
   "The Suit in the Closet",
   "In My Kitchen No Bread Rises",
-  "My Mom's Spare Lunchbox"
+  "My Mom's Spare Lunchbox",
+  "The Pancake Tax of Apartment 4B",
+  "My Landlord's Floating Rent",
+  "My Mother's Salt Jar",
+  "My Neighbor's Borrowed Gravity",
+  "My Kitchen's Ten-Second Floor",
+  "My Sister's Reverse Tip Jar",
+  "My Sister's Compliment Tax",
+  "My Grandpa's Third Hand",
+  "My Dad's Silent Dinner",
+  "My Roommate's Error Message",
+  "My Brother's Echo Jar",
+  "In My House Shadows Weigh Pounds",
+  "My Dad's Refundable Sneeze",
+  "My Office's Standing Fee",
+  "My Grandma's Unseen Guest",
+  "My Town's Color Subscription",
+  "My Partner's Lagging Voice",
+  "My Dorm's Privacy Ticket",
+  "My Cabin's Closing Walls",
+  "I Bought a Haunted Couch",
+  "Grandma's Wi-Fi Password",
+  "My Grandma's Clock That Runs Backward",
+  "My Partner's Silent Dinner Hours",
+  "My Roommate's Exact Mirror",
+  "My Mentor's Upside-Down Desk"
  ],
  "made": {
   "u500": {
@@ -767,6 +792,108 @@
     "ending": 8,
     "overall": 8
    }
+  },
+  "u534": {
+   "concept": "My Kitchen's Ten-Second Floor",
+   "cat": "G",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u535": {
+   "concept": "My Sister's Reverse Tip Jar",
+   "cat": "C",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u536": {
+   "concept": "My Grandpa's Third Hand",
+   "cat": "A",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u537": {
+   "concept": "My Dorm's Privacy Ticket",
+   "cat": "F",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u538": {
+   "concept": "My Partner's Silent Dinner Hours",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "curiosity": 7,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 7,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u539": {
+   "concept": "My Mentor's Upside-Down Desk",
+   "cat": "C",
+   "scores": {
+    "hook": 9,
+    "send_it": 9,
+    "curiosity": 9,
+    "originality": 8,
+    "emotion": 8,
+    "twist": 9,
+    "logic": 8,
+    "natural_speech": 9,
+    "pictures": 9,
+    "ending": 9,
+    "overall": 9
+   }
   }
  },
  "dropped": {
@@ -925,7 +1052,26 @@
   "My Dad's Invisible Watch": "still too weak: hook, send_it, originality, logic, natural_speech, overall, originality",
   "My Grandma's Empty Teacup": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall, originality",
   "My Brother's Heavy Backpack": "2 mistakes left: u532: shot 0 \"> room day cu@leo a14 | leo:stand:worry@bed+packedcase | est:bed\": unknown effect 'est",
-  "The Suit in the Closet": "still too weak: originality, twist, logic, ending, overall, originality"
+  "The Suit in the Closet": "still too weak: originality, twist, logic, ending, overall, originality",
+  "The Pancake Tax of Apartment 4B": "still too weak: hook, send_it, curiosity, originality, emotion, twist, pictures, ending, overall",
+  "My Landlord's Floating Rent": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "My Mother's Salt Jar": "still too weak: originality, originality",
+  "My Neighbor's Borrowed Gravity": "1 mistakes left: u534: 21 cuts, must be 34 to 45 (split pieces)",
+  "My Sister's Compliment Tax": "still too weak: originality",
+  "My Dad's Silent Dinner": "still too weak: send_it, originality, twist, overall, originality",
+  "My Roommate's Error Message": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "My Brother's Echo Jar": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "In My House Shadows Weigh Pounds": "still too weak: hook, send_it, curiosity, emotion, twist, logic, natural_speech, ending, overall",
+  "My Dad's Refundable Sneeze": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "My Office's Standing Fee": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "My Grandma's Unseen Guest": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "My Town's Color Subscription": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "My Partner's Lagging Voice": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "My Cabin's Closing Walls": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall, originality",
+  "I Bought a Haunted Couch": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "Grandma's Wi-Fi Password": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "My Grandma's Clock That Runs Backward": "still too weak: originality, originality",
+  "My Roommate's Exact Mirror": "still too weak: hook, send_it, curiosity, originality, twist, logic, ending, overall, originality"
  },
  "again": 1,
  "mends": {

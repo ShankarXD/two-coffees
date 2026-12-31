@@ -1684,3 +1684,278 @@ N We shared the crusts. / Kindness doesn't stop / just because shifts change.
 > home night two@mom>tim a-44 f40 | mom:give:tender@599.1,.5,45 tim:talk:happy@599.9,.5,-45 |
 > home night mid@mom a-16 | mom:talk:tender@599.4,.2,0! |
 > home night cu@tim a14 in | tim:stand:tender@599.4,.2,0! |
+
+#u534|MY KITCHEN FLOOR MELTS
+cast: leo=man:1 mom=mom:2
+note: HEALTH PROTOCOL ACTIVE|MOVE OR MELT|I LOVE YOU
+cover: 1|0.5|FLOOR MELTING|TEN SECONDS
+say: My apartment floor turns bright red every morning and forces me to hang from the ceiling.
+ask: Would you survive this bizarre lease agreement?
+N The tiles are glowing. / I have ten seconds left. / My toast is still cooking.
+> home morning cu@leo a16 in | leo:look:shock@599.4,.2,0 |
+> home morning mid@leo a-14 in | leo:stand:worry@599.5,-.3,0#00:10 |
+> home morning cu@leo a16 | leo:down:sad@599.4,.2,0 |
+N I jump onto a high stool. / The digital voice counts down. / Three seconds to impact.
+> home morning full@leo a-18 d.85 in | leo:stand:shock@599.5,-1.2,0 |
+> home morning cu@leo a14 in | leo:talk:worry@599.4,.2,0#00:03! |
+> home morning xcu@leo a-12 in | leo:gasp:shock@599.4,.2,0 |
+N I grab the overhead pull-up bar. / My feet dangle above the heat. / My arms are shaking baldly.
+> home morning mid@leo a16 in | leo:hold:shock@599.5,-.3,0+desk |
+> home morning full@leo a-14 d.95 | leo:stand:worry@599.5,-.8,0 |
+> home morning cu@leo a-16 in | leo:stand:cry@599.4,.2,0 |
+N The smart speaker chimes. / It does not sound like a machine. / It sounds exactly like my late mom.
+> home morning cu@leo a14 in | leo:look:shock@599.4,.2,0 |
+> home morning mid@leo a-16 | leo:down:tender@599.5,-.3,0 |
+> home morning cu@leo a-12 in | leo:gasp:tender@599.4,.2,0 |
+N "Daily cardio required," she says. / "Zero steps logged yesterday." / I stare at my burning toast.
+> home morning cu@leo a14 in | leo:talk:calm@599.4,.2,0! |
+> home morning mid@leo a16 | leo:shrug:calm@599.5,-.3,0 |
+> home morning cu@leo a-12 in | leo:down:worry@599.4,.2,0 |
+N I thought my lease was just weird. / Now my kitchen is a boot camp. / I have to earn my breakfast.
+> home morning mid@leo a-16 in | leo:cross:worry@599.5,-.3,0 |
+> home morning cu@leo a14 in | leo:talk:shock@599.4,.2,0! |
+> home morning mid@leo a-14 | leo:down:sad@599.5,-.3,0 |
+N I pull my chin to the bar. / The tiles fade back. / The timer resets to zero.
+> home morning mid@leo a16 in | leo:hold:happy@599.5,-.3,0+desk |
+> home morning full@leo a-14 d.85 | leo:stand:happy@599.5,-1.2,0 |
+> home morning cu@leo a-16 in | leo:look:happy@599.4,.2,0#00:00 |
+N I drop down to the kitchen floor. / I check the smart console panel. / One final voice note is waiting.
+> home morning full@leo a-18 d.9 | leo:stand:happy@599.5,-1.2,0 |
+> home morning mid@leo a14 in | leo:down:calm@599.5,-.3,0+pad |
+> room day est:paper in | leo:look:tender@599.4,.2,0+paper |
+N "Get up and move, sweetie," she recorded. / "I programmed this whole apartment / so you would outlive me."
+> home morning cu@leo a14 in | leo:talk:tender@599.4,.2,0! |
+> home morning mid@mom a-16 in | mom:talk:tender@599.5,-.3,0! | flashback
+> home morning cu@leo a16 in | leo:down:tender@599.4,.2,0 |
+N She still runs my life. / Best personal trainer / I ever had.
+> home morning cu@leo a14 in | leo:talk:happy@599.4,.2,0! |
+> home morning mid@leo a16 in | leo:shrug:happy@599.5,-.3,0 |
+> home morning cu@leo a-12 in | leo:laugh:happy@599.4,.2,0 |
+
+#u535|MY SISTER'S REVERSE TIP JAR
+cast: leo=teen:1 mia=girl:2~leo
+note: Go tell these to strangers.|Two front row tickets|Comedy club admission
+cover: 0|0.5|BAD JOKES|FIFTY CENTS
+say: My little sister kept a jar for every bad joke I told.
+ask: Would you pay to hear your sibling talk?
+voice: Aoede
+about: a brother, a sister, a jar and tickets
+N My sister keeps a jar / labeled Bad Jokes / on her desk. / Every time I tell a dad joke, / she demands fifty cents / for emotional damage.
+> home morning two@leo>mia a-50 d.8 f40 | leo:talk:happy@598.62,-.3,50! mia:sit:smirk@599.38,-.3,-50+jar |
+> home morning est:home f32 in |  |
+> home morning cu@leo a14 in | leo:talk:happy@599.4,-.3,0! |
+> home morning cu@mia a14 in | mia:sit:smirk@599.4,-.3,0+jar |
+> home morning mid@leo a16 in | leo:talk:happy@599.4,-.3,0! |
+> home morning cu@mia a12 in | mia:sit:smirk@599.4,-.3,0+jar |
+N This morning I found / forty dollars in quarters / stuffed inside my running shoes. / I walked into her room / holding a heavy sneaker.
+> home morning mid@leo a16 in | leo:down:shock@599.4,.4,0 |
+> home morning xcu@leo a-10 | leo:down:shock@599.4,.4,0 |
+> home morning full@leo a20 d.85 in | leo:walk:worry@599.4,-1.6,0 |
+> home morning mid@leo a-14 in | leo:down:shock@599.4,.4,0 |
+> home morning cu@leo a12 in | leo:walk:worry@599.4,-1.6,0 |
+N "Explain the loot, / banker," I said. / She did not look up / from her pink notebook.
+> home morning cu@leo a-14 in | leo:talk:smirk@599.4,-.3,0! |
+> home morning cu@mia a12 | mia:sit:calm@599.4,-.3,0+notebook! |
+> home morning two@mia>leo a-40 f40 | mia:sit:calm@598.62,-.3,50+notebook leo:stand:worry@599.38,-.3,-50 |
+> home morning cu@leo a16 in | leo:talk:smirk@599.4,-.3,0! |
+N She pointed a pencil / at a folded paper / tucked inside the heel. / I pulled it out / with my thumb.
+> home morning cu@mia a-16 in | mia:point:tender@599.4,-.3,0 |
+> home morning cu@leo a14 in | leo:down:calm@599.4,-.3,0+paper |
+> home morning xcu@leo a-10 in | leo:down:calm@599.4,-.3,0+paper |
+> home morning mid@leo a18 in | leo:down:calm@599.4,-.3,0+paper |
+> home morning cu@leo in a-18 | leo:down:calm@599.4,-.3,0+paper |
+N I read the messy notes. / 'Go tell these to strangers.' / Underneath lay two tickets / to the town comedy club.
+> room day est:paper in |  |
+> home morning cu@leo a16 in | leo:down:tender@599.4,-.3,0+paper |
+> home morning cu@leo a-12 in | leo:down:shock@599.4,-.3,0+tickets |
+> home morning mid@leo a14 in | leo:down:tender@599.4,-.3,0+tickets |
+N "You're terrible at crowd work," / she finally whispered. / "Practice on them."
+> home morning cu@mia a14 in | mia:talk:smirk@599.4,-.3,0! |
+> home morning cu@mia a-10 in | mia:talk:tender@599.4,-.3,0! |
+> home morning two@leo>mia a-40 f40 | leo:stand:tender@598.62,-.3,50 mia:sit:happy@599.38,-.3,-50+tickets |
+N She didn't hate my bad jokes / she just wanted me / to get paid for them.
+> home morning cu@mia a12 in | mia:sit:happy@599.4,-.3,0 |
+> home morning cu@leo a-14 in | leo:stand:happy@599.4,-.3,0+tickets |
+> home morning two@leo>mia a-50 d.8 f40 | leo:stand:happy@598.62,-.3,50 mia:sit:happy@599.38,-.3,-50+tickets |
+
+#u536|MY GRANDPA'S THIRD HAND
+cast: max=grandpa:74 leo=teen:18
+wear: max=grey-cardigan leo=blue-shirt
+note: Royal flush beats ever|Play until dawn.|Miss you brother.
+cover: 1|0.5|GHOST CARDS|SECRET METAL
+say: A teenager discovers a strange extra hand dealing cards at his grandpa's kitchen table.
+ask: Would you keep playing or run away?
+about: a grandpa, his grandson and a metal hand
+N Grandpa sat at the kitchen table. / A third hand was dealing the cards. / No one else was in the room.
+> room night mid@max a-40 d.85 | max:sit:calm@599.4,.3,0+card |
+> room night cu@max a20 in | max:give:calm@599.4,.4,0+card |
+> room night est:window in |  |
+N I froze by the doorway. / The pale metal fingers shuffled. / They moved with terrifying speed.
+> room night cu@leo a-14 | leo:gasp:shock@599.4,.4,0 |
+> room night cu@max a40 in | max:hold:calm@599.4,.4,0+card |
+> room night xcu@max a-10 | max:stand:smirk@599.4,.2,0+card |
+N Max smiled at me. / He wore a giant wool cardigan. / It bulged strangely at the side.
+> room night cu@max a-20 | max:talk:happy@599.4,.4,0! |
+> room night mid@max a20 in | max:sit:calm@599.4,.3,0+card |
+> room night cu@max a0 d.8 | max:sit:calm@599.4,.4,0 |
+N He laid down four aces. / He pulled chips toward his chest. / The extra fingers snapped shut.
+> room night cu@max a14 | max:give:happy@599.4,.4,0+card#ACES |
+> room night mid@max a-20 in | max:give:calm@599.4,.3,0+money |
+> room night cu@max a0 in | max:stop:shock@599.4,.4,0 |
+N I reached out slowly. / I grabbed the loose sleeve. / I pulled the fabric back.
+> room night two@leo>max a-46 d.95 f40 | leo:hold:worry@598.62,-.3,50 max:sit:calm@599.38,-.3,-50 |
+> room night cu@leo a20 in | leo:give:worry@599.4,.4,0 |
+> room night two@leo>max a-46 d.95 f40 | leo:stand:shock@598.62,-.3,50 max:sit:calm@599.38,-.3,-50 |
+N A shiny steel forearm appeared. / Gears clicked softly inside the wool. / Wires ran up his shoulder.
+> room night cu@max a-14 | max:stand:tender@599.4,.2,0+broken |
+> room night xcu@max a20 | max:sit:calm@599.4,.4,0 |
+> room night mid@max a0 d.8 | max:talk:calm@599.4,.3,0 |
+N He built it when his brother passed. / His real hands started shaking too much. / He refused to stop their weekly game.
+> room night cu@max a14 | max:talk:sad@599.4,.4,0 |
+> room night cu@max a-20 in | max:hold:tender@599.4,.4,0 |
+> room night two@leo>max a-46 d.95 f40 | leo:watch:tender@598.62,-.3,50 max:sit:happy@599.38,-.3,-50+card |
+N He winked and folded his cards / like he owned the whole table. / He never was a good loser.
+> room night cu@max a14 | max:stand:smirk@599.4,.2,0+card |
+> room night mid@max a-20 in | max:sit:happy@599.4,.3,0+card |
+> room night cu@max a0 | max:talk:happy@599.4,.4,0! |
+
+#u537|MY DORM PRIVACY TICKET
+cast: max=teen:1 leo=gamer:2
+note: $-20.00 SCREEN GLANCE|$-20.00 LOOKING AT COD|FLIGHT TO ATLANTA PAID
+cover: 1|0.5|TWENTY DOLLARS|PER GLANCE.
+say: My roommate started fining me twenty dollars every time I looked at his laptop screen.
+ask: Would you pay your roommate for looking at their monitor?
+about: room, roommate, fines, computer screen, ticket machine
+N I looked at his screen. / A ticket printed out instantly. / I owe twenty dollars now.
+> room day two@max>leo a-50 d.8 f40 | max:look:worry@598.62,-.3,50 leo:play:calm@599.38,-.3,-50+joystick |
+> room day two@max>leo a-50 d.8 f40 | max:gasp:shock@598.62,-.3,50 leo:play:calm@599.38,-.3,-50+joystick |
+> room day cu@max a12 | max:down:sad@599.4,.2,0+paper#$-20.00 |
+N My roommate Leo is a genius. / He sits at his desk / with a small paper box.
+> room day two@max>leo a-50 d.8 f40 | max:look:calm@598.62,-.3,50 leo:play:happy@599.38,-.3,-50+joystick |
+> room day mid@leo d.85 | leo:play:calm@599.4,-.3,0+joystick |
+> room day cu@leo a-14 | leo:look:calm@599.4,.2,0+pad |
+N Every time I glance at his code, / the machine spits out a receipt. / It never misses.
+> room day two@max>leo a-50 d.8 f40 | max:look:shock@598.62,-.3,50 leo:play:calm@599.38,-.3,-50+joystick |
+> room day mid@leo d.85 | leo:play:smirk@599.4,-.3,0+joystick |
+> room day cu@max a14 | max:down:worry@599.4,.2,0+paper#$-20.00 |
+N I tried to read his notes. / Another twenty dollars. / My balance climbed to eighty.
+> room day two@max>leo a-50 d.8 f40 | max:peek:worry@598.62,-.3,50 leo:play:calm@599.38,-.3,-50+joystick |
+> room day cu@max a-12 | max:gasp:shock@599.4,.2,0+paper#$-40.00 |
+> room day cu@max a12 | max:down:cry@599.4,.2,0+paper#$-80.00 |
+N I finally lost my temper. / "Why are you charging me / to share a bedroom?"
+> room day cu@max a-14 | max:shrug:angry@599.4,.2,0 |
+> room day two@max>leo a-50 d.8 f40 | max:shout:angry@598.62,-.3,50! leo:play:calm@599.38,-.3,-50+joystick |
+> room day two@max>leo a-50 d.8 f40 | max:point:angry@598.62,-.3,50 leo:play:calm@599.38,-.3,-50+joystick |
+N Leo didn't even look up from his desk. / He slid a heavy envelope / across the wooden table.
+> room day cu@leo a14 | leo:play:calm@599.4,.2,0+joystick |
+> room day two@max>leo a-50 d.8 f40 | max:look:worry@598.62,-.3,50 leo:give:calm@599.38,-.3,-50+letter |
+> room day cu@max a-12 | max:look:shock@599.4,.2,0+letter |
+N Inside was a plane ticket home / for my sister's wedding.
+> room day cu@max a12 | max:look:tender@599.4,.2,0+letter#FLIGHT |
+> room day two@max>leo a-50 d.8 f40 | max:look:happy@598.62,-.3,50 leo:play:tender@599.38,-.3,-50+joystick |
+N "You never save your cash," he said. / "So I had to tax your eyes."
+> room day cu@leo a14 | leo:talk:tender@599.4,.2,0+joystick! |
+> room day cu@leo a-14 | leo:talk:smirk@599.4,.2,0+joystick! |
+N Eye contact is expensive / but going home is free.
+> room day cu@max a12 | max:look:tender@599.4,.2,0 |
+> room day two@max>leo a-50 d.8 f40 | max:laughpoint:laugh@598.62,-.3,50 leo:play:happy@599.38,-.3,-50+joystick |
+
+#u538|THE TEN CENT DINNER PENALTY
+voice: Aoede
+cast: leo=man:1 mia=woman:2
+wear: leo=blue-shirt mia=red-dress
+about: a silent dinner, a coin jar and a secret puppy
+note: you look funny when yo|puppy fund|still owe me fifty wor
+cover: 2|0.5|SILENT DINNER|TEN CENTS A WORD
+say: Every spoken word during dinner costs ten cents in our apartment.
+ask: Would you survive a silent meal with your partner?
+N At exactly six o'clock, / my partner tapes our mouths shut. / We eat soup in total silence.
+> home night two@leo>mia a-50 d.95 f40 in | leo:talk:calm@598.62,-.3,50 mia:talk:calm@599.38,-.3,-50 |
+> home night cu@leo a14 in | leo:stand:calm@599.4,.4,0 |
+> home night cu@mia a-14 in | mia:stand:calm@599.4,.4,0 |
+N People think our relationship / is completely out of words. / But the truth is much stranger.
+> street night est:street |  | lamps
+> home night mid@leo a16 in | leo:cross:tender@599.5,-.3,0 |
+> home night mid@mia a16 in | mia:cross:tender@599.5,-.3,0 |
+N We set up a strict rule / after a month of endless fights. / Every single spoken word costs ten cents.
+> home night mid@leo a14 in | leo:down:sad@599.5,-.3,0 | flashback
+> home night mid@mia a14 in | mia:down:sad@599.5,-.3,0 | flashback
+> home night cu@leo a12 in | leo:talk:angry@599.4,.4,0! | flashback
+N So we sit at the kitchen table / with a heavy jar of coins / and a notepad.
+> home night two@leo>mia a-50 d.95 f40 in | leo:sit:calm@598.62,-.3,50 mia:sit:calm@599.38,-.3,-50+jar |
+> home night cu@leo a14 in | leo:hold:tender@599.4,.2,0+jar |
+> home night cu@mia a14 in | mia:hold:tender@599.4,.2,0+pad |
+N Leo wrote a note on a paper napkin / and slid it across the wooden desk.
+> home night mid@leo a16 in | leo:talk:tender@599.5,-.3,0+paper |
+> home night two@leo>mia a-50 d.95 f40 | leo:give:tender@598.62,-.3,50+paper mia:give:tender@599.38,-.3,-50 |
+N I picked up the small pencil / and read his message with a smile.
+> home night cu@mia a16 in | mia:hold:happy@599.4,.4,0 |
+> home night est:paper in |  |
+N It said you look funny / when you eat tomato soup.
+> home night cu@leo a14 in | leo:talk:tender@599.4,.4,0! |
+> home night cu@mia a16 in | mia:laugh:happy@599.4,.4,0 |
+N I quickly wrote my reply / and dropped a shiny coin / into the heavy jar.
+> home night cu@mia a14 in | mia:talk:tender@599.4,.4,0+pad |
+> home night two@leo>mia a-50 d.95 f40 | leo:give:tender@598.62,-.3,50 mia:give:tender@599.38,-.3,-50+coin |
+> home night cu@mia a-14 in | mia:give:happy@599.4,.2,0+jar |
+N We spend our entire evening budget / on saving for a secret puppy / instead of arguments.
+> home night mid@leo a16 in | leo:cheer:happy@599.5,-.3,0+money |
+> home night mid@mia a16 in | mia:cheer:happy@599.5,-.3,0 |
+> home night two@leo>mia a-50 d.95 f40 in | leo:hug:happy@598.62,-.3,50 mia:hug:happy@599.38,-.3,-50 | confetti
+N Dinner is expensive, / but silence was worse, / so we buy our future one dime at a time.
+> home night two@leo>mia a-50 d.95 f40 in | leo:sit:tender@598.62,-.3,50 mia:sit:tender@599.38,-.3,-50+jar |
+> home night cu@leo a14 in | leo:talk:tender@599.4,.4,0! |
+> home night two@leo>mia a-50 d.95 f40 in | leo:give:tender@598.62,-.3,50 mia:give:tender@599.38,-.3,-50#_50¢ |
+
+#u539|THE UPSIDE DOWN DESK
+cast: dan=boss:12 leo=teen:5
+wear: dan=purple-suit leo=white-shirt
+note: GET TAPE|FIX IT|STAY UP
+cover: 0|0.5|UPSIDE DOWN|OFFICE
+say: My boss types while hanging completely upside down from his rolling chair.
+ask: Would you work like this to avoid a broken light?
+about: an upside down boss and his new employee
+N My boss keeps his coffee mug and laptop glued upside down / to the underside of his wooden desk. / He types while hanging from his chair.
+> diner day mid@dan a14 in | dan:bed:shock@599.4,-.3,0 |
+> diner day xcu@dan a-14 in | dan:bed:calm@599.4,-.3,0+notebook |
+> diner day two@dan>leo a-46 d.95 f40 in | dan:bed:tender@598.62,-.3,50 leo:bed:happy@599.38,-.3,-50 |
+N I stood in the office doorway / holding a heavy paper notebook. / I did not know where to sit.
+> diner day two@leo>dan a-46 d.95 f40 in | leo:stand:worry@598.62,-.3,50+notebook dan:bed:calm@599.38,-.3,-50 |
+> diner day cu@leo a14 in | leo:hold:worry@599.4,-.3,0+notebook |
+> diner day mid@leo a-14 in | leo:shrug:sad@599.4,-.3,0 |
+N Dan pointed upward / without looking at me. / "Grab some tape," he whispered.
+> diner day two@dan>leo a-46 d.95 f40 in | dan:bed:calm@598.62,-.3,50 leo:look:shock@599.38,-.3,-50 |
+> diner day cu@dan a14 in | dan:bed:tender@599.4,-.3,0 |
+> diner day cu@dan a-14 in | dan:talk:happy@599.4,-.3,0#GET_TAPE! |
+N I climbed under the polished oak table / and stared at the metal screws. / My knees shook against the carpet.
+> diner day full@leo a18 d.8 in | leo:kneel:worry@599.4,-.3,0+pad |
+> diner day cu@leo a-14 in | leo:look:shock@599.4,-.3,0 |
+> diner day mid@leo a14 in | leo:kneel:cry@599.4,-.3,0 |
+N Every other worker in the suburb building / sat normally at their clean stations. / They typed with proper posture.
+> diner day full@dan a12 d1 in | dan:sit:calm@599.4,-.3,0 |
+> diner day mid@dan a-14 in | dan:sit:calm@599.4,-.3,0+notebook |
+> diner day cu@dan a14 in | dan:stand:calm@599.4,-.3,0 |
+N Only Dan remained suspended in midair / like a colorful bat / in a purple suit.
+> diner day mid@dan a14 in | dan:bed:happy@599.4,-.3,0 |
+> diner day cu@dan a-14 in | dan:bed:tender@599.4,-.3,0 |
+> diner day cu@dan a14 in | dan:bed:happy@599.4,-.3,0 |
+N I handed him a fresh roll of tape / and a spare keyboard. / He smiled brightly.
+> diner day two@leo>dan a-46 d.95 f40 in | leo:give:calm@598.62,-.3,50+paper dan:bed:calm@599.38,-.3,-50 |
+> diner day two@leo>dan a-46 d.95 f40 in | leo:give:calm@598.62,-.3,50+pad dan:bed:calm@599.38,-.3,-50 |
+> diner day cu@dan a-14 in | dan:bed:happy@599.4,-.3,0 |
+N "The motion sensor up there is broken," / he muttered quietly, / pointing at the ceiling.
+> diner day cu@dan a14 in | dan:talk:calm@599.4,-.3,0+paper#FIX_IT! |
+> diner day cu@dan a-14 in | dan:talk:calm@599.4,-.3,0! |
+> diner day cu@dan a14 in | dan:point:calm@599.4,-.3,0 |
+N "If you sit upright for ten seconds, / all the lights turn off / and nobody fixes them."
+> diner day cu@dan a-14 in | dan:talk:worry@599.4,-.3,0! |
+> diner day mid@dan a14 in | dan:shrug:worry@599.4,-.3,0 |
+> diner day cu@dan a-14 in | dan:talk:sad@599.4,-.3,0! |
+N I looked at my desk. / I looked at the dark ceiling. / I reached into my bag.
+> diner day cu@leo a14 in | leo:look:worry@599.4,-.3,0 |
+> diner day cu@leo a-14 in | leo:look:shock@599.4,-.3,0 |
+> diner day cu@leo a14 in | leo:hold:calm@599.4,-.3,0+suitcase |
+N I pulled out my own laptop / and a strong roll of tape. / I climbed right under beside him.
+> diner day cu@leo a-14 in | leo:hold:happy@599.4,-.3,0+notebook |
+> diner day cu@leo a14 in | leo:hold:happy@599.4,-.3,0+paper#STAY_UP |
+> diner day two@leo>dan a-46 d.95 f40 in | leo:bed:happy@598.62,-.3,50 dan:bed:happy@599.38,-.3,-50 |
