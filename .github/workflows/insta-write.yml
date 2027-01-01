@@ -19,6 +19,9 @@ jobs:
           git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
           python3 insta.py --renew || echo 'The key could not be renewed this time.'
           python3 insta.py --results || echo 'No results this time.'
+      - name: Viral scores of the stories that wait
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+        run: python3 insta.py --score || echo 'No scores this time.'
       - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1', MAX: '${{ inputs.max || 6 }}'}
         run: |
           code=0; python3 usa_write.py --keep 40 --minutes 110 --max "$MAX" --show || code=$?
