@@ -851,7 +851,7 @@ mood: funny
 cast: me=guy:14 zoe=exec:8 por=porter:3
 voice: Puck
 about: two strangers, an elevator and a very long ride
-cover: 1|0.5|WE WERE|SO HIGH
+cover: 3|0.5|ONE HOUR IN|AN ELEVATOR
 say: I was way too high, in a hotel elevator, with a complete stranger. It was the longest ride of my life.
 ask: Where did you have your strangest first conversation?
 N I was so high / in a hotel elevator / that I forgot how elevators work.
@@ -1208,7 +1208,7 @@ cast: me=porter:13 old=boss:8 cook=barman:14
 note: ROOM 712|BREAKFAST|FOR TWO
 voice: Algieba
 about: a night porter, an empty hotel room and a security video
-cover: 2|0.5|ROOM 712|IS EMPTY
+cover: 25|0.5|ROOM 712|IS EMPTY
 say: Room 712 orders breakfast for two every morning. Room 712 has been empty since May.
 ask: Would you have watched to the end?
 N Every morning at seven, / room 712 / orders breakfast for two.
