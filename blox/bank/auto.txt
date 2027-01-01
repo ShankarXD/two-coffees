@@ -1,0 +1,47 @@
+#p102|SHADOW STEPS
+mood: motivation
+rule: ONLY WALK|ON SHADOWS
+cast: me=hero oldman=oldman guy=guy girl=girl friend=friend mayor=mayor
+music: 0=fun 12=tense 16=phonk 25=heart
+cover: 16|0.5|MAKE YOUR|OWN PATH
+caption: If the sun is out, you are trapped. Unless you bring your own shade.
+N In this town, / you can only walk on shadows.
+> town day est@crowd in | crowd1:stop:calm@0,0 crowd2:stop:calm@1,0 crowd3:stop:calm@-1,0 crowd4:stop:calm@2,0 |
+> town day cu@me a10 | me:stand:calm@0,0 |
+N If the sun is out, / you wait for a cloud.
+> street day cu@oldman a8 | oldman:stand:sad@0,0 | s=clock
+> street day high@oldman | *cloud@0,3%x=-3>3 oldman:walk:happy@0,0%x=0>2 | s=twinkle
+N Some people jump / from tree to tree.
+> town day wide@guy a20 | guy:jump:shock@-2,0 *tree@-2.5,0 *tree@0,0 | s=sub
+> town day cu@guy a10 | guy:stand:shock@0,0 |
+N Others follow / a slow car.
+> street day cu@girl a10 | girl:stand:calm@0,0 | s=no
+> street day full@girl follow | *car@0,0%x=0>4 girl:walk:calm@0,-1,180%x=0>4 |
+N But at noon, / the shadows shrink.
+> town day high@crowd a0 | crowd1:stand:worry@0,0 crowd2:stand:worry@1,0 crowd3:stand:worry@-1,0 crowd4:stand:worry@2,0 |
+> town day xcu@crowd a0 | crowd1:stand:shock@0,0%size=1>.8 crowd2:stand:shock@1,0%size=1>.8 | s=fail
+N My friend got stuck / in the middle of the road.
+> street day cu@friend a10 | friend:stand:cry@0,0 |
+> street day est@friend a90 | friend:stand:cry@0,0 | s=no
+N He waited five hours / for the sunset.
+> street day wide@friend | friend:sit:sad@0,0 |
+> street sunset cu@friend a8 | friend:sit:sad@0,0 | s=clock
+N I hate waiting. / So I bought a giant umbrella.
+> home day cu@me a8 | me:stand:angry@0,0 |
+> shop day cu@me a10 | me:hold:happy@0,0+umbrella | s=cash
+N Now I make / my own sidewalk.
+> street day low@me a10 | me:walk:smirk@0,0+umbrella | s=steps
+> street day cu@me a10 | me:walk:smirk@0,0+umbrella |
+N I can go / anywhere.
+> town day full@me a20 | me:walk:happy@0,0+umbrella |
+> hill day cu@me a8 | me:walk:happy@0,1.5+umbrella |
+N I walked past the mayor / hiding under a mailbox.
+> street day cu@mayor a8 | mayor:kneel:worry@0,0 *boxes@0,0 |
+> street day two@me,mayor | me:walk:happy@-2,0,90+umbrella mayor:watch:shock@1,0 *boxes@1,0 | s=ding
+N Stop waiting for the world / to give you a path.
+> town day cu@me a8 in | me:talk:smirk@0,0! |
+> town day xcu@me a0 | me:stand:smirk@0,0 | s=twinkle
+N Bring your own / in this town.
+> town day low@me rise | me:walk:happy@0,0+umbrella | s=heart
+> town day est@crowd out | crowd1:stop:calm@0,0 crowd2:stop:calm@1,0 crowd3:stop:calm@-1,0 crowd4:stop:calm@2,0 crowd5:stop:calm@3,0 | s=no
+
