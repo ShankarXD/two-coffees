@@ -30,7 +30,7 @@ jobs:
       - if: steps.check.outputs.go == '1'
         run: |
           which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          pip install -q -r requirements.txt; bash fetch.sh
+          pip install -q -r requirements.txt; bash fetch.sh; python3 kit.py get || true
           git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
       - id: story
         name: Pick the story, record the voices
