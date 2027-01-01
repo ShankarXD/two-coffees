@@ -91,5 +91,24 @@
 "made": "2027-01-01T18:34Z",
 "mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p004.mp4",
 "jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p004.jpg"
+},
+{
+"id": "p006",
+"title": "THE BUTTON THAT PAYS",
+"mood": "serious",
+"rule": [
+"ONE PRESS =",
+"$1,000"
+],
+"caption": "The sign had two lines. I only read the first one.",
+"cover": [
+"$1,000",
+"EACH PRESS"
+],
+"dur": 26.46,
+"voice": "gemini",
+"made": "2027-01-01T18:56Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p006.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p006.jpg"
 }
 ]
