@@ -2,7 +2,7 @@
 python3 insta.py --check | --prepare [--dry ID | --now ID] | --id ID --finish 8 [--dry]"""
 import os,sys,json,re,random,subprocess,datetime,urllib.parse,time,hashlib
 from zoneinfo import ZoneInfo
-for k in('FB_PAGE_ID','FB_PAGE_TOKEN','FB_USER_TOKEN'): os.environ.pop(k,None);os.environ['TOWN_FILES']='night.txt night_bank.txt usa.txt usa_bank.txt'
+for k in('FB_PAGE_ID','FB_PAGE_TOKEN','FB_USER_TOKEN'): os.environ.pop(k,None);os.environ['TOWN_FILES']='ads.txt night.txt night_bank.txt usa.txt usa_bank.txt'
 import run,tvoice,viral
 BOX='insta_key.enc';F='insta_state.json';NEW=['night.txt','night_bank.txt'];BANKS=[*NEW,'usa.txt','usa_bank.txt'];grown=lambda i:int(i[1:4])>=600;MOODS=('love','revenge','mystery','sad','funny','drama');TZ=ZoneInfo('America/New_York')
 S=dict(posted={},used=[],bad={},per_day=1,trial=False,key='');S.update(json.load(open(F)) if os.path.exists(F) else {})
@@ -86,7 +86,7 @@ def caption(J):
     return '\n\n'.join([J['say'],J['ask'],f'A 3D short drama with a twist, about {about}.',' '.join(tag[:5])])
 def make(i):
     J=tvoice.load(i);subprocess.run([sys.executable,'tvoice.py',i],check=True,timeout=1500);d=json.load(open(f'out/{i}.json'))['dur']
-    if not 32<=d<=(76 if grown(i) else 68): raise RuntimeError(f'{d}s long')
+    if not (9 if i>='u900' else 32)<=d<=(76 if grown(i) else 68): raise RuntimeError(f'{d}s long')
     subprocess.run([sys.executable,'tscore.py',f'out/{i}.json'],check=True,timeout=600);json.dump(dict(id=i,title=J['title']),open(f'out/{i}.meta.json','w'))
 class Later(Exception):
     """Instagram has the film but is not done with it: a later check publishes it"""

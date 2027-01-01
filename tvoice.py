@@ -17,6 +17,7 @@ def load(idn,f=None):
         elif l.startswith('cover:'): a=l[6:].strip().split('|');J['cover']=dict(shot=int(a[0]),at=float(a[1]),text=a[2:])
         elif re.match(r'(say|ask):',l): J[l[:3]]=l[4:].strip()
         elif l.startswith('voice:'): J['voice']=l[6:].strip()
+        elif l.startswith('brand:'): J['brand']=l[6:].strip().split('|')
         elif l.startswith('mood:'): J['mood']=l[5:].strip()
         elif l.startswith('next:'): J['next']=l[5:].strip()
         elif l.startswith('N '): J['beats'].append(dict(parts=[p.strip() for p in l[2:].split(' / ')],shots=[]))

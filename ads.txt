@@ -1,0 +1,76 @@
+#u901|SPLIT THE BILL
+mood: funny
+cast: tom=guy:3 mia=lady:8 dave=suit:12 bar=barman:5
+brand: TABBIE|Split the bill. Keep the friends.|Get the app|#12a89b
+voice: Puck
+cover: 1|0.5|ONE BILL|SIX FRIENDS
+say: sample
+note: THE BILL|3 STEAKS|$94.00
+N Six friends. One dinner. / And one bill that nobody wants to touch.
+> bar night full@crowd a10 d.95 in | crowd:laugh:laugh | n=6
+> room night est:paper in | |
+N Tom looks at the ceiling. / Mia looks at her shoes.
+> bar night cu@tom a12 in | tom:look:worry@599.4,.2,0 |
+> bar night cu@mia a-14 out | mia:down:worry@599.4,.2,0 |
+N Dave says, "I only had a salad." / Dave had three steaks.
+> bar night cu@dave a18 in | dave:talk:calm@599.4,.2,0! |
+> bar night xcu@bar a-12 | bar:look:suspect@599.4,.2,0 |
+N Open Tabbie. / Take one photo. / Everybody pays for exactly what they ate.
+> bar night mid@mia a16 in | mia:hold:happy@599.5,-.3,0+phone |
+> bar night cu@mia a-18 out | mia:hold:smirk@599.4,.2,0+phone |
+> bar night two@tom>mia a-44 d1 f40 in | tom:laugh:laugh@599.02,.2,45 mia:laugh:laugh@599.78,.2,-45 |
+N Even Dave.
+> bar night xcu@dave a-16 | dave:stand:shock@599.4,.2,0 |
+N Tabbie. / Split the bill, keep the friends.
+> bar night est:bar in | | card
+> bar night est:bar out | | card
+
+#u902|TABLE FOUR
+mood: funny
+cast: man=trench:5 doc=doctor:3 ex=vera:3 wait=waitress:4
+brand: ROSIE'S DINER|Come for lunch. Cancel your plans.|Open 7 to midnight|#c8303a
+voice: Algieba
+cover: 0|0.5|NINE YEARS|ONE TABLE
+say: sample
+N This man has eaten here / every day for nine years. / Nobody knows his name.
+> diner night full@man a14 d1.1 in | man:walk:happy@599.6,-2.0,0 |
+> diner night mid@man a-16 | man:stand:happy@599.5,-.3,0 |
+> diner night two@wait>man a-44 d1 f40 in | wait:shrug:smirk@599.02,.2,45 man:stand:happy@599.78,.2,-45 |
+N His doctor told him to stop. / His doctor now sits at table four.
+> diner night cu@doc a-14 out | doc:talk:angry@599.4,.2,0! |
+> diner night mid@doc a18 in | doc:hold:happy@599.5,-.3,0+tray |
+N His ex-wife came / to get him back. / She tried the pie.
+> diner night full@ex a-12 d1.1 | ex:walk:angry@599.6,-2.0,0 |
+> diner night cu@ex a16 in | ex:talk:angry@599.4,.2,0! |
+> diner night xcu@ex a-18 out | ex:stand:shock@599.4,.2,0 |
+N She forgot what she came for.
+> diner night cu@ex a14 in | ex:laugh:laugh@599.4,.2,0 |
+N Rosie's Diner. / Come for lunch. / Cancel your plans.
+> diner night two@doc>ex a-38 d1.08 f40 | doc:laugh:laugh@599.02,.2,45 ex:laugh:laugh@599.78,.2,-45 |
+> diner night est:diner in | | card
+> diner night est:diner out | | card
+
+#u903|SAVED BY GIFT
+mood: funny
+cast: me=guy:8 ana=lady:9 por=porter:4
+brand: SAVED BY GIFT|For people who forgot. Again.|Find a gift in 60 seconds|#7a3ff2
+voice: Puck
+cover: 0|0.5|11:47 P.M.|NO GIFT
+say: sample
+N It's 11:47 at night. / Tomorrow is our anniversary. / And I have nothing.
+> loft night xcu@me a14 in | me:stand:shock@599.4,.2,0 |
+> loft night mid@me a-16 | me:shrug:worry@599.5,-.3,0 |
+> loft night cu@me a12 in | me:down:sad@599.4,.2,0 |
+N Last year, I gave her a hammer.
+> loft night mid@ana a-14 out | ana:hold:suspect@599.5,-.3,0+hammer |
+N So I opened Saved By Gift. / Three questions. Sixty seconds.
+> loft night cu@me a18 in | me:hold:worry@599.4,.2,0+phone |
+> loft night cu@me a-12 | me:hold:happy@599.4,.2,0+phone |
+N At nine, it was at the door.
+> hotel night mid@por a16 in | por:give:happy@599.5,-.3,0+gift |
+N She cried. / Good crying, this time.
+> loft night two@ana>me a-38 d1.08 f40 out | ana:hug:cry@599.14,.2,45 me:hug:happy@599.64,.2,-45 | confetti
+> loft night xcu@me a14 in | me:stand:smirk@599.4,.2,0 |
+N Saved By Gift. / For people who forgot. Again.
+> loft night est:loft | | card
+> loft night est:loft in | | card
