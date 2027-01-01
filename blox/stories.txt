@@ -59,21 +59,21 @@ N "I'm five minutes away." / Pop.
 > home day mid@me a14 | me:bed:smirk@-2.5,-.9,0+phone%y=.5 |
 > home day cu@me a14 | me:bed:shock@-2.5,-.9,0%y=.5%head=1.35>1.75 |
 N "I read the terms and conditions." / Pop. Pop. Pop.
-> office day mid@me a-10 | me:type:calm@0,0! *pc@0,.9,180 |
+> office day mid@me a62 | me:type:calm@0,0! *pc@0,.85,180 |
 > office day full@me out | me:stand:shock@0,0%head=1.75>3.1 | shake=1 s=grow+grow@.5
 N By Friday / I couldn't fit through my own door.
 > town day est@me a10 | me:walk:sad@0,0%head=3.1 crowd6:laughpoint:laugh@0,-3 |
 > street day two@me,door a20 | me:push:angry@0,0,180%head=3.1 *door@0,-1.1 | s=hit+hit@.5
 N So I went to the mayor. / He never leaves his office.
 > town day low@me a160 | me:walk:worry@0,0,180%head=3.1%z=1>-1 |
-> wall day mid@door a0 | *door@0,-2 *sign=MAYOR@1.6,-2 |
+> wall day full@sign a0 in | *door@-1.1,-2.4 *sign=MAYOR@.4,-1.6 |
 N He said, / "Don't worry. I have never lied."
 > dark night cu@mayor | mayor:talk:happy@0,0! | s=no
 > office day xcu@mayor in | mayor:talk:smirk@0,0! | s=sub
 N That's when I looked up.
 > office day xcu@me a10 | me:stand:shock@0,0%nod=0>-25 | s=riser1
 N That wasn't a cloud / over our town.
-> town day low@mayor d.72 e-2.4 a4 | mayor:stand:smirk@0,-8%head=14 crowd10:gasp:shock@0,2.5,180 | s=boom shake=1
+> town day low@mayor d1.05 e-1.6 a4 | mayor:stand:smirk@0,-9%head=11 crowd6:gasp:shock@0,2.6,180,1.5,6 | s=boom shake=1
 > town day cu@crowd a0 in | crowd5:gasp:shock@0,0,0,1,3 | danger
 N So now we all tell the truth. / "Your haircut is terrible."
 > town day two@me,friend | me:stand:happy@-.75,0,30 friend:stand:happy@.75,0,-30 |
