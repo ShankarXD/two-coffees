@@ -28,6 +28,7 @@ def call(method,url,data=None,headers=(),file=None,t=300):
     except Exception: raise RuntimeError(clean(f'bad reply {r.returncode} {r.stdout[:200]} {r.stderr[:200]}'))
     if isinstance(j,dict) and 'error' in j: raise RuntimeError(clean(json.dumps(j['error'])[:500]))
     return j
+import bare
 def retry(f,n=3):
     for i in range(n):
         try: return f()
@@ -36,7 +37,7 @@ def retry(f,n=3):
             if i==n-1 or '"code": 190' in str(e) or '"code": 368' in str(e): raise
             time.sleep(20*(i+1))
 def facebook(mp4,c):
-    size=os.path.getsize(mp4)
+    size=os.path.getsize(bare.bare(mp4))
     def up():
         s=call('POST',f'{API}/{PAGE}/video_reels',dict(upload_phase='start',access_token=TOK))
         call('POST',f"https://rupload.facebook.com/video-upload/{CFG['graph_version']}/{s['video_id']}",headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {size}','Content-Type: application/octet-stream'],file=mp4);return s['video_id']
@@ -44,7 +45,7 @@ def facebook(mp4,c):
     retry(lambda:call('POST',f'{API}/{PAGE}/video_reels',dict(upload_phase='finish',video_id=v,video_state='PUBLISHED',title=c['title'],description=c['text']+'\n\n'+c['tags'],is_ai_generated='true',access_token=TOK)));return v
 def ig_id(): return call('GET',f'{API}/{PAGE}?fields=instagram_business_account&access_token={urllib.parse.quote(TOK)}').get('instagram_business_account',{}).get('id')
 def instagram(mp4,c,ig,thumb):
-    size=os.path.getsize(mp4)
+    size=os.path.getsize(bare.bare(mp4))
     def up():
         m=call('POST',f'{API}/{ig}/media',dict(media_type='REELS',is_ai_generated='true',upload_type='resumable',caption=(c['text']+'\n\n'+c['tags'])[:2150],share_to_feed='true',thumb_offset=thumb,access_token=TOK))
         call('POST',m.get('uri') or f"https://rupload.facebook.com/ig-api-upload/{CFG['graph_version']}/{m['id']}",headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {size}','Content-Type: application/octet-stream'],file=mp4)

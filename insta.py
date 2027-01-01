@@ -136,8 +136,8 @@ def post(i,mp4,jpg):
         f=f'out/{i}.ig{int(light)}.mp4'
         try:
             if not os.path.exists(f): subprocess.run(['ffmpeg','-y','-v','error','-i',mp4]+(['-c:v','libx264','-preset','medium','-crf','20','-maxrate','8M','-bufsize','16M','-profile:v','high','-level','4.2','-pix_fmt','yuv420p','-bf','2','-g','120','-flags','+cgop'] if light else ['-c:v','copy'])+end+[f],check=True,timeout=1500)
-            return f
-        except Exception as e: print('  copy as it is:',run.clean(repr(e))[:120],flush=True);return mp4
+            return run.bare.bare(f)
+        except Exception as e: print('  copy as it is:',run.clean(repr(e))[:120],flush=True);return run.bare.bare(mp4)
     def up(f,extra):
         p=dict(media_type='REELS',is_ai_generated='true',upload_type='resumable',caption=caption(J)[:2150],share_to_feed='false',access_token=TOK,**extra)
         if S.get('trial'): p['trial_params']=json.dumps(dict(graduation_strategy='SS_PERFORMANCE')) # only people who do not follow the profile see it first
