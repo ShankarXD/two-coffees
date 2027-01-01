@@ -8,3 +8,5 @@ __pycache__/
 *.log
 soundkit/
 soundkit.tar
+blox/node_modules
+blox/out/

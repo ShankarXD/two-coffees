@@ -1,0 +1,528 @@
+#p001|EVERYONE CAN SEE YOUR FAILS
+mood: motivation
+rule: EVERYONE CAN SEE|YOUR FAILS
+cast: me=hero champ=champ mayor=mayor
+music: 0=play 3=tense 6=phonk
+cover: 2|0.6|1,204 FAILS
+caption: The highest number in town belonged to me. I was ashamed of it, until contest day.
+N In this town, / everyone can see how many times you failed.
+> town day est@crowd in | crowd14:walk:calm@0,0#3,7,12,5,9,2 |
+> town day mid@crowd a0 in | crowd5:stand:worry@0,0,0,1.0,3#3,12,7 |
+N Mine says / one thousand, two hundred and four.
+> town day cu@me a10 crash | me:stand:sad@0,0#1,204 |
+> town day high@me | me:down:sad@0,0#~1,204 crowd8:laughpoint:laugh@0,-2.4#3,5,2 |
+N The champion? / Zero.
+> town day low@champ a-12 in | champ:hipshand:proud@0,0#^0 crowd6:cheer:happy@0,-2.5 |
+> town day xcu@champ a8 | champ:stand:smirk@0,0 | text=ZERO
+N Then came the big contest. / Jump the lava.
+> stage night wide@mayor | mayor:shout:happy@0,0+mic! crowd8:cheer:happy@0,4.6,180 | confetti
+> lava red est@me a30 | me:stand:worry@0,3 champ:stand:shock@.8,3 |
+N The champion looked down / and went home.
+> lava red cu@champ a12 in | champ:stand:shock@0,3#^0 |
+> lava red two@champ a150 | champ:run:cry@0,3,180%z=3>9 |
+N "Why?" I asked. / "I might fail," he said.
+> town sunset two@me,champ | me:stand:calm@-.7,0,35! champ:down:sad@.7,0,-35#^0 |
+> town sunset cu@champ a14 | champ:talk:sad@0,0! | s=sub
+N So that's how he kept his zero. / He never tried anything.
+> town sunset xcu@me a-10 in | me:stand:shock@0,0 |
+> dark night mid@champ out | champ:sitsad:sad@0,0#^0 |
+N I ran. / I slipped. / One thousand, two hundred and five.
+> lava red full@me a25 follow | me:run:angry@0,0%z=6>3 | s=riser1+steps
+> lava red mid@me a30 | me:fall:shock@0,2.9%y=.9>0 |
+> lava red cu@me a10 | me:kneel:angry@0,3#1,204/~1,205 |
+N I got up. / I jumped again. / And I made it.
+> lava red low@me a20 rise | me:stand:angry@0,3#1,205 |
+> lava red full@me a60 | me:jump:shout@0,0%z=3>0 | s=whoosh
+> lava day low@me a14 orbit | me:cheer:laugh@0,-.1+trophy#1,205 | confetti s=win+cheer
+N Then the mayor lifted his hat. / His number was nine thousand.
+> town day mid@mayor a10 in | mayor:talk:smirk@0,0 me:stand:calm@1.3,.6,-140 |
+> town day cu@mayor crash | mayor:stand:proud@0,0#9,000 | s=boom
+N That's why he runs / this town.
+> town day two@mayor,me | mayor:give:happy@-.7,0,30#9,000 me:stand:shock@.7,0,-30#1,205 |
+> town day est@crowd out | crowd14:walk:calm@0,0#3,7,12,5,9,2 |
+
+#p002|EVERY LIE MAKES YOUR HEAD GROW
+mood: comedy
+rule: EVERY LIE|GROWS YOUR HEAD
+cast: me=hero friend=friend boss=worker mayor=mayor
+music: 0=fun 7=play
+cover: 2|0.8|HE LIED
+caption: One small lie is fine. Nobody notices one small lie. Right?
+N In this town, / your head grows every time / you tell a lie.
+> town day wide@crowd in | crowd10:stand:calm@0,0 |
+> town day cu@boss a8 | boss:talk:happy@0,0! |
+> town day mid@boss a-8 out | boss:talk:smirk@0,0%head=1>2.3 |
+N "I love your haircut." / Pop.
+> town day two@me,friend | me:talk:happy@-.75,0,30! friend:stand:happy@.75,0,-30 |
+> town day cu@me a10 | me:stand:shock@0,0%head=1>1.35 |
+N "I'm five minutes away." / Pop.
+> home day mid@me a14 | me:bed:smirk@-2.5,-.9,0+phone%y=.5 |
+> home day cu@me a14 | me:bed:shock@-2.5,-.9,0%y=.5%head=1.35>1.75 |
+N "I read the terms and conditions." / Pop. Pop. Pop.
+> office day mid@me a-10 | me:type:calm@0,0! *pc@0,.9,180 |
+> office day full@me out | me:stand:shock@0,0%head=1.75>3.1 | shake=1 s=grow+grow@.5
+N By Friday / I couldn't fit through my own door.
+> town day est@me a10 | me:walk:sad@0,0%head=3.1 crowd6:laughpoint:laugh@0,-3 |
+> street day two@me,door a20 | me:push:angry@0,0,180%head=3.1 *door@0,-1.1 | s=hit+hit@.5
+N So I went to the mayor. / He never leaves his office.
+> town day low@me a160 | me:walk:worry@0,0,180%head=3.1%z=1>-1 |
+> wall day mid@door a0 | *door@0,-2 *sign=MAYOR@1.6,-2 |
+N He said, / "Don't worry. I have never lied."
+> dark night cu@mayor | mayor:talk:happy@0,0! | s=no
+> office day xcu@mayor in | mayor:talk:smirk@0,0! | s=sub
+N That's when I looked up.
+> office day xcu@me a10 | me:stand:shock@0,0%nod=0>-25 | s=riser1
+N That wasn't a cloud / over our town.
+> town day low@mayor d.72 e-2.4 a4 | mayor:stand:smirk@0,-8%head=14 crowd10:gasp:shock@0,2.5,180 | s=boom shake=1
+> town day cu@crowd a0 in | crowd5:gasp:shock@0,0,0,1,3 | danger
+N So now we all tell the truth. / "Your haircut is terrible."
+> town day two@me,friend | me:stand:happy@-.75,0,30 friend:stand:happy@.75,0,-30 |
+> town day cu@friend | friend:stand:angry@0,0 | s=scratch
+N Which is why nobody has any friends / in this town.
+> town sunset high@me | me:sitsad:sad@0,0 |
+> town sunset wide@crowd out | crowd10:cross:angry@0,0,0,2 |
+
+#p003|MY MOM IS ALWAYS AT 20
+mood: serious
+rule: EVERYONE HAS|A LIFE BAR
+cast: kid=boy:2 mom=mom teacher=teacher
+music: 0=tense 4=heart
+cover: 3|0.6|WHY IS MOM|ALWAYS LOW?
+caption: I thought my mom was just weak. Then I woke up at night.
+N In this town, / everyone has a life bar / over their head.
+> town day est@crowd in | crowd12:walk:calm@0,0#hp90,hp60,hp100,hp75 |
+> town day cu@crowd a6 | crowd3:stand:happy@0,0,0,1.1,3#hp80,hp95,hp65 |
+> town day mid@kid a-8 in | kid:stand:happy@0,0#hp100 |
+N My mom is always / at twenty.
+> home day mid@mom a10 in | mom:stand:tender@0,0#hp20 |
+> home day cu@mom a-8 | mom:down:sad@0,0 | s=heart
+N The other moms have eighty. / Ninety.
+> school day two@crowd a0 | crowd3:cross:proud@0,.4,0,1.1,3#hp80,hp90,hp85 |
+> school day low@crowd a14 | crowd3:laugh:laugh@0,.4,0,1.1,3#hp80,hp90,hp85 |
+N I was embarrassed. / "Why are you so weak?" I asked.
+> school day cu@kid a12 | kid:down:angry@0,0#hp100 |
+> home sunset two@kid,mom | kid:shout:angry@-.7,.2,35!#hp100 mom:stand:sad@.7,0,-35#hp20 |
+N She just smiled. / "Go to sleep, baby."
+> home sunset cu@mom a-10 in | mom:stand:tender@0,0 | s=no
+> home night two@kid,mom a10 | kid:bed:sleep@-2.5,-.9,0%y=.5#hp55 mom:kneel:tender@-1.2,-.5,-80#hp20 |
+N That day I had been sick. / I had thirty left.
+> school day mid@kid | kid:sitsad:sad@0,0#hp80>30 | gray=1
+> school day xcu@kid in | kid:stand:sad@0,0 | gray=1 s=heart
+N But every morning / I wake up full.
+> home day cu@kid a8 | kid:bed:calm@-2.5,-.9,0%y=.5#hp100 | s=ding_soft
+> home day mid@kid a20 | kid:cheer:happy@0,0#hp100 |
+N So one night / I only pretended to sleep.
+> home night mid@kid a15 | kid:bed:sleep@-2.5,-.9,0%y=.5#hp40 | s=clock
+> home night xcu@kid a12 in | kid:bed:suspect@-2.5,-.9,0%y=.5 |
+N The door opened. / She held my hand.
+> home night full@mom a10 | mom:sneak:tender@1.5,.4,-90%x=2.6>.4#hp60 | s=door
+> home night two@mom,kid a10 in | kid:bed:sleep@-2.5,-.9,0%y=.5#hp40 mom:give:tender@-1.25,-.5,-85#hp60 | s=twinkle
+N And her bar went down. / And mine went up.
+> home night cu@mom a30 | mom:give:tender@-1.25,-.5,-85#hp60>20 | s=shrink
+> home night cu@kid a14 | kid:bed:sleep@-2.5,-.9,0%y=.5#hp40>100 | s=grow
+N She wasn't weak. / She was giving me hers. / Every night.
+> home night xcu@kid a12 in | kid:bed:cry@-2.5,-.9,0%y=.5 | s=sub
+> home night mid@mom a12 out | mom:stand:tender@0,0#hp20 | s=heart
+> home night two@kid,mom a8 in | kid:hug:cry@-.3,.25,40#hp100 mom:hug:tender@.3,0,-40#hp20 | s=no
+N Look at your mom's bar tonight. / Because everyone has one.
+> town sunset two@kid,mom a170 | kid:walk:happy@-.45,0#hp90 mom:walk:happy@.45,0#hp30>90 | s=twinkle
+> town sunset est@crowd out | crowd12:walk:calm@0,0#hp90,hp60,hp100,hp75 | s=no
+
+#p004|THE FLOOR IS LAVA AT NINE
+mood: motivation
+rule: AT 9 THE FLOOR|TURNS TO LAVA
+cast: me=hero dad=dad mayor=mayor
+music: 0=tense 4=play 8=stad
+cover: 1|0.5|9:00 PM|LAVA
+caption: Everyone in town built walls. I had a different plan.
+N In this town, / the floor turns to lava / every night at nine.
+> town sunset wide@clock in | *clock@0,0%fast=6 crowd10:run:shock@0,-2.5 |
+> lava red est@me in | me:stand:worry@0,3 | s=riser1
+> lava red mid@me a20 | me:gasp:shock@0,3 | rise=1 s=fireworks
+N So everyone builds walls. / Higher walls. / Higher.
+> street day two@dad,wallp a12 | dad:hammer:angry@-.4,1.4,180 *wallp@0,-.5%size=.5 | s=tap+tap@.4
+> street day wide@crowd | crowd6:hammer:angry@0,1.6,180,1.2,6 *wallp@0,-.5%size=.8 | s=tap+tap@.3+tap@.6
+> street day low@wallp a0 rise | *wallp@0,-1%size=1.4 | s=grow
+N I didn't build a wall. / I practiced jumping.
+> town day cu@me a10 | me:cross:calm@0,0 |
+> town day full@me a30 | me:jump:happy@0,0%x=-1>1 |
+N Every morning. / Every rainy night.
+> town day full@me a-30 | me:jump:angry@0,0%x=1>-1 |
+> town grey full@me a20 | me:jump:angry@0,0%x=-1>1 | rain
+N "Look at the jumping boy!" / They laughed for three years.
+> town day two@mayor,dad | mayor:laughpoint:laugh@-.7,0,15! dad:laughpoint:laugh@.7,0,-15 |
+> town day high@me | me:down:sad@0,0 crowd10:laughpoint:laugh@0,-2.2 |
+N Then one night / the lava came up / higher than the walls.
+> town night wide@clock a8 | *clock@0,0%fast=2 |
+> lava red low@dad a10 | dad:gasp:shock@0,3 | rise=1 danger s=big
+> lava red mid@crowd a0 | crowd5:shout:shock@0,3.2,0,.7,3 | danger
+N Nobody could move. / Nobody knew how to jump.
+> lava red wide@crowd high | crowd6:stand:cry@0,3.2,0,.7,3 | rise=1 s=heart
+> lava red cu@mayor a8 in | mayor:stand:cry@0,3 |
+N I did.
+> lava red cu@me crash | me:stand:smirk@0,3 | s=boom
+N "Follow me," I said. / Left foot first.
+> lava red two@me,dad | me:talk:smirk@-.5,3.1,35! dad:stand:worry@.5,2.9,-35 |
+> lava red full@me a60 | me:jump:angry@0,0%z=3>0 |
+N One jump. / Two. / The whole town behind me.
+> lava red full@dad a50 | dad:jump:shock@0,0%z=0>-3 |
+> lava red full@mayor a-50 | mayor:jump:shock@0,0%z=-3>-6 |
+> lava red est@me a10 | me:jump:happy@0,0%z=-3>-6 dad:jump:happy@0,0%z=0>-3 mayor:jump:happy@0,0%z=3>0 crowd3:cheer:happy@0,3.2,0,.7,3 | s=cheer
+N Now there are no walls / in this town. / Only kids who practice.
+> town day wide@crowd a10 | crowd8:jump:happy@0,0,0,1.4 | s=bounce+bounce@.4
+> town day cu@me a-10 | me:stand:happy@0,0+medal |
+> town sunset est@crowd out | crowd10:jump:happy@0,0,0,1.5 |
+
+#p005|ZERO PERCENT
+mood: comedy
+rule: 0% BATTERY =|YOU FALL ASLEEP
+cast: me=hero boss=boss granny=oldwoman friend=friend
+music: 0=fun 6=tense 8=fun
+cover: 8|0.5|ONE|PERCENT
+caption: I had one percent left and the whole exam to go.
+N In this town, / when your phone hits zero, / you fall asleep.
+> town day mid@friend a10 in | friend:hold:happy@0,0+phone#9&>0& | s=count
+> town day xcu@friend | friend:hold:sleep@0,0 | s=powerdown
+> town day high@friend | friend:lie:sleep@0,0#~0& | s=big
+N Anywhere. / Any time.
+> street day wide@crowd | crowd5:lie:sleep@0,0,0,1.9,3#~0& |
+> shop day two@boss a6 | boss:lie:sleep@0,.6%y=.02#~0& boss:lie:sleep@0,.6 | s=laugh_one
+N Everybody walks around / with a charger.
+> town day wide@crowd in | crowd10:run:worry@0,0#12&,8&,31&,5& |
+> town day cu@crowd a6 | crowd3:hold:worry@0,0,0,1.0,3+phone#12&,8&,5& |
+N Today was my final exam. / I had one percent.
+> school day mid@me a-10 | me:type:worry@0,0 *desk@0,.7 | s=clock
+> school day cu@me crash | me:stand:shock@0,0#~1& |
+N I turned down the brightness. / I stopped breathing.
+> school day xcu@me a8 | me:hold:suspect@0,0+phone#~1& | s=switch
+> school day cu@me a-8 in | me:stand:shock@0,0%fat=1>1.25#~1& | s=heart
+N Question one. / Easy. / Question two.
+> school day mid@me a14 | me:type:happy@0,0 *desk@0,.7#~1& | s=write
+> school day xcu@me a10 | me:stand:smirk@0,0 | s=ding
+> school day mid@me a-14 | me:type:worry@0,0 *desk@0,.7#~1& | s=write
+N Then my phone rang. / It was my mom.
+> school day cu@me a6 crash | me:hold:shock@0,0+phone#~1& | s=phone shake=1
+> school day xcu@me | me:hold:cry@0,0 | danger s=phone
+N "Did you eat?" / Goodnight.
+> home day cu@granny a10 | granny:talk:tender@0,0+phone! |
+> school day full@me a30 | me:lie:sleep@0,0#~1&/~0& | s=powerdown+big@.5
+N I woke up three days later. / Only one person in town was awake.
+> school night high@me a10 | me:sit:shock@0,0 | s=clock
+> street night wide@granny in | granny:walk:calm@0,2 crowd6:lie:sleep@0,-3,0,1.8 | s=steps
+N My grandma. / "What phone?" she said.
+> street night mid@granny a10 | granny:hipshand:smirk@0,0 |
+> street night xcu@granny a-8 in | granny:talk:smirk@0,0! | s=scratch
+N She has been awake / since nineteen sixty-two.
+> street night low@granny orbit | granny:cross:proud@0,0#∞ | s=boom
+> street sunset full@granny a15 out | granny:dance:laugh@0,0 crowd6:lie:sleep@0,-3,0,1.8 | s=win
+
+#p006|THE BUTTON THAT PAYS
+mood: serious
+rule: ONE PRESS =|$1,000
+cast: me=hero mom=mom doc=doctor friend=friend
+music: 0=tense
+cover: 1|0.5|$1,000|EACH PRESS
+caption: The sign had two lines. I only read the first one.
+N In this town, / there is a button / that pays one thousand dollars.
+> town day est@button in | *button@0,0 |
+> town day mid@button a10 in | *button@0,0 *sign=PRESS/$1,000@-1.5,-.8,15 |
+> town day cu@me a8 | me:stand:shock@0,0#$1,000 | s=cash
+N I pressed it once. / Cash.
+> town day two@me,button a14 | me:push:happy@0,-1,0 *button@0,0%press |
+> town day mid@me | me:hold:laugh@0,0+cash#$0>$1,000 | coins s=cash
+N I pressed it ten times. / New house.
+> town day cu@button a30 | *button@0,0%press me:push:laugh@0,-1 | shake=1 s=switch+switch@.2+switch@.4
+> street day low@me a14 | me:hipshand:proud@0,0#$1,000>$10,000 | s=count
+N I pressed it forty times.
+> town sunset two@me,button a-20 in | me:push:laugh@0,-1 *button@0,0%press *pile@1.9,-1 *pile@-1.9,-1 | coins s=cash+coin@.3
+N Then a girl waved at me / on the street. / I didn't know her.
+> street day mid@friend a10 | friend:wave:happy@0,0! |
+> street day two@me,friend | me:stand:calm@-.75,0,35 friend:wave:happy@.75,0,-35 |
+> street day xcu@me a10 in | me:stand:suspect@0,0 | s=sub
+N She cried. / "We grew up together," she said.
+> street day cu@friend a-10 | friend:stand:cry@0,0 |
+> hill sunset two@me,friend a12 | me:chair:tender@-.35,-.45#? friend:chair:tender@1.3,-.45 | gray=1 s=heart
+N Strange.
+> street grey cu@me a12 | me:stand:worry@0,0 | s=hit
+N So I went back / and read the whole sign.
+> town grey low@me a10 | me:walk:worry@0,0%z=-2>1 | s=steps
+> town grey mid@sign a0 in | *sign=$1,000_AND/ONE_MEMORY@0,0 | s=boom
+N I looked at my house. / My pile of money.
+> town night wide@me | me:stand:shock@0,0 *pile@1.9,-1 *pile@-1.9,-1 *throne@0,-3 |
+> town night cu@me a-10 | me:stand:sad@0,0#$40,000 |
+N And at the woman / who stands outside my gate / every single evening.
+> street night wide@mom a10 in | mom:stand:sad@0,0+lantern |
+> street night mid@mom a-8 | mom:stand:cry@0,0+lantern | rain
+> street night two@me,mom | me:stand:calm@-.8,0,35 mom:stand:cry@.8,0,-35+lantern | rain s=heart
+N She says / she's my mom.
+> street night xcu@mom a8 in | mom:talk:cry@0,0! | s=no
+> dark night cu@me a0 in | me:stand:sad@0,0#? | s=sub
+
+#p007|PLUS ONE
+mood: motivation
+rule: EVERY KID GETS|ONE POWER
+cast: me=hero rival=rival teacher=teacher mayor=mayor
+music: 0=play 4=phonk
+cover: 6|0.6|WORST|POWER EVER
+caption: They got fire, ice and gold. I got the smallest power in the book.
+N In this town, / every kid gets one power.
+> stage night wide@teacher in | teacher:shout:happy@0,0+mic! crowd8:cheer:happy@0,4.4,180 | confetti
+> stage night mid@crowd a0 | crowd4:cheer:laugh@0,0,0,1.1,4 |
+N Gold. / Ice. / Super strength.
+> stage night cu@crowd a6 | crowd1:cheer:laugh@0,0 | crowdtint=gold s=twinkle
+> stage night cu@crowd a-6 | crowd1:cross:smirk@0,0 | crowdtint=ice s=glass
+> stage night low@rival a10 | rival:lift:proud@0,0+barbell | s=boom
+N I opened mine. / "Plus one."
+> stage night cu@me a10 | me:hold:happy@0,0+letter | s=page
+> stage night xcu@me crash | me:stand:shock@0,0#+1 | s=scratch
+N That's it. / One percent better. / Every day.
+> stage night mid@teacher a8 | teacher:shrug:worry@0,0! |
+> stage night cu@me a-10 | me:stand:sad@0,0#+1 |
+> stage night wide@me | me:down:sad@0,0#+1 crowd8:laughpoint:laugh@0,-2.4 | s=laugh
+N Day one. / I could lift an apple.
+> gym day mid@me a10 | me:stand:calm@0,0#DAY_1 |
+> gym day cu@me a14 | me:lift:angry@0,0+apple | s=fail
+N Day one hundred. / A dumbbell.
+> gym day mid@me a-12 in | me:lift:angry@0,0+dumbbell#DAY_100 |
+> gym day low@rival a10 | rival:laughpoint:laugh@0,0 |
+N Day one thousand. / A barbell. / Nobody was laughing.
+> gym night low@me a12 in | me:lift:angry@0,0+barbell#DAY_1,000 | s=big shake=1
+> gym night xcu@me a10 | me:lift:angry@0,0+barbell |
+> gym day mid@rival a-8 in | rival:stand:worry@0,0 crowd4:stand:shock@0,-1.6,0,1.1,4 | s=no
+N Then a rocket fell / on the town.
+> town night wide@rocket a10 | *rocket@0,0%y=14>3%fire crowd8:run:shock@0,3 | danger s=faller
+> town night mid@crowd a0 | crowd6:gasp:shock@0,0 | danger shake=1
+N Gold couldn't stop it. / Strength couldn't stop it.
+> town night cu@crowd a6 | crowd1:stand:cry@0,0 | crowdtint=gold danger
+> town night mid@rival a10 | rival:lift:cry@0,0%tall=1>.7 | danger
+N Day four thousand.
+> town night low@me a12 crash | me:walk:angry@0,0%z=-2>0#DAY_4,000 | s=boom
+N I caught it / with one hand.
+> town night wide@me a14 y1 | me:lift:smirk@0,0 *rocket@0,0%y=6>1.95 | shake=1 s=big
+> town night est@me out | me:lift:smirk@0,0#+4,000 *rocket@0,0%y=1.95 crowd12:cheer:laugh@0,3.5,180 | confetti s=cheer
+N Start with plus one. / That's how it works / in this town.
+> town day two@me,rival | me:give:happy@-.7,0,30#+1 rival:stand:tender@.7,0,-30 |
+> town day cu@me a8 in | me:stand:smirk@0,0#+1 | s=ding
+> town day wide@crowd a10 out | crowd10:cheer:happy@0,0 | s=no
+
+#p008|THE TALLEST IS THE MAYOR
+mood: comedy
+rule: THE TALLEST|IS THE MAYOR
+cast: me=hero mayor=mayor kid=boy:4 friend=friend cop=cop
+music: 0=fun
+cover: 16|0.5|OUR NEW|MAYOR
+caption: We needed a new mayor. The tape measure decided.
+N In this town, / the tallest one is the mayor.
+> town day wide@crowd in | crowd9:stand:calm@0,0 mayor:hipshand:proud@0,2%tall=1.4 |
+> town day low@mayor a10 in | mayor:hipshand:proud@0,0%tall=1.5#MAYOR |
+N So nobody cheats. / Except everybody.
+> town day cu@cop a8 | cop:cross:suspect@0,0 |
+> town day wide@crowd a8 out | crowd9:stand:smirk@0,0%tall=1>1.5 | s=grow
+N My neighbor wears / six hats.
+> street day full@friend a10 y.5 | friend:stand:smirk@0,0 *hats@0,0%y=1.9 |
+> street day low@friend a-10 rise | friend:hipshand:smirk@0,0 *hats@0,0%y=1.9 | s=pop+pop@.2+pop@.4
+N A kid came on a ladder. / We called him "sir" for a week.
+> street day wide@kid a12 d.72 | kid:hipshand:proud@0,0%y=2.14#MAYOR? *ladder@0,0 | s=stand+cheer
+> office day two@me,kid | me:down:worry@-.7,0,35 kid:point:angry@.7,0,-35%y=.5#SIR *boxes=1@.75,0%y=-.05 |
+N I ate only carrots. / Nothing.
+> home day mid@me a10 | me:hold:calm@0,0+carrot | s=crack
+> home day cu@me in | me:stand:sad@0,0%tall=1 | s=fail
+N Then election day came. / The policeman measured everyone.
+> town day wide@cop a10 | cop:walk:calm@0,2 crowd8:stand:worry@0,0,0,1.2,8 | s=whistle
+> town day mid@cop a0 in | cop:hold:suspect@0,0+paper | s=write
+N And then he stopped. / He looked up.
+> town day cu@cop a8 | cop:stand:shock@0,0 | s=scratch
+> town day xcu@cop | cop:stand:shock@0,0%nod=0>-28 | s=riser1
+N "We have a winner."
+> town day full@tree a0 rise | *tree@0,0#MAYOR | confetti s=win
+N It's a tree. / Our mayor is a tree.
+> town day two@me,friend a0 | me:stand:shock@-.7,0,0 friend:stand:shock@.7,0,0 | s=scratch
+> town day wide@tree in | *tree@0,0#MAYOR crowd8:cheer:happy@0,3.4,180 | s=cheer
+N No taxes. / No speeches. / Free shade.
+> town day cu@me a10 | me:stand:happy@0,0+cash#TAXES_$0 |
+> town day mid@mayor a-10 | mayor:sitsad:cry@0,0 | s=fail
+> town sunset two@me,friend a8 | me:sit:tender@-.7,0 friend:sit:tender@.7,0 *tree@0,-2 |
+N Best mayor we ever had. / Until the neighbor bought a ladder / for her bush.
+> town day low@tree a0 in | *tree@0,0#MAYOR | s=twinkle
+> street night mid@friend a10 | friend:sneak:suspect@0,0%z=-1>0 | s=sub
+> street night wide@ladder a10 d.9 | *ladder@0,0 *bush@0,0%y=2.1#MAYOR? friend:hipshand:smirk@1.5,.3,-15 | s=sting
+
+#p009|IT IS ILLEGAL TO CRY
+mood: serious
+rule: CRYING IS|AGAINST THE LAW
+cast: me=hero cop=cop girl=friend old=oldman mayor=mayor
+music: 0=tense 6=heart
+cover: 5|0.5|NEVER CRY
+caption: They sent everyone who cried behind the wall. I was scared of that wall my whole life.
+N In this town, / it is against the law to cry.
+> town day wide@crowd in | crowd12:stand:happy@0,0 |
+> town day mid@cop a10 | cop:cross:suspect@0,0 *sign=NO/CRYING@1.5,-1 |
+N You drop your ice cream? / Smile.
+> street day cu@girl a10 | girl:hold:worry@0,0+icecream |
+> street day xcu@girl in | girl:stand:happy@0,0 | s=ding_soft
+N You lose your best friend? / Smile.
+> street grey mid@old a10 | old:down:sad@0,0 | s=heart
+> street grey cu@old in | old:stand:happy@0,0 | s=ding_soft
+N One tear, / and they send you / behind the wall.
+> town grey xcu@me a8 | me:stand:cry@0,0 | s=drip
+> town grey two@cop,me | cop:point:angry@-.7,0,35! me:gasp:shock@.7,0,-35 | s=whistle
+> wall grey wide@me a10 | me:walk:sad@0,0,180%z=3>0 cop:walk:angry@1,1.5,180 | s=steps
+N Nobody knows what's there. / Nobody comes back.
+> wall night full@door a0 in | *sign=KEEP_OUT@-2.4,-4 *door@0,-4 | s=sub
+> town night mid@crowd a0 | crowd6:stand:happy@0,0 | s=heart
+N I held it in / for eleven years.
+> home night cu@me a10 | me:stand:happy@0,0#DAY_1>4,015 | s=count
+> home night high@me | me:sitsad:happy@0,0 | s=clock
+N Then my grandpa left his chair empty.
+> hill grey two@me,bench a12 | me:stand:sad@-.9,1,25 *bench@.6,-.6 | s=no
+N And I cried. / In front of everyone.
+> town grey cu@me a8 in | me:stand:cry@0,0 | rain
+> town grey high@me out | me:kneel:cry@0,0 crowd10:gasp:shock@0,-2.3 | rain s=thunder
+N They opened the gate. / They pushed me through.
+> wall grey mid@me a150 | me:walk:cry@0,0,180%z=0>-3 cop:push:angry@0,0,180%z=2>-1 | s=door
+> dark night cu@me a0 | me:stand:worry@0,0 | s=boom
+N And there they were. / Hundreds of people. / Hugging.
+> hill sunset mid@me a10 | me:gasp:shock@0,1.6 | s=twinkle
+> hill sunset est@crowd a10 | crowd14:hug:tender@0,2 | s=no
+> hill sunset two@old,girl a10 | old:hug:tender@-.35,1.8,50 girl:hug:cry@.35,1.8,-50 | s=heart
+N Laughing. / Really laughing.
+> hill sunset mid@crowd a0 | crowd5:laugh:laugh@0,2 |
+> hill sunset cu@me a10 in | me:stand:laugh@0,1.8 | s=no
+N "Welcome," the old man said, / "to the happy side / of this town."
+> hill sunset two@old,me | old:give:tender@-.7,1.8,35! me:stand:cry@.7,1.8,-35 | s=no
+> hill sunset est@crowd a20 | crowd14:cheer:laugh@0,2 | s=twinkle
+> town grey wide@crowd out | crowd12:stand:happy@0,0 | s=no
+
+#p010|ONE STEP BELOW
+mood: motivation
+rule: NOBODY EVER|FINISHED THE STAIRS
+cast: me=hero old=oldman rival=rival
+music: 0=tense 5=stad
+cover: 1|0.5|STEP 999
+caption: Everyone quits at the same step. I wanted to know why.
+N In this town, / nobody has ever finished / the stairs.
+> sky day est@me a70 in | me:stand:shock@0,2,180 |
+> sky day full@me a110 | me:walk:angry@0,-3,180%z=-1>-3 | s=steps
+> sky day low@me a160 rise | me:stand:worry@0,1,180 |
+N One thousand steps. / A golden cup on top.
+> sky day wide@me a150 | me:climb:happy@0,0,180%z=0>-2#STEP_1>40 |
+> stage night full@trophy a10 in | *trophy@0,0%size=3.4 | s=twinkle
+N Everyone starts. / Everyone.
+> sky day full@rival a100 | rival:run:smirk@0,0,180%z=1>-4#STEP_60 |
+> sky day wide@rival a60 | rival:climb:proud@0,-4,180%z=-4>-6 old:climb:happy@0,-1,180%z=-1>-3 |
+N At step three hundred / your legs burn.
+> sky day mid@rival a80 | rival:climb:worry@0,-6,180%z=-6>-7#STEP_300 |
+> sky day cu@rival a60 | rival:hands:cry@0,-7,90 | s=heart
+N At six hundred / your friends go home.
+> sky sunset mid@me a90 | me:climb:worry@0,-8,180%z=-8>-9#STEP_600 | s=steps
+> sky sunset full@rival a80 | rival:walk:sad@0,-8%z=-8>-5 |
+N At nine hundred / the clouds come. / You can't see anything.
+> sky grey mid@me a80 | me:climb:worry@0,-12,180%z=-12>-13#STEP_900 *cloud@1.6,-14%y=8.4 *cloud@-1.6,-13%y=7.6 | rain
+> sky grey wide@me a120 | me:stand:worry@0,-14,180 *cloud@0,-16.4%y=9.9%size=1.4 *cloud@1.9,-13%y=7.6 *cloud@-2,-14%y=8.6 |
+> sky grey xcu@me a8 | me:stand:cry@0,-14 | s=thunder
+N That's where they all turn back. / I saw their names / scratched on the same step.
+> sky grey cu@me a70 | me:kneel:sad@0,-14,150 | s=write
+> dark night mid@sign a0 in | *sign=ADAM_999@0,0 | s=write
+> dark night full@sign a0 in | *sign=ADAM_999/MIA_999/LEO_999/NOAH_999@0,0 | s=sub
+N Nine hundred ninety-nine. / I was so tired.
+> sky grey cu@me a10 | me:stand:sad@0,-14#STEP_999 | s=heart
+> sky grey high@me a30 | me:sitsad:sad@0,-14,90#STEP_999 | s=no
+N I took one more.
+> sky grey low@me a150 in | me:climb:angry@0,-14,180%z=-14>-15.2#STEP_999/^STEP_1,000 | s=riser1
+N That was it. / That was the top.
+> hill sunset wide@me a10 | me:stand:shock@0,1.8 *trophy@1.5,1%size=3 | flash s=big
+> hill sunset low@me a14 orbit | me:cheer:laugh@0,1.8+trophy | confetti s=win+cheer
+N They all stopped / one step below it.
+> sky sunset wide@rival a70 | rival:sitsad:sad@0,-14,70#STEP_999 old:sitsad:sad@0,-12.8,70 | s=sub
+> hill sunset cu@me a8 in | me:stand:tender@0,1.8 | s=no
+N So if you're tired right now, / count again.
+> sky sunset full@rival a80 | rival:stand:worry@0,-8,180#STEP_999 | s=heart
+> sky day est@me a70 out | me:stand:happy@0,2 | s=ding
+
+#p011|YOU MUST OBEY THE SIGN
+mood: comedy
+rule: YOU MUST OBEY|EVERY SIGN
+cast: me=hero cop=cop friend=friend baker=baker teacher=teacher
+music: 0=fun
+cover: 7|0.5|WHY IS|EVERYONE DANCING?
+caption: Every sign in town is the law. So I bought some paint.
+N In this town, / you must obey every sign.
+> town day wide@crowd in | crowd8:stand:calm@0,0 *sign=STAND_HERE@2,1.2,-20 |
+> town day mid@cop a10 | cop:cross:suspect@0,0 *sign=SMILE@1.5,-1 |
+N "Wait here." / People wait.
+> street day two@sign,friend a8 | *sign=WAIT_HERE@-.9,-.6 friend:stand:calm@.9,0 |
+> street night mid@friend a8 | friend:stand:sleep@0,0 *sign=WAIT_HERE@-1.3,-.8 | s=clock
+N So one night / I painted a new one. / "Dance."
+> street night mid@me a150 | me:dig:smirk@0,0,180+broom *sign=STOP@0,-1.3 | s=write
+> street night cu@me a10 | me:stand:smirk@0,0 | s=sub
+> town day full@sign a0 in | *sign=DANCE@0,0 | s=ding
+N Nine a.m.
+> town day wide@crowd a8 in | crowd10:dance:happy@0,0 *sign=DANCE@0,-2.6%size=1.3 | s=win
+N The baker danced. / The police danced. / My teacher cried and danced.
+> town day mid@baker a10 | baker:dance:shock@0,0 | s=laugh_one
+> town day low@cop a-10 | cop:dance:angry@0,0 | s=whistle
+> school day mid@teacher a10 | teacher:dance:cry@0,0 | s=fail
+N I got greedy. / "Give this boy money."
+> street night cu@me a8 in | me:stand:smirk@0,0+cash | s=coin
+> town day two@me,sign a0 | me:hipshand:proud@.9,0 *sign=GIVE_THIS/BOY_MONEY@-.9,-.5 | s=cash
+N They lined up. / I was rich by lunch.
+> town day wide@me a10 | me:give:laugh@0,1.4,180 crowd8:give:calm@0,-.6,0,1,3+cash | s=cash+coin@.4
+> town day mid@me a8 | me:cheer:laugh@0,0#$0>$9,000 *pile@1.6,-1 *pile@-1.6,-1 | coins
+N Then the policeman came. / He walked around my sign.
+> town day low@cop a10 in | cop:walk:suspect@0,0%z=-2>0 | s=steps
+> town day two@cop,sign a160 | *sign=GIVE_THIS/BOY_MONEY@-.9,-.5 cop:look:suspect@.9,0,200 | s=sub
+N I forgot / that signs have a back.
+> town day xcu@me a8 crash | me:stand:shock@0,0 | s=scratch
+> town day mid@sign a0 in | *sign=GO_TO/JAIL@0,0 | s=boom
+N So that's why I'm in here. / There's one sign on my wall. / It says,
+> dark night mid@me a8 | me:stand:sad@0,0 *cage@0,0 | s=lock
+> dark night cu@me a-10 | me:stand:worry@0,0 |
+> dark night full@sign a0 in | *sign=TELL_THIS/STORY_AGAIN@0,0 | s=sting
+
+#p012|THE NUMBER BETWEEN US
+mood: serious
+rule: YOU CAN SEE HOW|MANY VISITS ARE LEFT
+cast: me=hero old=oldman friend=friend
+music: 0=tense 4=heart
+cover: 2|0.5|ONLY 4 LEFT
+caption: The number over my grandpa said four. I thought I knew what it was counting.
+N In this town, / you can see how many times / you will meet someone again.
+> town day two@crowd in | crowd2:stand:happy@0,0,0,1.5,2#312,58 |
+> town day two@me,friend | me:wave:happy@-.75,0,30 friend:wave:happy@.75,0,-30#2,140 |
+> hill sunset mid@old a8 in | old:stand:tender@0,1.5#4 | s=sub
+N My grandpa says four.
+> hill sunset cu@old a-8 in | old:stand:tender@0,1.5#4 | s=heart
+N I got scared. / So I stayed away.
+> street grey cu@me a10 | me:stand:shock@0,0 |
+> street grey full@me a160 | me:walk:sad@0,0,180%z=1>-2 | s=steps
+N If I don't visit, / the number can't drop. / Right?
+> home night mid@me a10 | me:cross:worry@0,0 |
+> home night cu@me a-10 in | me:stand:worry@0,0#4 | s=clock
+> home night xcu@me a6 | me:stand:suspect@0,0 |
+N I passed his window. / Three.
+> street sunset full@me a80 | me:walk:worry@-1,0,90%x=-2>1 | s=steps
+> hill grey mid@old a8 | old:chair:sad@.6,-.45#4/~3 | s=hit
+N But I never went in!
+> street grey cu@me crash | me:shout:shock@0,0! | s=sting
+N Two.
+> hill night mid@old a-8 in | old:chair:sad@.6,-.45#3/~2 | rain s=hit
+N I ran. / Across the whole town.
+> street night full@me a20 follow | me:run:cry@0,0%z=-6>2 | rain
+> town night est@me a10 | me:run:cry@0,0%z=-3>3 | rain s=thunder
+N "Grandpa, what is it counting?" / He laughed.
+> hill night two@me,old | me:shout:cry@-.7,1.5,35! old:stand:tender@.7,1.5,-35#2 | s=no
+> hill night cu@old a8 in | old:stand:laugh@0,1.5 | s=laugh_one
+N "Not my days," he said. / "Yours."
+> hill night cu@old a-8 | old:talk:tender@0,1.5! | s=no
+> hill night xcu@me a8 in | me:stand:shock@0,1.5 | s=sub
+N "It's how many times / you will choose to come."
+> hill night two@old,me | old:give:tender@-.6,1.5,40! me:stand:cry@.6,1.5,-40 | s=no
+> hill night mid@me a10 | me:stand:cry@0,1.5 | s=heart
+N So I came back Tuesday. / Ten. / And Wednesday. / Ninety.
+> hill day two@me,old a8 | me:wave:happy@-.7,1.5,30 old:stand:happy@.7,1.5,-30#2/^10 | s=ding
+> hill day cu@old a8 | old:stand:happy@0,1.5#^10 | s=twinkle
+> shop day two@old,me | old:give:happy@-.7,0,30+bread me:give:happy@.7,0,-30 | s=ding
+> hill sunset two@old,me a8 | old:chair:laugh@.05,-.45#^10>90 me:chair:laugh@1.2,-.45 | s=count
+N Go look at the number / over someone you love.
+> hill sunset two@old,me a172 out | old:stand:tender@-.5,1.8#^900 me:stand:tender@.5,1.8 | s=heart
+> town day two@crowd out | crowd2:stand:happy@0,0,0,1.5,2#312,58 | s=no
