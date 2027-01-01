@@ -72,5 +72,24 @@
 "made": "2027-01-01T18:13Z",
 "mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p005.mp4",
 "jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p005.jpg"
+},
+{
+"id": "p004",
+"title": "THE FLOOR IS LAVA AT NINE",
+"mood": "motivation",
+"rule": [
+"AT 9 THE FLOOR",
+"TURNS TO LAVA"
+],
+"caption": "Everyone in town built walls. I had a different plan.",
+"cover": [
+"9:00 PM",
+"LAVA"
+],
+"dur": 26.12,
+"voice": "gemini",
+"made": "2027-01-01T18:34Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p004.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p004.jpg"
 }
 ]
