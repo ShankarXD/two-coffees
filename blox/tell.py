@@ -27,11 +27,25 @@ def parse(b):
 def load(i): return parse(next(b for b in blocks() if b.startswith(f'#{i}|')))
 SAY='The narrator of a viral animated short, a witty teenager telling the strangest true thing about his own town. Dry, deadpan and very sure of himself, quick and clear, never an announcer, never reading. Every number and every twist lands. Quoted words are acted a little like the person who says them. Only tiny pauses. American English.'
 HOW={'comedy':('deadpan, as if this was completely normal','quick, dry and deadpan','completely flat, then let it land'),'motivation':('low and sure, a hook','quick, tense, more and more determined','strong and warm, believing it'),'serious':('quiet and curious, a hook','close and honest, a little afraid','soft, almost breaking, let it hurt')}
-RATE={'comedy':3.55,'motivation':3.45,'serious':3.15}   # words a second
+RATE={'comedy':3.55,'motivation':3.5,'serious':3.3}   # words a second
 def faster(a,sp):
     import soundfile as sf
     if abs(sp-1)<.02: return a
     sf.write('out/_a.wav',a,SR);subprocess.run(['ffmpeg','-y','-v','error','-i','out/_a.wav','-af',f'atempo={sp:.4f}','out/_b.wav'],check=True);return sf.read('out/_b.wav')[0]
+def close(a,W,most=.17):
+    """long breaths inside a line are shortened, so the cuts keep coming"""
+    cut=[];V=[list(w) for w in W];off=0
+    for k in range(1,len(W)):
+        g=W[k][1]-W[k-1][2]
+        if g>most+.06: cut.append((W[k-1][2]+most*.6,W[k][1]-most*.4));off+=cut[-1][1]-cut[-1][0]
+        V[k][1]-=off;V[k][2]-=off
+    if not cut: return a,W
+    o=[];p=0;f=90
+    for s,e in [*cut,(len(a)/SR,0)]:
+        q=a[p:int(s*SR)].copy();n=min(f,len(q)//3)
+        if n: q[:n]*=np.linspace(0,1,n);q[-n:]*=np.linspace(1,0,n)
+        o.append(q);p=int(e*SR)
+    return np.concatenate(o),[tuple(v) for v in V]
 def speak(T,J):
     """-> [(sound of the line, [(word,start,end)])]: a human-sounding voice when there is one left today, else the voice that lives on this machine; word times are measured"""
     o=None;M=J['mood'];n=len(T)
@@ -62,9 +76,10 @@ def speak(T,J):
                 for w,g in zip(tk,wt): Q.append((w,u/sum(wt)*d,(u+g)/sum(wt)*d));u+=g
                 W.append(Q)
         o=list(zip(A,W))
+    o=[close(a,W) for a,W in o]
     words=sum(len(t.split()) for t in T);snd=sum(len(a) for a,_ in o)/SR;sp=min(1.3,max(.94,snd/(words/RATE[M]-GAP[M]*(n-1))));J['speed']=round(sp,2)
     return [(faster(a,sp),[(w,s/sp,e/sp) for w,s,e in W]) for a,W in o]
-GAP={'comedy':.12,'motivation':.13,'serious':.22}
+GAP={'comedy':.12,'motivation':.13,'serious':.19}
 AUTO=[(r':run',lambda d:('steps',0,-10,d)),(r':walk',lambda d:('steps',0,-15,d)),(r'crowd\d+:cheer',lambda d:('cheer',0,-5,d)),(r'crowd\d+:laugh',lambda d:('laugh',0,-4,d)),(r':cry',lambda d:('drip',.1,-10,None)),(r'%(head|size|tall|fat)=([\d.]+)>([\d.]+)',None),(r'#[~^]?[^\s%>/]*\d+>\d',lambda d:('count',.15,-9,None)),(r'#\S+/\S+',lambda d:('ding',d*.45,-7,None)),(r':jump',lambda d:('bounce',.02,-5,None)),(r':fall',lambda d:('faller',.05,-4,None)),(r':kick',lambda d:('hit',.35,-4,None)),(r'%press',lambda d:('switch',.08,0,None)),(r'%pop',lambda d:('poof',.02,-5,None))]
 FX=dict(rain=('rain',0,-9,1),coins=('coin',0,-3,0),confetti=('confetti',0,-4,0),shake=('big',0,-2,0),flash=('hit',0,-2,0),danger=('alarm',0,-12,0),text=('pop',0,-2,0))
 def sounds(J):
