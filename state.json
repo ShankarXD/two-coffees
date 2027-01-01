@@ -31,7 +31,8 @@
 "t022b",
 "t502a",
 "t502b",
-"t504a"
+"t504a",
+"t504b"
 ],
 "posted": {
 "1-1": {
@@ -255,15 +256,16 @@
 "facebook": "1481060950762929",
 "instagram": null,
 "cover": 1
+},
+"8-3": {
+"story": "t504b",
+"at": "2026-12-31T21:00-05:00",
+"facebook": "2361743517954731",
+"instagram": null,
+"cover": 1
 }
 },
-"series": {
-"t504": {
-"cast": null,
-"video": "1481060950762929",
-"text": "Every week she comes over and counts the silver. We thought she was just being mean.\n\nWhy would a mother-in-law count the spoons every single time she visits?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #couple #relationships #storytime #animatedstory"
-}
-},
+"series": {},
 "looks": [
 {
 "M": {
@@ -436,6 +438,5 @@
 81,
 "2026-12-29"
 ]
-},
-"sending": "t504b"
+}
 }
