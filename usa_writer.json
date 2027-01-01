@@ -214,7 +214,8 @@
   "My Grandma's Clock That Runs Backward",
   "My Partner's Silent Dinner Hours",
   "My Roommate's Exact Mirror",
-  "My Mentor's Upside-Down Desk"
+  "My Mentor's Upside-Down Desk",
+  "My Neighbor's Inverted Rain"
  ],
  "made": {
   "u500": {
@@ -1071,7 +1072,8 @@
   "I Bought a Haunted Couch": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "Grandma's Wi-Fi Password": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "My Grandma's Clock That Runs Backward": "still too weak: originality, originality",
-  "My Roommate's Exact Mirror": "still too weak: hook, send_it, curiosity, originality, twist, logic, ending, overall, originality"
+  "My Roommate's Exact Mirror": "still too weak: hook, send_it, curiosity, originality, twist, logic, ending, overall, originality",
+  "My Neighbor's Inverted Rain": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall"
  },
  "again": 1,
  "mends": {
