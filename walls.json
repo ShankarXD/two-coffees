@@ -18,7 +18,8 @@
 "ask me again tomorrow same answer always you",
 "come early stay late",
 "slow evenings with the right person",
-"you talk to strangers i fell for one"
+"you talk to strangers i fell for one",
+"not every love is loud some just save you a seat"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -134,6 +135,12 @@
 "kind": "P",
 "at": "2026-12-31T07:00-05:00",
 "facebook": "1596053073580738_122099018271606816"
+},
+"2027-01-01-1": {
+"line": "Not every love is loud. Some just save you a seat.",
+"kind": "S",
+"at": "2027-01-01T07:00-05:00",
+"facebook": "1596053073580738_122099928105606816"
 }
 },
 "looks": [
@@ -501,7 +508,28 @@
 "v": "Orus"
 }
 }
+},
+{
+"set": "rain",
+"c": {
+"M": {
+"key": "AvatarSample_A/Victoria_Rubin/brown",
+"h": "Victoria_Rubin",
+"hc": "brown",
+"s": 0,
+"n": "Sara",
+"v": "Despina"
+},
+"L": {
+"key": "Sakurada_Fumiriya/HairSample_Male/dark",
+"h": "HairSample_Male",
+"hc": "dark",
+"s": 3,
+"n": "Simon",
+"v": "Zubenelgenubi"
+}
+}
 }
 ],
-"n": 19
+"n": 20
 }
