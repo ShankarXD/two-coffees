@@ -6,7 +6,7 @@ const G=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});G.setSi
 const S=new T.Scene(),C=new T.PerspectiveCamera(35,W/HH,.08,2400);S.fog=new T.FogExp2('#bfe0f2',.002);const w=build(S);
 const sun=new T.DirectionalLight('#fff',3),hemi=new T.HemisphereLight('#bfe0ff','#8a9a5a',1.2),lampL=[0,1].map(()=>{const l=new T.PointLight('#ffb45e',0,16,1.6);S.add(l);return l});sun.castShadow=true;sun.shadow.mapSize.set(3072,3072);sun.shadow.bias=-.0006;sun.shadow.normalBias=.035;const fill=new T.DirectionalLight('#fff',.4);S.add(sun,sun.target,hemi,fill,fill.target);
 /* ---- people ---- */
-const V=(...a)=>new T.Vector3(...a);const P={};for(const [id,c] of Object.entries(J.cast)){P[id]=person(c.role||id,c.seed||1,{...(U?{vivid:1}:{}),...(c.look||{}),...(c.like?{skin:P[c.like].skin}:{})});P[id].id=id}
+const V=(...a)=>new T.Vector3(...a);const P={};/* who shall look like somebody else comes after that person; two who are each other's double: the first one decides */for(const todo=Object.entries(J.cast);todo.length;){const [id,c]=todo.splice(Math.max(0,todo.findIndex(([,c])=>!c.like||P[c.like])),1)[0];P[id]=person(c.role||id,c.seed||1,{...(U?{vivid:1}:{}),...(c.look||{}),...(P[c.like]?{skin:P[c.like].skin}:{})});P[id].id=id}
 const EX=[];{const rs=['man','woman','man','woman','farmer','man','woman','guard','woman','man','girl','woman','man','man','woman','woman'];rs.forEach((r,i)=>EX.push(person(r,J.seed%50+i*3+5,U?{vivid:1}:{})))}
 for(const p of [...Object.values(P),...EX]){S.add(p.root);p.root.visible=false}
 /* ---- things people hold ---- */

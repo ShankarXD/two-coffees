@@ -27,7 +27,7 @@ def best(): # the highest viral score first
     try:
         if viral.rate([(i,run.pitch(B[i])) for i in Q],S.setdefault('viral',{}),'an Instagram profile with 3D animated short stories with a twist, for people aged 16 to 35'): store('Viral scores')
     except Exception as e: print('no viral scores:',run.clean(repr(e))[:100])
-    return sorted(Q,key=lambda i:-viral.score(S.get('viral',{}),i))
+    return sorted(Q,key=lambda i:(S['bad'].get(i,0),-viral.score(S.get('viral',{}),i)))   # one that failed before waits behind all others
 def queue(): # a story whose pictures did not fit its words waits until its text has been repaired
     return [ident(b) for b in blocks() if ident(b) not in S['used'] and ident(b) not in {p['story'] for p in S.get('pending',[])} and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b)]
 def look(i,mp4):
@@ -162,7 +162,7 @@ def health():
     q=lambda p:run.call('GET',f'{API}/{p}'+('&' if '?' in p else '?')+'access_token='+urllib.parse.quote(TOK));g=os.environ['MY_IG_ID']
     print('profile @'+q(f'{g}?fields=username')['username'],'| posting limit',json.dumps(q(f'{g}/content_publishing_limit?fields=config,quota_usage').get('data')))
     old=[datetime.datetime.fromisoformat(p['at']) for p in S['posted'].values()];print('waiting stories',len(queue()),'| posted',len(old),'| last',max(old) if old else None)
-    if old and datetime.datetime.now(TZ)-max(old)>datetime.timedelta(hours=30): raise SystemExit('No Reel for more than 30 hours.')
+    if old and datetime.datetime.now(TZ)-max(old)>datetime.timedelta(hours=18): raise SystemExit('No Reel for more than 18 hours.')
 def stats():
     """what every Reel did so far, and who the followers are: printed only"""
     g=os.environ['MY_IG_ID'];q=lambda p:run.call('GET',f'{API}/{p}'+('&' if '?' in p else '?')+'access_token='+urllib.parse.quote(TOK))
@@ -222,7 +222,11 @@ def main():
                 if want: raise
                 S['bad'][i]=S['bad'].get(i,0)+1;store(f'{i} could not be made')
         raise SystemExit('No story could be made.')
-    i=arg('--id');_,mp4,jpg=run.film(i,int(arg('--finish') or 0))
+    i=arg('--id')
+    try: _,mp4,jpg=run.film(i,int(arg('--finish') or 0))
+    except Exception:   # a film that cannot be drawn must never block the line
+        if '--test' not in A: S['bad'][i]=S['bad'].get(i,0)+1;store(f'{i} could not be drawn, the next story takes its place')
+        raise
     try: wrong=look(i,mp4) if os.environ.get('GEMINI_API_KEY') else None
     except Exception as e: wrong=None;print('picture check skipped:',run.clean(repr(e))[:160])
     if '--test' in A: print('Test only, nothing was posted.');return
