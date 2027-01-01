@@ -234,6 +234,114 @@
 "lesson": "look twice at difficult people"
 },
 {
+"id": "n13",
+"who": "baker and his wife",
+"place": "shop, square",
+"situation": "He bakes only one empty loaf of bread every morning and locks the front door",
+"secret": "he leaves the flour on the counter so the birds can spell out his late son's name",
+"twist": "The town watches the birds every morning and brings their own crumbs to finish the name.",
+"lesson": "grief is easier when shared"
+},
+{
+"id": "n14",
+"who": "two neighbors",
+"place": "path, garden",
+"situation": "They paint a yellow line down the middle of the shared apple tree",
+"secret": "they are trying to hide where they secretly graft each other's favorite fruit branches",
+"twist": "The tree grows two completely different apples that neither of them planted.",
+"lesson": "neighbors can be friends in disguise"
+},
+{
+"id": "n15",
+"who": "mother and daughter",
+"place": "bedroom, window",
+"situation": "She throws a red scarf out the window every single afternoon at three",
+"secret": "her daughter catches it on the ground and uses it to tie up stray bicycle parts",
+"twist": "The daughter has been fixing bikes for every kid in town without telling her mother.",
+"lesson": "help hides in plain sight"
+},
+{
+"id": "n16",
+"who": "old watchmaker and his cat",
+"place": "square, shop",
+"situation": "He smashes a perfectly good pocket watch with a hammer every Friday noon",
+"secret": "he finds tiny hidden love notes that his wife left inside the gears fifty years ago",
+"twist": "The cat has been carrying the tiny notes to the wrong house this whole time.",
+"lesson": "love leaves its own tracks"
+},
+{
+"id": "n17",
+"who": "postman and fisherman",
+"place": "beach, hill",
+"situation": "He buries his mailbag in the wet sand every morning before the tide comes in",
+"secret": "he is hiding the letters from himself because he cannot bear to deliver bad news",
+"twist": "The fisherman digs up the bag every night and delivers every letter himself.",
+"lesson": "pain is lighter when carried together"
+},
+{
+"id": "n18",
+"who": "brother and sister",
+"place": "path, home",
+"situation": "He carries a heavy iron bucket of river water up the hill and pours it out",
+"secret": "he is cooling down the warm stone where they used to sit with their father",
+"twist": "The sister has been planting moss in the wet tracks to make a green carpet.",
+"lesson": "memory needs a place to grow"
+},
+{
+"id": "n19",
+"who": "young blacksmith and mayor",
+"place": "square, shop",
+"situation": "He shoes horses with gold coins instead of iron plates",
+"secret": "he melts down his old family medals to pay off the town's hidden debts",
+"twist": "The mayor rides the same horse every day just to return the gold to the shop.",
+"lesson": "wealth is what you give away"
+},
+{
+"id": "n20",
+"who": "widower and florist",
+"place": "shop, square",
+"situation": "He buys every dead brown rose in the shop and throws them in the river",
+"secret": "he is planting the seeds hidden inside the dry petals along the riverbank",
+"twist": "The florist knew the secret and started saving the best seeds for him.",
+"lesson": "endings are just new beginnings"
+},
+{
+"id": "n21",
+"who": "teacher and student",
+"place": "hill, school",
+"situation": "He draws a giant circle in the dirt every morning and sits inside it",
+"secret": "he is waiting for the one student who left town to step back across the line",
+"twist": "The student has been sitting outside the circle every night without speaking.",
+"lesson": "waiting is an act of faith"
+},
+{
+"id": "n22",
+"who": "two rival cooks",
+"place": "square, home",
+"situation": "They throw plates of hot soup at each other's front door every Sunday",
+"secret": "they are trading recipes because neither of them can read the old cookbooks",
+"twist": "The town opens a restaurant together using the spilled soup recipes.",
+"lesson": "fights can become feasts"
+},
+{
+"id": "n23",
+"who": "lighthouse keeper's son",
+"place": "beach, path",
+"situation": "He turns off the lighthouse lamp for ten minutes every single night",
+"secret": "he uses the dark window to signal his mother across the dark bay",
+"twist": "The mother has been blind for ten years and only watches the shadow.",
+"lesson": "light is not the only way to see"
+},
+{
+"id": "n24",
+"who": "old gardener and stray dog",
+"place": "path, garden",
+"situation": "He digs up every single tulip bulb he planted the day before",
+"secret": "he is hiding small silver buttons that his brother left him in the dirt",
+"twist": "The stray dog digs them back up and drops them on the gardener's porch.",
+"lesson": "treasure finds its way home"
+},
+{
 "id": "n1",
 "who": "father and daughter",
 "place": "square, home",

@@ -107,8 +107,35 @@
    "watch": 12768,
    "social": 0,
    "hours": 40
+  },
+  "t022a": {
+   "views": 474,
+   "likes": 8,
+   "comments": 0,
+   "plays": 392,
+   "watch": 18242,
+   "social": 0,
+   "hours": 50
+  },
+  "t022b": {
+   "views": 452,
+   "likes": 5,
+   "comments": 0,
+   "plays": 410,
+   "watch": 12487,
+   "social": 0,
+   "hours": 45
+  },
+  "t502a": {
+   "views": 430,
+   "likes": 4,
+   "comments": 0,
+   "plays": 369,
+   "watch": 9704,
+   "social": 0,
+   "hours": 40
   }
  },
- "lessons": "- Start the first line with an immediate, singular action or impossible contradiction; avoid recurring habitual routines like 'Every night' or 'Every Sunday'.\n- Title stories with a direct first-person confession, a clear question, or an absurd physical action to secure high play counts.\n- Focus premises on sudden family transgressions or mysterious social interactions rather than slow elderly tragedy and illness.\n- Present a vivid, visual paradox in sentence one (e.g., carrying a door, a blind person waving) to sustain watch time above 14 seconds.",
- "learned": 9
+ "lessons": "- Hook the viewer in the first sentence with a specific action or visual paradox instead of habitual routines like 'Every night'.\n- Use short titles formatted as direct first-person confessions, simple questions, or absurd physical actions.\n- Focus premises on sudden family transgressions or sharp mysteries rather than slow elderly grief and illness.\n- Keep the opening line focused on a clear, single conflict rather than crowded multi-character setups.",
+ "learned": 15
 }
