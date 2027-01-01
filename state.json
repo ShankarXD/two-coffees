@@ -33,7 +33,8 @@
 "t502b",
 "t504a",
 "t504b",
-"t014a"
+"t014a",
+"t014b"
 ],
 "posted": {
 "1-1": {
@@ -271,15 +272,16 @@
 "facebook": "1040818122433367",
 "instagram": null,
 "cover": 1
+},
+"9-2": {
+"story": "t014b",
+"at": "2027-01-01T16:26-05:00",
+"facebook": "1554464323254693",
+"instagram": null,
+"cover": 1
 }
 },
-"series": {
-"t014": {
-"cast": null,
-"video": "1040818122433367",
-"text": "Sam proposes to Ida every single morning, and every morning she says no. Then came the day she said yes.\n\nWhy do you think Ida suddenly said yes?\n\nPart 2 is next on this page.\n\nAn original animated story by Two Coffees.\n\n#lovestory #couple #truelove #animatedstory #storytime"
-}
-},
+"series": {},
 "looks": [
 {
 "M": {
@@ -354,9 +356,7 @@
 }
 }
 ],
-"tries": {
-"t014b": 1
-},
+"tries": {},
 "viral": {
 "t010": [
 88,
@@ -454,6 +454,5 @@
 81,
 "2026-12-29"
 ]
-},
-"sending": "t014b"
+}
 }
