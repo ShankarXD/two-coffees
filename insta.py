@@ -86,7 +86,7 @@ def caption(J):
     return '\n\n'.join([J['say'],J['ask'],f'A 3D short drama with a twist, about {about}.',' '.join(tag[:5])])
 def make(i):
     J=tvoice.load(i);subprocess.run([sys.executable,'tvoice.py',i],check=True,timeout=1500);d=json.load(open(f'out/{i}.json'))['dur']
-    if not 32<=d<=68: raise RuntimeError(f'{d}s long')
+    if not 32<=d<=(76 if grown(i) else 68): raise RuntimeError(f'{d}s long')
     subprocess.run([sys.executable,'tscore.py',f'out/{i}.json'],check=True,timeout=600);json.dump(dict(id=i,title=J['title']),open(f'out/{i}.meta.json','w'))
 class Later(Exception):
     """Instagram has the film but is not done with it: a later check publishes it"""

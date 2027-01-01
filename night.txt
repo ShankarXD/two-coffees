@@ -146,7 +146,7 @@ N "He'd never believe it." / She smiled, / and moved closer.
 N An old man across from us / had watched it all week. / Tonight, he'd had enough.
 > train night mid@old a-18 out | old:cross:suspect@599.5,-.3,0 |
 > train night cu@old a14 in | old:look:angry@599.4,.2,0 |
-> train night full@old a-16 d1.1 | old:walk:angry@599.6,-.9,0 |
+> train night full@old a-16 d1.1 f44 | old:walk:angry@599.6,-.9,0 |
 N "You should be ashamed," he said. / "Somebody is waiting / for both of you at home."
 > train night cu@old a12 in | old:talk:angry@599.4,.2,0! |
 > train night two@old>me a-38 d1.08 f40 out | old:point:angry@599.02,.2,45! me:stand:worry@599.78,.2,-45 |
@@ -315,11 +315,11 @@ N My husband is writing / to another woman. / Her name is Ruby.
 > bar night mid@ruby a12 in | ruby:hold:flirt@599.5,-.3,0+cocktail |
 N I know every word, / because I'm Ruby.
 > home night cu@me a-14 out | me:stand:suspect@599.4,.2,0 |
-> home night xcu@me a18 in | me:hold:smirk@599.4,.2,0+phone |
+> home night cu@me a18 in | me:hold:smirk@599.4,.2,0+phone |
 N It was my friend's idea. / "Test him," she said. / "One fake photo. One week."
 > home night two@kim>me a-38 d1 f40 | kim:talk:smirk@599.02,.2,45! me:stand:worry@599.78,.2,-45 |
 > home night cu@kim a16 in | kim:talk:smirk@599.4,.2,0! |
-> home night cu@kim a-18 out | kim:hold:smirk@599.4,.2,0+photo |
+> home night mid@kim a-18 out | kim:hold:smirk@599.5,-.3,0+photo |
 N He answered in four minutes. / I was sitting / right next to him.
 > home night cu@tom a14 in | tom:hold:happy@599.4,.2,0+phone |
 > home night two@me>tom a-38 d1.08 f40 | me:chair:shock@599.02,.2,45 tom:chair:happy@599.78,.2,-45 |
@@ -342,7 +342,7 @@ N So I got ready to end it. / One last message. / "Leave your wife," wrote Ruby.
 N Three dots. / Nothing. / Three dots again.
 > home night xcu@me a16 in | me:look:worry@599.4,.2,0 |
 > home night cu@tom a-18 out | tom:look:worry@599.4,.2,0 |
-> home night xcu@me a14 in | me:hold:worry@599.4,.2,0+phone |
+> home night cu@me a14 in | me:hold:worry@599.4,.2,0+phone |
 N "Never," he wrote. / "I only write to you / because you sound like her."
 > home night cu@tom a-16 | tom:talk:tender@599.4,.2,0! |
 > home night mid@tom a12 in | tom:hold:tender@599.5,-.3,0+phone |
@@ -457,7 +457,7 @@ N Second Tuesday, she took my watch. / It came back repaired. / It hadn't worked
 > bar night cu@me a-18 out | me:stand:tender@599.4,.2,0 |
 N Third Tuesday, my phone. / It came back with one number missing. / My ex.
 > bar night cu@vera a14 in | vera:hold:smirk@599.4,.2,0+phone |
-> bar night xcu@me a-16 | me:hold:shock@599.4,.2,0+phone |
+> bar night cu@me a-16 | me:hold:shock@599.4,.2,0+phone |
 > bar night cu@me a12 in | me:laugh:laugh@599.4,.2,0 |
 N I should have run. / I bought a new shirt.
 > street night full@me a-14 d1.1 out | me:run:worry@-601.5,1.6,70 |
@@ -489,6 +489,7 @@ N And that is the only thing / she never gave back.
 #u609|THE LOYALTY TEST
 mood: drama
 cast: me=exec:5 ben=guy:2 jade=vera:6 sam=suit:2~ben
+note: RECEIPT|TEMPTATION|$100
 voice: Despina
 about: a jealous girlfriend, a beautiful stranger and a hundred dollars
 cover: 1|0.5|I PAID HER|TO TEMPT HIM
@@ -497,7 +498,7 @@ ask: Would you ever test somebody you love?
 N I paid a beautiful woman / to tempt my boyfriend. / A hundred dollars.
 > home night cu@me a14 in | me:stand:suspect@599.4,.2,0 |
 > bar night mid@jade a-16 | jade:hipshand:flirt@599.5,-.3,0 |
-> bar night two@me>jade a-44 d1 f40 in | me:give:suspect@599.02,.2,45+money jade:stand:smirk@599.78,.2,-45 |
+> bar night two@me>jade a-44 d1 f40 in | me:give:suspect@599.02,.2,45+wallet jade:stand:smirk@599.78,.2,-45 |
 N "Nobody passes," said Jade. / "I'm sorry in advance."
 > bar night cu@jade a-14 out | jade:talk:flirt@599.4,.2,0! |
 > bar night xcu@me a18 in | me:stand:worry@599.4,.2,0 |
@@ -522,7 +523,7 @@ N He talked about me / for forty minutes. / Jade forgot to flirt.
 > bar night cu@jade a12 in | jade:down:sad@599.4,.2,0 |
 N She came back to my table. / She gave me back the money. / Her eyes were wet.
 > bar night full@jade a-14 d1.1 out | jade:walk:sad@599.6,-2.0,0 |
-> bar night two@jade>me a-44 d1 f40 in | jade:give:sad@599.02,.2,45+money me:stand:tender@599.78,.2,-45 |
+> bar night two@jade>me a-44 d1 f40 in | jade:give:sad@599.02,.2,45+wallet me:stand:tender@599.78,.2,-45 |
 > bar night xcu@jade a-12 | jade:stand:cry@599.4,.2,0 |
 N "He passed," she said. / "I didn't. / Nobody ever looked at me like that."
 > bar night cu@jade a16 in | jade:talk:sad@599.4,.2,0! |
@@ -542,7 +543,7 @@ N "Do you think / she'd like my brother?"
 N The wedding is in June. / I'm the maid of honor. / I still have the receipt.
 > loft night two@jade>sam a-38 d1.08 f40 | jade:hug:tender@599.14,.2,45 sam:hug:happy@599.64,.2,-45 | confetti
 > loft night two@me>ben a-44 d1.08 f40 in | me:stand:laugh@599.02,.2,45 ben:stand:happy@599.78,.2,-45 |
-> loft night mid@me a-14 out | me:hold:smirk@599.5,-.3,0+card |
+> room night est:paper in | |
 
 #u610|ASK HER ABOUT PARIS
 mood: drama
@@ -617,7 +618,7 @@ ask: Would you have opened the envelope?
 note: MY BET|$1,000|SHE WON'T
 N The most charming man in the city / bet a thousand dollars / on my heart.
 > bar night full@jack a14 d1.1 in | jack:walk:flirt@599.6,-2.0,0 |
-> bar night two@jack>pal a-38 d1.08 f40 | jack:give:smirk@599.02,.2,45+money pal:stand:smirk@599.78,.2,-45 |
+> bar night two@jack>pal a-38 d1.08 f40 | jack:give:smirk@599.02,.2,45+wallet pal:stand:smirk@599.78,.2,-45 |
 > bar night xcu@me a12 in | me:stand:angry@599.4,.2,0 |
 N His friend told me. / "Thirty days," he said. / "Jack always wins."
 > bar night cu@pal a-14 out | pal:talk:worry@599.4,.2,0! |
@@ -646,8 +647,8 @@ N Jack went white. / He put an envelope on the bar. / "Then you should read it."
 > bar night mid@jack a18 in | jack:give:sad@599.5,-.3,0+letter |
 > bar night cu@jack a-12 | jack:talk:sad@599.4,.2,0! |
 N It was his handwriting. / One thousand dollars, / that she will never love a man like me.
-> bar night cu@me a16 in | me:look:shock@599.4,.2,0 |
-> bar night cu@me a-18 out | me:hold:shock@599.4,.2,0+letter |
+> bar night xcu@me a16 in | me:look:shock@599.4,.2,0 |
+> room night est:paper in | |
 > bar night cu@jack a14 in | jack:down:sad@599.4,.2,0 |
 N He had bet against himself.
 > bar night xcu@me a-16 | me:look:cry@599.4,.2,0 |
@@ -659,7 +660,7 @@ N His friends were all watching. / So I kissed him. / In front of everybody.
 > bar night two@me>jack a-38 d1 f40 | me:hug:tender@599.14,.2,45 jack:hug:shock@599.64,.2,-45 |
 > bar night full@crowd a10 d.95 in | crowd:cheer:laugh | n=7
 N He paid every dollar. / I have never seen a man so happy / to lose a thousand dollars.
-> bar night two@jack>pal a-38 d1.08 f40 out | jack:give:laugh@599.02,.2,45+money pal:stand:angry@599.78,.2,-45 |
+> bar night two@jack>pal a-38 d1.08 f40 out | jack:give:laugh@599.02,.2,45+wallet pal:stand:angry@599.78,.2,-45 |
 > bar night cu@jack a14 in | jack:laugh:laugh@599.4,.2,0 |
 > bar night two@me>jack a-38 d1.08 f40 | me:laugh:laugh@599.02,.2,45 jack:hug:happy@599.78,.2,-45 |
 
@@ -674,7 +675,7 @@ ask: What would you have asked her first?
 N I found my girlfriend / in a painting. / It was two hundred years old.
 > loft night full@me a14 d1.1 in | me:walk:calm@599.6,-2.0,0 |
 > loft night xcu@me a-16 | me:look:shock@599.4,.2,0 |
-> loft night cu@iris a12 in | iris:stand:flirt@599.4,.2,0#1824 |
+> loft night cu@iris a12 in | iris:stand:flirt@599.4,.2,0#1824 | frame
 N Same eyes. Same mouth. / Same look she gives me / when I'm late.
 > loft night xcu@iris a-14 out | iris:stand:flirt@599.4,.2,0 |
 > loft night cu@me a18 in | me:stand:worry@599.4,.2,0 |
@@ -694,7 +695,7 @@ N So I followed her. / Midnight. An old house. / One candle in the window.
 N I opened the door. / There she was. / A hundred faces on the walls. All hers.
 > loft night cu@me a-18 out | me:stand:worry@599.4,.2,0 |
 > loft night full@iris a14 d.95 in | iris:stand:shock@599.6,-.6,0 |
-> loft night full@crowd a10 d.95 | crowd:watch:flirt | n=8
+> loft night xcu@iris a-16 | iris:stand:flirt@599.4,.2,0#1702 | frame
 N "How old are you?" I shouted. / "Twenty-nine!" / "You were painted in 1824!"
 > loft night cu@me a12 in | me:shout:shock@599.4,.2,0! |
 > loft night cu@iris a-14 out | iris:shout:shock@599.4,.2,0! |
@@ -715,14 +716,14 @@ N "But they never let me sign it," she said. / "So I put my face in."
 > loft night xcu@iris a16 in | iris:talk:flirt@599.4,.2,0! |
 N She's in Rome. She's in Vienna. / She's been a queen / four times.
 > loft night two@iris>me a-38 d1.08 f40 out | iris:hipshand:smirk@599.02,.2,45 me:stand:shock@599.78,.2,-45 |
-> loft night cu@iris a14 in | iris:stand:flirt@599.4,.2,0#ROME |
-> loft night mid@iris a-16 | iris:dance:laugh@599.5,-.3,0#QUEEN |
+> loft night cu@iris a14 in | iris:stand:flirt@599.4,.2,0#ROME | frame
+> loft night mid@iris a-16 | iris:dance:laugh@599.5,-.3,0#QUEEN | frame
 N Yesterday I went back alone. / There's a new one. 1790. / A man with my nose.
 > loft night full@me a12 d1.1 in | me:walk:calm@599.6,-2.0,0 |
 > loft night cu@me a-14 out | me:look:shock@599.4,.2,0 |
-> loft night xcu@me a18 in | me:stand:shock@599.4,.2,0#1790 |
+> loft night xcu@me a18 in | me:stand:shock@599.4,.2,0#1790 | frame
 N He looks so in love, / it's embarrassing.
-> loft night cu@me a-12 | me:stand:tender@599.4,.2,0#1790 |
+> loft night cu@me a-12 | me:stand:tender@599.4,.2,0#1790 | frame
 > loft night two@iris>me a-44 d1 f40 in | iris:laugh:laugh@599.02,.2,45 me:shrug:smirk@599.78,.2,-45 |
 
 #u613|HER DAD ATE THE SPECIAL BROWNIES
@@ -798,7 +799,7 @@ N Every night, a man orders / the best whiskey in the bar. / And he never drinks
 N He sits. He looks at it. / One hour. / Then he pays, and goes home.
 > bar night cu@old a-14 out | old:look:calm@599.4,.2,0 |
 > bar night est:bar in | |
-> bar night two@old>bar a-38 d1 f40 | old:give:calm@599.02,.2,45+money bar:stand:worry@599.78,.2,-45 |
+> bar night two@old>bar a-38 d1 f40 | old:give:calm@599.02,.2,45+wallet bar:stand:worry@599.78,.2,-45 |
 N I didn't care. / I had my own problem that night. / It was also in a glass.
 > bar night cu@me a16 in | me:down:sad@599.4,.2,0 |
 > bar night mid@me a-18 out | me:hold:sad@599.5,-.3,0+whiskey |
@@ -918,7 +919,7 @@ N Last night I had five margaritas / and one phone. / That was one too many.
 > bar night xcu@me a12 in | me:stand:shock@599.4,.2,0 |
 N I woke up at seven. / Forty-three messages. Sent.
 > home night mid@me a-14 out | me:stand:sad@599.5,-.3,0 |
-> home night xcu@me a18 in | me:hold:shock@599.4,.2,0+phone |
+> home night cu@me a18 in | me:hold:shock@599.4,.2,0+phone |
 N To my ex: / "I want my lamp back." / To my mother: "You were right about the lamp."
 > home night cu@me a-12 | me:look:worry@599.4,.2,0 |
 > home night cu@me a16 in | me:talk:sad@599.4,.2,0! |
@@ -973,7 +974,7 @@ ask: Would you have taken the ring?
 N I was looking for my keys / in my boyfriend's coat. / I found a ring.
 > home night mid@me a14 in | me:stand:calm@599.5,-.3,0 |
 > home night cu@me a-16 | me:look:suspect@599.4,.2,0 |
-> home night xcu@me a12 in | me:hold:shock@599.4,.2,0+ring |
+> home night mid@me a12 in | me:hold:shock@599.5,-.3,0+ring |
 N I put it back. / I told nobody. / I told everybody.
 > home night cu@me a-14 out | me:stand:happy@599.4,.2,0 |
 > home night xcu@me a18 in | me:stand:smirk@599.4,.2,0 |
@@ -1023,6 +1024,7 @@ N It fits. / That's the worst part.
 #u618|ONE NIGHT A YEAR
 mood: sad
 cast: me=suit:15 eva=vera:14 bar=barman:11
+note: FOR NEXT YEAR|ONE MORE DAY|EVA
 wear: eva=red-dress
 voice: Algieba
 about: two people, one hotel bar and one night every year
@@ -1052,7 +1054,7 @@ N And every year I ask her, / "Stay one more day." / She says, "Next year."
 N This year, I was done lying. / I was free. / I had a ring in my pocket.
 > street night full@me a-18 d1.1 out | me:walk:happy@-601.5,1.6,70 |
 > street night cu@me a14 in | me:stand:happy@-600,1.4,0 |
-> bar night xcu@me a-16 | me:hold:tender@599.4,.2,0+ring |
+> bar night mid@me a-16 | me:hold:tender@599.5,-.3,0+ring |
 N I came early. / I ordered two glasses. / Nine o'clock. Ten. Midnight.
 > bar night full@me a12 d1.1 in | me:walk:happy@599.6,-2.0,0 |
 > bar night mid@me a-14 out | me:hold:happy@599.5,-.3,0+whiskey |
@@ -1069,7 +1071,7 @@ N "She came in January," he said. / "She was very thin. / She asked me to keep t
 > bar night mid@bar a-14 out | bar:give:sad@599.5,-.3,0+rose |
 N One rose, / and a card. / "You always asked for one more day."
 > bar night mid@me a18 in | me:hold:sad@599.5,-.3,0+rose |
-> bar night mid@me a-12 | me:hold:sad@599.5,-.3,0+card |
+> room night est:paper in | |
 > bar night cu@eva a16 in | eva:talk:tender@599.4,.2,0! | flashback
 N "I never had one to give. / But I had fourteen nights. / And they were all you."
 > bar night xcu@eva a-18 out | eva:talk:tender@599.4,.2,0! | flashback
@@ -1107,7 +1109,7 @@ N On Tuesday, at a bar / I'd never been to, / the barman poured my drink.
 > bar night mid@bar a-14 out | bar:give:smirk@599.5,-.3,0+whiskey |
 N "The usual, Michael?" / It was my usual.
 > bar night cu@bar a18 in | bar:talk:smirk@599.4,.2,0! |
-> bar night xcu@me a-12 | me:hold:shock@599.4,.2,0+whiskey |
+> bar night mid@me a-12 | me:hold:shock@599.5,-.3,0+whiskey |
 N "Who is he?" I asked. / The barman laughed. / Then he stopped laughing.
 > bar night cu@me a16 in | me:talk:angry@599.4,.2,0! |
 > bar night cu@bar a-18 out | bar:laugh:laugh@599.4,.2,0 |
@@ -1117,15 +1119,15 @@ N "You told me," he said, / "that one day you'd ask me that. / You told me to gi
 > bar night xcu@bar a12 in | bar:look:worry@599.4,.2,0 |
 > bar night mid@bar a-14 out | bar:give:calm@599.5,-.3,0+keycard |
 N A key. Room 714. / The porter held the door. / "Good evening, Michael."
-> hotel night cu@me a18 in | me:hold:suspect@599.4,.2,0+keycard |
+> hotel night mid@me a18 in | me:hold:suspect@599.5,-.3,0+keycard |
 > hotel night mid@por a-12 | por:stand:calm@599.5,-.3,0 |
 > hotel night cu@por a16 in | por:talk:calm@599.4,.2,0! |
 N The key fit. / The shoes by the bed fit. / The photos on the wall were all me.
 > loft night full@me a-18 d1.1 out | me:sneak:worry@599.6,-2.0,0 |
 > loft night cu@me a14 in | me:look:shock@599.4,.2,0 |
-> loft night xcu@me a-16 | me:hold:shock@599.4,.2,0+photo |
+> loft night mid@me a-16 | me:hold:shock@599.5,-.3,0+photo |
 N In one of them, / I was holding the woman from the train. / There was a date on the back. Tomorrow.
-> loft night cu@me a12 in | me:hold:worry@599.4,.2,0+photo |
+> loft night mid@me a12 in | me:hold:worry@599.5,-.3,0+photo |
 > loft night two@me>ana a-38 d1.08 f40 out | me:hug:tender@599.14,.2,45 ana:hug:tender@599.64,.2,-45 | flashback
 > loft night xcu@me a18 in | me:stand:shock@599.4,.2,0 |
 N Then the phone rang. / I let it ring nine times.
@@ -1151,15 +1153,15 @@ ask: What would you have done with the last photo?
 N Every night on the last train, / a woman leaves a photo / on the seat beside me.
 > train night est:train in | |
 > train night mid@eva a-16 | eva:walk:calm@599.6,-.9,0 |
-> train night cu@eva a12 in | eva:hold:calm@599.4,.2,0+photo |
+> train night mid@eva a12 in | eva:hold:calm@599.5,-.3,0+photo |
 N It's always a photo of me. / And it's always / from tomorrow.
 > train night mid@me a-14 out | me:hold:suspect@599.5,-.3,0+photo |
 > train night cu@me a18 in | me:look:shock@599.4,.2,0 |
 > train night xcu@me a-12 | me:stand:worry@599.4,.2,0 |
 N Monday, I was holding an umbrella. / There was no rain on the news. / On Tuesday, it poured.
-> train night cu@me a16 in | me:hold:suspect@599.4,.2,0+photo |
+> train night mid@me a16 in | me:hold:suspect@599.5,-.3,0+photo |
 > train night cu@me a-18 out | me:shrug:smirk@599.4,.2,0 |
-> street night mid@me a14 in | me:hold:shock@-600,1.4,0+umbrella |
+> street night full@me a14 d.95 in | me:stand:shock@-600,1.4,0+umbrella | rain
 N Tuesday's photo: / my boss, shaking my hand. / Wednesday, I got the job.
 > train night mid@me a-16 | me:hold:worry@599.5,-.3,0+photo |
 > train night xcu@me a12 in | me:look:happy@599.4,.2,0 |
@@ -1170,7 +1172,7 @@ N I started to wait for her. / Same dress. / She never looked at me.
 > train night xcu@eva a16 in | eva:stand:calm@599.4,.2,0 |
 N "Who are you?" I asked. / She got off at the next stop. / There is no next stop.
 > train night cu@me a-18 out | me:talk:worry@599.4,.2,0! |
-> train night full@eva a14 d1.1 in | eva:walk:calm@599.6,-.9,0 |
+> train night full@eva a14 d1.1 f44 in | eva:walk:calm@599.6,-.9,0 |
 > train night xcu@me a-16 | me:stand:shock@599.4,.2,0 |
 N Thursday's photo / was her and me, / sitting side by side.
 > train night mid@me a12 in | me:hold:happy@599.5,-.3,0+photo |
@@ -1179,7 +1181,7 @@ N Thursday's photo / was her and me, / sitting side by side.
 N So on Friday, I kept a seat for her. / I wore my best suit. / She put the photo down, and kept walking.
 > train night mid@me a-12 | me:stand:happy@599.5,-.3,0 |
 > train night cu@me a16 in | me:stand:flirt@599.4,.2,0 |
-> train night full@eva a-18 d1.1 out | eva:walk:sad@599.6,-.9,0 |
+> train night full@eva a-18 d1.1 f44 out | eva:walk:sad@599.6,-.9,0 |
 N I turned it over. / It was my seat. / There was nobody in it.
 > train night mid@me a14 in | me:hold:calm@599.5,-.3,0+photo |
 > train night cu@me a-16 | me:look:shock@599.4,.2,0 |
@@ -1190,7 +1192,7 @@ N I looked at the doors. / I looked at the clock. / 12:46.
 > train night est:train | |
 N I stood up. / I ran / to the other end of the train.
 > train night mid@me a16 in | me:stand:worry@599.5,-.3,0 |
-> train night full@me a-18 d1.1 out | me:run:shock@599.6,-.9,0 |
+> train night full@me a-18 d1.1 f44 out | me:run:shock@599.6,-.9,0 |
 > train night cu@me a14 in | me:look:shock@599.4,.2,0 |
 N And there she was. / She moved her coat, / and made room for me.
 > train night mid@eva a-16 | eva:stand:tender@599.5,-.3,0 |
@@ -1220,7 +1222,7 @@ N Every morning, / I leave it at the door. / Room 712 has been empty since May.
 N At eight, I go back. / The plates are clean. / There's always a tip.
 > hotel night full@me a16 d1.1 in | me:walk:calm@599.6,-2.0,0 |
 > hotel night mid@me a-18 out | me:hold:shock@599.5,-.3,0+tray |
-> hotel night mid@me a14 in | me:hold:suspect@599.5,-.3,0+money |
+> hotel night mid@me a14 in | me:hold:suspect@599.5,-.3,0+wallet |
 N "Who's in there?" I asked my boss. / "Nobody," he said. / "Stop sending food up there."
 > hotel night cu@me a-16 | me:talk:worry@599.4,.2,0! |
 > hotel night cu@old a12 in | old:talk:angry@599.4,.2,0! |
@@ -1237,28 +1239,28 @@ N There's a camera in the hallway. / So last night, I sat down / and I watched t
 > hotel night full@me a12 d1.1 in | me:walk:worry@599.6,-2.0,0 |
 > hotel night cu@me a-14 out | me:look:suspect@599.4,.2,0 |
 N Seven o'clock. / A man comes with the tray. / It's me.
-> hotel night mid@me a18 in | me:walk:calm@599.6,-2.0,0+tray | dark=.25
-> hotel night cu@me a-12 | me:stand:calm@599.4,.2,0 | dark=.25
+> hotel night mid@me a18 in | me:walk:calm@599.6,-2.0,0+tray | cctv
+> hotel night cu@me a-12 | me:stand:calm@599.4,.2,0 | cctv
 > hotel night xcu@me a16 in | me:stand:shock@599.4,.2,0 |
 N I don't leave it at the door. / I have a key. / I walk in, smiling.
-> hotel night mid@me a-18 out | me:stand:smirk@599.5,-.3,0 | dark=.25
-> hotel night cu@me a14 in | me:hold:happy@599.4,.2,0+keycard | dark=.25
-> hotel night xcu@me a-16 | me:stand:flirt@599.4,.2,0 | dark=.25
+> hotel night mid@me a-18 out | me:stand:smirk@599.5,-.3,0 | cctv
+> hotel night mid@me a14 in | me:hold:happy@599.5,-.3,0+keycard | cctv
+> hotel night xcu@me a-16 | me:stand:flirt@599.4,.2,0 | cctv
 N And I hold the door open / for somebody / the camera can't see.
-> hotel night mid@me a12 in | me:give:tender@599.5,-.3,0 | dark=.25
-> hotel night cu@me a-14 out | me:look:tender@599.4,.2,0 | dark=.25
+> hotel night mid@me a12 in | me:give:tender@599.5,-.3,0 | cctv
+> hotel night cu@me a-14 out | me:look:tender@599.4,.2,0 | cctv
 > hotel night cu@me a18 in | me:stand:shock@599.4,.2,0 |
 N One hour later, I come out. / I close the door. / And then I stop.
-> hotel night mid@me a-12 | me:stand:calm@599.5,-.3,0 | dark=.25
-> hotel night cu@me a16 in | me:look:calm@599.4,.2,0 | dark=.25
+> hotel night mid@me a-12 | me:stand:calm@599.5,-.3,0 | cctv
+> hotel night cu@me a16 in | me:look:calm@599.4,.2,0 | cctv
 > hotel night xcu@me a-18 out | me:stand:worry@599.4,.2,0 |
 N On the tape, I turn around. / I look straight / into the camera.
-> hotel night cu@me a14 in | me:look:suspect@599.4,.2,0 | dark=.25
-> hotel night xcu@me a-16 | me:stand:suspect@599.4,.2,0 | dark=.25
+> hotel night cu@me a14 in | me:look:suspect@599.4,.2,0 | cctv
+> hotel night xcu@me a-16 | me:stand:suspect@599.4,.2,0 | cctv
 > hotel night xcu@me a12 in | me:stand:shock@599.4,.2,0 |
 N I turned up the sound. / "Stop watching," I said. / "She doesn't like it."
 > hotel night cu@me a-14 out | me:look:worry@599.4,.2,0 |
-> hotel night xcu@me a18 in | me:talk:suspect@599.4,.2,0! | dark=.25
+> hotel night xcu@me a18 in | me:talk:suspect@599.4,.2,0! | cctv
 > hotel night xcu@me a-12 | me:stand:shock@599.4,.2,0 |
 
 #u622|WOMEN PAY ME TO LOVE THEM
@@ -1308,7 +1310,7 @@ N "The others said they loved me. / I believed them. / With you, I was safe."
 > bar night mid@cla a12 in | cla:down:sad@599.5,-.3,0 |
 > bar night cu@me a-14 out | me:stand:sad@599.4,.2,0 |
 N She put the money on the bar. / All of it. Even the tip. / She kissed me on the cheek.
-> bar night mid@cla a18 in | cla:give:sad@599.5,-.3,0+money |
+> bar night mid@cla a18 in | cla:give:sad@599.5,-.3,0+wallet |
 > bar night cu@me a-12 | me:look:sad@599.4,.2,0 |
 > bar night two@cla>me a-44 d1.08 f40 in | cla:hug:sad@599.14,.2,45 me:stand:sad@599.64,.2,-45 |
 N "You were perfect," she said. / "Almost."

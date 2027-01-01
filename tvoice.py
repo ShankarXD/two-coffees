@@ -35,7 +35,7 @@ if __name__=='__main__':
         if J.get('mood'): # stories for grown-ups: one friend, late at night
             end={'sad':'very quiet, almost breaking, let it hurt','mystery':'almost a whisper, slow, chilling','love':'warm, a small smile you can hear','funny':'completely dry, then let it land','revenge':'calm and cold, enjoying it','drama':'soft, holding the breath'}[J['mood']];body={'sad':'honest and close, holding back the feeling','mystery':'low and uneasy, more and more afraid','love':'warm and teasing','funny':'quick, dry, deadpan','revenge':'controlled, sharp, a little dangerous','drama':'tense and alive'}[J['mood']]
             style=lambda i,n:'low and close to the microphone, like admitting a secret, a hook' if i==0 else end if i>=n-1 else body+', the surprise is landing now, a tiny pause before it' if i==n-2 or i==int(n*.7) else body
-            say='One adult telling a friend a true secret late at night. A magnetic, intimate, natural voice with real emotion, good timing and clear changes of speed: quick where it is light, slow where it matters. Every quoted line is acted a little like the person who says it. Never an announcer, never reading. American English.'
+            say='One adult telling a friend a true secret late at night. A magnetic, intimate, natural voice with real emotion, good timing and clear changes of speed: quick where it is light, slow where it matters. Every quoted line is acted a little like the person who says it. Never an announcer, never reading. Brisk overall, like a story told in under a minute, with only a few short pauses. American English.'
         r=speech.speak([dict(sp='N',text=t,style=style(i,len(T))) for i,t in enumerate(T)],{'N':J.get('voice') or os.environ.get('TOWN_VOICE','Puck')},say)
         if r:
             x,W=r;cut=[];
@@ -51,7 +51,7 @@ if __name__=='__main__':
             for w,g in zip(tk,wt): W.append((w,u/tot*d,(u+g)/tot*d));u+=g
             cut.append((a,W))
     # speed: one part is 50 to 60 seconds
-    gap=.16;tail=1.9 if J['part']==1 else 1.5;snd=sum(len(a) for a,_ in cut)/SR;sp=max(1,snd/((51 if idn[0]=='u' else 59)-tail-gap*len(cut)));sp=min(sp,1.18)
+    gap=.16;tail=1.9 if J['part']==1 else 1.5;snd=sum(len(a) for a,_ in cut)/SR;sp=max(1,snd/((51 if idn[0]=='u' else 59)-tail-gap*len(cut)));sp=min(sp,1.24 if J.get('mood') else 1.18)
     if sp>1.01:
         for i,(a,W) in enumerate(cut): sf.write('out/_a.wav',a,SR);subprocess.run(['ffmpeg','-y','-v','error','-i','out/_a.wav','-af',f'atempo={sp:.4f}','out/_b.wav'],check=True);b,_=sf.read('out/_b.wav');cut[i]=(b,[(w,s/sp,e/sp) for w,s,e in W])
     if snd/sp+gap*len(cut)+tail<50 and idn[0]!='u': gap=min(.42,(50.5-tail-snd/sp)/len(cut))
