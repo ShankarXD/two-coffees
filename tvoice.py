@@ -17,6 +17,7 @@ def load(idn,f=None):
         elif l.startswith('cover:'): a=l[6:].strip().split('|');J['cover']=dict(shot=int(a[0]),at=float(a[1]),text=a[2:])
         elif re.match(r'(say|ask):',l): J[l[:3]]=l[4:].strip()
         elif l.startswith('voice:'): J['voice']=l[6:].strip()
+        elif l.startswith('mood:'): J['mood']=l[5:].strip()
         elif l.startswith('next:'): J['next']=l[5:].strip()
         elif l.startswith('N '): J['beats'].append(dict(parts=[p.strip() for p in l[2:].split(' / ')],shots=[]))
         elif l.startswith('>'): J['beats'][-1]['shots'].append(l[1:].strip())
@@ -30,7 +31,12 @@ if __name__=='__main__':
     try:
         import speech
         style=lambda i,n:'pulling the listener in, bright and quick, like sharing a secret' if i<2 else 'soft and emotional, slower, close to tears' if re.search(r'cried|sorry|days|Rosa|gone|word|eyes|late|know|danced|alone|never|last|quiet|tears|secret|because|love|home|forgive|blind|empty|waited|held',T[i]) else 'quick, alive, telling a story to a friend'
-        r=speech.speak([dict(sp='N',text=t,style=style(i,len(T))) for i,t in enumerate(T)],{'N':J.get('voice') or os.environ.get('TOWN_VOICE','Puck')},'A young storyteller telling a true story from their own town. Natural, fast, warm and full of feeling, never like an announcer. American English. Short pauses only.')
+        say='A young storyteller telling a true story from their own town. Natural, fast, warm and full of feeling, never like an announcer. American English. Short pauses only.'
+        if J.get('mood'): # stories for grown-ups: one friend, late at night
+            end={'sad':'very quiet, almost breaking, let it hurt','mystery':'almost a whisper, slow, chilling','love':'warm, a small smile you can hear','funny':'completely dry, then let it land','revenge':'calm and cold, enjoying it','drama':'soft, holding the breath'}[J['mood']];body={'sad':'honest and close, holding back the feeling','mystery':'low and uneasy, more and more afraid','love':'warm and teasing','funny':'quick, dry, deadpan','revenge':'controlled, sharp, a little dangerous','drama':'tense and alive'}[J['mood']]
+            style=lambda i,n:'low and close to the microphone, like admitting a secret, a hook' if i==0 else end if i>=n-1 else body+', the surprise is landing now, a tiny pause before it' if i==n-2 or i==int(n*.7) else body
+            say='One adult telling a friend a true secret late at night. A magnetic, intimate, natural voice with real emotion, good timing and clear changes of speed: quick where it is light, slow where it matters. Every quoted line is acted a little like the person who says it. Never an announcer, never reading. American English.'
+        r=speech.speak([dict(sp='N',text=t,style=style(i,len(T))) for i,t in enumerate(T)],{'N':J.get('voice') or os.environ.get('TOWN_VOICE','Puck')},say)
         if r:
             x,W=r;cut=[];
             for k,w in enumerate(W):
@@ -41,7 +47,7 @@ if __name__=='__main__':
         from kokoro_onnx import Kokoro
         K=Kokoro('kokoro-v1.0.int8.onnx','voices-v1.0.bin');cut=[]
         for t in T:
-            a,_=K.create(t,voice={'Aoede':'af_heart','Charon':'am_michael'}.get(J.get('voice'),'am_puck'),speed=1.0,lang='en-us');e=np.convolve(np.abs(a),np.ones(480)/480,'same');i=np.where(e>.006)[0];a=a[max(0,i[0]-200):i[-1]+700];d=len(a)/SR;tk=t.split();wt=[len(re.sub(r'\W','',w))+1.5+(4 if w[-1] in '.?!"' else 2 if w[-1]==',' else 0) for w in tk];tot=sum(wt);u=0;W=[]
+            a,_=K.create(t,voice={'Aoede':'af_heart','Despina':'af_heart','Charon':'am_michael','Algieba':'am_michael'}.get(J.get('voice'),'am_puck'),speed=1.0,lang='en-us');e=np.convolve(np.abs(a),np.ones(480)/480,'same');i=np.where(e>.006)[0];a=a[max(0,i[0]-200):i[-1]+700];d=len(a)/SR;tk=t.split();wt=[len(re.sub(r'\W','',w))+1.5+(4 if w[-1] in '.?!"' else 2 if w[-1]==',' else 0) for w in tk];tot=sum(wt);u=0;W=[]
             for w,g in zip(tk,wt): W.append((w,u/tot*d,(u+g)/tot*d));u+=g
             cut.append((a,W))
     # speed: one part is 50 to 60 seconds

@@ -2,8 +2,8 @@
 import {T,PI,sin,cos,rng,cv,tex,mat,mesh,box,cyl,ball,grp,shade,abs,floor} from './util.js';
 const pic=(p,w,h,W,H,f,x,y,z,ry=0,o={})=>{const [k,g]=cv(W,H);f(g,W,H);const m=mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:tex(k),roughness:.75,...o}),p,x,y,z,0);m.rotation.y=ry;return m};
 const word=(g,t,x,y,z,c,f='Anton')=>{g.font=`${f=='Anton'?'':'800 '}${z}px ${f}`;g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)};
-import {fun} from './fun.js';
-export const INSIDE=/^(room|ward|diner|school|home|candy|arcade)$/,FLAT=/^(street|fair)$/;
+import {fun} from './fun.js';import {night} from './night.js';
+export const INSIDE=/^(room|ward|diner|school|home|candy|arcade|bar|hotel|train|loft)$/,FLAT=/^(street|fair)$/;
 export function sets(scene,W,{wood,glow}){
  const shell=(name,wall,floorM,low,ceil='#f4f1ea')=>{const R=grp(scene,600,0,0),wl=mat(wall,{roughness:.95});const f=mesh(new T.PlaneGeometry(8,7),floorM,R);f.rotation.x=-PI/2;const q=(w,h,x,y,z,ry=0,m=wl)=>{const b=mesh(new T.BoxGeometry(w,h,.18),m,R,x,y,z);b.rotation.y=ry;return b};
   q(8,3.4,0,1.7,-3.5);q(7,3.4,-4,1.7,0,PI/2);q(7,3.4,4,1.7,0,PI/2);q(8,.95,0,.475,3.5);q(8,.9,0,2.95,3.5);q(2.7,1.6,-2.65,1.7,3.5);q(3.7,1.6,2.15,1.7,3.5);
@@ -49,5 +49,5 @@ export function sets(scene,W,{wood,glow}){
   const tr=(x,z,s)=>{const t=grp(R,x,0,z);t.scale.setScalar(s);cyl(t,.16,.24,2.2,wood('#6a4a32'),0,1.1,0,10);for(let i=0;i<9;i++)mesh(new T.IcosahedronGeometry(.95,1),mat(['#5fa044','#4f8f3a','#6fae4c'][i%3],{flatShading:true}),t,cos(i*2.4)*.8,2.9+(i%3)*.55,sin(i*2.4)*.8)};tr(-5.2,-2.6,1.2);tr(5.2,-3.2,1.35);tr(-15.6,-2,1.3);tr(15.8,-2.4,1.15);tr(-7,-20,2);tr(5,-21,2.2);tr(15,-20,2);tr(-18,-20,2.1);
   for(const x of[-2.2,8.2,-12.6]){const m=grp(R,x,0,1);box(m,.1,1.05,.1,white,0,.52,0,.02);box(m,.26,.26,.5,mat('#2f5a86'),0,1.15,0,.1);box(m,.03,.2,.08,red,.15,1.3,.08,.01)}
   W.bus=grp(R,5.5,0,6.4);{const b=W.bus,y=mat('#f2b41f',{roughness:.45});box(b,7.4,2.1,2.3,y,0,1.65,0,.22);box(b,1.4,1.15,2.1,y,-4.1,1.1,0,.2);for(let i=0;i<6;i++)for(const s of[-1,1])box(b,.85,.7,.05,mat('#26323c',{roughness:.12}),-2.6+i*1.05,2.05,s*1.15,.05);box(b,.05,.95,1.9,mat('#26323c',{roughness:.12}),-3.72,2.0,0,.05);for(const Y of[1.45,1.1])for(const s of[-1,1])box(b,7.42,.07,.05,'#1b1b20',0,Y,s*1.15,.01);for(const x of[-3.6,2.4])for(const s of[-1,1]){const q=cyl(b,.5,.5,.35,'#1b1b20',x,.5,s*1.02,22);q.rotation.x=PI/2;const u=cyl(b,.24,.24,.37,'#c9ced2',x,.5,s*1.02,16);u.rotation.x=PI/2}pic(b,3.4,.42,680,84,(g,w,h)=>{g.fillStyle='#f2b41f';g.fillRect(0,0,w,h);word(g,'SCHOOL BUS',w/2,46,70,'#1b1b20')},0,2.62,1.17);pic(b,3.4,.42,680,84,(g,w,h)=>{g.fillStyle='#f2b41f';g.fillRect(0,0,w,h);word(g,'SCHOOL BUS',w/2,46,70,'#1b1b20')},0,2.62,-1.17,PI);W.bus.visible=false}}
- fun(scene,W,{wood,glow,shell,pic,word,check,chrome,white});
+ fun(scene,W,{wood,glow,shell,pic,word,check,chrome,white});night(scene,W,{wood,glow,shell,pic,word,check,chrome,white});
 }

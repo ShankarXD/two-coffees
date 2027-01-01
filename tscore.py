@@ -379,9 +379,9 @@ def effects(J,D,n,vr):
 GROUP=dict(play='play',storm='tense',sad='heart',sneak='tense',tender='heart',build='tense',rise='heart',warm='heart',end='heart',dread='tense')
 def kscore(J,D,n,X):
     """one piece of music for each big stretch of the story, never shorter than nine seconds, changed on a cut"""
-    Y=[];dark=len(re.findall(r'myster|strange|secret|haunt|ghost|curse|missing|stranger|vanish|disappear|midnight|creep|weird|lagging|watching|unknown|nobody|dark\b|warning|lags?\b|reflection|mirror',' '.join([J.get('title',''),J.get('about',''),J.get('say','')]+[l['t'] for l in J['lines']]).lower()))>=2
+    Y=[];adult={'love':dict(play='noir',sneak='noir',tender='noir',sad='heart',warm='heart',end='heart',rise='heart',build='noir'),'revenge':dict.fromkeys(GROUP,'noir'),'mystery':dict.fromkeys(GROUP,'tense'),'sad':dict(play='noir',sneak='noir',tender='heart'),'funny':dict(play='noir',sneak='play',tender='play',warm='play',end='play',rise='play',build='play'),'drama':dict(play='noir',sneak='noir',tender='noir',storm='tense',warm='heart',end='heart')}.get(J.get('mood'));dark=not adult and len(re.findall(r'myster|strange|secret|haunt|ghost|curse|missing|stranger|vanish|disappear|midnight|creep|weird|lagging|watching|unknown|nobody|dark\b|warning|lags?\b|reflection|mirror',' '.join([J.get('title',''),J.get('about',''),J.get('say','')]+[l['t'] for l in J['lines']]).lower()))>=2
     for a,b,m in X:
-        g=GROUP[m]
+        g=(adult or {}).get(m,GROUP[m])
         if dark and g in('heart','play') and a<D*.72 and m!='warm': g='tense'
         if Y and Y[-1][2]==g: Y[-1][1]=b
         else: Y.append([a,b,g])
@@ -394,14 +394,14 @@ def kscore(J,D,n,X):
             else: k+=1
     mu=np.zeros((n,2));ids=[];base=J['id'].rstrip('ab')
     for a,b,g in Y:   # both parts of a story share their music
-        x,m=kit.bed([g],f'{base}{g}',min(b+.5,D)-max(0,a-.25),recent=[] if g in('play','tense') else ids,sr=SR,peak=None,tail=1.0 if b<D-.1 else 1.6)
+        x,m=kit.bed([g],f'{base}{g}',min(b+.5,D)-max(0,a-.25),recent=[] if g in('play','tense','noir') else ids,sr=SR,peak=None,tail=1.0 if b<D-.1 else 1.6)
         if x is None: return None
         q=int(.25*SR)
         if a>.3: x[:q]*=sm(np.arange(q)/q)[:,None]
         e=slow(x);x=x*.16/max(1e-6,np.percentile(e,80));i=int(max(0,a-.25)*SR);x=x[:n-i];mu[i:i+len(x)]+=x;ids.append(m['id'])
     print('music',ids,[(round(a),g) for a,_,g in Y],flush=True);return mu
 KFX=dict(hammer=('tap',-5),laugh=('laugh',0),cheer=('cheer',0),rain=('rain',-2),thunder=('thunder',0),crash=('big',-1),bell=('bell',-1),hit=('hit',-1),pop=('pop',0),whoosh=('whoosh',-1))
-SAID=[(r'knock\w*|doors?','door',-4),(r'phones?|rang|ringing|buzz\w*|texted|calls?|called','phone',-7),(r'glass\w*|windows?|mirrors?','glass',-3),(r'clocks?|seconds?|ticking|midnight|alarm','clock',-7),(r'keys?|lock\w*|unlock\w*','lock',-5),(r'letters?|papers?|notes?|envelopes?|pages?|recipe','page',-4),(r'books?|diary|album','book',-5),
+SAID=[(r'elevator|lift','bell',-9),(r'whiskey|drinks?|poured|cocktail|margaritas?','glass',-7),(r'train','whoosh',-7),(r'knock\w*|doors?','door',-4),(r'phones?|rang|ringing|buzz\w*|texted|calls?|called','phone',-7),(r'glass\w*|windows?|mirrors?','glass',-3),(r'clocks?|seconds?|ticking|midnight|alarm','clock',-7),(r'keys?|lock\w*|unlock\w*','lock',-5),(r'letters?|papers?|notes?|envelopes?|pages?|recipe','page',-4),(r'books?|diary|album','book',-5),
     (r'money|dollars?|coins?|cash|paid|bucks|wallet','coin',-5),(r'photos?|pictures?|camera','shutter',-6),(r'lights?|switch\w*|lamp|click\w*','switch',-6),(r'wrote|writes?|signed|writing|drew|draws?','write',-6),(r'box\w*|packages?|gifts?|drawers?','box',-6),(r'suitcases?|zipp?\w*|backpack|bag|jacket|coat','zip',-7),
     (r'sink|water|splash\w*|pool|drip\w*|tears?','splash',-8),(r'stairs|footsteps|walked|walks|steps?|ran|running','steps',-9),(r'laugh\w*|giggl\w*','laugh_one',-6),(r'clapp\w*|applau\w*|cheer\w*','applause',-8),(r'bells?|doorbell','bell',-6),(r'typ(?:ed|es|ing)|computer|keyboard|e-?mail','typing',-8),
     (r'heart\w*','heart',-6),(r'vanish\w*|disappear\w*|gone','vanish',-5),(r'appear\w*|magic\w*|suddenly','poof',-6),(r'broke|broken|smash\w*|crash\w*|shatter\w*|fell','crack',-6),(r'dress|blanket|curtains?|sheets?|sweater|scarf','cloth',-3),(r'table|desk|chair|bench|wood\w*','wood',-5),(r'secret|truth|real','sub',-6)]

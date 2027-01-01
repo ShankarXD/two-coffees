@@ -12,3 +12,6 @@ Characters: cast per story by `cast.py` from official VRoid sample models (CC0, 
 - `town.txt`, `town_more.txt`, `bank/*.txt`, `town_bank.txt` stories in two parts (ids `t...a`, `t...b`); every ` / ` in the text is a cut and has one `>` shot line
 - `tvoice.py` narrator voice and word times, `tscore.py` music and sound, `town.js` + `town/` the 3D world, people and cameras, `package.py ID` the full production package
 - `run.py` takes these stories first in every slot, Part 2 always right after Part 1. Post one now: workflow **Post reels**, field `now`
+
+### My Instagram: stories for grown-ups (since 1 Jan 2027)
+`night.txt` holds the hand-written model stories, `night_bank.txt` the ones the writer adds, `night_concepts.txt` the ideas. Every story has a `mood:` (love, revenge, mystery, sad, funny, drama). `insta.py` lets the moods take turns, and `power()` gives a mood more turns when its reels did better than average. `usa_write.py` writes the mood that runs short first and learns from the numbers every day. Adults only, tension instead of anything explicit, no drug or drink made attractive: Instagram does not recommend such posts to people who do not follow.

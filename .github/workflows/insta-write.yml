@@ -23,7 +23,7 @@ jobs:
         run: |
           code=0; python3 usa_write.py --keep 40 --minutes 110 --max "$MAX" --show || code=$?
           git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
-          for f in usa.txt usa_bank.txt usa_writer.json usa_concepts.txt insta_learn.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in night.txt night_bank.txt night_concepts.txt usa.txt usa_bank.txt usa_writer.json insta_learn.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git commit -qm "New stories for Instagram" || exit $code
           for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase; done
           exit $code

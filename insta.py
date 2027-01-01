@@ -2,9 +2,9 @@
 python3 insta.py --check | --prepare [--dry ID | --now ID] | --id ID --finish 8 [--dry]"""
 import os,sys,json,re,random,subprocess,datetime,urllib.parse,time,hashlib
 from zoneinfo import ZoneInfo
-for k in('FB_PAGE_ID','FB_PAGE_TOKEN','FB_USER_TOKEN'): os.environ.pop(k,None);os.environ['TOWN_FILES']='usa.txt usa_bank.txt'
+for k in('FB_PAGE_ID','FB_PAGE_TOKEN','FB_USER_TOKEN'): os.environ.pop(k,None);os.environ['TOWN_FILES']='night.txt night_bank.txt usa.txt usa_bank.txt'
 import run,tvoice,viral
-BOX='insta_key.enc';F='insta_state.json';BANKS=['usa.txt','usa_bank.txt'];TZ=ZoneInfo('America/New_York')
+BOX='insta_key.enc';F='insta_state.json';NEW=['night.txt','night_bank.txt'];BANKS=[*NEW,'usa.txt','usa_bank.txt'];grown=lambda i:int(i[1:4])>=600;MOODS=('love','revenge','mystery','sad','funny','drama');TZ=ZoneInfo('America/New_York')
 S=dict(posted={},used=[],bad={},per_day=1,trial=False,key='');S.update(json.load(open(F)) if os.path.exists(F) else {})
 def box(d,x): # the renewed key is kept locked; only GitHub's secret MY_IG_BOX opens it
     return subprocess.run(['openssl','enc','-aes-256-cbc','-pbkdf2','-iter','200000','-a','-A',*(['-d'] if d else []),'-pass','env:MY_IG_BOX'],input=x,capture_output=True,text=True,check=True).stdout.strip()
@@ -18,18 +18,33 @@ def key():
 mark=lambda k:hashlib.sha256(k.encode()).hexdigest()[:12]
 SLOTS=[(21,0),(11,0),(16,0)];LEAD=80;GAP=run.GAP   # New York time, best hours first; per_day says how many are used
 TOK=run.TOK=key();API='https://graph.'+('facebook' if TOK.startswith('EA') else 'instagram')+'.com/v25.0'   # two kinds of key, two addresses
-def blocks(): return [b for f in BANKS for b in tvoice.blocks(f)]
+def blocks(): return [b for f in BANKS if os.path.exists(f) for b in tvoice.blocks(f)]
+def moods(): return {ident(b):m[1] for b in blocks() for m in [re.search(r'(?m)^mood:\s*(\w+)',b)] if m}
 def ident(b): return b[1:].split('|')[0]
 def used(): return {i.rstrip('ab') if i[-1] in 'ab' else i for i in S['used']}
 sha=lambda b:hashlib.sha256(b.encode()).hexdigest()[:12]
-def best(): # the highest viral score first
+def points(r): return (r.get('views') or r.get('reach') or 25*(r.get('likes') or 0))+60*(r.get('comments') or 0)+40*(r.get('shares') or 0)+20*(r.get('saved') or 0)
+def power():
+    """what every mood has earned so far: 1 is average, more than 1 gets more turns. Few reels move it only a little"""
+    P={m:1. for m in MOODS}
+    try: R=json.load(open('insta_learn.json'))['reels']
+    except (OSError,KeyError,ValueError): return P
+    M=moods();X={i:points(r) for i,r in R.items() if i in M}
+    if len(X)<4: return P
+    avg=sum(X.values())/len(X) or 1
+    for m in MOODS:
+        q=[X[i]/avg for i in X if M[i]==m];P[m]=max(.6,min(1.6,(sum(min(v,3) for v in q)+3)/(len(q)+3)))
+    return P
+def best():
+    """the moods take turns: never one of the last two, rarely one of the last four; inside that the viral score times what the mood has earned decides"""
     B={ident(b):b for b in blocks()};Q=queue()
     try:
-        if viral.rate([(i,run.pitch(B[i])) for i in Q],S.setdefault('viral',{}),'an Instagram profile with 3D animated short stories with a twist, for people aged 16 to 35'): store('Viral scores')
+        if viral.rate([(i,run.pitch(B[i])) for i in Q],S.setdefault('viral',{}),'an Instagram profile with 3D animated short dramas for grown-ups of 18 to 35: temptation, jealousy, betrayal, secrets, mystery, sad endings and nights that went too far'): store('Viral scores')
     except Exception as e: print('no viral scores:',run.clean(repr(e))[:100])
-    return sorted(Q,key=lambda i:(S['bad'].get(i,0),-viral.score(S.get('viral',{}),i)))   # one that failed before waits behind all others
+    M=moods();P=power();last=[M[i] for i in S['used'] if i in M][::-1];far=lambda m:last.index(m) if m in last else 9;turn=lambda i:{0:.35,1:.5,2:.8,3:.9}.get(far(M.get(i)),1.1);print('moods so far:',last[:6],{m:round(v,2) for m,v in P.items()})
+    return sorted(Q,key=lambda i:(S['bad'].get(i,0),-viral.score(S.get('viral',{}),i)*P.get(M.get(i),1)*turn(i)))   # one that failed before waits behind all others
 def queue(): # a story whose pictures did not fit its words waits until its text has been repaired
-    return [ident(b) for b in blocks() if ident(b) not in S['used'] and ident(b) not in {p['story'] for p in S.get('pending',[])} and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b)]
+    return [ident(b) for b in blocks() if grown(ident(b)) and ident(b) not in S['used'] and ident(b) not in {p['story'] for p in S.get('pending',[])} and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b)]
 def look(i,mp4):
     """somebody watches the finished film with the script in hand: do the pictures contradict the words? Two looks must agree"""
     import base64,pathlib,town_write as W
@@ -63,12 +78,12 @@ def store(msg):
         if subprocess.run(['git','push','-q']).returncode==0: return
         subprocess.run(['git','pull','-q','--rebase'])
     raise SystemExit('could not save; stopping so nothing is posted twice')
-TOPIC=[('dad|father','#dad','a dad'),('grandpa|grandma|grandfather|grandmother','#grandparents','grandparents'),('sister|brother|twins','#siblings','siblings'),('mom|mother','#mom','a mom'),('girlfriend|boyfriend|kissed|married|wedding|prom','#lovestory','love'),('best friend|friends','#bestfriends','best friends'),('school|locker|teacher|homework','#highschool','school'),('arcade|game','#gaming','gaming'),('secret|stranger|locked|who ','#mystery','a mystery'),('island|storm|lost','#survival','survival')]
+TOPIC=[('husband|wife|married|marriage','#marriage','marriage'),('texts?|texted|date|dating|match','#datingstories','dating'),('bar|barman|drunk|margaritas|high|hangover','#nightout','a wild night'),('lied|lying|cheated|cheating|affair|secret','#plottwist','secrets'),('dad|father','#dad','a dad'),('grandpa|grandma|grandfather|grandmother','#grandparents','grandparents'),('sister|brother|twins','#siblings','siblings'),('mom|mother','#mom','a mom'),('girlfriend|boyfriend|kissed|married|wedding|prom','#lovestory','love'),('best friend|friends','#bestfriends','best friends'),('school|locker|teacher|homework','#highschool','school'),('arcade|game','#gaming','gaming'),('secret|stranger|locked|who ','#mystery','a mystery'),('island|storm|lost','#survival','survival')]
 def caption(J):
     """hook, question, what it is about in plain search words, and five exact hashtags (Instagram allows five)"""
     t=(' '.join(' '.join(q['parts']) for q in J['beats'])+' '+J['title']+' '+J.get('about','')).lower();hit=sorted(((len(re.findall(r'\b(?:'+k+')',t)),g,w) for k,g,w in TOPIC),reverse=True);hit=[(g,w) for n,g,w in hit if n]
     about=J.get('about') or ' and '.join([w for _,w in hit[:2]] or ['a small town']);tag=[g for g,_ in hit[:2]]+['#animatedstory','#shortstory','#3danimation','#storytime']
-    return '\n\n'.join([J['say'],J['ask'],f'A 3D animated short story with a twist, about {about}.',' '.join(tag[:5])])
+    return '\n\n'.join([J['say'],J['ask'],f'A 3D short drama with a twist, about {about}.',' '.join(tag[:5])])
 def make(i):
     J=tvoice.load(i);subprocess.run([sys.executable,'tvoice.py',i],check=True,timeout=1500);d=json.load(open(f'out/{i}.json'))['dur']
     if not 32<=d<=68: raise RuntimeError(f'{d}s long')

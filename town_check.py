@@ -57,7 +57,7 @@ def vocab():
 BEG=re.compile(r"\b(like if|like and share|(?:like|share|save|comment|tag|follow|subscribe)\s+(?:this|me|us|for|below|if you|someone|somebody|a friend|your|the page|and)\b[^.!?]*(?:video|post|page|part|friend|reel|story|below|someone|more|agree)|share this|share (?:it )?with|tag (?:someone|somebody|a friend|your)|follow (?:us|for)|comment (?:yes|below)|link in bio|smash that)",re.I)
 BRAND=re.compile(r"\b(facebook|instagram|tiktok|youtube|whatsapp|snapchat|twitter|netflix|spotify|google|iphone|ipad|samsung|disney|lego|pixar|barbie|coca-?cola|coke|pepsi|starbucks|mcdonald'?s?|nike|adidas|gucci|rolex|ferrari|tesla|toyota|bmw|mercedes|uber|airbnb|tinder|walmart|ikea|amazon|playstation|xbox|nintendo)\b",re.I)
 OPT=re.compile(r'^([adefs])(-?(?:\d+\.?\d*|\.\d+))$');WHO=re.compile(r'^([a-zA-Z0-9]+)(?::([a-z]+))?(?::([a-z]+))?(?:@([\w.,-]+))?(?:\+(\w+))?(?:>(\w+))?(?:#([^\s|!]+))?(!)?$');NUM=re.compile(r'^-?(?:\d+\.?\d*|\.\d+)$')
-IND=('room','ward','diner','school','home','candy','arcade');OUT=('beach','street','fair');KNOWN=IND+OUT+('square','hill','path')
+MOODS=('love','revenge','mystery','sad','funny','drama');CHILD={'kid','kido','kidz','girl','hero','teen','skater','gamer','candy'};IND=('room','ward','diner','school','home','candy','arcade','bar','hotel','train','loft');OUT=('beach','street','fair');KNOWN=IND+OUT+('square','hill','path')
 def parse(t):
     """-> dict, problems. The same text format as tvoice.load, but it does not stop at the first mistake"""
     P=[];L=[l.strip() for l in t.strip().split('\n')];h=L[0].split('|');J=dict(id=h[0][1:].strip(),title=h[1].strip() if len(h)>1 else '',cast={},beats=[],note=None,cover=None,next=None,say=None,ask=None)
@@ -75,7 +75,7 @@ def parse(t):
             except ValueError as e: P.append(str(e))
         elif l.startswith('about:'): J['about']=l[6:].strip()
         elif re.match(r'(note|cover):',l): k,v=l.split(':',1);J[k]=[x.strip() for x in v.strip().split('|')]
-        elif re.match(r'(next|say|ask|voice):',l): k,v=l.split(':',1);J[k]=v.strip()
+        elif re.match(r'(next|say|ask|voice|mood):',l): k,v=l.split(':',1);J[k]=v.strip()
         elif l.startswith('N '): J['beats'].append(dict(parts=[p.strip() for p in l[2:].split(' / ')],shots=[]))
         elif l.startswith('>'):
             if J['beats']: J['beats'][-1]['shots'].append(l[1:].strip())
@@ -161,6 +161,9 @@ def one(t,V=None,warn=None):
         if k=='crowd': P.append("'crowd' must not be in cast")
         if r not in V['roles']: P.append(f"cast {k}: unknown role '{r}'"+near(r,V['roles']))
         if like and like not in J['cast']: P.append(f"cast {k}: '~{like}' is not in cast")
+    if J['id'][0]=='u' and int(J['id'][1:4])>=600:   # stories for grown-ups: grown-ups only
+        P+=[f"cast {k}: '{r}' is a young person, use a grown-up" for k,(r,_,_) in J['cast'].items() if r in CHILD]
+        if J.get('mood') not in MOODS: P.append('mood: must be one of '+', '.join(MOODS))
     if not J['say']: W.append('say: line is missing (caption, 1 or 2 curious sentences, no spoiler)')
     elif not 20<=len(J['say'])<=300: P.append(f"say: has {len(J['say'])} characters, must be 20 to 300")
     if not J['ask']: W.append('ask: line is missing (one real question)')
