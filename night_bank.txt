@@ -172,3 +172,126 @@ N "Now, store policy. / We take back watches. / We don't take back husbands."
 > home night cu@me a16 in | me:talk:smirk@599.4,.2,0! |
 > home night two@me>mark a-40 d1.06 f40 | me:cross:smirk@599.02,.2,45 mark:stand:shock@599.78,.2,-45 |
 > home night xcu@me a12 in | me:talk:calm@599.4,.2,0! |
+
+#u655|THE FIRE ESCAPE
+mood: love
+voice: Algieba
+cast: leo=man:12 mia=woman:15
+note: OPEN|LOCKED|WAIT
+cover: 1|0.5|OPEN WINDOW.|SILVER KEY.
+say: A quiet neighbor waits across the courtyard every single night.
+about: a secret neighbor, a fire escape, a midnight visitor
+ask: Would you climb across to say hello?
+wear: leo=blue-shirt mia=white-dress
+N My neighbor leaves her kitchen window open / and I have a very long ladder.
+> room night cu@leo a14 in | leo:stand:calm@599.4,.2,0 |
+> room night est:window in |  |
+N A rusted metal fire escape / glows under a single streetlamp.
+> street night est:street |  | lamps
+> hotel night est:lift |  | lamps
+N Every night at midnight / I hold a key / and stare across the dark courtyard.
+> room night cu@leo a-16 | leo:hold:tender@599.4,.2,0+keycard |
+> room night est:inwin in |  | lamps
+> room night est:inwin in a18 |  | lamps
+N She sits alone inside / with a ceramic mug / and a lit candle.
+> room night cu@mia a12 in | mia:sit:calm@599.4,.2,0+cocktail |
+> room night mid@mia a-14 out | mia:sit:tender@599.5,-.3,0 |
+> room night cu@mia out a14 | mia:sit:tender@599.5,-.3,0 |
+N I checked the latch again / just to see if it moves / in the cold night breeze.
+> room night cu@leo a18 in | leo:point:worry@599.4,.2,0 |
+> room night cu@leo a-12 | leo:look:suspect@599.4,.2,0 |
+> room night mid@leo a12 | leo:look:suspect@599.4,.2,0 |
+N Ten feet of empty space / separate our quiet lives / on the third floor.
+> hotel night two@leo>mia a-44 d1 f40 in | leo:stand:calm@599.02,.2,45 mia:stand:calm@599.78,.2,-45 |
+> hotel night est:lift |  |
+> hotel night est:lift a18 |  |
+N My hand touched the iron rail / while the city slept / beneath heavy rain.
+> street night cu@leo a16 | leo:stand:tender@-600,1.4,0 | rain
+> street night wide@leo a-18 d1.1 | leo:stand:calm@-600,1.4,0 | rain
+> street night wide@leo d1.1 a18 | leo:stand:calm@-600,1.4,0 | rain
+N Will I climb up there / to take what is inside / or just to say hello?
+> room night cu@leo a14 in | leo:stand:suspect@599.4,.2,0 |
+> room night xcu@leo a-16 | leo:stand:tender@599.4,.2,0 |
+> room night xcu@leo a16 | leo:stand:tender@599.4,.2,0 |
+N She turned her head slowly / and looked right at me / through the glass.
+> room night cu@mia a18 in | mia:look:tender@599.4,.2,0! |
+> room night xcu@leo a-12 | leo:look:shock@599.4,.2,0 |
+> room night xcu@leo a12 | leo:look:shock@599.4,.2,0 |
+N I stepped onto the cold metal / with my heart beating fast / against my ribs.
+> hotel night full@leo a14 d1.1 f44 in | leo:walk:calm@599.6,-.9,0 |
+> hotel night cu@leo a-16 | leo:stand:worry@599.4,.2,0 |
+> hotel night mid@leo a16 | leo:stand:worry@599.4,.2,0 |
+N She unlocked the frame completely / and pulled the curtain back / without a word.
+> room night cu@mia a12 in | mia:talk:flirt@599.4,.2,0! |
+> room night mid@mia a-14 out | mia:stand:happy@599.5,-.3,0 |
+> room night cu@mia out a14 | mia:stand:happy@599.5,-.3,0 |
+N You took too long. / I bought two cups of coffee.
+> room night two@leo>mia a-44 d1 f40 in | leo:stand:happy@599.02,.2,45 mia:talk:flirt@599.78,.2,-45! |
+> room night est:paper in |  |
+
+#u656|THE THIRD CHAIR AT TABLE NINE
+mood: mystery
+voice: Algieba
+cast: ben=suit:12 mia=lady:8 sam=barman:4
+wear: mia=green-dress
+note: TABLE NINE|EVERY LIE|SITS WITH YOU
+cover: 4|0.5|EVERY LIE|SITS WITH YOU
+say: A couple sits at a corner booth where every lie brings a new guest to the table.
+ask: Would you sit there if your lies had a seat?
+about: a couple, a mysterious restaurant table and lingering ghosts of lies
+N Every time we lie, / a third person sits down / at our table.
+> diner night two@mia>ben a-45 d1.05 f40 | mia:talk:suspect@599.02,.2,45 ben:stand:calm@599.78,.2,-45 |
+> diner night mid@ben a14 in | ben:stand:suspect@599.4,.2,0 |
+> diner night cu@mia a-16 out | mia:stand:suspect@599.4,.2,0 |
+N We booked the corner booth / under the dim amber lights / at ten past eight.
+> diner night est:diner in |  |
+> diner night full@ben a12 d1.1 f44 out | ben:walk:calm@599.6,-.9,0 |
+> diner night two@mia>ben a-40 d1.05 f40 in | mia:sit:calm@599.02,.2,45 ben:sit:calm@599.78,.2,-45 |
+N I ordered a dry whiskey / with a round ice cube / and a lemon twist.
+> diner night mid@ben a14 in | ben:hold:calm@599.5,-.3,0+whiskey |
+> diner night cu@ben a-18 | ben:look:calm@599.4,.2,0 |
+> diner night mid@ben a16 out | ben:hold:calm@599.5,-.3,0+whiskey |
+N Mia looked across the wood / and adjusted her bracelet / with a shaking hand.
+> diner night two@mia>ben a-45 d1.05 f40 in | mia:look:worry@599.02,.2,45 ben:stand:calm@599.78,.2,-45 |
+> diner night cu@mia a14 | mia:stand:worry@599.4,.2,0 |
+> diner night xcu@mia a-12 out | mia:stand:worry@599.4,.2,0 |
+N "I worked late," / she said / while staring at her glass.
+> diner night cu@mia a18 in | mia:talk:suspect@599.4,.2,0! |
+> diner night xcu@mia a-14 | mia:stand:suspect@599.4,.2,0 |
+> diner night mid@mia a16 out | mia:look:suspect@599.5,-.3,0 |
+N Instantly the leather chair / groaned under sudden weight / in the shadows.
+> diner night mid@ben a-16 in | ben:look:shock@599.5,-.3,0 |
+> diner night cu@ben a12 | ben:stand:shock@599.4,.2,0 |
+> diner night two@mia>ben a-44 d1.05 f40 out | mia:stand:shock@599.02,.2,45 ben:stand:shock@599.78,.2,-45 |
+N A younger man in a soaked coat / appeared from nowhere / with wet hair.
+> diner night mid@ben a14 in | ben:stand:shock@599.5,-.3,0 |
+> diner night cu@ben a-16 | ben:look:shock@599.4,.2,0 |
+> diner night xcu@ben a18 out | ben:stand:shock@599.4,.2,0 |
+N He looked exactly like I did / on the rainy night / we first met.
+> diner night two@mia>ben a-45 d1.05 f40 in | mia:look:worry@599.02,.2,45 ben:stand:worry@599.78,.2,-45 |
+> diner night cu@ben a12 | ben:look:worry@599.4,.2,0 |
+> diner night xcu@ben a-14 out | ben:stand:worry@599.4,.2,0 |
+N I did not blink / and reached for peanuts / in the bowl.
+> diner night cu@ben a16 in | ben:look:calm@599.4,.2,0 |
+> diner night mid@ben a-18 | ben:hold:calm@599.5,-.3,0 |
+> diner night xcu@ben a14 out | ben:stand:calm@599.4,.2,0 |
+N "I love you," I told her / with a steady voice / and a smile.
+> diner night cu@ben a18 in | ben:talk:flirt@599.4,.2,0! |
+> diner night two@mia>ben a-44 d1.05 f40 | mia:look:tender@599.02,.2,45 ben:talk:flirt@599.78,.2,-45! |
+> diner night cu@mia a-16 out | mia:stand:tender@599.4,.2,0 |
+N The young man in the coat / slowly turned his face away / toward the wall.
+> diner night mid@ben a14 in | ben:look:sad@599.5,-.3,0 |
+> diner night cu@ben a-18 | ben:stand:sad@599.4,.2,0 |
+> diner night xcu@ben a16 out | ben:look:sad@599.4,.2,0 |
+N Then a second figure formed / beside him in the dark / wearing clothes.
+> diner night two@mia>ben a-45 d1.05 f40 in | mia:look:shock@599.02,.2,45 ben:stand:shock@599.78,.2,-45 |
+> diner night cu@mia a12 | mia:stand:shock@599.4,.2,0 |
+> diner night xcu@mia a-14 out | mia:look:shock@599.4,.2,0 |
+N We finished our wine / while watching the empty room / fill up with ghosts.
+> diner night est:diner in |  |
+> diner night two@mia>ben a-44 d1.05 f40 out | mia:sit:sad@599.02,.2,45 ben:sit:sad@599.78,.2,-45 |
+> diner night mid@ben a16 in | ben:look:sad@599.5,-.3,0 |
+N Tonight we sat down / and the table was full, / and neither breathes.
+> diner night est:diner in |  |
+> diner night two@mia>ben a-45 d1.05 f40 out | mia:sit:calm@599.02,.2,45 ben:sit:calm@599.78,.2,-45 |
+> diner night xcu@ben a14 in | ben:stand:calm@599.4,.2,0 |
