@@ -1,0 +1,281 @@
+#u650|THE MILLION DOLLAR KISS
+mood: drama
+voice: Algieba
+cast: mark=guy:12~sara sara=lady:4~mark thorne=suit:8
+wear: mark=navy-suit sara=red-dress thorne=black-suit,grey-hair
+cover: 28|0.5|ONE KISS.|A MILLION CASH.
+say: A billionaire offers a couple a million dollars for one kiss. But he didn't realize how far apart they had grown.
+about: a wealthy man, a couple and a kiss
+ask: Would you kiss a stranger for a million dollars?
+N A man is offering my wife / a million dollars / for one kiss.
+> loft night two@thorne>sara a-38 d1.05 f40 | thorne:talk:calm@598.62,-.3,50! sara:stand:worry@599.38,-.3,-50 |
+> loft night mid@thorne a-18 | thorne:point:calm@599.5,-.3,0+opencase |
+> loft night xcu@thorne a12 in | thorne:talk:smirk@599.4,.2,0! |
+N The cash is / in an open case on the penthouse table.
+> loft night est:loft in |  |
+> loft night mid@thorne a16 | thorne:kneel:calm@599.5,-.3,0+opencase |
+N Thorne looks at us. / "One rule," he says. / "It must be a complete stranger."
+> loft night two@thorne>mark a-38 d1.05 f40 | thorne:look:calm@598.62,-.3,50 mark:stand:worry@599.38,-.3,-50 |
+> loft night cu@thorne a18 in | thorne:talk:calm@599.4,.2,0! |
+> loft night xcu@thorne a14 in | thorne:talk:smirk@599.4,.2,0! |
+N My wife touches the money. / She hasn't looked at me all night.
+> loft night mid@sara a12 | sara:kneel:calm@599.5,-.3,0+opencase |
+> loft night two@mark>sara a-38 d1.05 f40 out | mark:look:sad@598.62,-.3,50 sara:down:calm@599.38,-.3,-50 |
+N We share a house. / But we haven't shared a meal / in three months.
+> home day est:home in |  | flashback
+> home day mid@mark a12 | mark:sit:sad@599.5,-.3,0 | flashback
+> home day two@mark>sara a-38 d1.05 f40 | mark:sit:sad@598.62,-.3,50 sara:sit:sad@599.38,-.3,-50 | flashback
+N The penthouse is quiet. / Only the city hums / forty floors below.
+> loft night wide a0 | mark:stand:sad@598.6,-.3,50 sara:stand:sad@599.4,-.3,-50 thorne:stand:calm@600.5,-.3,0 |
+> loft night est:loft out |  |
+> loft night mid@mark a16 | mark:look:sad@599.5,-.3,0 |
+N I think she'll / walk to the bar or find a stranger.
+> loft night cu@mark a-18 | mark:look:worry@599.4,.2,0 |
+> loft night full@sara a14 d1.1 in | sara:walk:calm@599.6,-2,0 |
+N Instead, she turns / and grabs my tie. / She pulls me close to her.
+> loft night cu@sara a-14 | sara:look:tender@599.4,.2,0 |
+> loft night two@sara>mark a-38 d1.05 f40 | sara:hold:tender@598.62,-.3,50 mark:stand:shock@599.38,-.3,-50 |
+> loft night cu@sara a-16 | sara:look:flirt@599.4,.2,0 |
+N She kisses me / with a hunger / I haven't felt in years.
+> loft night two@sara>mark a-20 d.7 f40 | sara:hug:tender@598.62,-.3,50 mark:hug:tender@599.38,-.3,-50 |
+> loft night cu@sara a14 in | sara:look:tender@599.4,.2,0 |
+> loft night mid@mark a16 out | mark:hug:tender@599.5,-.3,0 |
+N Thorne slams the case. / "That's her husband," / he snaps.
+> loft night mid@thorne a-18 | thorne:stop:angry@599.5,-.3,0+opencase |
+> loft night two@thorne>sara a-38 d1.05 f40 | thorne:talk:angry@598.62,-.3,50! sara:stand:calm@599.38,-.3,-50 |
+> loft night xcu@thorne a14 in | thorne:talk:angry@599.4,.2,0! |
+N My wife wipes / her lipstick with her thumb. / She looks at Thorne.
+> loft night cu@sara a-16 | sara:look:smirk@599.4,.2,0 |
+> loft night xcu@sara a12 in | sara:look:smirk@599.4,.2,0 |
+> loft night two@sara>thorne a-38 d1.05 f40 | sara:look:calm@598.62,-.3,50 thorne:stand:angry@599.38,-.3,-50 |
+N "You said a stranger," / she says. / "And I haven't known this man for years."
+> loft night cu@sara a18 in | sara:talk:smirk@599.4,.2,0! |
+> loft night xcu@sara a-14 | sara:talk:calm@599.4,.2,0! |
+> loft night cu@sara a-18 out | sara:talk:tender@599.4,.2,0! |
+N The elevator opens / with a heavy chime. / We leave the cash.
+> loft night est:lift in |  |
+> loft night full@mark a-14 d1.1 | mark:walk:calm@599.6,-2,0 |
+> loft night mid@thorne a12 | thorne:down:angry@599.5,-.3,0+opencase |
+N I don't need the money. / I finally know / her name again.
+> loft night cu@mark a-16 in | mark:look:tender@599.4,.2,0 |
+> loft night mid@mark a14 out | mark:stand:tender@599.5,-.3,0 |
+> loft night two@mark>sara a-38 d1.05 f40 out | mark:stand:tender@598.62,-.3,50 sara:stand:tender@599.38,-.3,-50 |
+
+#u651|THE TEXT SENT BY MISTAKE
+mood: love
+voice: Despina
+cast: amy=woman:1 leo=suit:2 maya=lady:3
+wear: amy=pink-dress leo=navy-suit maya=yellow-skirt
+note: I still taste the salt|You misspelled 'breath|I wish that text was f
+about: a woman, her boss and a mistake
+cover: 0|0.5|THE WRONG TEXT.|THE RIGHT MAN.
+say: One mistake in the contact list changed my Monday morning forever.
+ask: Have you ever sent a text you couldn't take back?
+N I sent the most honest text / of my life / to the wrong person.
+> home morning cu@amy a12 in | amy:talk:tender@599.4,.2,0+phone! |
+> home morning xcu@amy a-14 | amy:look:tender@599.4,.2,0 |
+> street morning cu@leo a16 out | leo:look:shock@-600,1.4,0+phone |
+N It was for an ex / but it landed / in my boss's pocket.
+> home morning mid@amy a-12 in | amy:stand:sad@599.5,-.3,0 |
+> street morning cu@leo a-14 | leo:stand:suspect@-600,1.4,0 |
+> street morning xcu@leo a18 out | leo:look:suspect@-600,1.4,0+phone |
+N Leo is a man / of quiet suits / and very long silences.
+> loft day full@leo a-14 d.95 in | leo:stand:calm@599.6,-.6,0 |
+> street morning mid@leo a12 | leo:walk:calm@-601.5,1.6,70 |
+> loft day cu@leo a-16 out | leo:look:calm@599.4,.2,0 |
+N My message was a fever. / "I still taste the salt / on your skin."
+> home morning xcu@amy a12 in | amy:look:flirt@599.4,.2,0+phone |
+> room day est:paper in |  |
+> home morning cu@amy a-14 out | amy:look:happy@599.4,.2,0 |
+N My friend Maya / looked at me. / "Pack your bags," she said. / "You are finished."
+> home morning two@maya>amy a-44 d1.05 in | maya:stand:suspect@599.02,.2,45 amy:stand:worry@599.78,.2,-45 |
+> home morning cu@maya a12 | maya:look:suspect@599.4,.2,0 |
+> home morning cu@maya a-14 out | maya:talk:worry@599.4,.2,0! |
+> home morning cu@amy a16 | amy:look:shock@599.4,.2,0 |
+N I waited three hours / in my kitchen. / The clock ticked / like a countdown.
+> home day full@amy a12 in | amy:sitsad:worry@599.5,-.3,0 |
+> home day mid@amy a-14 | amy:look:worry@599.5,-.3,0 |
+> home day xcu@amy a16 | amy:look:worry@599.4,.2,0 |
+> home day mid@amy a-12 out | amy:sit:worry@599.5,-.3,0 |
+N At exactly 12:47, / the screen lit up. / My heart inside / was hammering loudly.
+> home day cu@amy a14 in | amy:look:worry@599.4,.2,0 |
+> home day mid@amy a-12 | amy:look:shock@599.5,-.3,0+phone |
+> home day xcu@amy a18 | amy:look:shock@599.4,.2,0 |
+> home day cu@amy a-16 out | amy:gasp:shock@599.4,.2,0 |
+N He didn't fire me. / He didn't mention / the company rules. / He sent a correction.
+> loft day cu@leo a12 in | leo:look:smirk@599.4,.2,0 |
+> loft day mid@leo a-14 | leo:stand:calm@599.5,-.3,0 |
+> loft day cu@leo a16 | leo:talk:tender@599.4,.2,0+phone! |
+> loft day xcu@leo a-18 out | leo:look:smirk@599.4,.2,0+phone |
+N "You misspelled 'breathtaking'," / he wrote in the reply. / "And I deeply wish / that text was for me."
+> room day est:paper in |  |
+> home day cu@amy a12 in | amy:look:shock@599.4,.2,0+phone |
+> room day est:paper in |  |
+> home day xcu@amy a-14 out | amy:look:happy@599.4,.2,0 |
+N I walked into the office / on Monday morning / with my eyes / on the floor.
+> loft morning full@amy a14 d1.1 in | amy:walk:worry@599.6,-2,0 |
+> loft morning wide@amy a-12 | amy:walk:worry@599.6,-.9,0 |
+> loft morning cu@amy a16 | amy:down:worry@599.4,.2,0 |
+> loft morning full@amy a-14 out | amy:stand:worry@599.5,-.3,0 |
+N He brought two coffees / and absolutely no words.
+> loft morning two@leo>amy a-44 d1.05 in | leo:walk:tender@599.02,.2,45+tray amy:stand:worry@599.78,.2,-45 |
+> loft morning two@amy>leo a-44 d1.05 out | amy:look:tender@599.02,.2,45 leo:stand:tender@599.78,.2,-45+tray |
+
+#u652|THE TWELVE THOUSAND DOLLAR WATCH
+mood: revenge
+voice: Despina
+cast: kate=woman:1 mark=suit:2
+wear: kate=red-dress mark=grey-suit
+note: RECEIPT 0492|TOTAL $12,450|PAID IN FULL
+cover: 4|0.5|HIDDEN CHARGES|PAYING THE BILL
+say: She found the receipt for a luxury watch on his desk. Then she checked the address.
+ask: Would you pay the card or hand him the bill?
+about: a wife, a receipt and a luxury watch
+N My husband bought a watch / for another woman / using my business credit card.
+> home day mid@kate a14 in | kate:stand:angry@599.5,-.3,0+phone |
+> home day cu@kate a-16 | kate:look:angry@599.4,.2,0+paper |
+> home day two@kate>mark a-38 d1 f40 | kate:stand:suspect@590.02,.2,45 mark:stand:calm@599.78,.2,-45+wallet |
+N I found the crinkled paper receipt / resting right on top of / his folded silk shirt.
+> home day cu@kate a16 in | kate:look:suspect@599.4,.2,0+paper |
+> room day est:paper in | kate:look:suspect@599.4,.2,0+paper |
+> home day mid@kate a-14 out | kate:hold:angry@599.5,-.3,0+paper |
+N He left it on the bedroom desk / beside his leather wallet / before heading out to work.
+> home day cu@mark a18 in | mark:stand:calm@599.4,.2,0+wallet |
+> home day mid@mark a-12 d.95 | mark:walk:calm@599.6,-2.0,0 |
+> home day xcu@kate a14 in | kate:look:angry@599.4,.2,0 |
+N "Working late at the downtown branch," he told me / while fixing his dark tie / in the hallway mirror.
+> home day two@mark>kate a-38 d1 f40 | mark:talk:calm@590.02,.2,45! kate:stand:angry@599.78,.2,-45 |
+> home day cu@mark a16 in | mark:talk:calm@599.4,.2,0! |
+> home day xcu@kate a-18 out | kate:look:angry@599.4,.2,0 |
+N I checked the store address printed at the bottom / of the small paper slip.
+> home day cu@kate a12 in | kate:look:suspect@599.4,.2,0+paper |
+> room day est:paper in | kate:look:suspect@599.4,.2,0+paper |
+N It pointed straight to my own jewelry boutique / right across the city lights / near the old theater.
+> street day mid@kate a16 in | kate:stand:angry@-600,1.4,0 |
+> street day cu@kate a-14 | kate:look:angry@-600,1.4,0 |
+> street day wide@kate a18 d1.3 | kate:walk:angry@-600,1.4,0 |
+N He thought I never check the daily totals / from the corporate account / while sipping my morning coffee.
+> home day cu@kate a12 in | kate:stand:suspect@599.4,.2,0 |
+> home day mid@kate a-16 out | kate:stand:suspect@599.5,-.3,0 |
+> home day xcu@kate a18 in | kate:look:suspect@599.4,.2,0 |
+N So I poured myself a heavy glass of whiskey / and called my store manager.
+> bar day mid@kate a14 in | kate:hold:angry@599.5,-.3,0+whiskey |
+> bar day cu@kate a-12 | kate:stand:angry@599.4,.2,0+whiskey |
+N He walked in smiling / with a rolled blueprint / tucked beneath his arm.
+> home day mid@mark a-14 out | mark:walk:happy@599.6,-2.0,0 |
+> home day cu@mark a18 in | mark:stand:happy@599.4,.2,0 |
+> home day two@mark>kate a-38 d1 f40 | mark:stand:happy@590.02,.2,45 kate:stand:suspect@599.78,.2,-45 |
+N "We are moving up, my love," he said / holding the heavy paper bag / right beneath the lamp.
+> home day cu@mark a16 in | mark:talk:happy@599.4,.2,0! |
+> home day mid@mark a-18 out | mark:hold:happy@599.5,-.3,0 |
+> home day xcu@mark a14 in | mark:talk:happy@599.4,.2,0! |
+N I looked at him / and placed the store invoice / flat upon the kitchen table.
+> home day cu@kate a-16 | kate:look:angry@599.4,.2,0 |
+> home day two@kate>mark a-38 d1 f40 | kate:give:angry@590.02,.2,45 mark:stand:shock@599.78,.2,-45+paper |
+> home day cu@mark a12 in | mark:stand:shock@599.4,.2,0+paper |
+N "Thank you for shopping local, darling," / I whispered softly. / "No refunds."
+> home day cu@kate a-14 | kate:talk:smirk@599.4,.2,0! |
+> home day xcu@kate a18 in | kate:talk:smirk@599.4,.2,0! |
+> home day two@kate>mark a-38 d1 f40 | kate:talk:smirk@590.02,.2,45! mark:stand:shock@599.78,.2,-45+paper |
+
+#u653|THE PENTHIOUSE APARTMENT TRAP
+mood: drama
+voice: Algieba
+cast: ben=guy:14 leo=suit:22
+note: Do not feed the dog be|You were never here, B|Change your flight now
+cover: 4|0.5|WRONG FLOOR|DEADLY MISTAKE
+say: Waking up in a strange penthouse with no shoes is bad enough, but finding your own life erased is worse.
+ask: Would you stay to find out who lived there, or run immediately?
+N This is not my couch / and that is definitely not my retriever.
+> loft morning cu@ben a-16 | ben:bed:worry@599.4,.2,0 |
+> loft morning mid@ben a18 in | ben:look:shock@599.5,-.3,0 |
+N A messy sofa / covered in strange dog hair / and empty takeout boxes.
+> loft morning est:loft in |  |
+> loft morning mid@ben a-14 out | ben:look:suspect@599.5,-.3,0 |
+> loft morning cu@ben out a14 | ben:look:suspect@599.5,-.3,0 |
+N How did I get across town / without my shoes?
+> loft morning cu@ben a16 in | ben:stand:worry@599.4,.2,0 |
+> loft morning mid@ben in a-16 | ben:stand:worry@599.4,.2,0 |
+N I checked my pockets / for my wallet / and my phone.
+> loft morning mid@ben a-18 out | ben:hold:worry@599.5,-.3,0+wallet |
+> loft morning cu@ben a14 in | ben:look:shock@599.4,.2,0+phone |
+> loft morning mid@ben in a-14 | ben:look:shock@599.4,.2,0+phone |
+N A small brass keycard / sat on the coffee table / next to a signed note.
+> loft morning mid@ben a-16 in | ben:look:suspect@599.5,-.3,0+keycard |
+> loft morning cu@ben a-12 | ben:look:suspect@599.4,.2,0+paper |
+> loft morning mid@ben a12 | ben:look:suspect@599.4,.2,0+paper |
+N I picked up the paper / with shaking hands.
+> room day est:paper in |  |
+> loft morning cu@ben a-18 out | ben:hold:worry@599.4,.2,0+paper |
+N "Do not feed the dog / before eight."
+> loft morning cu@ben a14 in | ben:talk:worry@599.4,.2,0! |
+> loft morning mid@ben a-16 | ben:look:suspect@599.5,-.3,0 |
+N The kitchen sink / was full of dirty glasses / from last night.
+> loft morning est:loft in |  |
+> loft morning mid@ben a18 out | ben:look:suspect@599.5,-.3,0 |
+> loft morning cu@ben out a-18 | ben:look:suspect@599.5,-.3,0 |
+N I walked to the front door / to test the heavy lock.
+> loft morning full@ben a-16 d1.1 f44 | ben:walk:worry@599.6,-.9,0 |
+> loft morning cu@ben a14 in | ben:hold:suspect@599.4,.2,0 |
+N My own apartment key / turned smoothly in the deadbolt / from the inside.
+> loft morning cu@ben a-18 out | ben:hold:shock@599.4,.2,0 |
+> loft morning mid@ben a16 in | ben:look:shock@599.5,-.3,0 |
+> loft morning cu@ben in a-16 | ben:look:shock@599.5,-.3,0 |
+N Leo stood in the hallway / holding a cold glass of whiskey.
+> loft night two@leo>ben a-38 d1.08 f40 | leo:stand:smirk@599.02,.2,45+whiskey ben:stand:shock@599.78,.2,-45 |
+> loft night cu@leo a14 in | leo:look:smirk@599.4,.2,0+whiskey |
+N "Welcome home, stranger," / he whispered in the dark. / "You lost your leverage."
+> loft night cu@leo a-16 out | leo:talk:smirk@599.4,.2,0! |
+> loft night cu@ben a18 in | ben:stand:shock@599.4,.2,0 |
+> loft night two@leo>ben a-38 d1 f40 | leo:talk:smirk@599.02,.2,45! ben:stand:worry@599.78,.2,-45 |
+
+#u654|THE TWO A.M. READ RECEIPT
+mood: sad
+voice: Despina
+cast: ella=woman:12 sam=guy:15
+cover: 0|0.5|EVERY NIGHT|EXACTLY AT 2:14
+say: A lingering digital ghost that refuses to stay asleep.
+ask: Have you ever stared at a screen waiting for someone to reply?
+about: glowing phones, old messages and two a.m. insomnia
+N Every night at 2:14, / my ex reads my last message again. / The phone screen glows / in my dark bedroom.
+> room night cu@ella a14 in | ella:look:sad@599.4,.2,0+phone |
+> room night cu@ella a-16 | ella:look:sad@599.4,.2,0+phone |
+> room night mid@ella a12 out | ella:stand:sad@599.5,-.3,0+phone |
+> room night est:inwin |  |
+N I hold a glass of water. / I watch the dots appear. / "I am still right here," / I had told him.
+> room night cu@ella a-18 in | ella:hold:sad@599.4,.2,0 |
+> room night cu@ella a16 | ella:look:suspect@599.4,.2,0+phone |
+> room night cu@ella a-14 out | ella:talk:sad@599.4,.2,0! |
+> room night mid@ella a12 in | ella:stand:sad@599.5,-.3,0 |
+N Why does he keep looking at it? / Does he miss the quiet kitchen / we shared for three years?
+> room night cu@ella a18 in | ella:look:worry@599.4,.2,0 |
+> room night cu@ella a-12 | ella:look:suspect@599.4,.2,0 |
+> home night est:home |  |
+N I check the profile picture. / It is still his face / looking away from the camera / in a crowded bar.
+> room night cu@ella a16 in | ella:look:sad@599.4,.2,0+phone |
+> bar night cu@sam a-14 | sam:look:suspect@599.4,.2,0 |
+> bar night wide@sam a12 | sam:stand:calm@599.6,-2,0 |
+> bar night est:bar |  |
+N Then one night, / the typing bubble stays up / for four full minutes. / A new name appears.
+> room night cu@ella a-18 in | ella:look:shock@599.4,.2,0+phone |
+> room night cu@ella a14 | ella:look:worry@599.4,.2,0+phone |
+> room night cu@ella a-16 out | ella:look:shock@599.4,.2,0+phone |
+> room night cu@ella a12 in | ella:look:suspect@599.4,.2,0+phone |
+N It is Sam, his younger brother. / He sends no reply. / He just reads every word.
+> room night cu@ella a-14 in | ella:look:sad@599.4,.2,0+phone |
+> room night cu@ella a16 | ella:look:suspect@599.4,.2,0+phone |
+> room night cu@ella a-12 out | ella:look:sad@599.4,.2,0+phone |
+N He does it because Leo left no note. / He wants to know / if anyone saw it coming.
+> room night cu@ella a-16 in | ella:look:sad@599.4,.2,0 |
+> room night cu@ella a14 | ella:look:suspect@599.4,.2,0 |
+> room night cu@ella a-12 out | ella:look:worry@599.4,.2,0 |
+N We are both awake / in different apartments / across the same city / at two in the morning.
+> street night est:street |  |
+> street night wide@sam a14 | sam:stand:sad@-600,1.4,0 |
+> room night mid@ella a-16 out | ella:stand:sad@599.5,-.3,0 |
+> room night est:window |  |
+N Two people staring at a phone. / Two people waiting for a ghost / to come back and speak. / Neither of us types a word.
+> room night cu@ella a14 in | ella:look:sad@599.4,.2,0+phone |
+> street night cu@sam a-16 | sam:look:sad@-600,1.4,0+phone |
+> room night cu@ella a12 out | ella:look:sad@599.4,.2,0 |
+> room night xcu@ella a-14 in | ella:stand:sad@599.4,.2,0 |

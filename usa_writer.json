@@ -215,7 +215,28 @@
   "My Partner's Silent Dinner Hours",
   "My Roommate's Exact Mirror",
   "My Mentor's Upside-Down Desk",
-  "My Neighbor's Inverted Rain"
+  "My Neighbor's Inverted Rain",
+  "The Honest Hour",
+  "The Other Envelope",
+  "The Million Dollar Kiss",
+  "The Second Chair",
+  "The Apology Tour",
+  "The Maid Who Owns the Hotel",
+  "The Blind Date in the Dark",
+  "The Tattoo",
+  "The Last Seen",
+  "The Neighbor Who Borrows Sugar",
+  "The Dance Teacher",
+  "The Cake Was Not for Me",
+  "The Bachelor Party",
+  "Seen by Mistake",
+  "The Coat Check Girl",
+  "The Mint Tea",
+  "The Signed Will",
+  "The Quiet Exit",
+  "The Last Receipt",
+  "The Spare Key",
+  "Read at 2:14"
  ],
  "made": {
   "u500": {
@@ -895,6 +916,96 @@
     "ending": 9,
     "overall": 9
    }
+  },
+  "u650": {
+   "concept": "The Million Dollar Kiss",
+   "cat": "G",
+   "scores": {
+    "hook": 9,
+    "send_it": 8,
+    "tension": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 9,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u651": {
+   "concept": "Seen by Mistake",
+   "cat": "E",
+   "scores": {
+    "hook": 8,
+    "send_it": 9,
+    "tension": 8,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 9,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u652": {
+   "concept": "The Last Receipt",
+   "cat": "B",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "tension": 8,
+    "curiosity": 9,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 9,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 9,
+    "overall": 8
+   }
+  },
+  "u653": {
+   "concept": "The Spare Key",
+   "cat": "F",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "tension": 8,
+    "curiosity": 9,
+    "originality": 7,
+    "emotion": 7,
+    "twist": 8,
+    "logic": 8,
+    "natural_speech": 8,
+    "pictures": 9,
+    "ending": 8,
+    "overall": 8
+   }
+  },
+  "u654": {
+   "concept": "Read at 2:14",
+   "cat": "E",
+   "scores": {
+    "hook": 8,
+    "send_it": 8,
+    "tension": 7,
+    "curiosity": 8,
+    "originality": 7,
+    "emotion": 8,
+    "twist": 8,
+    "logic": 7,
+    "natural_speech": 8,
+    "pictures": 8,
+    "ending": 8,
+    "overall": 8
+   }
   }
  },
  "dropped": {
@@ -1073,11 +1184,31 @@
   "Grandma's Wi-Fi Password": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
   "My Grandma's Clock That Runs Backward": "still too weak: originality, originality",
   "My Roommate's Exact Mirror": "still too weak: hook, send_it, curiosity, originality, twist, logic, ending, overall, originality",
-  "My Neighbor's Inverted Rain": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall"
+  "My Neighbor's Inverted Rain": "still too weak: hook, send_it, curiosity, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Honest Hour": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Other Envelope": "still too weak: send_it, originality, emotion, twist, logic, natural_speech, ending, overall",
+  "The Second Chair": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Apology Tour": "still too weak: originality, emotion, overall",
+  "The Maid Who Owns the Hotel": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Blind Date in the Dark": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Tattoo": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Last Seen": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Neighbor Who Borrows Sugar": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Dance Teacher": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Cake Was Not for Me": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, ending, overall",
+  "The Bachelor Party": "still too weak: send_it, originality, emotion, ending, overall, originality",
+  "The Coat Check Girl": "still too weak: natural_speech, originality",
+  "The Mint Tea": "still too weak: originality, originality",
+  "The Signed Will": "still too weak: hook, send_it, tension, curiosity, originality, emotion, twist, logic, natural_speech, pictures, ending, overall",
+  "The Quiet Exit": "still too weak: originality"
  },
  "again": 1,
  "mends": {
   "u504": 1,
   "u010": 1
+ },
+ "draft": {
+  "concept": "The Voice in the Elevator",
+  "text": "#u655|THE VOICE IN THE ELEVATOR\nmood: mystery\nvoice: Algieba\ncast: dan=man:32 max=porter:12\ncover: 0|0.5|DEAD WIRE|HER VOICE\nsay: A man gets trapped in a hotel lift and hears someone who knows his deepest secret.\nask: Have you ever heard someone on the phone you thought you would never hear again?\nN I got stuck between floors / in the golden elevator / at two in the morning.\nN The emergency button stayed down / with a dull click / against my thumb.\nN A voice came through the speaker / before I could breathe / and said my full name.\nN \"Take your time, Dan,\" / she whispered through the static / with a tired laugh.\nN I gripped my heavy suitcase / and stared up / at the metal ceiling panel.\nN \"Who are you?\" I asked / into the cold wire / while the lights flickered.\nN She didn't answer my question / but asked about the rain / hitting the glass outside.\nN Nobody outside that shaft / could know it was raining / ten floors above the street.\nN The doors slid open / on a quiet hallway / where the porter waited alone.\nN I asked him about the speaker / and the woman on the line / who knew my secrets.\nN He didn't look up / from the brass keycard tray / on the small desk.\nN \"That wire was cut ten years ago,\" / he said without moving / his tired eyes.\nN \"Every man who stands in that lift / hears the one voice / he left behind.\""
  }
 }
