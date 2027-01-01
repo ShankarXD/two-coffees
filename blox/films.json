@@ -129,5 +129,24 @@
 "made": "2027-01-01T19:14Z",
 "mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p008.mp4",
 "jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p008.jpg"
+},
+{
+"id": "p007",
+"title": "PLUS ONE",
+"mood": "motivation",
+"rule": [
+"EVERY KID GETS",
+"ONE POWER"
+],
+"caption": "They got fire, ice and gold. I got the smallest power in the book.",
+"cover": [
+"WORST",
+"POWER EVER"
+],
+"dur": 22.97,
+"voice": "gemini",
+"made": "2027-01-01T21:14Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p007.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p007.jpg"
 }
 ]
