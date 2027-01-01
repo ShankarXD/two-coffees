@@ -19,9 +19,9 @@ def parse(v):
             L.append((c,k))
         o[n]=L
     return o
-def look(L):
+def look(L,role=''):
     d={}
-    for c,k in L: d.update(PUT[k](COL[c]))
+    for c,k in L: d.update(dict(top=COL[c],leg=COL[c],jacket=COL[c]) if k=='suit' and role in('suit','exec') else PUT[k](COL[c])) # their jacket is a piece of its own
     return d
 def said(x):
     """(colour, thing) pairs a sentence names"""

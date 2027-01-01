@@ -11,7 +11,7 @@ def load(idn,f=None):
             for c in l[5:].split(): k,v=c.split('=');v,_,like=v.partition('~');r,_,s=v.partition(':');J['cast'][k]=dict(role=r,seed=int(s or 1),**({'like':like} if like else {}))
         elif l.startswith('wear:'):
             import wear
-            for k,L in wear.parse(l[5:]).items(): J['cast'][k]['look']=wear.look(L)
+            for k,L in wear.parse(l[5:]).items(): J['cast'][k]['look']=wear.look(L,J['cast'][k].get('role',''))
         elif l.startswith('about:'): J['about']=l[6:].strip()
         elif l.startswith('note:'): J['note']=l[5:].strip().split('|')
         elif l.startswith('cover:'): a=l[6:].strip().split('|');J['cover']=dict(shot=int(a[0]),at=float(a[1]),text=a[2:])

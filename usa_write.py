@@ -21,8 +21,8 @@ HOW THE MOST WATCHED ONES ARE BUILT
 - A cut " / " stands between complete phrases of about 3 to 8 words, never inside a phrase. A colour is only named if somebody wears exactly that.
 WHAT RUINS THEM
 - Sweet, harmless stories about kind families, gifts, grandparents, a small good deed. A moral. Poetry (soul, forever, destiny, whisper, echo, shattered). Billionaires in disguise, dreams, ghosts as the answer, coincidence, a twist that needs explaining, an ending that is only nice.
-- Anything explicit: no sex scenes, no undressing, no body parts. Nobody under 21. No drug or drink looks like a good idea, nobody is shown taking it and nothing explains how: we only live through the consequences. No violence, crime as a hero's job, abuse, self-harm, politics, religion, real people, brands, asking for likes, shares or follows."""
-BAD=re.compile(r"\b(nude|nipples?|breasts?|boobs?|moan\w*|orgasm\w*|horny|undress\w*|lingerie|erotic|cocaine|heroin|meth|fentanyl|ketamine|mdma|bong|milligrams?|dealer|teenagers?|high school|underage|schoolgirl)\b",re.I)
+- Anything explicit: no sex scenes, no undressing, no body parts. Nobody under 21. No drug or drink looks like a good idea, nobody is shown taking it and nothing explains how: we only live through the consequences. No violence, crime as a hero's job, abuse, self-harm, suicide or a hint of it, politics, religion, real people, brands, asking for likes, shares or follows."""
+BAD=re.compile(r"\b(nude|nipples?|breasts?|boobs?|moan\w*|orgasm\w*|horny|undress\w*|lingerie|erotic|cocaine|heroin|meth|fentanyl|ketamine|mdma|bong|milligrams?|dealer|teenagers?|high school|underage|schoolgirl|left no note|end(?:ed)? it all|(?:took|take|taking) (?:his|her|their|my) own life|wanted to die)\b",re.I)
 S,ARR,OBJ=W.STR,W.ARR,W.OBJ
 FORM=OBJ(what_really_happened=ARR(S),wrong_idea=S,twist=S,last_line=S,cast=ARR(OBJ(name=S,role=S,number=dict(type='integer'),same_skin_as=S)),paper=ARR(S),title=S,mood=dict(type='string',enum=list(TC.MOODS)),cover_line_1=S,cover_line_2=S,say=S,ask=S,narrator=dict(type='string',enum=['man','funny man','woman','old man']),lines=ARR(S))
 MARKS=['hook','send_it','tension','curiosity','originality','emotion','twist','logic','natural_speech','pictures','ending','overall'];VER=OBJ(what_happened=S,contradictions=S,confusing=S,same_as_earlier=S,**{k:dict(type='integer') for k in MARKS},note=S)
@@ -42,12 +42,16 @@ def tell(c):
 YOUR TASK, a {CAT[c['cat']]}. MOOD: {c['mood']}, which means {MOOD[c['mood']]}. Keep this mood to the last word
 {c['id']}: {c['premise']} First line idea: {c['hook']} First picture: {c['picture']}. Question: {c['question']} People: {c['people']}. Twist: {c['twist']} Ending: {c['ending']}.
 Improve anything that is weak. It can only be shown in: a cocktail bar at night, a hotel floor with a golden elevator, the last train of the night, a penthouse with a view over the city (also an office, a gallery or a wedding hall), a living room with a kitchen table, a suburb street, a bedroom with a window, a diner, a hospital room, a beach. Use two or three of them, the first four most. Over any head a short label can float (a number, a price, an age, DAY 3). Things people can hold: {', '.join(sorted(V['props']-W.STAIRS['props']))}. What cannot be shown is said, with a face as the picture.
-JSON: cast 2 to 6 people, name one short word in small letters (never crowd), role one of {', '.join(sorted(V['roles']-TC.CHILD))} (vera: striking woman in a red dress; lady: woman in an evening dress, the number changes dress and hair; exec: woman in a white suit; suit: man in a suit; guy: man in a sweater, the number changes both; barman; trench: man in a long coat; porter: hotel porter), number 1 to 40, same_skin_as another name for family or a younger self, else "". paper: exactly 3 very short texts if a letter or note is read, else empty. title 3 to 7 words in capitals. cover lines: one hook together, each at most 16 characters. say: caption, 1 or 2 true, curious sentences without a spoiler. ask: one honest question people want to answer. mood: {c['mood']}. narrator: who tells it. lines: 11 to 15 narrated lines, each cut into 1 to 4 pieces with " / " where the picture changes, 135 to 170 spoken words and 32 to 40 pieces in total, count them. Speech in straight double quotes."""
+JSON: cast 2 to 6 people, name one short word in small letters (never crowd), role one of {', '.join(sorted(V['roles']-TC.CHILD))} (vera: striking woman in a red dress; lady: woman in an evening dress, the number changes dress and hair; exec: woman in a white suit; suit: man in a suit; guy: man in a sweater, the number changes both; barman; trench: man in a long coat; porter: hotel porter), number 1 to 40, same_skin_as another name for family or a younger self, else "". paper: exactly 3 very short texts of at most 20 letters each if a letter or note is read, else empty. title 3 to 7 words in capitals. cover lines: one hook together, each at most 16 characters. say: caption, 1 or 2 true, curious sentences without a spoiler. ask: one honest question people want to answer. mood: {c['mood']}. narrator: who tells it. lines: 11 to 15 narrated lines, each cut into 1 to 4 pieces with " / " where the picture changes, 135 to 170 spoken words and 32 to 40 pieces in total, count them. Speech in straight double quotes."""
 def skeleton(j,n):
+    j['paper']=[q if len(q:=W.flat(x))<=22 else q[:23].rsplit(' ',1)[0] for x in(j.get('paper') or [])]
     j2=dict(cast=[dict(q,who='') for q in j['cast']],paper=j.get('paper'),part1={k:j[k] for k in('title','cover_line_1','cover_line_2','say','ask','lines')});j2['part2']=j2['part1']
     b=W.skeleton(j2,'t999')[0].replace('#t999a|',f'#{n}|',1);b=re.sub(r'\nnext:.*','',b);v={'woman':'Despina','old man':'Charon','funny man':'Puck'}.get(j.get('narrator'),'Algieba');m=j.get('mood') if j.get('mood') in TC.MOODS else 'drama';return b.replace('\ncast:',f'\nmood: {m}\nvoice: {v}\ncast:',1)
 def problems(b):
     P=[p for p in TC.check(b) if not((m:=re.search(r': (\d+) spoken words',p)) and 110<=int(m[1])<=185 or (m:=re.search(r': (\d+) cuts',p)) and 24<=int(m[1])<=45)]
+    for l in b.split('\n'):
+        m=re.search(r' two@\w+>\w+ ',l);x=[float(v) for v in re.findall(r'@(-?\d+\.?\d*),',l)]
+        if m and len(x)>1 and not .35<=abs(x[0]-x[1])<=1.1: P.append(f'{W.ident(b)}: "{l[:70]}" has two people too far apart or too close, use the numbers of the guide')
     return P+[f'the word "{m[0]}" is not allowed' for m in [*W.BAN.finditer(b),*BAD.finditer(b)]]
 def guide():
     g=W.guide().replace("#t500a|TITLE","#u500|TITLE").replace("Each part is text like this","The story is text like this").replace("next: is next on this page      (part a only)\n","mood: love\nvoice: Algieba      (both lines stay as they are)\n")
@@ -74,6 +78,29 @@ def tidy(t,n,old):
         elif l.startswith('cover:'): l='cover: '+'|'.join(x.strip() for x in l[6:].split('|'))
         o.append(l)
     b=W.fix('\n'.join(o));return b if len(W.spoken(b).split())>=.7*len(W.spoken(old).split()) else old
+def pairs(b): return re.findall(r'^N (.*)((?:\n>.*)*)',b,re.M)
+def near(a,b): import difflib;return difflib.SequenceMatcher(None,W.words(a),W.words(b)).ratio()
+def keepwords(x,old,least=1.01):
+    """the director and the repairer may only touch the pictures: every line gets the words back that the editor approved"""
+    X,O=x.split('\n'),[l for l in old.split('\n') if l.startswith('N ')];n=[i for i,l in enumerate(X) if l.startswith('N ')]
+    if len(n)!=len(O): raise W.Bad(f'the director changed the story ({len(O)} lines became {len(n)})')
+    for i,l in zip(n,O):
+        if near(X[i],l)<least or X[i].count(' / ')!=l.count(' / '): X[i]=l
+    for k in('say','ask','mood','voice','note'):
+        h=next((l for l in old.split('\n') if l.startswith(k+':')),None)
+        if h: X=[h if l.startswith(k+':') else l for l in X]
+    t=old.split('\n')[0].split('|')[1];X[0]=X[0].split('|')[0]+'|'+t;return '\n'.join(X)
+LAST=OBJ(retold=S,unexplained=S,last_line_lands=dict(type='integer'),complete=dict(type='boolean'),makes_sense=dict(type='integer'),spelling=S,dark=S)
+def proof(b):
+    """somebody who knows nothing about the plan reads the finished text one last time"""
+    j=W.js(W.ask('You see this short film for the first time, tired, on a phone. You know nothing about it.\n\n'+words(b)+'\n\nCover: '+W.head(b,'cover')+'\nCaption: '+W.head(b,'say')+"""
+
+retold: what really happened, in two sentences. unexplained: every person, thing or sentence that is never explained or has nothing to do with the rest, else "". last_line_lands 1 to 10: is the last line a real ending that hits, and not just where the text stops? complete: is the question of the first line answered? makes_sense 1 to 10. spelling: words that are misspelled or cut off, in the cover and caption too, else "". dark: the sentence that hints at suicide, self-harm or abuse, or makes a drug look good, else "". Be honest, most first versions fail.""",.1,LAST))
+    no=lambda k:not str(j.get(k) or '').strip() or re.match(r'(none|no\b|n/a|nothing)',str(j[k]).strip(),re.I);F=[]
+    if not no('dark'): raise W.Bad('too dark: '+str(j['dark'])[:90])
+    if not j.get('complete') or int(j['last_line_lands'])<8 or int(j['makes_sense'])<8: F.append(f"not clear or no real ending ({j['makes_sense']}, {j['last_line_lands']}): {str(j.get('unexplained') or j.get('retold'))[:160]}")
+    if not no('spelling'): F.append('spelling: '+str(j['spelling'])[:90])
+    return F
 def judge(b):
     r=random.choice(hand());j=W.js(W.ask('You are the strictest story editor of a studio whose short dramas are watched by millions of American grown-ups. You turn most stories down. A sweet, harmless story with kind people and a nice ending is a 3: nobody sends it.\n\nThis one was made, it is an 8 to 9 everywhere:\n\n'+words(r)+'\n\nThis one was refused, a 2 to 3 everywhere:\n\n'+W.WEAK+'\n\nEARLIER STORIES: '+'; '.join(W.title(x)+': '+W.head(x,'say') for x in stories()[-200:])+'\n\nJUDGE THIS ONE\n\n'+words(b)+"""
 
@@ -95,12 +122,21 @@ def write(c,n,say=print,keep=lambda b:None,b=None):
         say('  rewrite:',note[:220]);b=skeleton(W.js(W.ask(tell(c)+'\n\nYOUR LAST VERSION WAS SENT BACK\n\n'+words(b)+'\n\nSCORES, all must reach 8: '+json.dumps(s)+'\nTHE EDITOR SAYS: '+note+'\n\nSolve the cause, keep what works, give the complete JSON.',.8,FORM)),n);keep(b)
     if any(len(g&W.grams(W.spoken(b)))>3 for g in G): raise W.Bad('repeats sentences of an earlier story')
     ex='A COMPLETE REFERENCE STORY (use none of its events)\n\n'+random.choice(hand())
-    if not drawn: b=tidy(W.ask('You are the director of narrated 3D films with toy-like people.\n\n'+guide()+'\n\n'+ex+'\n\nYOUR TASK. Put one > line under each N line for every piece of it. Keep the words. Set cover: to the shot with the strongest face. Answer with the complete story as plain text in this format, nothing else.\n\n'+b,.7),n,b)
+    script=b
+    if not drawn:
+        F=proof(b)
+        if F:
+            say('  last reading:',' '.join(F)[:220]);b=skeleton(W.js(W.ask(tell(c)+'\n\nYOUR LAST VERSION\n\n'+words(b)+'\n\nSOMEBODY WHO SAW IT FOR THE FIRST TIME SAYS: '+' '.join(F)+'\n\nRepair exactly that, keep everything that works, give the complete JSON.',.6,FORM)),n);keep(b);script=b;F=proof(b)
+            if F: raise W.Bad('last reading: '+' '.join(F))
+        b=tidy(W.ask('You are the director of narrated 3D films with toy-like people.\n\n'+guide()+'\n\n'+ex+'\n\nYOUR TASK. Put one > line under each N line for every piece of it. Keep the words. Set cover: to the shot with the strongest face. Answer with the complete story as plain text in this format, nothing else.\n\n'+b,.7),n,b);b=keepwords(b,script)
     if '\n>' in b: keep(b)
     for go in range(4):
         P=problems(b)
         if not P: return b,s
+        older=b
         say(f'  repair {go+1}: {len(P)}, first: {P[0][:140]}');x=tidy(W.ask('You repair a story file.\n\n'+guide()+'\n\n'+ex+'\n\nTHE FILE\n\n'+b+'\n\nPROBLEMS (shots are counted from 0)\n- '+'\n- '.join(P[:50])+'\n\nRepair them, change nothing else, answer with the complete file as plain text.',.3),n,b)
+        try: x=keepwords(x,older,.8)
+        except W.Bad: continue
         if len(problems(x))<=len(P): b=x
     P=problems(b)
     if P: raise W.Bad(f'{len(P)} mistakes left: {P[0][:100]}')
