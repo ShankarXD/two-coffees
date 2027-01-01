@@ -98,6 +98,48 @@ def master(x,sr=SR,target=-14.,ceil=-1.6):
         if abs(d)<.15: break
         g*=db(d)
     tp=max(np.abs(resample_poly(y[:,k],4,1)).max() for k in(0,1));return y*min(1,c/tp)
+MAP=dict(whoosh=('whoosh',0),impact=('hit',0),boom=('big',0),thunder=('thunder',0),pop=('pop',-3),boing=('bounce',0),chop=('crack',-3),splash=('splash',0),rain=('rain',-6),cash=('cash',-1),coins=('coin',-1),sparkle=('twinkle',-3),laugh=('laugh_one',0),slip=('faller',-4),ding=('ding_soft',-3),buzzer=('alarm',-4),typing=('typing',-4),
+    notification=('ding',-4),clock_tick=('clock',-4),heartbeat=('heart',0),riser=('riser1',-3),crowd_cheer=('cheer',-1),step=('tap',-6),explosion=('big',1),punch=('hit',1),camera=('shutter',-3),fail_trombone=('fail',-2),magic=('twinkle',-2))
+LONG=('rain','clock','heart','typing','cheer','laugh','applause','roar')
+def loud(x,sr=SR,w=.05):
+    e=(x**2).mean(1);k=max(1,min(len(e),int(w*sr)));return float(np.sqrt(max(uniform_filter1d(e,k,mode='constant').max(),1e-14)))
+def track(L,dur,seed=0,sr=SR,ref=.17):
+    """[{t,type or kit name,gain 0..1 or db,pan,dur}] -> stereo effects"""
+    n=int(dur*sr);o=np.zeros((n,2));last={}
+    for i,e in enumerate(L):
+        k,g=MAP.get(e['type'],(e['type'],0));t=float(e['t']);q=fx(k,seed*3+i,sr)
+        if not q or t>=dur or t-last.get(k,-9)<.07: continue
+        last[k]=t;x,sy=q;d=e.get('dur')
+        if k=='riser1' and d and d>1.4: q=fx('riser2' if d<3 else 'riser4',seed+i,sr) or q;x,sy=q;sy=sy-d   # a riser is given by its start
+        elif k=='riser1': sy=sy-(d or 1.0)
+        if d and k in LONG:
+            m=int(d*sr);c=int(.3*sr);L0=x
+            while len(x)<m: w=np.linspace(0,1,c)[:,None];x=np.concatenate([x[:-c],x[-c:]*(1-w)+L0[:c]*w,L0[c:]])
+            x=x[:m].copy();f=min(m//3,int(.25*sr));x[-f:]*=np.linspace(1,0,f)[:,None]
+        p=np.clip(.5+.5*float(e.get('pan') or 0)*.7,0,1);y=x*ref/loud(x,sr)*db(g+float(e.get('db') or 0))*float(1 if e.get('gain') is None else max(0,e['gain']))*np.array([np.cos(p*np.pi/2),np.sin(p*np.pi/2)])*1.41
+        j=int((t-sy)*sr);y=y[max(0,-j):];j=max(0,j);y=y[:n-j];o[j:j+len(y)]+=y
+    return o
+def bake(f):
+    """for the engines that are not written in Python: a JSON plan in, sound files out. {dur,seed,groups,bpm,peak,drops,sfx,rest,music,fx,full,target}"""
+    J=json.load(open(f))
+    if not ready(): raise SystemExit('no kit')
+    D=J['dur'];n=int(D*SR);S=int(J.get('seed',1));m,i=bed(J['groups'],S,D,bpm=J.get('bpm'),peak=J.get('peak'),tail=.4);m=np.pad(m[:n],((0,n-len(m[:n])),(0,0)));e=np.sqrt(uniform_filter1d((m**2).mean(1),SR)+1e-12);m*=.17/np.percentile(e,80)
+    x=track(J.get('sfx',[]),D,S)
+    if J.get('rest') and os.path.exists(J['rest']): r=read(J['rest'])[:n];k=loud(r);x[:len(r)]+=r*(.13/k if k>1e-4 else 0)
+    for q in J.get('drops') or []: # a big moment gets weight underneath
+        z=fx('sub',S,SR)
+        if z and .3<q<D-.2: y=z[0]*.17/loud(z[0])*db(-3);j=max(0,int((q-z[1])*SR));y=y[:n-j];x[j:j+len(y)]+=y
+    en=uniform_filter1d(maximum_filter1d(np.abs(x).max(1),int(.03*SR)),int(.08*SR));duck=1-.5*np.minimum(1,en/.3)
+    for name,y in(('music',m),('fx',x)):
+        if J.get(name): sf.write(J[name],y*min(1,.9/max(1e-6,np.abs(y).max())),SR,subtype='PCM_16')
+    if J.get('voice'): # narrated: a studio voice on top, music and effects lean back exactly while it speaks
+        with tempfile.TemporaryDirectory() as d: subprocess.run(['ffmpeg','-y','-v','error','-i',J['voice'],'-ac','1','-ar',str(SR),d+'/v.wav'],check=True);v=sf.read(d+'/v.wav')[0][:n]
+        v=polish(np.pad(v,(0,n-len(v))),SR);h=np.random.default_rng(3).normal(size=(int(.4*SR),2))*np.exp(-np.arange(int(.4*SR))/SR*12)[:,None];h/=np.sqrt((h**2).sum(0))
+        from scipy.signal import oaconvolve
+        on=np.sqrt(uniform_filter1d(v*v,int(.05*SR))+1e-14)>.018;k=uniform_filter1d(maximum_filter1d(on.astype(float),int(.62*SR)),int(.24*SR));full=m*(1-(1-db(-9.5))*k)[:,None]+x*.85*(1-(1-db(-4.5))*k)[:,None]+v[:,None]+np.stack([oaconvolve(v,h[:,c])[:n] for c in(0,1)],1)*.035
+    else: full=m*duck[:,None]*.95+x
+    if J.get('full'): sf.write(J['full'],master(full,SR,J.get('target',-14)),SR,subtype='PCM_16')
+    print('music',i['id'],i['bpm'],'x',i['rate'],'|',len(J.get('sfx',[])),'effects')
 def get():
     """fetch the kit once (GitHub keeps it for all pages). Without it every page goes on with its old sound, so a bad connection never stops a reel"""
     import tarfile,urllib.request,time
@@ -112,3 +154,4 @@ def get():
 if __name__=='__main__':
     import sys
     if sys.argv[1:]==['get']: get()
+    elif sys.argv[1:2]==['bake']: bake(sys.argv[2])
