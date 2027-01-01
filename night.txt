@@ -81,7 +81,7 @@ N "She's different," he told me. / "She's quick. She's dangerous. / You have to 
 > home night mid@max a12 in | max:point:happy@599.5,-.3,0! |
 > home night cu@me a-14 out | me:stand:shock@599.4,.2,0 |
 N So I met her. / At the best bar in town. / And she was... quiet.
-> bar night full@me a18 d1.1 in | me:walk:happy@599.6,-2.0,0 |
+> bar night full@me a18 d1.1 f44 in | me:walk:happy@599.6,-.9,0 |
 > bar night est:bar | |
 > bar night cu@lena a16 in | lena:stand:worry@599.4,.2,0 |
 N I said something stupid. / She said something stupid. / Then nobody said anything.
@@ -185,7 +185,7 @@ cover: 2|0.5|3 YEARS|WHO PAYS?
 say: For three years a stranger has paid for my drink, every single Friday. Last week I hid behind the curtain to see who it was.
 ask: What would you write on that wall?
 N For three years, / somebody has paid for my drink. / Every Friday. Never a name.
-> bar night full@me a14 d1.1 in | me:walk:calm@599.6,-2.0,0 |
+> bar night full@me a14 d1.1 f44 in | me:walk:calm@599.6,-.9,0 |
 > bar night mid@me a-16 | me:hold:suspect@599.5,-.3,0+cocktail |
 > bar night mid@me a12 in | me:shrug:worry@599.5,-.3,0 |
 N The barman won't tell me. / "An admirer," he says.
@@ -196,10 +196,10 @@ N I thought it was the man / with the expensive watch. / It wasn't. I asked. He 
 > bar night cu@me a16 in | me:stand:flirt@599.4,.2,0 |
 > bar night cu@me a-18 out | me:stand:shock@599.4,.2,0 |
 N So last Friday, / I hid behind the curtain.
-> bar night full@me a14 d1.1 in | me:sneak:suspect@599.6,-2.0,0 |
+> bar night full@me a14 d1.1 f44 in | me:sneak:suspect@599.6,-.9,0 |
 > bar night cu@me a-16 | me:peek:suspect@599.4,.2,0 |
 N At nine, a woman walked in. / Red dress. Fast heels. / She put down the money and turned to go.
-> bar night full@bride a12 d1.1 in | bride:walk:smirk@599.6,-2.0,0 |
+> bar night full@bride a12 d1.1 f44 in | bride:walk:smirk@599.6,-.9,0 |
 > bar night mid@bride a-14 out | bride:stand:smirk@599.5,-.3,0 |
 > bar night two@bride>bar a-44 d1.08 f40 in | bride:give:calm@599.02,.2,45 bar:stand:calm@599.78,.2,-45 |
 N I grabbed her arm. / "Do I know you?" / "No," she said. "But you know Daniel."
@@ -435,7 +435,7 @@ cover: 1|0.5|SHE STOLE|MY WALLET
 say: The most beautiful woman I ever met stole my wallet. The next day it came back with more money in it.
 ask: What is the one thing you would let somebody steal?
 N The most beautiful woman I ever met / stole my wallet. / I didn't even notice.
-> bar night full@vera a14 d1.1 in | vera:walk:flirt@599.6,-2.0,0 |
+> bar night full@vera a14 d1.1 f44 in | vera:walk:flirt@599.6,-.9,0 |
 > bar night xcu@vera a-16 | vera:stand:flirt@599.4,.2,0 |
 > bar night cu@me a12 in | me:stand:tender@599.4,.2,0 |
 N The next morning it came back. / With two hundred dollars more / than before.
@@ -504,7 +504,7 @@ N "Nobody passes," said Jade. / "I'm sorry in advance."
 > bar night xcu@me a18 in | me:stand:worry@599.4,.2,0 |
 N I hid in the corner. / She walked over like a movie.
 > bar night cu@me a-12 | me:peek:worry@599.4,.2,0 |
-> bar night full@jade a16 d1.1 in | jade:walk:flirt@599.6,-2.0,0 |
+> bar night full@jade a16 d1.1 f44 in | jade:walk:flirt@599.6,-.9,0 |
 N "Is this seat taken?" / "Yes," said Ben. / "By my jacket."
 > bar night cu@jade a-18 out | jade:talk:flirt@599.4,.2,0! |
 > bar night cu@ben a14 in | ben:talk:calm@599.4,.2,0! |
@@ -522,7 +522,7 @@ N He talked about me / for forty minutes. / Jade forgot to flirt.
 > bar night cu@me a-16 | me:stand:cry@599.4,.2,0 |
 > bar night cu@jade a12 in | jade:down:sad@599.4,.2,0 |
 N She came back to my table. / She gave me back the money. / Her eyes were wet.
-> bar night full@jade a-14 d1.1 out | jade:walk:sad@599.6,-2.0,0 |
+> bar night full@jade a-14 d1.1 f44 out | jade:walk:sad@599.6,-.9,0 |
 > bar night two@jade>me a-44 d1 f40 in | jade:give:sad@599.02,.2,45+wallet me:stand:tender@599.78,.2,-45 |
 > bar night xcu@jade a-12 | jade:stand:cry@599.4,.2,0 |
 N "He passed," she said. / "I didn't. / Nobody ever looked at me like that."
@@ -617,7 +617,7 @@ say: I found out the most charming man in the city had bet a thousand dollars on
 ask: Would you have opened the envelope?
 note: MY BET|$1,000|SHE WON'T
 N The most charming man in the city / bet a thousand dollars / on my heart.
-> bar night full@jack a14 d1.1 in | jack:walk:flirt@599.6,-2.0,0 |
+> bar night full@jack a14 d1.1 f44 in | jack:walk:flirt@599.6,-.9,0 |
 > bar night two@jack>pal a-38 d1.08 f40 | jack:give:smirk@599.02,.2,45+wallet pal:stand:smirk@599.78,.2,-45 |
 > bar night xcu@me a12 in | me:stand:angry@599.4,.2,0 |
 N His friend told me. / "Thirty days," he said. / "Jack always wins."
@@ -639,7 +639,7 @@ N Day fifteen, we danced / in the kitchen, / and I forgot about the money.
 N That was not in the plan.
 > bar night cu@me a-18 out | me:look:worry@599.4,.2,0 |
 N Day thirty. Same bar. / Ice in my voice. / "I know about the bet," I said.
-> bar night full@me a14 d1.1 in | me:walk:suspect@599.6,-2.0,0 |
+> bar night full@me a14 d1.1 f44 in | me:walk:suspect@599.6,-.9,0 |
 > bar night xcu@me a-16 | me:stand:suspect@599.4,.2,0 |
 > bar night cu@me a12 in | me:talk:angry@599.4,.2,0! |
 N Jack went white. / He put an envelope on the bar. / "Then you should read it."
@@ -793,7 +793,7 @@ cover: 1|0.5|HE NEVER|DRINKS IT
 say: Every night the same man orders the best whiskey in the house. And every night he leaves it there, full.
 ask: Who sat next to you on your hardest night?
 N Every night, a man orders / the best whiskey in the bar. / And he never drinks it.
-> bar night full@old a14 d1.1 in | old:walk:calm@599.6,-2.0,0 |
+> bar night full@old a14 d1.1 f44 in | old:walk:calm@599.6,-.9,0 |
 > bar night mid@old a-16 | old:hold:calm@599.5,-.3,0+whiskey |
 > bar night xcu@old a12 in | old:look:suspect@599.4,.2,0 |
 N He sits. He looks at it. / One hour. / Then he pays, and goes home.
@@ -840,7 +840,7 @@ N We sat there together. / One hour. / Two full glasses.
 > bar night cu@bar a-16 | bar:stand:tender@599.4,.2,0 |
 N That was four years ago. / Last night, a young man sat down / and stared at his drink.
 > bar night mid@me a12 in | me:stand:calm@599.5,-.3,0 |
-> bar night full@kid a-14 d1.1 out | kid:walk:sad@599.6,-2.0,0 |
+> bar night full@kid a-14 d1.1 f44 out | kid:walk:sad@599.6,-.9,0 |
 > bar night mid@kid a18 in | kid:hold:sad@599.5,-.3,0+whiskey |
 N I didn't turn my head. / "How long?" I said.
 > bar night xcu@me a-12 | me:stand:tender@599.4,.2,0 |
@@ -1032,7 +1032,7 @@ cover: 2|0.5|ONE NIGHT|A YEAR
 say: For fourteen years we met in the same bar, on the same night. We had one rule, and this year I wanted to break it.
 ask: Who would you meet if you only had one night a year?
 N Every third of March, / I meet the same woman / in the same bar.
-> bar night full@me a14 d1.1 in | me:walk:happy@599.6,-2.0,0 |
+> bar night full@me a14 d1.1 f44 in | me:walk:happy@599.6,-.9,0 |
 > bar night mid@me a-16 | me:stand:flirt@599.5,-.3,0 |
 > bar night mid@eva a12 in | eva:hipshand:flirt@599.5,-.3,0 |
 N One night a year. / Fourteen years. / One rule: no phone numbers.
@@ -1056,14 +1056,14 @@ N This year, I was done lying. / I was free. / I had a ring in my pocket.
 > street night cu@me a14 in | me:stand:happy@-600,1.4,0 |
 > bar night mid@me a-16 | me:hold:tender@599.5,-.3,0+ring |
 N I came early. / I ordered two glasses. / Nine o'clock. Ten. Midnight.
-> bar night full@me a12 d1.1 in | me:walk:happy@599.6,-2.0,0 |
+> bar night full@me a12 d1.1 f44 in | me:walk:happy@599.6,-.9,0 |
 > bar night mid@me a-14 out | me:hold:happy@599.5,-.3,0+whiskey |
 > bar night xcu@me a18 in | me:look:worry@599.4,.2,0 |
 N She had never been late. / Not once in fourteen years.
 > bar night cu@me a-12 | me:look:sad@599.4,.2,0 |
 > bar night est:bar in | |
 N The barman sat down next to me. / He had never done that before.
-> bar night full@bar a-18 d1.1 out | bar:walk:sad@599.6,-2.0,0 |
+> bar night full@bar a-18 d1.1 f44 out | bar:walk:sad@599.6,-.9,0 |
 > bar night two@bar>me a-44 d1.08 f40 in | bar:stand:sad@599.02,.2,45 me:stand:worry@599.78,.2,-45 |
 N "She came in January," he said. / "She was very thin. / She asked me to keep this for you."
 > bar night cu@bar a-16 | bar:talk:sad@599.4,.2,0! |
@@ -1078,7 +1078,7 @@ N "I never had one to give. / But I had fourteen nights. / And they were all you
 > bar night two@eva>me a-44 d1 f40 in | eva:dance:happy@599.14,.2,45 me:dance:happy@599.64,.2,-45 | flashback
 > bar night xcu@me a-16 | me:stand:cry@599.4,.2,0 |
 N I still go, every third of March. / Two glasses. / I'm happy now, I tell her. / And I lie.
-> bar night full@me a12 d1.1 in | me:walk:sad@599.6,-2.0,0 |
+> bar night full@me a12 d1.1 f44 in | me:walk:sad@599.6,-.9,0 |
 > bar night mid@me a-14 out | me:hold:sad@599.5,-.3,0+whiskey |
 > bar night cu@me a18 in | me:talk:tender@599.4,.2,0! |
 > bar night xcu@me a-12 | me:stand:cry@599.4,.2,0 |
@@ -1104,7 +1104,7 @@ N I told her she was wrong. / She smiled at me / like I was sick.
 > train night cu@ana a-18 out | ana:stand:tender@599.4,.2,0 |
 > train night xcu@ana a14 in | ana:look:suspect@599.4,.2,0 |
 N On Tuesday, at a bar / I'd never been to, / the barman poured my drink.
-> bar night full@me a-16 d1.1 | me:walk:calm@599.6,-2.0,0 |
+> bar night full@me a-16 d1.1 f44 | me:walk:calm@599.6,-.9,0 |
 > bar night cu@me a12 in | me:look:suspect@599.4,.2,0 |
 > bar night mid@bar a-14 out | bar:give:smirk@599.5,-.3,0+whiskey |
 N "The usual, Michael?" / It was my usual.

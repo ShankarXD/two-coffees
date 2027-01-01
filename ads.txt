@@ -33,14 +33,14 @@ voice: Algieba
 cover: 0|0.5|NINE YEARS|ONE TABLE
 say: sample
 N This man has eaten here / every day for nine years. / Nobody knows his name.
-> diner night full@man a14 d1.1 in | man:walk:happy@599.6,-2.0,0 |
+> diner night full@man a14 d1.1 f44 in | man:walk:happy@599.6,-.9,0 |
 > diner night mid@man a-16 | man:stand:happy@599.5,-.3,0 |
 > diner night two@wait>man a-44 d1 f40 in | wait:shrug:smirk@599.02,.2,45 man:stand:happy@599.78,.2,-45 |
 N His doctor told him to stop. / His doctor now sits at table four.
 > diner night cu@doc a-14 out | doc:talk:angry@599.4,.2,0! |
 > diner night mid@doc a18 in | doc:hold:happy@599.5,-.3,0+tray |
 N His ex-wife came / to get him back. / She tried the pie.
-> diner night full@ex a-12 d1.1 | ex:walk:angry@599.6,-2.0,0 |
+> diner night full@ex a-12 d1.1 f44 | ex:walk:angry@599.6,-.9,0 |
 > diner night cu@ex a16 in | ex:talk:angry@599.4,.2,0! |
 > diner night xcu@ex a-18 out | ex:stand:shock@599.4,.2,0 |
 N She forgot what she came for.
