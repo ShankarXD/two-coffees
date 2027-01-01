@@ -1,7 +1,7 @@
 #p102|SHADOW STEPS
 mood: motivation
 rule: ONLY WALK|ON SHADOWS
-cast: me=hero oldman=oldman guy=guy girl=girl friend=friend mayor=mayor
+cast: me=hero oldman=oldman guy=guy girl=girl friend=rival mayor=mayor
 music: 0=fun 12=tense 16=phonk 25=heart
 cover: 16|0.5|MAKE YOUR|OWN PATH
 caption: If the sun is out, you are trapped. Unless you bring your own shade.
