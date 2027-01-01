@@ -16,7 +16,7 @@ N Some people jump / from tree to tree.
 > town day cu@guy a10 | guy:stand:shock@0,0 |
 N Others follow / a slow car.
 > street day cu@girl a10 | girl:stand:calm@0,0 | s=no
-> street day wide@girl,car a70 d.85 | *car@0,1.2%z=0>2%lin girl:sneak:worry@0,-2%z=-3.2>-1.2 |
+> street day wide@girl,car a48 d.9 | *car@0,1.2%z=0>2%lin girl:sneak:worry@0,-2%z=-3.2>-1.2 |
 N But at noon, / the shadows shrink.
 > town day high@crowd a0 | crowd8:stand:worry@0,0 | s=shrink
 > town day cu@crowd a0 | crowd3:gasp:shock@0,0,0,1.1,3 | s=fail
