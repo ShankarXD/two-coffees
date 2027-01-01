@@ -1,0 +1,20 @@
+[
+{
+"id": "p002",
+"title": "EVERY LIE MAKES YOUR HEAD GROW",
+"mood": "comedy",
+"rule": [
+"EVERY LIE",
+"GROWS YOUR HEAD"
+],
+"caption": "One small lie is fine. Nobody notices one small lie. Right?",
+"cover": [
+"HE LIED"
+],
+"dur": 26.05,
+"voice": "gemini",
+"made": "2027-01-01T17:33Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p002.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p002.jpg"
+}
+]
