@@ -25,7 +25,7 @@ export const PROP={
  apple(){const g=grp();box(g,.2,.19,.2,mat('#ff3b3b',P),0,.12,.06,.06);box(g,.03,.08,.03,'#5b3420',0,.25,.06,.005);return g},
  flowers(){const g=grp();box(g,.07,.28,.07,mat('#2f9e55'),0,.05,.05,.01);for(let i=0;i<6;i++)box(g,.13,.13,.13,mat(['#ff6fae','#ffe14d','#ff4d4d'][i%3],P),cos(i*2.4)*.11,.28+.05*(i%3),.05+sin(i*2.4)*.11,.03);return g},
  balloon(){const g=grp();box(g,.01,1,.01,'#fff',0,.55,.04,.001);box(g,.42,.5,.42,mat('#ff4d4d',{roughness:.2}),0,1.28,.04,.16);return g},
- umbrella(){const g=grp();box(g,.03,1.05,.03,'#3a3f52',0,.5,0,.005);const t=mat('#ff4d4d',P);box(g,1.25,.09,1.25,t,0,1.02,0,.02);box(g,.8,.1,.8,t,0,1.11,0,.02);box(g,.3,.1,.3,mat('#fff'),0,1.2,0,.02);return g},
+ umbrella(){const g=grp(),q=grp(g,.2,0,0);box(q,.045,1.75,.045,'#3a3f52',-.2,.72,0,.005);const t=mat('#ff4d4d',P);box(q,1.7,.1,1.7,t,0,1.58,0,.02);box(q,1.1,.12,1.1,t,0,1.69,0,.02);box(q,.45,.12,.45,mat('#fff'),0,1.79,0,.02);return g},
  lantern(){const g=grp();box(g,.18,.22,.18,E('#ffc45a',2.6),0,-.16,.04,.02);for(const y of[-.03,-.29])box(g,.22,.04,.22,'#2b2f3a',0,y,.04,.01);return g},
  dumbbell(){const g=grp(),m=mat('#2b2f3a',P);cyl(g,.03,.03,.5,mat('#c8d2e0',{metalness:.5,roughness:.3}),0,0,.04,8).rotation.z=PI/2;for(const s of[-1,1])box(g,.12,.3,.3,m,s*.24,0,.04,.03);return g},
  barbell(){const g=grp(),m=mat('#e63b4e',P);cyl(g,.035,.035,2.3,mat('#c8d2e0',{metalness:.5,roughness:.3}),.26,.05,0,8).rotation.z=PI/2;for(const s of[-1,1]){box(g,.13,.72,.72,m,.26+s*.92,.05,0,.06);box(g,.1,.5,.5,mat('#2b2f3a',P),.26+s*1.06,.05,0,.05)}return g},
