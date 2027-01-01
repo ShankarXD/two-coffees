@@ -16,5 +16,23 @@
 "made": "2027-01-01T17:33Z",
 "mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p002.mp4",
 "jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p002.jpg"
+},
+{
+"id": "p001",
+"title": "EVERYONE CAN SEE YOUR FAILS",
+"mood": "motivation",
+"rule": [
+"EVERYONE CAN SEE",
+"YOUR FAILS"
+],
+"caption": "The highest number in town belonged to me. I was ashamed of it, until contest day.",
+"cover": [
+"1,204 FAILS"
+],
+"dur": 26.93,
+"voice": "gemini",
+"made": "2027-01-01T17:43Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p001.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p001.jpg"
 }
 ]
