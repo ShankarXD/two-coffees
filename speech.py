@@ -9,7 +9,7 @@ def post(u,d):
     r=urllib.request.Request(u,json.dumps(d).encode(),{'Content-Type':'application/json','x-goog-api-key':KEY});return json.load(urllib.request.urlopen(r,timeout=240))
 def request(m,turns,voices,direction):
     sp=list(dict.fromkeys(t['sp'] for t in turns))
-    if m.startswith('gemini-2.5'):
+    if m.startswith('gemini-2.5') or '-3.1-' in m:   # 3.1 takes its directions as text only
         text=direction+'\n\n'+'\n'.join((f"{t['sp']}: " if len(sp)>1 else '')+t['text'] for t in turns);vc=lambda v:dict(prebuiltVoiceConfig=dict(voiceName=v))
         sc=dict(multiSpeakerVoiceConfig=dict(speakerVoiceConfigs=[dict(speaker=s,voiceConfig=vc(voices[s])) for s in sp])) if len(sp)>1 else dict(voiceConfig=vc(voices[sp[0]]))
         r=post(f'{G}/models/{m}:generateContent',dict(contents=[dict(parts=[dict(text=text)])],generationConfig=dict(responseModalities=['AUDIO'],speechConfig=sc)))

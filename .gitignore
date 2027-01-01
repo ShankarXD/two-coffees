@@ -6,3 +6,5 @@ vrm/
 *.bin
 __pycache__/
 *.log
+soundkit/
+soundkit.tar

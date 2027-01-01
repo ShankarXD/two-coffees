@@ -1,6 +1,6 @@
-"""Music, sound effects and final mix for the narrated 3D town stories. Everything is synthesised here.
+"""Music, sound effects and final mix for the narrated 3D town stories. Music and effects come from the sound kit (kit.py); without the kit everything is synthesised here.
 python3 tscore.py out/ID.json   reads out/ID.json + out/ID.voice.wav, writes out/ID.wav (44.1 kHz stereo)"""
-import sys,json,re,numpy as np,soundfile as sf
+import sys,json,re,os,numpy as np,soundfile as sf,kit
 from scipy.signal import butter,sosfilt,lfilter,fftconvolve,resample_poly
 from scipy.ndimage import uniform_filter1d,maximum_filter1d
 SR=44100;TAU=2*np.pi;R=np.random.default_rng(1)
@@ -354,19 +354,77 @@ def effects(J,D,n,vr):
         if k in LONG and E and E[-1][1]==k and t-E[-1][0]-E[-1][2]<.3:E[-1][2]=max(E[-1][2],t+v-E[-1][0])
         elif not (k not in LONG and E and E[-1][1]==k and t-E[-1][0]<.09):E.append([t,k,v])
     big=[t for t,k,_ in E if k in('thunder','crash','hit','bell')]
+    if kit.ready(): # the yellow word bubbles pop, and the last line lands
+        q=-9
+        for s in J['shots']:
+            if '#' in s['do'] and s['t0']-q>2.2 and s['t0']>.4 and all(abs(s['t0']-t)>.5 for t in big): E.append([s['t0']+.06,'pop',.3]);q=s['t0']
     for i,s in enumerate(J['shots'][1:],1):
         if i%3==0 and all(abs(s['t0']-t)>.35 for t in big):E.append([s['t0']-.3,'whoosh',.5])
     run=0;prev={}
     for t,k,v in sorted(E):
         near_=t-prev.get(k,-9);run=run+1 if k=='pop' and near_<.4 else (run if k!='pop' else 0);prev[k]=t
-        x=MAKE[k](*((min(v,D-t),) if k in LONG else (run,) if k=='pop' else (v,)));g=vr*db(LEVEL[k][0])/loud(x,.2 if k in LONG or k in('thunder','crash') else .05)
+        K=kmake(k,min(v,D-t),run,t) if kit.ready() else None;x,sy=K if K else (MAKE[k](*((min(v,D-t),) if k in LONG else (run,) if k=='pop' else (v,))),0);t0=t;t=max(0,t-sy+(.3 if K and k=='whoosh' else 0));g=vr*db(LEVEL[k][0])/loud(x,.2 if k in LONG or k in('thunder','crash') else .05)
         if k in('hammer','step','pop','crash','thunder','hit'):g*=np.clip({'hammer':v/.8,'step':v/.5,'pop':v/.5}.get(k,v),.25,1.3)**.6
         if k in('step','hammer'):g*=R.uniform(.8,1.05)
         if k in('thunder',) and near_<2.5:g*=.7
         p=R.uniform(.38,.62);put(fx,t,x,g,p);put(send,t,x,g*LEVEL[k][1],1-p)
+    if kit.ready():
+        for t,k,g in spoken(J,[t for t,*_ in E]):
+            q=kit.fx(k,int(t*7),SR)
+            if q: x=edges(q[0][:int(1.7*SR)],.003,.25);y=x*vr*db(g)/loud(x,.05);put(fx,max(0,t-q[1]),y);put(send,max(0,t-q[1]),y,.15)
     h=np.stack([noise(1.1*SR),noise(1.1*SR)],1);t=np.arange(len(h))/SR;h=flt(flt(h*np.exp(-t*6)[:,None],3500,'low',1),200,'high');h/=np.sqrt((h**2).sum(0))
     return fx+np.stack([fftconvolve(send[:,c],h[:,c])[:n] for c in(0,1)],1)
 
+# ---------------------------------------------------------------- the sound kit: real music and recorded effects
+GROUP=dict(play='play',storm='tense',sad='heart',sneak='tense',tender='heart',build='tense',rise='heart',warm='heart',end='heart',dread='tense')
+def kscore(J,D,n,X):
+    """one piece of music for each big stretch of the story, never shorter than nine seconds, changed on a cut"""
+    Y=[];dark=len(re.findall(r'myster|strange|secret|haunt|ghost|curse|missing|stranger|vanish|disappear|midnight|creep|weird|lagging|watching|unknown|nobody|dark\b|warning|lags?\b|reflection|mirror',' '.join([J.get('title',''),J.get('about',''),J.get('say','')]+[l['t'] for l in J['lines']]).lower()))>=2
+    for a,b,m in X:
+        g=GROUP[m]
+        if dark and g in('heart','play') and a<D*.72 and m!='warm': g='tense'
+        if Y and Y[-1][2]==g: Y[-1][1]=b
+        else: Y.append([a,b,g])
+    while len(Y)>1:
+        i=min(range(len(Y)),key=lambda i:Y[i][1]-Y[i][0])
+        if Y[i][1]-Y[i][0]>=9 and len(Y)<=3: break
+        j=i-1 if i and (i==len(Y)-1 or Y[i-1][1]-Y[i-1][0]>=Y[i+1][1]-Y[i+1][0]) else i+1;Y[j][0]=min(Y[i][0],Y[j][0]);Y[j][1]=max(Y[i][1],Y[j][1]);Y.pop(i);k=1
+        while k<len(Y):
+            if Y[k][2]==Y[k-1][2]: Y[k-1][1]=Y[k][1];Y.pop(k)
+            else: k+=1
+    mu=np.zeros((n,2));ids=[];base=J['id'].rstrip('ab')
+    for a,b,g in Y:   # both parts of a story share their music
+        x,m=kit.bed([g],f'{base}{g}',min(b+.5,D)-max(0,a-.25),recent=[] if g in('play','tense') else ids,sr=SR,peak=None,tail=1.0 if b<D-.1 else 1.6)
+        if x is None: return None
+        q=int(.25*SR)
+        if a>.3: x[:q]*=sm(np.arange(q)/q)[:,None]
+        e=slow(x);x=x*.16/max(1e-6,np.percentile(e,80));i=int(max(0,a-.25)*SR);x=x[:n-i];mu[i:i+len(x)]+=x;ids.append(m['id'])
+    print('music',ids,[(round(a),g) for a,_,g in Y],flush=True);return mu
+KFX=dict(hammer=('tap',-5),laugh=('laugh',0),cheer=('cheer',0),rain=('rain',-2),thunder=('thunder',0),crash=('big',-1),bell=('bell',-1),hit=('hit',-1),pop=('pop',0),whoosh=('whoosh',-1))
+SAID=[(r'knock\w*|doors?','door',-4),(r'phones?|rang|ringing|buzz\w*|texted|calls?|called','phone',-7),(r'glass\w*|windows?|mirrors?','glass',-3),(r'clocks?|seconds?|ticking|midnight|alarm','clock',-7),(r'keys?|lock\w*|unlock\w*','lock',-5),(r'letters?|papers?|notes?|envelopes?|pages?|recipe','page',-4),(r'books?|diary|album','book',-5),
+    (r'money|dollars?|coins?|cash|paid|bucks|wallet','coin',-5),(r'photos?|pictures?|camera','shutter',-6),(r'lights?|switch\w*|lamp|click\w*','switch',-6),(r'wrote|writes?|signed|writing|drew|draws?','write',-6),(r'box\w*|packages?|gifts?|drawers?','box',-6),(r'suitcases?|zipp?\w*|backpack|bag|jacket|coat','zip',-7),
+    (r'sink|water|splash\w*|pool|drip\w*|tears?','splash',-8),(r'stairs|footsteps|walked|walks|steps?|ran|running','steps',-9),(r'laugh\w*|giggl\w*','laugh_one',-6),(r'clapp\w*|applau\w*|cheer\w*','applause',-8),(r'bells?|doorbell','bell',-6),(r'typ(?:ed|es|ing)|computer|keyboard|e-?mail','typing',-8),
+    (r'heart\w*','heart',-6),(r'vanish\w*|disappear\w*|gone','vanish',-5),(r'appear\w*|magic\w*|suddenly','poof',-6),(r'broke|broken|smash\w*|crash\w*|shatter\w*|fell','crack',-6),(r'dress|blanket|curtains?|sheets?|sweater|scarf','cloth',-3),(r'table|desk|chair|bench|wood\w*','wood',-5),(r'secret|truth|real','sub',-6)]
+def spoken(J,taken):
+    """things the narrator names are heard at that very word; never crowded, never the same twice in a row"""
+    o=[];last=-9;prev=None
+    for w,a,b in J.get('words',[]):
+        z=re.sub(r"[^a-z'-]",'',w.lower())
+        if a-last<1.5 or a<.5 or a>J['dur']-1.2 or any(abs(a-t)<.45 for t in taken): continue
+        for p,k,g in SAID:
+            if k!=prev and re.fullmatch(p,z): o.append((a,k,g));last=a;prev=k;break
+    return o
+def kmake(k,v,run,t):
+    """(sound, seconds before its moment) from the kit, or None"""
+    if k not in KFX: return None
+    q=kit.fx(KFX[k][0],int(t*7)+run,SR)
+    if not q: return None
+    x,sy=q
+    if k in LONG:
+        m=int(v*SR);L=len(x);c=int(.4*SR)
+        while len(x)<m and L>2*c: w=sm(np.arange(c)/c)[:,None];x=np.concatenate([x[:-c],x[-c:]*(1-w)+x[:c]*w,x[c:L]])
+        x=edges(x[:max(m,int(.3*SR))],.05,min(.5,v/3))
+    return x*db(KFX[k][1]),sy if k not in LONG else 0
 # ---------------------------------------------------------------- mix
 def rms(x):return float(np.sqrt(np.mean(np.square(x))+1e-18))
 slow=lambda x:np.sqrt(np.maximum(uniform_filter1d((x**2).mean(1),int(1.5*SR),mode='nearest'),0))
@@ -376,14 +434,15 @@ def narrator(path,n):
     s=flt(v,4800,'high');es=np.sqrt(np.maximum(uniform_filter1d(s*s,int(.008*SR)),0)+1e-12);v+=s*(uniform_filter1d(np.minimum(1,.33*np.sqrt(np.mean(v[np.abs(v)>.01]**2))/es),int(.006*SR))-1) # de-ess
     e=np.sqrt(np.maximum(uniform_filter1d(v*v,int(.03*SR)),0)+1e-12);act=e>e.max()*.08;ref=np.sqrt(np.mean(v[act]**2));e=maximum_filter1d(e,int(.05*SR));g=np.minimum(1,(e/(ref*.8))**-.55) # about 2.2:1
     v=v*uniform_filter1d(uniform_filter1d(g,int(.04*SR)),int(.04*SR));return v*(.16/np.sqrt(np.mean(v[act]**2))),act
+def kvoice(path,n): v,sr=sf.read(path);v=v.mean(1) if v.ndim>1 else v;g=np.gcd(sr,SR);v=resample_poly(v,SR//g,sr//g)[:n];return kit.polish(np.pad(v,(0,n-len(v))),SR)
 def mix(jp):
     global R
     J=json.load(open(jp));D=J['dur'];n=round(D*SR);R=np.random.default_rng(J.get('seed',1)*7919+(J.get('part') or 0));CACHE.clear();L=J['lines'];X=sections(J,D)
-    v,act=narrator(jp.replace('.json','.voice.wav'),n);vr=.16;sp=[(l['t0'],l['t1']) for l in L]
-    mu=score(J,D,n,X);env=slow(mu);mu*=(np.maximum(env,1e-5)/np.percentile(env,90))[:,None]**-.35 # even out sections, keep the shape
+    v,act=narrator(jp.replace('.json','.voice.wav'),n);v=kvoice(jp.replace('.json','.voice.wav'),n) if kit.ready() else v;vr=.16;sp=[(l['t0'],l['t1']) for l in L]
+    mu=kscore(J,D,n,X) if kit.ready() else None;real=mu is not None;mu=mu if real else score(J,D,n,X);env=slow(mu);mu*=(np.maximum(env,1e-5)/np.percentile(env,90))[:,None]**(-.12 if real else -.35) # even out sections, keep the shape
     env=slow(mu);mu*=vr*db(-1.5)/np.percentile(env,92);fx=effects(J,D,n,vr)
-    mu*=db(np.interp(np.arange(n)/SR,[t for a,b,_ in X for t in(a,b-.05)],[g for *_,m in X for g in TRIM[m]]))[:,None]
-    mu*=fader(sp,n,db(-11))[:,None];fx*=fader(sp,n,db(-6),up=.5)[:,None]
+    mu*=1 if real else db(np.interp(np.arange(n)/SR,[t for a,b,_ in X for t in(a,b-.05)],[g for *_,m in X for g in TRIM[m]]))[:,None]
+    mu*=fader(sp,n,db(-9 if real else -11))[:,None];fx*=fader(sp,n,db(-6),up=.5)[:,None]
     # guarantee: wherever the bed still crowds a line, lean it back there, sharing the room between music and effects
     band=lambda x:flt(x,[250,4000],'band');P=lambda x,i,j:float(np.mean(x[i:j]**2))+1e-15;vb,mb,fb=band(v),band(mu),band(fx);t=np.arange(n)/SR;lm=np.zeros(n);lf=np.zeros(n)
     for a,b in sp:
@@ -394,9 +453,12 @@ def mix(jp):
             for V,M,F,room in((vb,mb,fb,13.3),(v,mu,fx,13)):
                 E=P(V,i,j)*10**(-room/10);m,f=P(M,i,j),P(F,i,j);gm=min(1,(E-min(f,share*E))/m);gf=min(1,max(E-gm*m,.1*E)/f);lm[i:j]=np.maximum(lm[i:j],-10*np.log10(gm));lf[i:j]=np.maximum(lf[i:j],-10*np.log10(gf))
     lm,lf=(uniform_filter1d(maximum_filter1d(x,int(.25*SR)),int(.25*SR)) for x in(lm,lf));mu*=db(-lm)[:,None];fx*=db(-lf)[:,None]
+    if kit.ready(): # a breath of room around the voice, then the master: -14 LUFS, no pumping
+        h=np.stack([noise(.45*SR),noise(.45*SR)],1)*np.exp(-np.arange(int(.45*SR))/SR*11)[:,None];h=flt(flt(h,5500,'low',1),300,'high',1);h/=np.sqrt((h**2).sum(0));out=np.stack([v+.045*fftconvolve(v,h[:,c])[:n] for c in(0,1)],1)+mu+fx;f=np.minimum(sm(t/.008),sm((D-t-1/SR)/.6));return kit.master(out*f[:,None],SR),dict(v=np.stack([v,v],1),mu=mu,fx=fx,X=X,J=J,lean=lm,leanfx=lf)
     out=np.stack([v,v],1)+mu+fx;pk=np.abs(out).max(1);G=.62;need=np.minimum(1,G/np.maximum(maximum_filter1d(pk,int(.012*SR)),1e-9));lim=uniform_filter1d(need,int(.008*SR)) # look-ahead limiter
     f=np.minimum(sm(t/.008),sm((D-t-1/SR)/.6));out*=(lim*f)[:,None];k=.8/np.abs(out).max();out*=k;q=(lim*f*k)[:,None]
     return out,dict(v=np.stack([v,v],1)*q,mu=mu*q,fx=fx*q,X=X,J=J,lean=lm,leanfx=lf)
 if __name__=='__main__':
     out,S=mix(sys.argv[1]);assert np.isfinite(out).all();sf.write(sys.argv[1].replace('.json','.wav'),out,SR,subtype='PCM_16')
+    if kit.ready(): open(sys.argv[1].replace('.json','.mastered.json'),'w').write('1')
     print('mix',S['J'].get('id',''),round(len(out)/SR,2),'s |',' '.join(f'{m}@{a:.1f}' for a,b,m in S['X']))
