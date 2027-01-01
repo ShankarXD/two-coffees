@@ -19,7 +19,8 @@ jobs:
           gh workflow run wall.yml -R "$R" --ref main || true
           gh workflow run insta.yml -R "$R" --ref main || true
           gh workflow run blox.yml -R "$R" --ref main || true
-          # the free questions of the day are new at 3 in New York and all pages share them: The GOAT Ledger from 3, Two Coffees at 5, my Instagram at 6, pictures at 7
+          # the free questions of the day are new at 3 in New York and all pages share them: The GOAT Ledger from 3, Two Coffees at 5, my Instagram at 6, pictures at 7, Block Town at 8
           N=$(TZ=America/New_York date +%H); if [ "$N" = 06 ] && [ "$(date -u +%-M)" -lt 21 ]; then gh workflow run insta-write.yml -R "$R" --ref main || true; fi
           if { [ "$N" = 05 ] || [ "$N" = 10 ]; } && [ "$(date -u +%-M)" -lt 21 ]; then gh workflow run write.yml -R "$R" --ref main; fi
+          if [ "$N" = 08 ] && [ "$(date -u +%-M)" -lt 21 ]; then gh workflow run blox-write.yml -R "$R" --ref main || true; fi
           if [ "$N" = 07 ] && [ "$(date -u +%-M)" -lt 21 ]; then gh workflow run wall.yml -R "$R" --ref main -f write=yes || true; fi

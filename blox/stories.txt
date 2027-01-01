@@ -32,7 +32,7 @@ N I ran. / I slipped. / One thousand, two hundred and five.
 > lava red cu@me a10 | me:kneel:angry@0,3#1,204/~1,205 |
 N I got up. / I jumped again. / And I made it.
 > lava red low@me a20 rise | me:stand:angry@0,3#1,205 |
-> lava red full@me a60 | me:jump:shout@0,0%z=3>0 | s=whoosh
+> lava red full@me a60 | me:jump:angry@0,0%z=3>0 | s=whoosh
 > lava day low@me a14 orbit | me:cheer:laugh@0,-.1+trophy#1,205 | confetti s=win+cheer
 N Then the mayor lifted his hat. / His number was nine thousand.
 > town day mid@mayor a10 in | mayor:talk:smirk@0,0 me:stand:calm@1.3,.6,-140 |
@@ -157,7 +157,7 @@ N Then one night / the lava came up / higher than the walls.
 > lava red low@dad a10 | dad:gasp:shock@0,3 | rise=1 danger s=big
 > lava red mid@crowd a0 | crowd5:shout:shock@0,3.2,0,.7,3 | danger
 N Nobody could move. / Nobody knew how to jump.
-> lava red wide@crowd high | crowd6:stand:cry@0,3.2,0,.7,3 | rise=1 s=heart
+> lava red high@crowd | crowd6:stand:cry@0,3.2,0,.7,3 | rise=1 s=heart
 > lava red cu@mayor a8 in | mayor:stand:cry@0,3 |
 N I did.
 > lava red cu@me crash | me:stand:smirk@0,3 | s=boom
