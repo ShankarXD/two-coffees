@@ -23,7 +23,7 @@ def models():
         for m in L:
             z=re.fullmatch(r'models/gemini-(\d+(?:\.\d+)?)-flash(-preview)?(-lite)?(?:-preview)?',m['name'])
             if z and 'generateContent' in m.get('supportedGenerationMethods',[]): MODELS.append((bool(z[3]),-float(z[1]),bool(z[2]),m['name']))
-        MODELS.sort();MODELS[:]=[m for m in MODELS if not m[0]] or MODELS;print('models:',[m[-1][7:] for m in MODELS],flush=True)
+        MODELS.sort();MODELS[:]=[m for m in MODELS if not m[0]] or MODELS;MODELS+=[(False,0,False,m['name']) for m in L if m['name']=='models/gemma-4-31b-it'];print('models:',[m[-1][7:] for m in MODELS],flush=True)
         if not MODELS: raise Quota('no Flash model is offered')
     return [m[-1] for m in MODELS]
 def ask(p,temp=.9,fmt=None,pics=()):
@@ -33,7 +33,7 @@ def ask(p,temp=.9,fmt=None,pics=()):
             if time.time()>END[0]: raise Quota('the time for this run is over')
             if REST.get(m,0)>time.time(): continue
             try:
-                CALLS[0]+=1;r=http(f'{G}/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p),*pics])],generationConfig=dict(temperature=temp,maxOutputTokens=48000,**(dict(responseMimeType='application/json',**(dict(responseJsonSchema=fmt) if m not in PLAIN else {})) if fmt else {}))))
+                CALLS[0]+=1;r=http(f'{G}/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p),*pics])],generationConfig=dict(temperature=temp,maxOutputTokens=30000 if 'gemma' in m else 48000,**({} if 'gemma' in m else dict(responseMimeType='application/json',**(dict(responseJsonSchema=fmt) if m not in PLAIN else {})) if fmt else {}))))
                 t=''.join(q.get('text','') for q in r['candidates'][0]['content'].get('parts',[]) if not q.get('thought'))
                 if t.strip(): time.sleep(8);return t
                 print('  ',m,'empty answer',flush=True)

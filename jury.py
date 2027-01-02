@@ -8,7 +8,7 @@ PASS=90;KEY=os.environ.get('GEMINI_API_KEY','').split(',')[0].strip();G='https:/
 class NoVerdict(Exception): pass
 safe=lambda s:str(s).replace(KEY,'***') if KEY else str(s)
 # ---- the watchers: small quick models first (they have their own free questions), then the big ones
-_M=[];REST={}
+_M=[];_G=[];REST={}   # _G: open models that only write, with many more free questions: they do the writing when they can, so the watchers keep theirs for films
 def models():
     if not _M:
         try: L=json.load(urllib.request.urlopen(urllib.request.Request(G+'/models?pageSize=300',headers={'x-goog-api-key':KEY}),timeout=60))['models']
@@ -16,7 +16,7 @@ def models():
         for m in L:
             z=re.fullmatch(r'models/gemini-(\d+(?:\.\d+)?)-flash(-lite)?(-preview)?(?:-\d\d-\d+)?',m['name'])
             if z and float(z[1])>=2.5 and 'generateContent' in m.get('supportedGenerationMethods',[]): _M.append((not z[2],-float(z[1]),bool(z[3]),m['name']))
-        _M.sort();print('judges:',[m[-1][14:] for m in _M],flush=True)
+        _M.sort();_M.append((True,0,False,'models/gemini-4-helium')) if any(m['name']=='models/gemini-4-helium' for m in L) else None;_G[:]=sorted([m['name'] for m in L if re.fullmatch(r'models/gemma-\d+-\d+b.*-it',m['name'])],key=lambda n:-int(re.search(r'-(\d+)b',n)[1]));print('judges:',[m[-1][14:] for m in _M],flush=True)
     return [m[-1] for m in _M]
 def ask(parts,fmt,temp=.3,big=False,wait=240):
     """-> (answer, model). Tries every model once, waits once for a used-up minute"""
@@ -24,12 +24,16 @@ def ask(parts,fmt,temp=.3,big=False,wait=240):
     end=time.time()+wait
     while True:
         L=models();L=sorted(L,key=lambda m:('lite' in m)==big) if big else L
+        if not any('inlineData' in p for p in parts): L=([m for m in L if 'lite' not in m and 'helium' not in m] if big else [])+_G+[m for m in L if 'lite' in m or 'helium' in m or not big]
         for m in L:
             if REST.get(m,0)>time.time(): continue
             d=dict(contents=[dict(role='user',parts=parts)],generationConfig=dict(temperature=temp,maxOutputTokens=16000,responseMimeType='application/json',responseJsonSchema=fmt))
+            if 'gemma' in m: d=dict(contents=[dict(role='user',parts=[*parts,dict(text='Answer with one JSON object and nothing else, following this schema exactly: '+json.dumps(fmt))])],generationConfig=dict(temperature=temp,maxOutputTokens=24000))
             try:
                 r=json.load(urllib.request.urlopen(urllib.request.Request(f'{G}/{m}:generateContent',json.dumps(d).encode(),{'Content-Type':'application/json','x-goog-api-key':KEY}),timeout=240))
-                t=''.join(q.get('text','') for q in r['candidates'][0]['content'].get('parts',[]) if not q.get('thought'));return json.loads(t[t.index('{'):t.rindex('}')+1]),m[14:]
+                t=''.join(q.get('text','') for q in r['candidates'][0]['content'].get('parts',[]) if not q.get('thought'));a=json.loads(t[t.index('{'):t.rindex('}')+1],strict=False);miss=[k for k in fmt.get('required',[]) if k not in a]
+                if miss: raise ValueError(f'no {miss[:3]}')
+                return a,m.split('/')[1].replace('gemini-','')
             except urllib.error.HTTPError as e:
                 b=e.read().decode('utf8','replace');print('  ',m[14:],e.code,' '.join(re.findall(r'"quotaId": ?"([^"]+)"|"quotaValue": ?"(\d+)"',b) and [a or b_ for a,b_ in re.findall(r'"quotaId": ?"([^"]+)"|"quotaValue": ?"(\d+)"',b)] or [safe(b).replace('\n',' ')[:110]]),flush=True);REST[m]=time.time()+(9e9 if e.code not in(429,500,502,503,504) or re.search('PerDay|per day',b) else 65)
             except Exception as e: print('  ',m[14:],'no answer',safe(repr(e))[:100],flush=True);REST[m]=time.time()+65

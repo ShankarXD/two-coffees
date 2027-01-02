@@ -3,11 +3,11 @@ Each thing is asked about once a week. Without an answer it counts as 50, so pos
 import json,os,re,time,datetime,urllib.request
 G='https://generativelanguage.googleapis.com/v1beta';N=40
 def ask(p,key):
-    h={'x-goog-api-key':key,'Content-Type':'application/json'};go=lambda u,d=None:json.load(urllib.request.urlopen(urllib.request.Request(G+u,json.dumps(d).encode() if d else None,h),timeout=90))
+    h={'x-goog-api-key':key,'Content-Type':'application/json'};go=lambda u,d=None:json.load(urllib.request.urlopen(urllib.request.Request(G+u,json.dumps(d).encode() if d else None,h),timeout=150))
     M=[(bool(z[2]),-float(z[1]),m['name']) for m in go('/models?pageSize=300')['models'] for z in[re.fullmatch(r'models/gemini-(\d+(?:\.\d+)?)-flash(-lite)?',m['name'])] if z]
-    for _,_,m in sorted(M)[:5]:
+    for _,_,m in [(0,0,'models/gemma-4-31b-it'),*sorted(M)[-3:],*sorted(M)[:3]]:   # the open model has far more free questions
         try:
-            r=go(f'/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p)])],generationConfig=dict(temperature=.2,maxOutputTokens=9000,responseMimeType='application/json')))
+            r=go(f'/{m}:generateContent',dict(contents=[dict(role='user',parts=[dict(text=p)])],generationConfig=dict(temperature=.2,maxOutputTokens=16000,**({} if 'gemma' in m else dict(responseMimeType='application/json')))))
             t=''.join(q.get('text','') for q in r['candidates'][0]['content']['parts'] if not q.get('thought'));return json.loads(t[t.index('{'):t.rindex('}')+1])
         except Exception as e: print('  viral score',m[7:],repr(e)[:80].replace(key,'***'),flush=True);time.sleep(3)
 def rate(items,box,what,proof=''):
