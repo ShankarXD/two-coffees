@@ -82,3 +82,84 @@ N Best leader we ever had. / Until my neighbor bought a ladder / for her bush / 
 > street night mid@friend a10 | friend:sneak:suspect@0,0%z=-1>0 | s=sub
 > street night wide@friend a10 d.9 | *ladder@0,0 *bush@0,0%y=2.1#MAYOR? friend:hipshand:smirk@1.5,.3,-15 | s=sting
 > town day est@crowd out | crowd12:walk:calm@0,0 |
+
+#p005|#P005|ZERO PERCENT
+mood: comedy
+rule: 0% BATTERY =|YOU FALL ASLEEP
+cast: me=hero boss=boss granny=oldwoman friend=friend
+music: 0=fun 6=tense 8=fun
+cover: 8|0.5|ONE PERCENT LEFT
+caption: Zero percent battery. I had one percent left and the whole exam to go.
+N In this town,
+> town day est@me a10 | me:stand:calm@0,0 | s=no
+N everyone is connected to a / tiny little glowing screen.
+> street day wide@crowd | crowd8:hold:happy@0,0,0,1.8,4+phone#98&,92&,85& | s=ding
+> street day cu@crowd a-10 in | crowd3:hold:happy@0,0,0,1.2,2+phone#82& | s=twinkle
+N But when your phone hits zero percent, / your eyes shut tight.
+> street day cu@friend a10 | friend:hold:shock@0,0+phone#~1&>~0& | s=powerdown
+> street day xcu@friend a10 | friend:stand:sleep@0,0 | s=sub
+N You fall asleep / right where you stand.
+> street day full@friend a160 | friend:fall:sleep@0,0,180 | s=big
+> street day high@friend | friend:lie:sleep@0,0#~0& | s=no
+N The baker falls into the dough / and the driver naps.
+> shop day mid@boss a10 | boss:lie:sleep@0,.6%y=.02#~0& | s=laugh_one
+> street day wide@crowd | *car@0,0 crowd4:lie:sleep@0,0,0,1.5#~0& | s=no
+N Even the choir / stops singing mid-note.
+> stage day wide@crowd | crowd6:sing:happy@0,0,0,1.8#40&,35& | s=no
+> stage day wide@crowd | crowd6:lie:sleep@0,0,0,1.8#~0& | s=scratch
+N Today was the final math exam / on my desk.
+> school day full@me a10 | me:type:worry@0,0 *desk@0,.7 | s=clock
+> school day low@me a-10 | me:type:worry@0,0 *desk@0,.7 *sign=00:59@0,1.5 | s=no
+N I looked down / and my heart stopped.
+> school day xcu@me a8 | me:look:shock@0,0 | s=no
+> school day cu@me a6 crash | me:stand:shock@0,0#~1& | s=heart
+N One percent / battery left.
+> school day xcu@me a-6 | me:hold:shock@0,0+phone#~1& | s=no
+> school day cu@me a10 in | me:hold:shock@0,0+phone#~1& | s=riser1
+N I turned off the wifi / and the brightness.
+> school day xcu@me a8 | me:hold:suspect@0,0+phone#~1& | s=switch
+> school day cu@me a-8 in | me:stand:shock@0,0%tint=grey | s=no
+N I didn't even breathe / on the glass.
+> school day xcu@me a6 | me:stand:worry@0,0 | s=no
+> school day cu@me a-10 in | me:stand:worry@0,0%fat=1>1.1 | s=no
+N Question one was easy, / question twenty was a breeze.
+> school day mid@me a14 | me:type:happy@0,0 *desk@0,.7#~1& | s=write
+> school day xcu@me a10 | me:stand:smirk@0,0 | s=ding
+N Then the table / started to shake.
+> school day full@me a-12 | me:type:shock@0,0 *desk@0,.7 | s=no
+> school day mid@me a10 | me:stand:shock@0,0 *desk@0,.7 | shake=1 s=phone
+N Someone was calling, / it was my mom.
+> school day cu@me a-8 crash | me:hold:shock@0,0+phone#~1& | danger s=phone
+> home day cu@granny a10 | granny:talk:tender@0,0+phone! | s=no
+N The screen flashed / "Zero percent."
+> school day xcu@me a10 | me:hold:cry@0,0+phone#~1&>~0& | flash=1 s=powerdown
+> school day cu@me a-10 in | me:stand:sleep@0,0#~0& | s=no
+N I hit the floor / before I could blink.
+> school day full@me a160 | me:fall:sleep@0,0,180 | s=big
+> school day high@me | me:lie:sleep@0,0#~0& | s=no
+N When I woke up, / it was midnight.
+> school night high@me a10 | me:sit:shock@0,0 | s=clock
+> school night cu@me a-8 | me:stand:shock@0,0 | s=no
+N The whole town / was a giant bedroom.
+> street night est@crowd | crowd10:lie:sleep@0,0,0,1.8 | s=no
+> street night wide@crowd in | crowd8:lie:sleep@0,-2,0,1.5 | s=no
+N Everyone was flat / on the ground.
+> town night high@crowd | crowd12:lie:sleep@0,0,0,2.0 | s=no
+> town night wide@crowd | crowd12:lie:sleep@0,0,0,2.0 | s=no
+N Except for / my old grandma.
+> street night full@granny a15 out | granny:walk:calm@0,2 | s=steps
+> street night mid@granny a10 | granny:hipshand:smirk@0,0 | s=no
+N She was reading / a thick paper book.
+> street night cu@granny a-10 in | granny:hold:happy@0,0+book | s=no
+> street night xcu@granny a8 | granny:look:happy@0,0 | s=no
+N "Where is your phone?" / I asked.
+> street night two@me,granny | me:shout:shock@-.7,0,35! granny:stand:smirk@.7,0,-35 | s=no
+> street night cu@me a10 in | me:stand:shock@0,0 | s=no
+N She laughed / and pointed at the shelf.
+> street night cu@granny a8 in | granny:laugh:happy@0,0! | s=laugh_one
+> street night mid@granny a-8 | granny:point:smirk@0,0+phone | s=no
+N She has been awake / since nineteen sixty-two.
+> street night low@granny orbit | granny:cross:proud@0,0#∞ | s=boom
+> street night cu@granny a-8 | granny:talk:smirk@0,0! | s=no
+N In this town.
+> town day est@me a10 | me:stand:calm@0,0 | s=no
