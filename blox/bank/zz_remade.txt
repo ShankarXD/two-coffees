@@ -559,3 +559,77 @@ N 'You can burn them in panic,' / 'or plant what stays forever' / 'in this town.
 > hill sunset cu@old a10 | old:talk:tender@0,2.4! | s=no
 > hill sunset mid@me a-10 in | me:dig:tender@0,2 *plant@.8,1%grow=.2>.6 | s=grow
 > town day wide@crowd out | crowd12:cheer:happy@0,0 | coins s=cheer
+
+#p015|NOBODY OPENS THE PURPLE DOOR
+mood: serious
+rule: NOBODY OPENS|THE PURPLE DOOR
+cast: me=hero dad=dad mayor=mayor cop=cop friend=friend
+music: 0=tense 15=heart 40=tense
+cover: 1|0.5|KEEP OUT|PURPLE DOOR
+caption: They told me never to look. They didn't say what was looking back.
+N In this town, / nobody opens / the purple door.
+> town night wide@door a10 | *door@0,0
+> town night mid@door a0 in | *door@0,0
+> town night two@door,cop a8 | *door@-.6,-.4 cop:cross:angry@1.1,0,-10
+N The mayor locks it / with twelve keys. / The police watch it / with big lights / every night.
+> town day cu@mayor a10 | mayor:hammer:angry@0,0+key
+> town day mid@door a0 | *door@0,0 mayor:hammer:angry@.8,0,-30 | s=door
+> town night full@cop a15 | cop:stand:suspect@0,0+lantern
+> town night mid@door a0 | *door@0,0 cop:stand:suspect@1,0,-20 | s=heart
+> town night wide@door a30 | *door@0,-2 crowd3:stand:worry@0,0
+N Last year a tourist / touched the handle. / His hand turned purple / and it just / floated away.
+> town day mid@friend a0 | friend:stand:calm@0,0
+> town day cu@friend | friend:hands:worry@0,0
+> town day xcu@friend | friend:hands:worry@0,0%tint=ghost | s=twinkle
+> town day cu@friend | friend:gasp:shock@0,0
+> town day wide@door a10 | *door@0,0 | s=boom
+N A stray cat / tried to crawl under. / It came back out / made of / solid heavy stone.
+> street day full@friend a20 | friend:sneak:calm@0,0
+> street day mid@door a0 | *door@0,0 friend:down:calm@0,0
+> street day full@friend a20 | friend:walk:shock@0,0%tint=stone
+> street day cu@friend | friend:stand:shock@0,0%tint=stone
+> street day mid@friend a10 | friend:stand:shock@0,0%tint=stone | s=sub
+N I asked my dad / why it's there. / He didn't say a word / but stared at / his own shadow.
+> home day two@me,dad a15 | me:talk:worry@-.7,0,30! dad:stand:calm@.7,0,-30
+> home day xcu@me | me:talk:worry@0,0!
+> home day cu@dad | dad:stop:shock@0,0 | s=heart
+> home day low@dad a10 | dad:down:sad@0,0
+> home day mid@dad | dad:stand:sad@0,0 *hole@0,-1%size=2
+N Then one night / I heard a soft tap. / A voice / called my name / from behind the wood.
+> home night mid@me | me:bed:shock@-2.5,-.9,0%y=.5
+> home night xcu@me | me:bed:shock@-2.5,-.9,0%y=.5 | s=door
+> town night mid@door a0 | *door@0,0 | s=tap
+> town night cu@door a0 | *door@0,0 | s=no
+> town night xcu@door a0 | *door@0,0 | s=heart
+N I stole the key / from the guard / while he was / dreaming of cake.
+> town night two@me,cop a10 | me:sneak:worry@-.8,0,40 cop:sit:sleep@.8,0,-40
+> town night xcu@cop | cop:sit:sleep@0,0 | s=no
+> town night cu@me | me:hands:worry@0,0+key
+> town night xcu@me | me:look:shock@0,0 | s=twinkle
+N My hands were shaking / as the metal / felt like / a block of ice.
+> town night cu@me | me:hands:worry@0,0+key
+> town night xcu@me | me:hands:worry@0,0+key | s=heart
+> town night cu@me | me:look:shock@0,0
+> town night cu@me | me:hands:worry@0,0+key | s=twinkle
+N I turned the lock / and the door / swung open / into a room / of total white light.
+> town night full@me a180 | me:push:worry@0,0,180 *door@0,-.5 | s=door
+> town night mid@door a0 | *door@0,0 | s=door
+> dark night est@me | me:stand:shock@0,0 | s=boom flash=1
+> dark night wide@me | me:stand:shock@0,0
+> dark night mid@me a10 | me:stand:shock@0,0 | s=twinkle
+N A boy stood / in the middle / wearing my shirt / and my messy hair.
+> dark night mid@friend a10 | friend:stand:calm@0,0
+> dark night cu@friend | friend:stand:calm@0,0 | s=heart
+> dark night cu@friend | friend:stand:calm@0,0
+> dark night cu@friend | friend:stand:smirk@0,0
+N He didn't look at me / but stepped out / and locked the door / from the outside.
+> dark night two@me,friend | me:stand:shock@-.7,0,30 friend:stand:smirk@.7,0,-30
+> town night full@friend a180 | friend:walk:happy@0,0,180%z=0>-3 | s=door
+> town night mid@door a0 | *door@0,0 | s=door
+> town night cu@door a0 | *door@0,0 | s=boom
+N Now I am / in the white. / I am the shadow / who knocks / in this town.
+> dark night cu@me | me:stand:sad@0,0
+> dark night wide@me | me:stand:sad@0,0 | s=heart
+> dark night full@me a180 | me:hammer:worry@0,0,180 | s=door
+> dark night mid@me a180 | me:hammer:worry@0,0,180 | s=tap
+> town night wide@door a10 out | *door@0,0 | s=no
