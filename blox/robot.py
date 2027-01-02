@@ -3,7 +3,7 @@
 import sys,os,json,re,subprocess,time,urllib.request,datetime
 HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE);sys.path[:0]=[HERE,os.path.dirname(HERE)]
 import tell,jury
-STOCK=7;TRIES=3;ROUND=['comedy','motivation','serious'];REPO=os.environ.get('GITHUB_REPOSITORY','ShankarXD/two-coffees');RAW='https://raw.githubusercontent.com/ShankarXD/rivaltoons-engine/main/data/'
+STOCK=12;TRIES=3;ROUND=['comedy','motivation','serious'];REPO=os.environ.get('GITHUB_REPOSITORY','ShankarXD/two-coffees');RAW='https://raw.githubusercontent.com/ShankarXD/rivaltoons-engine/main/data/'
 films=lambda:json.load(open('films.json')) if os.path.exists('films.json') else []
 notes=lambda:json.load(open('judge.json')) if os.path.exists('judge.json') else {}   # what the judge sent back: id -> tries, score, commands, new
 def out(**k):
@@ -35,12 +35,14 @@ def decide(e,v):
     """on the list, or back to the writer with the judge's commands"""
     def ch(F,N):
         F[:]=[f for f in F if f['id']!=e['id']]
-        if v['passed']: F.append(e);N.pop(e['id'],None)
-        else: n=N.setdefault(e['id'],dict(tries=0));n.update(tries=n['tries']+1,score=v['score'],leaves=v['leaves_at'],commands=v['commands'],new=v['new'])
+        if v['passed']: e.pop('spare',None);F.append(e);N.pop(e['id'],None)
+        else:
+            if v['score']>=80 and not v.get('broken'): F.append(dict(e,spare=1))   # only for a place of the day that would stay empty
+            n=N.setdefault(e['id'],dict(tries=0));n.update(tries=n['tries']+1,score=v['score'],leaves=v['leaves_at'],commands=v['commands'],new=v['new'])
     save(ch,f"{e['id']}: judge {v['score']}, "+('goes out' if v['passed'] else 'sent back'))
 def choose(F,done,stories):
     """the next story: moods take turns, no story twice"""
-    made={f['id'] for f in F};N=notes()
+    made={f['id'] for f in F if not f.get('spare')};N=notes();stories=[J for J in stories if J['id'] not in done]
     back=[i for i,n in N.items() if n['tries']<TRIES and i not in made and any(J['id']==i for J in stories)]
     if back: return max(back,key=lambda i:N[i]['score'])   # first what the judge sent back, the best one of them
     L=[J for J in stories if J['id'] not in made and J['id'] not in N]

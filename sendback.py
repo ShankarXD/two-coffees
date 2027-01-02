@@ -35,13 +35,15 @@ def remake(i,n,say=print):
     t=open(f,encoding='utf8').read()
     if b not in t: say('  the story is not in its file any more');return
     open(f+'.new','w',encoding='utf8').write(t.replace(b,x,1));os.replace(f+'.new',f);say('REMADE',i,'\n'+x,flush=True);return x
-def gate(box,searches,i,mp4,jpg,b,m):
+def gate(box,searches,i,mp4,jpg,b,m,at=None):
     """search words into the caption, then the judge. True: goes out. False: sent back with commands. None: no judge had time"""
     try: v,k=jury.one(mp4,m,jpg)
     except jury.NoVerdict as e: print('no verdict, nothing goes out without one:',e,flush=True);return None
     if k: searches[i]=k;[searches.pop(x) for x in list(searches)[:-40]]
     print(jury.show(v),flush=True)
-    if v['passed']: box.pop(i,None);return v['score']
+    if jury.ok(v,at):
+        if not v['passed']: print(f"  its time has come: the best there is goes out with {v['score']}",flush=True)
+        box.pop(i,None);return v['score']
     note(box,i,v,b);return False
 def again(box,find):
     """the best story that came back and may still be written again. find(i) -> its text now, or None"""

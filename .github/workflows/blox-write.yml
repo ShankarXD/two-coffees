@@ -10,7 +10,7 @@ concurrency: {group: blox-write, cancel-in-progress: false}
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
@@ -22,9 +22,9 @@ jobs:
           npm ci --no-audit --no-fund; ln -sfn ../node_modules blox/node_modules; mkdir -p blox/out; pip install -q numpy scipy soundfile
           which montage >/dev/null && which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick ffmpeg)
           python3 kit.py get || true
-      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1', CHROME: /usr/bin/google-chrome, MAX: '${{ inputs.max || 4 }}', KEEP: '${{ inputs.keep || 15 }}'}
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1', CHROME: /usr/bin/google-chrome, MAX: '${{ inputs.max || 9 }}', KEEP: '${{ inputs.keep || 24 }}'}
         run: |
-          code=0; python3 blox/write.py --max "$MAX" --minutes 75 --keep "$KEEP" || code=$?
+          code=0; python3 blox/write.py --max "$MAX" --minutes 120 --keep "$KEEP" || code=$?
           git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
           if [ -f blox/bank/auto.txt ]; then git add blox/bank/auto.txt; git commit -qm "New Block Town stories" && for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase; done; fi
           exit $code

@@ -98,9 +98,9 @@ def caption(s):
     c=caption0(s);k=state.get('search',{}).get(s['id'])   # the words people search for, chosen with the judge
     if k: c.update(text=jury.dress(c['text'],k),tags=' '.join(k['tags']))
     return c
-def judged(s,mp4,jpg):
+def judged(s,mp4,jpg,at=None):
     idn=s['id'];W=json.load(open(f'out/{idn}.json'));c=caption(s);b0=next((b for b in queue() if b[1:].startswith(idn+'|')),'')
-    return sendback.gate(state.setdefault('judge',{}),state.setdefault('search',{}),idn,mp4,jpg,b0,dict(page='Two Coffees',niche='emotional 3D stories about love and family, often in two parts',title=c['title'],caption=c['text'],tags=c['tags'],script=' '.join(p for q in TOWN.load(idn)['beats'] for p in q['parts']) if isT(idn) else '',min=24,max=66,proof=proof()))
+    return sendback.gate(state.setdefault('judge',{}),state.setdefault('search',{}),idn,mp4,jpg,b0,dict(page='Two Coffees',niche='emotional 3D stories about love and family, often in two parts',title=c['title'],caption=c['text'],tags=c['tags'],script=' '.join(p for q in TOWN.load(idn)['beats'] for p in q['parts']) if isT(idn) else '',min=24,max=66,proof=proof()),at)
 def caption0(s):
     if isT(s['id']): return town_caption(s)
     r=random.Random(s['id']);h=s['title'];p=s.get('part');h+='' if h[-1] in '?!' else '.'
@@ -239,7 +239,8 @@ def main():
         try: s,mp4,jpg=film(idn,int(arg('--finish')))
         except Exception as e: print('film failed:',clean(repr(e))[:300],flush=True);failed(idn,2 if PART(idn)!=2 else 3);save(f'{idn} given up');raise SystemExit('Film failed.')
     else: idn=prepare(slot=i);s,mp4,jpg=film(idn)
-    good=judged(s,mp4,jpg)
+    at=clock(CFG['slots'][i-1],datetime.datetime.combine(datetime.date.fromisoformat(state['start'])+datetime.timedelta(days=d-1),datetime.time(12),TZ)) if isinstance(i,int) and i else None
+    good=judged(s,mp4,jpg,at)
     if not good: save(f"{idn}: "+('the judge had no time' if good is None else f"judge {state['judge'][idn]['score']}, sent back"));return
     # Facebook only: a linked Instagram may be somebody's own profile
     if isinstance(i,int) and i and '--dry' not in sys.argv: hold(clock(CFG['slots'][i-1],datetime.datetime.combine(datetime.date.fromisoformat(state['start'])+datetime.timedelta(days=d-1),datetime.time(12),TZ)));now=datetime.datetime.now(TZ)

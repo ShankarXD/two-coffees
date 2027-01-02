@@ -153,6 +153,12 @@ def judge(f,m,cover=None):
 def show(v):
     """what may stand in a public log: points and orders, no private numbers"""
     return f"JUDGE {v['score']}/100 {'GOES OUT' if v['passed'] else 'NOT YET'} | "+' '.join(f"{k} {a:g}/{b}" for k,(a,b) in v['parts'].items())+f" | {v['facts']} | {v['judges']}"+('' if v['passed'] else '\n  leaves: '+v['leaves_at']+'\n  - '+'\n  - '.join(v['commands']))
+def need(at=None,now=None):
+    """Points a film needs. Five reels a day have to go out, so close to its time the best that is there may go, but never under 80: 90, from 40 minutes before its time 85, after its time 80"""
+    import datetime
+    if at is None: return PASS
+    left=(at-(now or datetime.datetime.now(datetime.timezone.utc))).total_seconds()/60;return PASS if left>40 else 85 if left>0 else 80
+def ok(v,at=None,now=None): return bool(v['passed'] or v['score']>=need(at,now) and not v.get('broken'))
 def one(f,m,cover=None):
     """search words, caption, verdict. Returns (verdict, search words)"""
     k=m.get('search') or keywords(m)

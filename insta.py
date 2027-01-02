@@ -17,7 +17,7 @@ def key():
     if k and os.environ.get('GITHUB_ACTIONS'): print('::add-mask::'+k,flush=True)
     return k
 mark=lambda k:hashlib.sha256(k.encode()).hexdigest()[:12]
-SLOTS=[(21,0),(11,0),(16,0)];LEAD=140;GAP=run.GAP   # New York time, best hours first; per_day says how many are used
+SLOTS=[(10,0),(13,0),(16,0),(19,0),(22,0)];LEAD=170;GAP=run.GAP   # New York time, best hours first; per_day says how many are used
 TOK=run.TOK=key();API='https://graph.'+('facebook' if TOK.startswith('EA') else 'instagram')+'.com/v25.0'   # two kinds of key, two addresses
 def blocks(): return [b for f in BANKS if os.path.exists(f) for b in tvoice.blocks(f)]
 def moods(): return {ident(b):m[1] for b in blocks() for m in [re.search(r'(?m)^mood:\s*(\w+)',b)] if m}
@@ -67,9 +67,9 @@ def last_out(): return max((datetime.datetime.fromisoformat(v['at']) for v in S[
 def due():
     n=datetime.datetime.now(TZ)
     if last_out()+GAP>n+datetime.timedelta(minutes=LEAD): return   # the last Reel gets its two hours first
-    for i,(h,m) in sorted(enumerate(SLOTS[:min(3,S['per_day'])]),key=lambda q:q[1]):
+    for i,(h,m) in sorted(enumerate(SLOTS),key=lambda q:q[1]):
         t=n.replace(hour=h,minute=m,second=0,microsecond=0);k=f'{n.date()}-{i+1}'
-        if t-datetime.timedelta(minutes=LEAD)<=n<=t+datetime.timedelta(hours=4) and k not in S['posted'] and k not in {p['slot'] for p in S.get('pending',[])}: return k
+        if t-datetime.timedelta(minutes=LEAD)<=n<=t+datetime.timedelta(hours=7) and k not in S['posted'] and k not in {p['slot'] for p in S.get('pending',[])}: return k
 def ready(): return bool(TOK and os.environ.get('MY_IG_ID') and not S.get('paused'))
 def store(msg):
     json.dump(S,open(F,'w'),ensure_ascii=False,indent=1)
@@ -256,7 +256,8 @@ def main():
     try: wrong=look(i,mp4) if os.environ.get('GEMINI_API_KEY') else None
     except Exception as e: wrong=None;print('picture check skipped:',run.clean(repr(e))[:160])
     J=tvoice.load(i);b0=next(b for b in blocks() if ident(b)==i);m=dict(page='@shankarxd__',niche='short 3D dramas with a twist for grown-ups of 18 to 35',title=J['title'],caption=J['say']+'\n\n'+J['ask'],tags=[],script=' '.join(' '.join(q['parts']) for q in J['beats']),min=30,max=75,proof=(json.load(open('insta_learn.json')).get('lessons') or '') if os.path.exists('insta_learn.json') else '')
-    good=sendback.gate(S.setdefault('judge',{}),S.setdefault('search',{}),i,mp4,jpg,b0,m) if os.environ.get('GEMINI_API_KEY') else None
+    at=json.load(open(f'out/{i}.slot.json')) if os.path.exists(f'out/{i}.slot.json') else '';at=re.fullmatch(r'(\d{4}-\d\d-\d\d)-(\d)',at if isinstance(at,str) else '');at=at and datetime.datetime.combine(datetime.date.fromisoformat(at[1]),datetime.time(*SLOTS[int(at[2])-1]),TZ)
+    good=sendback.gate(S.setdefault('judge',{}),S.setdefault('search',{}),i,mp4,jpg,b0,m,at) if os.environ.get('GEMINI_API_KEY') else None
     if '--test' in A: print('Test only, nothing was posted.');return
     if not good: store(f"{i}: "+('the judge had no time' if good is None else f"judge {S['judge'][i]['score']}, sent back"));return
     k=json.load(open(f'out/{i}.slot.json'))
