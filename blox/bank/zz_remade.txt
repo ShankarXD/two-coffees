@@ -1,0 +1,48 @@
+#p001|EVERYONE CAN SEE YOUR FAILS
+mood: motivation
+rule: EVERYONE CAN SEE|YOUR FAILS
+cast: me=hero champ=champ mayor=mayor
+music: 0=play 3=tense 6=phonk
+cover: 2|0.6|9,000 FAILS
+caption: The man with 9,000 fails runs our town. I finally learned why.
+N In this town, / everyone can see how many times you failed.
+> town day est@crowd in | crowd14:walk:calm@0,0#3,7,12,5,9,2 |
+> town day mid@crowd a0 in | crowd5:stand:worry@0,0,0,1.0,3#3,12,7 |
+N Mine says / one thousand, two hundred and four.
+> town day cu@me a10 crash | me:stand:sad@0,0#1,204 |
+> town day high@me | me:down:sad@0,0#~1,204 crowd8:laughpoint:laugh@0,-2.4#3,5,2 |
+N The champion? / Zero.
+> town day low@champ a-12 in | champ:hipshand:proud@0,0#^0 crowd6:cheer:happy@0,-2.5 |
+> town day xcu@champ a8 | champ:stand:smirk@0,0#^0 | text=ZERO
+N Zero fails. / Zero mistakes.
+> dark night cu@champ a0 | champ:stand:calm@0,0#^0 |
+> dark night mid@champ out | champ:hipshand:proud@0,0#^0 |
+N Then came / the big contest. / Jump the lava.
+> stage night wide@mayor | mayor:shout:happy@0,0+mic! crowd8:cheer:happy@0,4.6,180 | confetti
+> lava red est@me a30 | me:stand:worry@0,3 champ:stand:shock@.8,3 |
+> lava red cu@champ a12 in | champ:stand:shock@0,3#^0 |
+N The champion looked down / and went home.
+> lava red low@champ a30 | champ:look:shock@0,3#^0 |
+> lava red two@champ a150 | champ:run:cry@0,3,180%z=3>9 |
+N "Why?" I asked. / "I might fail," he said.
+> town sunset two@me,champ | me:stand:calm@-.7,0,35! champ:down:sad@.7,0,-35#^0 |
+> town sunset cu@champ a14 | champ:talk:sad@0,0! | s=sub
+N So he never tried. / He kept his zero.
+> dark night mid@champ out | champ:sitsad:sad@0,0#^0 |
+> dark night cu@champ a0 | champ:stand:sad@0,0#^0 |
+N I ran. / I slipped. / One thousand, two hundred and five.
+> lava red full@me a25 follow | me:run:angry@0,0%z=6>3 | s=riser1+steps
+> lava red mid@me a30 | me:fall:shock@0,2.9%y=.9>0 |
+> lava red cu@me a0 crash | me:kneel:angry@0,0#1,205 | s=fail
+N I got up. / I jumped again. / And I made it.
+> lava red low@me a20 rise | me:stand:angry@0,3#1,205 |
+> lava red full@me a60 | me:jump:angry@0,0%z=3>0 | s=whoosh
+> lava day low@me a14 orbit | me:cheer:laugh@0,-.1+trophy#1,205 | confetti s=win+cheer
+N Then the mayor stepped out. / His number was nine thousand.
+> town day mid@mayor a10 in | mayor:talk:smirk@0,0 me:stand:calm@1.3,.6,-140 |
+> town day cu@mayor crash | mayor:stand:proud@0,0#9,000 | s=boom
+N He failed more / than anyone. / That's why he runs / this town.
+> town day xcu@mayor a0 | mayor:talk:proud@0,0!#9,000 |
+> dark night mid@mayor out | mayor:laugh:happy@0,0#9,000 |
+> town day two@mayor,me | mayor:give:happy@-.7,0,30#9,000 me:stand:shock@.7,0,-30#1,205 |
+> town day est@crowd out | crowd14:walk:calm@0,0#3,7,12,5,9,2 |
