@@ -471,41 +471,42 @@
 },
 "judge": {
 "t501b": {
-"tries": 1,
-"score": 85,
-"leaves": "00:32",
+"tries": 2,
+"score": 86,
+"leaves": "00:28",
 "commands": [
-"Make the opening hook even punchier by starting directly with the mystery of the box on the hill.",
-"Enhance the emotional emphasis on why the father divided the inheritance the way he did.",
-"Add a subtle background sound effect when the wooden box springs open to heighten the reveal."
+"Trim the mayor's sequence from 00:29 to 00:35 to maintain faster pacing.",
+"Enhance the emotional contrast in the brother's facial expressions when reading the letter at 00:23.",
+"Ensure the opening hook caption appears faster within the first 1.5 seconds.",
+"Build the chain of questions: now only 3 questions are opened and answered. Every 6 to 10 seconds an answer that opens the next, bigger question, 5 or more links."
 ],
 "new": {
-"hook_on_screen": "OPEN IT NOW",
-"first_line": "I stole my dad's iron key.",
-"cover_text": "OPEN IT NOW",
+"hook_on_screen": "HE GOT NOTHING",
+"first_line": "My brother Sam stood on the hill holding a wooden box.",
+"cover_text": "THE LOCKED BOX",
 "ending": "And yesterday, a green shoot came out of the dirt."
 },
-"text": "8543e6afcecb"
+"text": "a9f03c752f50"
 }
 },
 "search": {
 "t501b": {
-"main": "emotional animated short story",
+"main": "emotional 3d animation",
 "more": [
-"father's will story",
+"two brothers story",
+"sad animated short film",
 "brotherly love story",
-"fair is not equal",
-"3d short story"
+"heartwarming 3d animation"
 ],
 "tags": [
-"#familylove",
-"#brotherhood",
-"#animatedstory",
+"#brotherlylove",
+"#family",
 "#3danimation",
+"#animatedshort",
 "#storytelling"
 ],
-"line": "An emotional animated short story about two brothers and a mysterious iron key.",
-"about": "This 3d short story is a brotherly love story about a father's final lesson.",
+"line": "An emotional 3d animation about two brothers and the secret inside a wooden box.",
+"about": "This heartwarming 3d animation is a brotherly love story about a father's final lesson.",
 "searched": 54
 }
 }
