@@ -496,3 +496,66 @@ N "YOU MUST OBEY / EVERY SIGN / IN THIS TOWN."
 > wall day full@sign a0 | *sign=YOU_MUST_OBEY@0,0 | s=ding
 > wall day low@sign a0 in | *sign=EVERY_SIGN@0,0 | s=riser1
 > wall day est@crowd out | crowd8:stand:calm@0,0 *sign=IN_THIS_TOWN@0,-2 | s=boom
+
+#p013|EVERYBODY IS PAID 1,440 COINS
+mood: motivation
+rule: 1,440 COINS|EVERY MORNING
+cast: me=hero rival=rival old=oldman girl=friend
+music: 0=play 5=phonk
+cover: 1|0.5|1,440 COINS|EVERY DAY
+caption: Everyone gets 1,440 coins every morning, but at midnight they vanish into thin air.
+N In this town, / everybody wakes up / with one thousand four hundred and forty coins.
+> town day wide@crowd in | crowd10:cheer:happy@0,0 | coins s=cheer
+> home day cu@me a10 | me:hold:happy@0,0+coin#1,440 | s=cash
+> town day mid@crowd a-10 | crowd8:run:happy@0,0 | coins
+N Buy whatever you want, / eat like kings, / build giant castles.
+> shop day cu@girl a10 | girl:hold:happy@0,0+cake | s=ding
+> shop day mid@rival a-10 | rival:hold:proud@0,0+cash | s=cash
+> hill day wide@crowd a15 | crowd6:cheer:laugh@0,2 *wallp@0,-2 |
+N Because at midnight, / the town bell tolls. / Every single unspent coin / vanishes into smoke.
+> town night mid@clock a0 in | *clock@0,0%fast=4 | s=clock
+> town night cu@crowd a10 | crowd4:watch:worry@0,0 | s=boom
+> street night cu@rival a8 | rival:hold:worry@0,0+coin#1,440>0 | s=count
+> street night xcu@me a0 | me:stand:shock@0,0 | s=poof
+N You can't save them. / You can't lend them. / You can't hide them in dirt.
+> home night cu@me a10 | me:cross:worry@0,0 | s=fail
+> shop night two@rival,girl | rival:give:sad@-.7,0,30 girl:stop:calm@.7,0,-30 | s=no
+> town grey cu@rival a-10 | rival:dig:sad@0,0 | s=tap
+N My neighbor bought sports cars every afternoon. / At midnight, / they turned into air. / He wept until dawn.
+> street day mid@rival a10 | rival:cheer:proud@0,0 *car@1.5,0 | s=twinkle
+> street night mid@clock a0 in | *clock@0,0 | s=clock
+> street night cu@rival a10 | rival:gasp:shock@0,0 | s=poof
+> street night cu@rival a8 | rival:kneel:cry@0,0 | rain s=heart
+N I tried to cheat the clock. / I bought a steel safe, / locked a thousand coins inside, / and welded it shut.
+> home day cu@me a10 in | me:type:suspect@0,0 | s=scratch
+> home day mid@me a-10 | me:carry:calm@0,0 *chest@1,0 | s=door
+> home night cu@me a10 | me:hold:smirk@0,0+coin#1,000 | s=cash
+> home night xcu@me a0 | me:push:proud@0,0+key | s=tap
+N Midnight struck. / The safe hissed open. / Empty. / Zero coins.
+> home night cu@clock a0 in | *clock@0,0 | s=clock
+> home night mid@me a10 | me:watch:shock@-.6,0,30 *chest@.6,0 | s=door
+> home night xcu@me a0 | me:gasp:shock@0,0 | s=fail
+> home night cu@me a0 in | me:stand:shock@0,0#0 *chest@0,0 | s=sub
+N Then I saw the old gardener. / While others threw panic parties, / he walked to the market, / buying one cheap seed.
+> street sunset cu@old a10 | old:walk:calm@0,0 | s=steps
+> street sunset wide@crowd a15 | crowd8:run:worry@0,0 | shake=1
+> shop sunset mid@old a-10 in | old:stand:tender@0,0 |
+> shop sunset cu@old a8 | old:hold:tender@0,0+apple | s=ding
+N One seed. / Ten coins. / He let the other coins burn. / I screamed, 'You lost everything!'
+> shop sunset xcu@old in | old:hold:calm@0,0 | s=ding
+> shop sunset cu@old a0 | old:hold:calm@0,0+coin#10 | s=cash
+> street sunset cu@old a10 | old:give:tender@0,0+coin%size=1>0 | s=poof
+> street sunset two@me,old | me:shout:angry@-.7,0,35! old:stand:calm@.7,0,-35 | s=whistle
+N He pointed at the mountain. / A massive green forest, / sheltering our dusty homes. / Ten thousand days of planting.
+> hill sunset mid@old a10 | old:point:calm@0,2! | s=twinkle
+> hill sunset wide@old a20 in | old:stand:proud@0,2 *tree@-2,-1%size=1.2>1.3 *tree@2,-2%size=1.3>1.4 *tree@0,-4%size=1.4>1.5 | s=grow
+> town sunset est@crowd out | crowd10:look:happy@0,0 |
+> hill sunset cu@old a10 | old:hipshand:proud@0,2 | s=heart
+N 'Coins aren't money, son,' he whispered. / 'One thousand four hundred forty minutes.' / 'Twenty-four hours.'
+> hill sunset two@old,me | old:talk:tender@-.7,2.4,35! me:watch:shock@.7,2.4,-35 | s=no
+> hill sunset xcu@me a8 in | me:gasp:shock@0,2.4#1,440 | s=sub
+> dark night mid@clock a0 in | *clock@0,0%fast=6 | s=clock
+N 'You can burn them in panic,' / 'or plant what stays forever' / 'in this town.'
+> hill sunset cu@old a10 | old:talk:tender@0,2.4! | s=no
+> hill sunset mid@me a-10 in | me:dig:tender@0,2 *plant@.8,1%grow=.2>.6 | s=grow
+> town day wide@crowd out | crowd12:cheer:happy@0,0 | coins s=cheer
