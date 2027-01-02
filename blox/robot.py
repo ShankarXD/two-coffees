@@ -26,7 +26,7 @@ def proof():
     except Exception: return ''
 def verdict(e,mp4,jpg,J):
     """search words, then the judge. Fills the entry; True: it may go out"""
-    said=' '.join(' '.join(q['parts']) for q in J['beats']) if 'beats' in J else ' '.join(w[0] for w in J['words']);m=dict(page='@paysoff1',niche=NICHE,title=e['title'],caption=e['caption'],tags=e.get('tags',[]),script=said,min=15,max=40,proof=proof())
+    said=' '.join(' '.join(q['parts']) for q in J['beats']) if 'beats' in J else ' '.join(w[0] for w in J['words']);m=dict(page='@paysoff1',niche=NICHE,title=e['title'],caption=e['caption'],tags=e.get('tags',[]),script=said,min=46,max=62,proof=proof())
     k=e.get('search') or jury.keywords(m)
     if k: e.update(caption=jury.dress(e['caption'],k),tags=k['tags'],search=k)
     m.update(caption=e['caption'],tags=e.get('tags') or ['#animation','#3danimation','#animatedstory','#storytime'],main=(k or {}).get('main',''),more=(k or {}).get('more',[]))
@@ -92,14 +92,15 @@ if __name__=='__main__':
             json.dump(v,open(f+'.verdict.json','w'),ensure_ascii=False,indent=1)
             if os.environ.get('SAVE'): decide(e,v)
     elif a[0]=='--prepare':
-        n=notes().get(a[1])
+        n=notes().get(a[1]);J0=next((J for J in good() if J['id']==a[1]),None);short=bool(J0) and sum(len(p.split()) for q in J0['beats'] for p in q['parts'])<150
+        if not n and short: n=dict(tries=0,score=0,leaves='',new={},commands=['Tell it as a film of 50 to 60 seconds: the same rule, more turns, and the chain of questions from the first to the last second.'])   # the first stories were written for 25 seconds
         if n:   # the judge sent it back: the writer follows his commands first
             import importlib.util as U;q=U.spec_from_file_location('blox_write',HERE+'/write.py');write=U.module_from_spec(q);q.loader.exec_module(write)   # the folder above has a write.py too
             write.W.END[0]=time.time()+1500
             try: b=write.remake(a[1],n)
             except Exception as x: b=None;print('not remade:',write.W.safe(repr(x))[:200])
-            if not b: print('The story waits for its next chance.');sys.exit()
-            save(lambda F,N:None,f'{a[1]}: remade after the judge',b)
+            if not b and n['score']: print('The story waits for its next chance.');sys.exit()
+            if b: save(lambda F,N:None,f'{a[1]}: '+('remade after the judge' if n['score'] else 'the long version'),b)
         tell.tell(a[1]);out(ok=1)
     elif a[0]=='--finish':
         i,n=a[1],int(a[2]);J=json.load(open(f'out/{i}.json'));parts=[f'out/{i}.part{k:02d}.mp4' for k in range(n)];miss=[p for p in parts if not os.path.exists(p)]

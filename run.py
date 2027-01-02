@@ -100,7 +100,7 @@ def caption(s):
     return c
 def judged(s,mp4,jpg,at=None):
     idn=s['id'];W=json.load(open(f'out/{idn}.json'));c=caption(s);b0=next((b for b in queue() if b[1:].startswith(idn+'|')),'')
-    return sendback.gate(state.setdefault('judge',{}),state.setdefault('search',{}),idn,mp4,jpg,b0,dict(page='Two Coffees',niche='emotional 3D stories about love and family, often in two parts',title=c['title'],caption=c['text'],tags=c['tags'],script=' '.join(p for q in TOWN.load(idn)['beats'] for p in q['parts']) if isT(idn) else '',min=24,max=66,proof=proof()),at)
+    return sendback.gate(state.setdefault('judge',{}),state.setdefault('search',{}),idn,mp4,jpg,b0,dict(page='Two Coffees',niche='emotional 3D stories about love and family, often in two parts',title=c['title'],caption=c['text'],tags=c['tags'],script=' '.join(p for q in TOWN.load(idn)['beats'] for p in q['parts']) if isT(idn) else '',min=48,max=62,proof=proof()),at)
 def caption0(s):
     if isT(s['id']): return town_caption(s)
     r=random.Random(s['id']);h=s['title'];p=s.get('part');h+='' if h[-1] in '?!' else '.'

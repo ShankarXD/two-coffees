@@ -255,7 +255,7 @@ def main():
         raise
     try: wrong=look(i,mp4) if os.environ.get('GEMINI_API_KEY') else None
     except Exception as e: wrong=None;print('picture check skipped:',run.clean(repr(e))[:160])
-    J=tvoice.load(i);b0=next(b for b in blocks() if ident(b)==i);m=dict(page='@shankarxd__',niche='short 3D dramas with a twist for grown-ups of 18 to 35',title=J['title'],caption=J['say']+'\n\n'+J['ask'],tags=[],script=' '.join(' '.join(q['parts']) for q in J['beats']),min=30,max=75,proof=(json.load(open('insta_learn.json')).get('lessons') or '') if os.path.exists('insta_learn.json') else '')
+    J=tvoice.load(i);b0=next(b for b in blocks() if ident(b)==i);m=dict(page='@shankarxd__',niche='short 3D dramas with a twist for grown-ups of 18 to 35',title=J['title'],caption=J['say']+'\n\n'+J['ask'],tags=[],script=' '.join(' '.join(q['parts']) for q in J['beats']),min=48,max=62,proof=(json.load(open('insta_learn.json')).get('lessons') or '') if os.path.exists('insta_learn.json') else '')
     at=json.load(open(f'out/{i}.slot.json')) if os.path.exists(f'out/{i}.slot.json') else '';at=re.fullmatch(r'(\d{4}-\d\d-\d\d)-(\d)',at if isinstance(at,str) else '');at=at and datetime.datetime.combine(datetime.date.fromisoformat(at[1]),datetime.time(*SLOTS[int(at[2])-1]),TZ)
     good=sendback.gate(S.setdefault('judge',{}),S.setdefault('search',{}),i,mp4,jpg,b0,m,at) if os.environ.get('GEMINI_API_KEY') else None
     if '--test' in A: print('Test only, nothing was posted.');return

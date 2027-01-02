@@ -1,6 +1,7 @@
 """Writes new two-part "Little Town" stories for town_bank.txt with the free Gemini API: idea, narration, shots, check, repair, judge, compare.
 python3 town_write.py --keep 20 --max 4 --minutes 100      the key comes from GEMINI_API_KEY and is never printed"""
 import json,re,sys,time,random,urllib.request,urllib.error,os,argparse,math,glob
+import jury
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D);sys.path.insert(0,D)
 import tvoice,town_check as TC,learn
 KEY=os.environ.get('GEMINI_API_KEY','').strip();G='https://generativelanguage.googleapis.com/v1beta';BANK='town_bank.txt';NOTE='town_writer.json'
@@ -103,6 +104,7 @@ WHAT MAKES THEM WORK
 - Small, funny, exact details (a fight about soup) make the big moment hurt. At least one laugh in each part.
 - Speech is short, ordinary and hides the feeling. A character says one or two unforgettable plain sentences. Characters keep the same nature, age and reasons in both parts.
 - Part 1 ends on a real fact that turns the story over. Part 2 starts by catching up a stranger in one or two lines, answers it with something nobody guessed that was in plain sight, and then goes one step further. The last line looks back at line 1 of part 1 and gives it a new meaning.
+"""+jury.CHAIN+"""
 WHAT RUINS THEM
 - Coincidence, dreams, magic, a twist that could not be guessed even when looking back, facts that contradict each other, explaining the moral, poetic words (soul, forever, destiny, whisper, shattered, echo).
 - Religion, politics, crime, violence, sex, abuse, self-harm, real people, brands, asking for likes, shares, tags or follows."""

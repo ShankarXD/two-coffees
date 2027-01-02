@@ -2,7 +2,7 @@
 python3 write.py --max 3 --minutes 60 --keep 15"""
 import sys,os,re,json,random,subprocess,base64,argparse,time
 HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE);sys.path[:0]=[HERE,os.path.dirname(HERE)]
-import tell,robot
+import tell,robot,jury
 cwd=os.getcwd();os.chdir('..');import town_write as W;os.chdir(cwd)
 BANK='bank/auto.txt'
 src=open('world.js').read();PROPS=re.findall(r'^ (\w+)\((?:\w*)\)\{',src,re.M)
@@ -20,8 +20,8 @@ def problems(b):
     try: J=tell.parse(b)
     except Exception as e: return [str(e)[:200]]
     n=sum(len(' '.join(q['parts']).split()) for q in J['beats']);c=sum(len(q['shots']) for q in J['beats'])
-    if not 72<=n<=112: P.append(f'{n} spoken words, wanted 78 to 105')
-    if not 20<=c<=31: P.append(f'{c} cuts, wanted 22 to 29')
+    if not 150<=n<=205: P.append(f'{n} spoken words, wanted 160 to 195: '+('tell more, one more turn and one more proof' if n<150 else 'cut'))
+    if not 38<=c<=60: P.append(f'{c} cuts, wanted 42 to 55')
     if not J['beats'] or not ' '.join(J['beats'][0]['parts']).startswith('In this town,'): P.append('line 1 must start with: In this town,')
     if J['mood'] not in tell.MOOD: P.append('unknown mood')
     if len(J.get('rule',[]))!=2 or any(len(r)>22 for r in J['rule']): P.append('rule: two lines of at most 22 letters')
@@ -85,8 +85,9 @@ WHO in the picture: name:act:face@x,z,degrees+thing#LABEL!%change   (0,0 is the 
  %changes, a>b moves during the picture: %z=-3>1 %x= %y=0>3 (floats) %head=1>3 (head grows) %size=1>.3 %tall= %fat= %tint=gold|ice|ghost|stone|grey %spin=2
 EFFECTS: rain confetti coins shake=1 flash=1 danger gray=1 text=WORD, and one sound if it helps: s=boom|ding|cash|heart|riser1|fail|scratch|twinkle|poof|door|clock|sub|no
 In the bed: home, name:bed:face@-2.5,-.9,0%y=.5"""
-RULES="""You write viral 25 second animated shorts about one strange little town where people are made of blocks. Every story is ONE impossible rule that everybody in town obeys, told by a boy in an orange shirt who lives there. It is watched without sound by half of the viewers, so every line must be a picture.
-THE SHAPE: 1 the rule, as if it was normal ("In this town, ..."). 2 two or three quick proofs that everybody obeys, funny or uncomfortable. 3 me: I have a problem with this rule. 4 it gets bigger and bigger. 5 a turn nobody expects that was possible all along. 6 a last line that runs straight back into line 1 when the film loops (it often ends with "in this town").
+RULES="""You write viral 50 to 60 second animated shorts about one strange little town where people are made of blocks. Every story is ONE impossible rule that everybody in town obeys, told by a boy in an orange shirt who lives there. It is watched without sound by half of the viewers, so every line must be a picture.
+THE SHAPE: 1 the rule, as if it was normal ("In this town, ..."). 2 two or three quick proofs that everybody obeys, funny or uncomfortable, the last one shows that the rule can hurt. 3 me: I have a problem with this rule. 4 I try something, it works, and that makes it worse. 5 somebody knows more about the rule than they say. 6 it gets as big as it can get. 7 a turn nobody expects that was possible all along. 8 a last line that runs straight back into line 1 when the film loops (it often ends with "in this town").
+"""+jury.CHAIN+"""
 LANGUAGE: very short sentences a ten year old understands at first hearing. Concrete things and numbers. Dry and deadpan, never explaining a feeling, never a moral speech. No filler.
 comedy: it gets sillier step by step and the last joke is the best. motivation: the smallest, most laughed at person wins through a hidden detail of the rule. serious: a tender secret about a parent, a friend, being forgotten, being honest; the last picture hurts a little or warms.
 NEVER: weapons, blood, death scenes, self-harm, drugs, alcohol, romance, religion, politics, real people, brands, other games or films, asking for likes or comments. No rule that somebody else made famous: not stepping on the ground, a limit of words a day, never saying a name, choosing a power, parties while one trains."""
@@ -103,7 +104,7 @@ def sheet(i):
     """draws the middle of every picture; gives back the error, or one picture with all of them"""
     F=subprocess.run([sys.executable,'check.py',i],capture_output=True,text=True,check=True).stdout.strip().split('\n')[-1];r=subprocess.run(['node','render.mjs',i,'still',F],capture_output=True,text=True,timeout=400)
     if r.returncode: m=re.findall(r'Error: ((?:shot|no ).*)',r.stderr);return 'The picture machine stopped: '+(m[-1] if m else r.stderr[-300:]),None
-    f=[f'out/s_{i}_{k}.jpg' for k in F.split(',')];subprocess.run(['montage',*f,'-tile','7x','-geometry','200x356+3+3','-quality','82',f'out/{i}.sheet.jpg'],check=True)
+    f=[f'out/s_{i}_{k}.jpg' for k in F.split(',')];subprocess.run(['montage',*f,'-tile','9x','-geometry','200x356+3+3','-quality','82',f'out/{i}.sheet.jpg'],check=True)
     for q in f: os.remove(q)
     return '',base64.b64encode(open(f'out/{i}.sheet.jpg','rb').read()).decode()
 def liked():
@@ -118,7 +119,7 @@ def write(i,mood,say=print):
     S=stories();same=[b for b,J in S if J['mood']==mood and J['id']<'p100'] or [S[0][0]];ex=random.sample(same,1)+random.sample([b for b,J in S if J['mood']!=mood and J['id']<'p100'],1);told='; '.join(J['title'] for _,J in S)
     learn=liked()
     ideas=W.js(W.ask(RULES+f"\n\nALREADY TOLD, think of something far away: {told}\n{learn}\nGive 12 new rules for a {mood} story, each in one sentence with its hidden turn and its last line. Then choose the best: would a stranger stop scrolling at the rule, and send the ending to one certain friend? It must be easy to SHOW with block people, labels over heads, growing, shrinking, floating, signs, boxes, doors, coins.",temp=1.1,fmt=dict(type='object',properties=dict(ideas=dict(type='array',items=dict(type='string')),best=dict(type='string'),why=dict(type='string')),required=['ideas','best','why'])))
-    say('  idea:',ideas['best'][:160]);ask=RULES+'\n\n'+guide()+'\n\nTWO FINISHED ONES, learn the craft and the exact format, reuse nothing:\n\n'+'\n\n'.join(ex)+f"\n\nNOW WRITE THIS {mood} STORY: {ideas['best']}\nFormat exactly like the two: first line #{i}|TITLE, then mood, rule (two short lines), cast (me=hero is the boy; roles: {' '.join(sorted(set(ROLES)))}; kid=girl:4, the number changes the look; friend, mom, gal, woman, girl, oldwoman and teacher are she, all others he), music (0=fun or play or tense or phonk, N=heart or stad or phonk from spoken line N), cover (number of the strongest picture, counted from 0|0.5|LINE|LINE), caption (one dry sentence without the ending), then 15 to 20 spoken lines N, cut with \" / \", 78 to 105 spoken words and 22 to 29 cuts in total, each followed by its pictures. The picture shows exactly what is said at that moment."
+    say('  idea:',ideas['best'][:160]);ask=RULES+'\n\n'+guide()+'\n\nTWO FINISHED ONES, learn the craft and the exact format, reuse nothing:\n\n'+'\n\n'.join(ex)+f"\n\nNOW WRITE THIS {mood} STORY: {ideas['best']}\nFormat exactly like the two: first line #{i}|TITLE, then mood, rule (two short lines), cast (me=hero is the boy; roles: {' '.join(sorted(set(ROLES)))}; kid=girl:4, the number changes the look; friend, mom, gal, woman, girl, oldwoman and teacher are she, all others he), music (0=fun or play or tense or phonk, N=heart or stad or phonk from spoken line N), cover (number of the strongest picture, counted from 0|0.5|LINE|LINE), caption (one dry sentence without the ending), then 28 to 36 spoken lines N, cut with \" / \", 160 to 195 spoken words and 42 to 55 cuts in total, each followed by its pictures. The picture shows exactly what is said at that moment."
     b=clean(W.js(W.ask(ask,temp=.95,fmt=FMT))['story'],i);note=''
     for go in range(4):
         P=problems(b);pic=None
@@ -142,7 +143,7 @@ def think(p,temp):
 def remake(i,n,say=print):
     """the same story again, after the judge of the finished film sent it back with commands"""
     b=next(b for b,J in stories() if J['id']==i);ex=random.choice([x for x,J in stories() if J['id']<'p100' and J['id']!=i]);w=n.get('new') or {}
-    ask=RULES+'\n\n'+guide()+'\n\nA FINISHED ONE in the exact format, reuse nothing:\n\n'+ex+f"\n\nTHIS FILM WAS MADE AND SENT BACK. The judge gave {n['score']} of 100, it needs 90.\n\n"+b+f"\n\nA stranger leaves: {n.get('leaves','')}\nHIS COMMANDS, follow every one that can be done with words, order, cuts, pictures, labels, cover or sounds:\n- "+'\n- '.join(n['commands'])+f"\nHis ideas, use them if they are better than now: on the screen \"{w.get('hook_on_screen','')}\", first line \"{w.get('first_line','')}\", cover \"{w.get('cover_text','')}\", ending \"{w.get('ending','')}\".\n\nKeep the rule of the town and everything that works. Something stronger has to happen at the second where people leave. Line 1 still begins with In this town,. 78 to 105 spoken words, 22 to 29 cuts. Give the complete story in the same format, first line #{i}|TITLE."
+    ask=RULES+'\n\n'+guide()+'\n\nA FINISHED ONE in the exact format, reuse nothing:\n\n'+ex+f"\n\n{'THIS FILM WAS MADE AND SENT BACK. The judge gave '+str(n['score'])+' of 100, it needs 90.' if n['score'] else 'THIS IS A SHORT VERSION OF 25 SECONDS. It was never filmed.'}\n\n"+b+f"\n\nA stranger leaves: {n.get('leaves','')}\nHIS COMMANDS, follow every one that can be done with words, order, cuts, pictures, labels, cover or sounds:\n- "+'\n- '.join(n['commands'])+f"\nHis ideas, use them if they are better than now: on the screen \"{w.get('hook_on_screen','')}\", first line \"{w.get('first_line','')}\", cover \"{w.get('cover_text','')}\", ending \"{w.get('ending','')}\".\n\nKeep the rule of the town and everything that works. Something stronger has to happen at the second where people leave. Line 1 still begins with In this town,. 160 to 195 spoken words, 42 to 55 cuts, so a film of 50 to 60 seconds: if it is shorter now, give it more turns, not more words for the same thing. The two examples are shorter than yours has to be. Give the complete story in the same format, first line #{i}|TITLE."
     x=clean(think(ask,.8),i)
     for go in range(4):
         P=problems(x)

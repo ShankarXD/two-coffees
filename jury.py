@@ -105,14 +105,20 @@ def found(m):
         if not ok: do.append(cmd)
     return P,do
 # ---- what has to be watched
+CHAIN="""THE QUESTION CHAIN, the reason why nobody scrolls on. It carries the whole film:
+- The hook opens one question in the first two seconds.
+- Every 6 to 10 seconds the open question gets its real answer, and the same sentence or the very next one opens a new, bigger question. So 5 to 7 links in 50 to 60 seconds, and never one second without something the viewer still has to know.
+- Most questions are not asked aloud: a fact, an object, a half sentence or a wrong step opens them ("The second glass was not for me." "Then I saw the date."). At most two are spoken as real questions. Never "but wait", "guess what", "stay until the end".
+- Never hold an answer back longer than 10 seconds and never answer with nothing: each answer is a reward of its own, surprising or useful.
+- The last answer is the biggest. It answers the question of the hook and makes line 1 mean something new, so the film runs back into its start."""
 LOOK=dict(hook=(14,'The first two seconds, as if it came up between others: does the thumb stop? 10 = the picture alone raises a question and the first words make it bigger. 5 = one understands the topic but feels nothing.'),
- hold=(12,'From second 3 to the end: is there always an open question, does something new happen every two to four seconds, does it grow? Name the exact second where a stranger would leave. 10 = no such second.'),
+ hold=(12,'From second 3 to the end: the chain of questions. The hook opens one, its answer comes within 6 to 10 seconds and opens the next and bigger one, and so on to the end; something new happens every two to four seconds. Name the exact second where a stranger would leave. 10 = no such second; 7 at most if for more than 10 seconds no new question is opened or an answer never comes.'),
  clear=(8,'Seen once on a phone without sound: does one know who, what and why all the time? Text big enough, nothing cut off or covered, pictures show what is said. 10 = a ten year old can retell it.'),
  payoff=(10,'The ending: is it worth the wait, surprising and yet logical, or the answer one wanted? 10 = one says "no way" or swallows. 5 = it just stops.'),
  send=(10,'Is there one certain person one would send this to, or a fight one wants to join in the comments, without being asked to? 10 = one has the name in mind at once.'),
  craft=(5,'Voice, music, effects, animation: does it sound and look like a good studio, human voice, no mistakes, no cheap template? 10 = nothing to improve.'),
  loop=(5,'Does the end flow back into the start, or make one watch again? 10 = one does not notice the restart.'))
-FMT=_o(seen=_l,leaves_at=_s,**{k:_o(why=_s,points=_i) for k in LOOK},broken=_l,commands=_l,new=_o(hook_on_screen=_s,first_line=_s,cover_text=_s,ending=_s))
+FMT=_o(seen=_l,questions=dict(type='array',items=_o(opened=_s,question=_s,answered=_s)),leaves_at=_s,**{k:_o(why=_s,points=_i) for k in LOOK},broken=_l,commands=_l,new=_o(hook_on_screen=_s,first_line=_s,cover_text=_s,ending=_s))
 def watch(f,m,cover=None,n=2,base=None):
     """two independent viewings of a small copy, sound included"""
     with tempfile.TemporaryDirectory() as T:
@@ -131,6 +137,7 @@ CAPTION: {m.get('caption')}
 
 Watch the whole film with its sound. First write in "seen" what happens every two or three seconds, so that you judge what is there and not what was meant. Then judge, each with one sentence of proof from the film and 1 to 10 points:
 """+'\n'.join(f'{k}: {t}' for k,(w,t) in LOOK.items())+"""
+questions: every question the film opens in the viewer's head, in order: the second it opens, the question, the second it is really answered (or never).
 leaves_at: the second where the first strangers leave, and why.
 broken: only real faults that must not go out: unreadable or cut-off text, a wrong or contradictory number, a face or main thing hidden, wrong picture for the words, sound that breaks, content that platforms restrict. Empty list if there are none.
 commands: 3 to 6 orders for the robot that makes the film again, the most valuable first. Each one exact and doable by changing words, order, timing, pictures or cover: what, where, and how it should be instead. Nothing about filming, actors, budgets or asking for likes and comments.
@@ -145,6 +152,11 @@ new: hook_on_screen (at most 6 words), first_line (spoken, at most 12 words), co
 def judge(f,m,cover=None):
     """-> dict(score, passed, parts, commands, new, broken, facts, judges)"""
     P,facts,do=measure(f,m);K,do2=found(m);P.update(K);V=watch(f,m,cover,base=sum(a for a,_ in P.values()));cap=lambda x:max(1,min(10,int(x)))
+    links=sum(len([q for q in v['questions'] if re.search(r'\d',q['answered'])]) for v,_ in V)/len(V);need_=max(2,round(facts['seconds']/13))
+    if links<need_:
+        do.append(f'Build the chain of questions: now only {links:.0f} questions are opened and answered. Every 6 to 10 seconds an answer that opens the next, bigger question, {need_+1} or more links.')
+        for v,_ in V: v['hold']['points']=min(7,int(v['hold']['points']))
+    facts['questions']=round(links,1)
     for k,(w,_) in LOOK.items(): P[k]=[round(w*sum(cap(v[k]['points']) for v,_ in V)/len(V)/10,1),w]
     broken=[b for v,_ in V for b in v['broken'] if len(b)>4];both=all(v['broken'] for v,_ in V);total=sum(a for a,_ in P.values())
     if both: total=min(total,84)   # a fault that every viewing sees never goes out
