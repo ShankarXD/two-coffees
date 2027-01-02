@@ -362,5 +362,52 @@
 },
 "score": 91,
 "judged": "2027-01-02T07:56Z"
+},
+{
+"id": "p012",
+"title": "THE LIE BLOCKS",
+"mood": "serious",
+"rule": [
+"EVERY TIME YOU LIE",
+"A BLOCK DROPS"
+],
+"caption": "A 3d animated story about a town where every lie you tell becomes a heavy block in your pocket.\n\nI thought my pockets were heavy because of my own lies. I was wrong.\n\nThis moral animated story explores the weight of lies and the truth behind them.",
+"cover": [
+"HEAVY TRUTH"
+],
+"dur": 52.15,
+"voice": "gemini",
+"made": "2027-01-02T08:29Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p012.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p012.jpg",
+"tags": [
+"#weightoflies",
+"#lyingtoyourself",
+"#3danimation",
+"#animatedshort",
+"#storytelling"
+],
+"search": {
+"main": "3d animated story",
+"more": [
+"weight of lies",
+"lying to yourself",
+"moral animated story",
+"emotional 3d animation",
+"sad animated short story"
+],
+"tags": [
+"#weightoflies",
+"#lyingtoyourself",
+"#3danimation",
+"#animatedshort",
+"#storytelling"
+],
+"line": "A 3d animated story about a town where every lie you tell becomes a heavy block in your pocket.",
+"about": "This moral animated story explores the weight of lies and the truth behind them.",
+"searched": 57
+},
+"score": 92,
+"judged": "2027-01-02T08:33Z"
 }
 ]
