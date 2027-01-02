@@ -409,5 +409,52 @@
 },
 "score": 92,
 "judged": "2027-01-02T08:33Z"
+},
+{
+"id": "p011",
+"title": "YOU MUST OBEY THE SIGN",
+"mood": "comedy",
+"rule": [
+"YOU MUST OBEY",
+"EVERY SIGN"
+],
+"caption": "A 3D animated story about a place with some very strange town rules.\n\nEvery sign in this town is the law. So I bought a bucket of paint.\n\nThis is one of those 3d animated stories featuring a plot twist animation.",
+"cover": [
+"WHY IS",
+"EVERYONE DANCING?"
+],
+"dur": 51.15,
+"voice": "gemini",
+"made": "2027-01-02T08:55Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p011.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p011.jpg",
+"tags": [
+"#strangerules",
+"#weirdtown",
+"#3danimation",
+"#animatedshort",
+"#storytelling"
+],
+"search": {
+"main": "strange town rules",
+"more": [
+"3d animated stories",
+"plot twist animation",
+"weird town laws",
+"animated short story"
+],
+"tags": [
+"#strangerules",
+"#weirdtown",
+"#3danimation",
+"#animatedshort",
+"#storytelling"
+],
+"line": "A 3D animated story about a place with some very strange town rules.",
+"about": "This is one of those 3d animated stories featuring a plot twist animation.",
+"searched": 57
+},
+"score": 98,
+"judged": "2027-01-02T08:59Z"
 }
 ]
