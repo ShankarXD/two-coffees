@@ -315,5 +315,51 @@
 },
 "score": 90,
 "judged": "2027-01-02T07:17Z"
+},
+{
+"id": "p010",
+"title": "ONE STEP BELOW",
+"mood": "motivation",
+"rule": [
+"NOBODY EVER",
+"FINISHED THE STAIRS"
+],
+"caption": "A motivational 3d animation about a town where everyone quits at the same step.\n\n\n\nThis is one of many animated life lessons about pushing through hard times.",
+"cover": [
+"STEP 999"
+],
+"dur": 27.41,
+"voice": "gemini",
+"made": "2027-01-02T07:31Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p010.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p010.jpg",
+"tags": [
+"#motivation",
+"#success",
+"#3danimation",
+"#shortstories",
+"#lifelessons"
+],
+"search": {
+"main": "motivational 3d animation",
+"more": [
+"animated life lessons",
+"pushing through hard times",
+"success mindset"
+],
+"tags": [
+"#motivation",
+"#success",
+"#3danimation",
+"#shortstories",
+"#lifelessons"
+],
+"line": "A motivational 3d animation about a town where everyone quits at the same step.",
+"about": "This is one of many animated life lessons about pushing through hard times.",
+"searched": 64
+},
+"score": 88,
+"judged": "2027-01-02T07:33Z",
+"spare": 1
 }
 ]
