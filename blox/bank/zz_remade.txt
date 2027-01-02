@@ -163,3 +163,78 @@ N She has been awake / since nineteen sixty-two.
 > street night cu@granny a-8 | granny:talk:smirk@0,0! | s=no
 N In this town.
 > town day est@me a10 | me:stand:calm@0,0 | s=no
+
+#p006|THE BUTTON THAT PAYS
+mood: serious
+rule: ONE PRESS =|$1,000
+cast: me=hero mom=mom friend=friend mayor=mayor
+music: 0=tense
+cover: 1|0.5|$1,000|EACH PRESS
+caption: The sign had two lines. I only read the first one.
+N In this town, / there is a button / that pays one thousand dollars.
+> town day est@button in | *button@0,0 |
+> town day mid@button a10 | *button@0,0 *sign=ONE_PRESS/$1,000@-1.5,-.8,15 |
+> town day cu@me a8 | me:stand:shock@0,0#$1,000 |
+N One press / is one gold coin. / Two presses is a new bike.
+> town day two@me,button a14 | me:push:happy@0,-1,0 *button@0,0%press | s=ding
+> town day mid@me | me:hold:happy@0,0+cash#$1,000 | s=cash
+> street day low@me | me:play:happy@0,0+ball *cart@.9,0 | s=ding
+N Ten presses / is a giant mansion / with a pool.
+> town day xcu@button | *button@0,0%press | s=ding
+> street day wide@me | *wallp@0,-1%size=0.1>1 *door@0,-0.8 me:hipshand:proud@1.5,0,-45 | s=riser1
+> street day mid@me | *hole@0,0 me:jump:happy@0,1%z=2>-1 | s=poof
+N But there is a reason / why nobody / stays rich for long.
+> town sunset wide@crowd | crowd8:stand:sad@0,0,0,1.5 | gray=1
+> town sunset cu@mayor | mayor:stand:worry@0,0#? |
+> town sunset low@button | *button@0,0 *sign=ONE_PRESS/$1,000@0,1.5 | s=sub
+N I wanted / the biggest / robot in the world.
+> home day cu@me | me:stand:calm@0,0 |
+> home day mid@me | me:point:happy@0,0 *sign=ROBOT_TOY@1.5,0 |
+> home day xcu@me | me:stand:angry@0,0#$1,000,000 |
+N So I pressed it / twenty times. / Then eighty.
+> town sunset two@me,button | me:push:angry@0,-1,0 *button@0,0%press | s=ding
+> town sunset mid@me | me:push:laugh@0,-1,0#$20,000 *button@0,0%press | s=cash
+> town night mid@me | me:push:laugh@0,-1,0#$80,000 *button@0,0%press | s=cash
+N My pockets / were heavy, / but my head felt light.
+> town night mid@me | me:carry:happy@0,0+box#$80,000 |
+> town night cu@me | me:stand:happy@0,0 | s=twinkle
+> town night xcu@me | me:stand:worry@0,0 | s=heart
+N A girl / ran up to me. / She said we were family.
+> street day full@friend | friend:run:happy@0,0%z=-5>0 |
+> street day cu@friend | friend:stand:cry@0,0! |
+> street day two@me,friend | me:stand:calm@-.7,0,35 friend:talk:happy@.7,0,-35! | s=twinkle
+N I didn't / know her. / I told her to go away.
+> street day cu@me | me:shrug:calm@0,0! |
+> street day xcu@me | me:stand:angry@0,0 |
+> street day two@me,friend | me:point:angry@-.7,0,35! friend:stand:shock@.7,0,-35 |
+N Then I saw / a photo / in my new mansion.
+> home day wide@me | me:walk:worry@0,0%z=-2>1 | s=sub
+> home day cu@me | me:stand:shock@0,0+book |
+> home day xcu@board | *board=ME_AND_GIRL@0,0 | s=heart
+N Her face / was fading / into grey dust.
+> home day xcu@board | *board=ME_AND_GIRL@0,0%tint=grey |
+> home day mid@board | *board=ME_AND_GIRL@0,0%size=1>0.5 | s=scratch
+> home day cu@me | me:stand:shock@0,0 |
+N I ran / to the button. / There is no undo.
+> town day est@me | me:run:angry@0,0%z=-5>0 | s=riser1
+> town day two@me,button | me:push:angry@0,-1,0 *button@0,0 |
+> town day xcu@button | *button@0,0 | s=fail
+N I saw / an old woman / by the gate.
+> street sunset wide@mom | mom:stand:calm@0,0+lantern *fence@0,-1 |
+> street sunset mid@mom | mom:stand:calm@0,0+lantern |
+> street sunset low@mom | mom:stand:calm@0,0+lantern |
+N She looked / at me / like a stranger.
+> street sunset cu@mom | mom:stand:calm@0,0 |
+> street sunset cu@me | me:stand:worry@0,0 |
+> street sunset two@me,mom | me:stand:calm@-.7,0,35 mom:shrug:calm@.7,0,-35! | s=sub
+N The sign / had a / second line.
+> town night mid@sign | *sign=ONE_PRESS/$1,000@0,1 |
+> town night mid@sign in | *sign=COSTS_ONE/LOVED_ONE@0,-1 | s=boom
+> town night cu@me | me:stand:shock@0,0 |
+N I have / all the money / in the world. / She says / she's my mom / in this town.
+> town night est@me | me:stand:sad@0,0#$1,000,000 |
+> town night high@me | me:stand:sad@0,0 *pile@2,0 *pile@-2,0 |
+> town night cu@me | me:stand:cry@0,0 |
+> street night two@me,mom | me:stand:calm@-.8,0,35 mom:talk:cry@.8,0,-35+lantern |
+> street night xcu@mom | mom:talk:cry@0,0! | s=no
+> town night wide@button | *button@0,0 |
