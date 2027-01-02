@@ -2,10 +2,10 @@ name: Judge finished films
 on:
   workflow_dispatch:
     inputs:
-      lab: {description: 'yes: judge the test films of the release judge-lab, nothing is saved', default: ''}
+      lab: {description: 'yes: judge the test films of the release judge-lab, nothing is saved; models: which free models answer', default: ''}
       ids: {description: 'Block Town films, e.g. p002 p004 (empty: all without a score)', default: ''}
 permissions: {contents: write}
-concurrency: {group: "${{ inputs.lab == 'yes' && 'judge-lab' || 'blox' }}", cancel-in-progress: false}   # never at the same time as a new film
+concurrency: {group: "${{ inputs.lab && 'judge-lab' || 'blox' }}", cancel-in-progress: false}   # never at the same time as a new film
 jobs:
   judge:
     runs-on: ubuntu-latest
@@ -18,7 +18,10 @@ jobs:
         run: |
           which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           mkdir -p blox/out lab; gh release download judge-lab -D lab; python3 jury.py --lab lab; cp lab/*.verdict.json blox/out/ || true
-      - if: inputs.lab != 'yes'
+      - if: inputs.lab == 'models'
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+        run: python3 models.py
+      - if: inputs.lab == ''
         env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', IDS: '${{ inputs.ids }}', SAVE: '1', PYTHONUNBUFFERED: '1'}
         run: |
           [[ "$IDS" =~ ^[p0-9\ ]*$ ]] || exit 1
