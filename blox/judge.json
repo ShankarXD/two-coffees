@@ -1,18 +1,19 @@
 {
 "p001": {
-"tries": 1,
-"score": 87,
+"tries": 2,
+"score": 88,
 "leaves": "00:06.000",
 "commands": [
-"Change the hook text to focus more on the specific paradox of the mayor's high number to increase curiosity.",
-"Shorten the explanation of the mayor's number to maintain a faster pace throughout the ending.",
-"Ensure the number '1,205' is clearly visible and centered when it appears on screen to emphasize the growth."
+"Change the hook text to be more provocative, such as 'Why the biggest loser rules'.",
+"Shorten the sequence where the yellow character walks away to maintain faster pacing.",
+"Ensure the text overlay is always centered and doesn't overlap with character heads.",
+"Add a subtle sound effect when the numbers change to emphasize the impact of failure."
 ],
 "new": {
-"hook_on_screen": "THE HIGHEST NUMBER WINS",
-"first_line": "Everyone in this town can see how many times you have failed.",
-"cover_text": "1,204 FAILS",
-"ending": "That is why he runs this town."
+"hook_on_screen": "Why the biggest loser rules",
+"first_line": "In this town, everyone sees your fails.",
+"cover_text": "9,000 FAILS",
+"ending": "That's why he runs this town."
 }
 },
 "p005": {
