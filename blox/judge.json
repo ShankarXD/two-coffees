@@ -1,0 +1,18 @@
+{
+"p001": {
+"tries": 1,
+"score": 87,
+"leaves": "00:06.000",
+"commands": [
+"Change the hook text to focus more on the specific paradox of the mayor's high number to increase curiosity.",
+"Shorten the explanation of the mayor's number to maintain a faster pace throughout the ending.",
+"Ensure the number '1,205' is clearly visible and centered when it appears on screen to emphasize the growth."
+],
+"new": {
+"hook_on_screen": "THE HIGHEST NUMBER WINS",
+"first_line": "Everyone in this town can see how many times you have failed.",
+"cover_text": "1,204 FAILS",
+"ending": "That is why he runs this town."
+}
+}
+}
