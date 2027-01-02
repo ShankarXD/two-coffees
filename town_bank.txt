@@ -54,45 +54,42 @@ N The spade hit wood. / And then Sam looked at the key / and told me what it ope
 #t501b|THE BOX BURIED ON THE HILL
 cast: tom=kid:1 sam=man:2 dad=dad:3 mayor=mayor:4
 note: Sam gets the house|And Tom gets the key|Fair is not equal
-cover: 5|0.5|OPEN IT|NOW
+cover: 0|0.5|OPEN IT|NOW
 say: I thought my brother got the house and I got nothing. Then we dug up the hill and found what the key was for.
 ask: What would you find inside an old wooden box?
-N I stole my dad's iron key, / and then my brother Sam / caught me digging.
-> room day mid@tom a18 d.85 in | tom:sneak:worry@600.2,-.3,0 | stairs=0 cv=.17 cz=1.05
-> hill day two@sam>tom a-50 f40 | sam:stand:shock@-.42,-53,130 tom:dig:shock@.42,-53,-130 | stairs=0
-> hill day cu@sam a16 in | sam:talk:shock@-1,-52,0 | stairs=0
-N He walked up the grassy path / and held a wooden box.
-> path day full@sam a20 d.8 | sam:walk:calm@-1,-24,180+suitcase | stairs=0
-> hill day mid@sam a-18 | sam:stand:calm@-1,-52,0+suitcase | stairs=0
-N It was the box we built / when we were ten.
+N My brother Sam stood on the hill / holding a wooden box / with a rusty iron lock.
+> hill day wide@sam a-30 d1.3 | sam:hold:tender@-1,-52,0+suitcase | stairs=0
+> hill day mid@sam a-18 | sam:hold:tender@-1,-52,0+suitcase | stairs=0
 > hill day cu@sam a24 in | sam:hold:tender@-1,-52,0+suitcase | stairs=0
+N It was the box we built / when we were ten.
+> hill day cu@tom a-18 in | tom:look:tender@-1,-52,0 | stairs=0
 > hill day xcu@sam a-10 in | sam:look:tender@-1,-52,0+suitcase | stairs=0
-N I pushed the iron key inside. / It turned with a loud click.
+N I pushed dad's iron key inside. / It turned with a sharp, heavy click.
 > hill day two@tom>sam a-50 f38 | tom:kneel:calm@-.42,-53,130 sam:hold:tender@.42,-53,-130+suitcase | stairs=0
 > hill day cu@tom a14 in | tom:give:calm@-1,-53,0 | stairs=0
-N The heavy lid flew open / in the afternoon sun.
+N The heavy lid flew open / with a soft wooden snap.
 > hill day mid@tom a-22 d.9 e.5 | tom:kneel:happy@-1,-53,0+opencase | stairs=0
 > hill day cu@tom a18 in | tom:gasp:happy@-1,-53,0+opencase | stairs=0
 N Inside were thirty bags / filled with dry maple seeds.
 > hill day mid@tom a20 d.85 in | tom:kneel:happy@-1,-53,0+packedcase | stairs=0
 > hill day xcu@tom a-12 in | tom:look:happy@-1,-53,0+packedcase | stairs=0
-N And a note in dad's handwriting / written in blue ink.
+N And a letter from our father / written in blue ink.
 > hill day cu@tom a16 in | tom:hold:tender@-1,-53,0+paper | stairs=0
 > hill day xcu@tom a-14 in | tom:look:tender@-1,-53,0+paper | stairs=0
-N "Sam got the house," / Sam read out loud / to the empty hill.
+N "Sam got the house," / Sam read out loud / with tears in his eyes.
 > hill day two@sam>tom a-50 f38 | sam:talk:tender@-.42,-53,130! tom:stand:tender@.42,-53,-130 | stairs=0
 > hill day cu@sam a20 in | sam:talk:tender@-1,-52,0! | stairs=0
 > hill day mid@sam in a-20 | sam:talk:tender@-1,-52,0! | stairs=0
-N "And Tom got the key / because he loved the trees."
+N "And Tom got the key / because he loved the green hill most."
 > hill day cu@tom a-18 in | tom:stand:tender@-1,-52,0 | stairs=0
 > hill day two@sam>tom a40 | sam:talk:tender@-.42,-53,130! tom:stand:tender@.42,-53,-130 | stairs=0
 N The mayor walked up the path / carrying a closed umbrella.
 > path day full@mayor a16 d.9 | mayor:walk:calm@0,-25.6,180+closed | stairs=0 lamps n=5
 > hill day mid@mayor a-20 | mayor:walk:calm@-1,-52,0+closed | stairs=0
-N "We thought the father was unfair," / he said softly.
+N "We thought your father was unfair," / he said softly.
 > hill day two@mayor>tom a-50 f38 | mayor:talk:worry@-.42,-53,130! tom:stand:calm@.42,-53,-130 | stairs=0
 > hill day cu@mayor a16 in | mayor:talk:worry@-1,-52,0! | stairs=0
-N Sam put his hand on my shoulder. / "You got the whole hill to grow."
+N Sam put his hand on my shoulder. / "Dad gave you a forest to grow."
 > hill day two@sam>tom a-52 d.62 f36 | sam:hug:tender@-.42,-53,130 tom:stand:tender@.42,-53,-130 | stairs=0
 > hill day cu@sam a22 in | sam:talk:tender@-1,-52,0! | stairs=0
 N We dropped the seeds in the dark dirt / one by one.
