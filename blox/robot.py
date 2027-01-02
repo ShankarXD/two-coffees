@@ -3,8 +3,9 @@
 import sys,os,json,re,subprocess,time,urllib.request,datetime
 HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE);sys.path[:0]=[HERE,os.path.dirname(HERE)]
 import tell,jury
-STOCK=7;ROUND=['comedy','motivation','serious'];REPO=os.environ.get('GITHUB_REPOSITORY','ShankarXD/two-coffees');RAW='https://raw.githubusercontent.com/ShankarXD/rivaltoons-engine/main/data/'
+STOCK=7;TRIES=3;ROUND=['comedy','motivation','serious'];REPO=os.environ.get('GITHUB_REPOSITORY','ShankarXD/two-coffees');RAW='https://raw.githubusercontent.com/ShankarXD/rivaltoons-engine/main/data/'
 films=lambda:json.load(open('films.json')) if os.path.exists('films.json') else []
+notes=lambda:json.load(open('judge.json')) if os.path.exists('judge.json') else {}   # what the judge sent back: id -> tries, score, commands, new
 def out(**k):
     for a,b in k.items():
         print(a,'=',b)
@@ -30,9 +31,19 @@ def verdict(e,mp4,jpg,J):
     if k: e.update(caption=jury.dress(e['caption'],k),tags=k['tags'],search=k)
     m.update(caption=e['caption'],tags=e.get('tags') or ['#animation','#3danimation','#animatedstory','#storytime'],main=(k or {}).get('main',''),more=(k or {}).get('more',[]))
     v=jury.judge(mp4,m,jpg);print(jury.show(v),flush=True);e.update(score=v['score'],judged=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'));return v
+def decide(e,v):
+    """on the list, or back to the writer with the judge's commands"""
+    def ch(F,N):
+        F[:]=[f for f in F if f['id']!=e['id']]
+        if v['passed']: F.append(e);N.pop(e['id'],None)
+        else: n=N.setdefault(e['id'],dict(tries=0));n.update(tries=n['tries']+1,score=v['score'],leaves=v['leaves_at'],commands=v['commands'],new=v['new'])
+    save(ch,f"{e['id']}: judge {v['score']}, "+('goes out' if v['passed'] else 'sent back'))
 def choose(F,done,stories):
     """the next story: moods take turns, no story twice"""
-    made={f['id'] for f in F};L=[J for J in stories if J['id'] not in made]
+    made={f['id'] for f in F};N=notes()
+    back=[i for i,n in N.items() if n['tries']<TRIES and i not in made and any(J['id']==i for J in stories)]
+    if back: return max(back,key=lambda i:N[i]['score'])   # first what the judge sent back, the best one of them
+    L=[J for J in stories if J['id'] not in made and J['id'] not in N]
     if not L: return None
     last=F[-1]['mood'] if F else ROUND[-1];k=ROUND.index(last)
     for s in range(1,4):
@@ -45,11 +56,15 @@ def good():
         except Exception as e: print('story left out:',repr(e)[:160])
     return o
 def sh(*a,**k): return subprocess.run(a,check=True,text=True,**k)
-def save(change):
+def save(change,msg='',text=None):
+    """change(films, notes) on top of whatever is on GitHub now. text: a remade story"""
     for n in range(6):
-        sh('git','fetch','-q','origin','main');sh('git','reset','-q','--hard','origin/main');F=films();change(F);json.dump(F,open('films.json','w'),ensure_ascii=False,indent=0);sh('git','add','films.json')
+        sh('git','fetch','-q','origin','main');sh('git','reset','-q','--hard','origin/main');F,N=films(),notes();change(F,N);json.dump(F,open('films.json','w'),ensure_ascii=False,indent=0);json.dump(N,open('judge.json','w'),ensure_ascii=False,indent=0)
+        if text:
+            f='bank/zz_remade.txt';old=open(f).read() if os.path.exists(f) else '';k=text.split('|')[0]+'|';open(f,'w').write('\n\n'.join([b.strip() for b in re.split(r'\n(?=#)',old) if b.strip() and not b.strip().startswith(k)]+[text])+'\n')
+        sh('git','add','films.json','judge.json','bank')
         if subprocess.run(['git','diff','--cached','--quiet']).returncode==0: return
-        sh('git','commit','-qm',F[-1]['id']+': film ready for Block Town')
+        sh('git','commit','-qm',msg or 'Block Town films')
         if subprocess.run(['git','push','-q','origin','HEAD:main']).returncode==0: return
         time.sleep(4+4*n)
     raise SystemExit('the list could not be saved')
@@ -59,16 +74,31 @@ if __name__=='__main__':
         F=films();S=good()
         try: P=posted()
         except Exception as e: print('the page cannot be read now:',repr(e)[:120]);out(go=0);sys.exit()
-        ready=[f['id'] for f in F if f['id'] not in P];left=len([J for J in S if J['id'] not in {f['id'] for f in F}]);print(len(ready),'films ready,',left,'stories left')
+        ready=[f['id'] for f in F if f['id'] not in P and f.get('score',0)>=jury.PASS];left=len([J for J in S if J['id'] not in {f['id'] for f in F}]);print(len(ready),'films ready,',left,'stories left')
         i=choose(F,P,S) if len(ready)<STOCK else None;out(go=int(bool(i)),id=i or '')
+    elif a[0]=='--waiting':   # exit 0: there are films nobody has judged yet
+        L=[f['id'] for f in films() if 'score' not in f]
+        try: L=L and [i for i in L if i not in posted()]
+        except Exception: L=[]
+        print('waiting for the judge:',L);sys.exit(not L)
     elif a[0]=='--judge':   # films that were made before there was a judge, or that found no free judge
-        for e in [f for f in films() if (f['id'] in a[1:] if len(a)>1 else 'score' not in f)]:
+        for e in [f for f in films() if (f['id'] in a[1:] if len(a)>1 else 'score' not in f and f['id'] not in posted())]:
             os.makedirs('out',exist_ok=True);f=f"out/{e['id']}"
             for x in('mp4','jpg'): urllib.request.urlretrieve(e[x],f'{f}.{x}')
             try: v=verdict(e,f+'.mp4',f+'.jpg',tell.load(e['id']))
             except jury.NoVerdict as x: print(e['id'],'no verdict:',x);break
             json.dump(v,open(f+'.verdict.json','w'),ensure_ascii=False,indent=1)
-    elif a[0]=='--prepare': tell.tell(a[1])
+            if os.environ.get('SAVE'): decide(e,v)
+    elif a[0]=='--prepare':
+        n=notes().get(a[1])
+        if n:   # the judge sent it back: the writer follows his commands first
+            import write
+            write.W.END[0]=time.time()+1500
+            try: b=write.remake(a[1],n)
+            except Exception as x: b=None;print('not remade:',write.W.safe(repr(x))[:200])
+            if not b: print('The story waits for its next chance.');sys.exit()
+            save(lambda F,N:None,f'{a[1]}: remade after the judge',b)
+        tell.tell(a[1]);out(ok=1)
     elif a[0]=='--finish':
         i,n=a[1],int(a[2]);J=json.load(open(f'out/{i}.json'));parts=[f'out/{i}.part{k:02d}.mp4' for k in range(n)];miss=[p for p in parts if not os.path.exists(p)]
         if miss: raise SystemExit(f'missing {miss}')
@@ -81,5 +111,6 @@ if __name__=='__main__':
         if subprocess.run(['gh','release','view','blox','-R',REPO],capture_output=True).returncode: sh('gh','release','create','blox','-R',REPO,'--prerelease','--title','Block Town films','--notes','Finished films that wait for their day.')
         sh('gh','release','upload','blox',mp4,f'out/{i}.jpg','--clobber','-R',REPO);U=f'https://github.com/{REPO}/releases/download/blox/{i}'
         e=dict(id=i,title=J['title'],mood=J['mood'],rule=J['rule'],caption=J.get('caption',''),cover=J['cover']['text'],dur=J['dur'],voice=J['voiced'],made=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),mp4=U+'.mp4',jpg=U+'.jpg')
-        def ch(F): F[:]=[f for f in F if f['id']!=i]+[e]
-        save(ch);print('ready:',i,J['title'])
+        try: v=verdict(e,mp4,f'out/{i}.jpg',J)
+        except jury.NoVerdict as x: print('no verdict yet, it is judged later:',x);save(lambda F,N:F.__setitem__(slice(None),[f for f in F if f['id']!=i]+[e]),f'{i}: waits for the judge');sys.exit()
+        decide(e,v);print('ready:' if v['passed'] else 'sent back:',i,J['title'],v['score'])

@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       ids: {description: 'Block Town films, e.g. p002 p004 (empty: all without a score)', default: ''}
-permissions: {contents: read}
-concurrency: {group: judge, cancel-in-progress: false}
+permissions: {contents: write}
+concurrency: {group: blox, cancel-in-progress: false}   # never at the same time as a new film
 jobs:
   judge:
     runs-on: ubuntu-latest
@@ -12,10 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
-      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', IDS: '${{ inputs.ids }}', PYTHONUNBUFFERED: '1'}
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', IDS: '${{ inputs.ids }}', SAVE: '1', PYTHONUNBUFFERED: '1'}
         run: |
           [[ "$IDS" =~ ^[p0-9\ ]*$ ]] || exit 1
           which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
           pip install -q numpy; python3 blox/robot.py --judge $IDS
       - if: always()
         uses: actions/upload-artifact@v4

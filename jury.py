@@ -31,7 +31,7 @@ def ask(parts,fmt,temp=.3,big=False,wait=240):
                 r=json.load(urllib.request.urlopen(urllib.request.Request(f'{G}/{m}:generateContent',json.dumps(d).encode(),{'Content-Type':'application/json','x-goog-api-key':KEY}),timeout=240))
                 t=''.join(q.get('text','') for q in r['candidates'][0]['content'].get('parts',[]) if not q.get('thought'));return json.loads(t[t.index('{'):t.rindex('}')+1]),m[14:]
             except urllib.error.HTTPError as e:
-                b=e.read().decode('utf8','replace');print('  ',m[14:],e.code,safe(b).replace('\n',' ')[:130],flush=True);REST[m]=time.time()+(9e9 if e.code not in(429,500,502,503,504) or re.search('PerDay|per day',b) else 65)
+                b=e.read().decode('utf8','replace');print('  ',m[14:],e.code,' '.join(re.findall(r'"quotaId": ?"([^"]+)"|"quotaValue": ?"(\d+)"',b) and [a or b_ for a,b_ in re.findall(r'"quotaId": ?"([^"]+)"|"quotaValue": ?"(\d+)"',b)] or [safe(b).replace('\n',' ')[:110]]),flush=True);REST[m]=time.time()+(9e9 if e.code not in(429,500,502,503,504) or re.search('PerDay|per day',b) else 65)
             except Exception as e: print('  ',m[14:],'no answer',safe(repr(e))[:100],flush=True);REST[m]=time.time()+65
         w=min((REST.get(m,0) for m in L),default=9e9)-time.time()
         if time.time()+max(w,5)>end: raise NoVerdict('no free questions left now')
@@ -63,13 +63,15 @@ Choose the search words for this video. Only words that are honestly true for wh
 main: the one phrase with the most searches that fits exactly (2 to 5 words, no brand or game name the video does not show).
 more: 3 to 5 further phrases, different from each other.
 tags: exactly 5 hashtags, small letters, with #: two that say the subject, two for the type of video, one broad. Never #fyp, #viral, #foryou, #explore.
-line: the first line of the caption, at most 110 letters, a real sentence a person would write, makes curious, holds the main phrase word for word, gives no ending away, never asks for likes, shares, saves, tags or comments.""")],_o(main=_s,more=_l,tags=_l,line=_s),.4)[0]
+line: the first line of the caption, at most 110 letters, a real sentence a person would write, makes curious, holds the main phrase word for word, gives no ending away, never asks for likes, shares, saves, tags or comments.
+about: one more natural sentence for the end of the caption, at most 130 letters, that says what kind of video this is and holds two of the phrases from more word for word.""")],_o(main=_s,more=_l,tags=_l,line=_s,about=_s),.4)[0]
         r['tags']=list(dict.fromkeys('#'+re.sub(r'\W','',t).lower() for t in r['tags'] if re.sub(r'\W','',t) and not re.fullmatch(r'#?(fyp|viral|foryou|foryoupage|explore|trending)',t.strip().lower())))[:5];r['more']=r['more'][:5];r['searched']=len(real);return r if len(r['tags'])>2 and 1<len(r['main'].split())<8 else {}
     except Exception as e: print('no search words:',safe(repr(e))[:140],flush=True);return {}
 def dress(text,k):
     """the caption with the search words in natural sentences: first line, then the old text without doubling"""
     if not k: return text
-    b=text.strip();return (k['line'].strip()+'\n\n'+b) if k['main'].lower() not in b.split('\n')[0].lower() else b
+    b=text.strip();b=(k['line'].strip()+'\n\n'+b) if k['main'].lower() not in b.split('\n')[0].lower() else b
+    return b if k.get('about','')[:30] in b or not k.get('about') else b+'\n\n'+k['about'].strip()
 # ---- what can be measured
 def sh(*a): return subprocess.run(a,capture_output=True,text=True)
 def measure(f,m):
@@ -107,7 +109,7 @@ LOOK=dict(hook=(14,'The first two seconds, as if it came up between others: does
  craft=(5,'Voice, music, effects, animation: does it sound and look like a good studio, human voice, no mistakes, no cheap template? 10 = nothing to improve.'),
  loop=(5,'Does the end flow back into the start, or make one watch again? 10 = one does not notice the restart.'))
 FMT=_o(seen=_l,leaves_at=_s,**{k:_o(why=_s,points=_i) for k in LOOK},broken=_l,commands=_l,new=_o(hook_on_screen=_s,first_line=_s,cover_text=_s,ending=_s))
-def watch(f,m,cover=None,n=2):
+def watch(f,m,cover=None,n=2,base=None):
     """two independent viewings of a small copy, sound included"""
     with tempfile.TemporaryDirectory() as T:
         s=T+'/s.mp4'
@@ -131,18 +133,19 @@ commands: 3 to 6 orders for the robot that makes the film again, the most valuab
 new: hook_on_screen (at most 6 words), first_line (spoken, at most 12 words), cover_text (at most 4 words), ending (the last spoken sentence). Better than now, true to the facts of the film. If one is already perfect, repeat it."""
         o=[]
         for k in range(n):
-            try: o.append(ask([film,*pic,dict(text=p)],FMT,.35+.1*k,wait=300 if not o else 90))
+            try: o.append(ask([film,*pic,dict(text=p)],FMT,.35+.1*k,wait=420 if not o else 90))
             except NoVerdict:
                 if not o: raise
+            if o and base is not None and base+sum(w*max(1,min(10,o[0][0][k]['points']))/10 for k,(w,_) in LOOK.items())<PASS-8: break
         return o
 def judge(f,m,cover=None):
     """-> dict(score, passed, parts, commands, new, broken, facts, judges)"""
-    P,facts,do=measure(f,m);K,do2=found(m);P.update(K);V=watch(f,m,cover);cap=lambda x:max(1,min(10,int(x)))
+    P,facts,do=measure(f,m);K,do2=found(m);P.update(K);V=watch(f,m,cover,base=sum(a for a,_ in P.values()));cap=lambda x:max(1,min(10,int(x)))
     for k,(w,_) in LOOK.items(): P[k]=[round(w*sum(cap(v[k]['points']) for v,_ in V)/len(V)/10,1),w]
     broken=[b for v,_ in V for b in v['broken'] if len(b)>4];both=all(v['broken'] for v,_ in V);total=sum(a for a,_ in P.values())
     if both: total=min(total,84)   # a fault that every viewing sees never goes out
     low=min(V,key=lambda v:sum(cap(v[0][k]['points'])*LOOK[k][0] for k in LOOK))[0];C=list(dict.fromkeys([*(broken if both else []),*low['commands'],*do,*do2]))[:10]
-    return dict(score=round(total),passed=total>=PASS-.49,parts=P,why={k:low[k]['why'] for k in LOOK},leaves_at=low['leaves_at'],commands=C,new=low['new'],broken=broken if both else [],facts=facts,judges=[m for _,m in V])
+    return dict(score=round(total),passed=round(total)>=PASS,parts=P,why={k:low[k]['why'] for k in LOOK},leaves_at=low['leaves_at'],commands=C,new=low['new'],broken=broken if both else [],facts=facts,judges=[m for _,m in V])
 def show(v):
     """what may stand in a public log: points and orders, no private numbers"""
     return f"JUDGE {v['score']}/100 {'GOES OUT' if v['passed'] else 'NOT YET'} | "+' '.join(f"{k} {a:g}/{b}" for k,(a,b) in v['parts'].items())+f" | {v['facts']} | {v['judges']}"+('' if v['passed'] else '\n  leaves: '+v['leaves_at']+'\n  - '+'\n  - '.join(v['commands']))

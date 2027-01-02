@@ -11,7 +11,7 @@ jobs:
   prepare:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    outputs: {go: '${{ steps.next.outputs.go }}', id: '${{ steps.next.outputs.id }}', sha: '${{ steps.sha.outputs.sha }}'}
+    outputs: {go: '${{ steps.prep.outputs.ok }}', id: '${{ steps.next.outputs.id }}', sha: '${{ steps.sha.outputs.sha }}'}
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ inputs.test && github.ref || 'main' }}"}
@@ -20,6 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip, cache-dependency-path: requirements.txt}
       - run: pip install -q numpy
+      - if: ${{ !inputs.test }}
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', SAVE: '1'}
+        run: |
+          if python3 blox/robot.py --waiting; then
+            which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+            git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"; python3 blox/robot.py --judge
+          fi
       - id: next
         env: {T: '${{ inputs.test }}'}
         run: |
@@ -30,12 +37,18 @@ jobs:
         uses: actions/cache@v4
         with: {path: "vrm\n*.onnx\n*.bin\n~/.cache/huggingface", key: models-v2}
       - if: steps.next.outputs.go == '1'
-        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', ID: '${{ steps.next.outputs.id }}'}
+        uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - if: steps.next.outputs.go == '1'
+        id: prep
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', ID: '${{ steps.next.outputs.id }}', CHROME: /usr/bin/google-chrome}
         run: |
-          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          which ffmpeg >/dev/null && which montage >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick)
+          npm ci --no-audit --no-fund; ln -sfn ../node_modules blox/node_modules
+          git config user.name "two-coffees-bot"; git config user.email "bot@users.noreply.github.com"
           pip install -q -r requirements.txt; bash fetch.sh; python3 kit.py get || true
           mkdir -p blox/out; python3 blox/robot.py --prepare "$ID"
-      - if: steps.next.outputs.go == '1'
+      - if: steps.prep.outputs.ok == '1'
         uses: actions/upload-artifact@v4
         with: {name: work, path: "blox/out/p*.json\nblox/out/p*.wav", retention-days: 2}
   render:
@@ -72,7 +85,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: blox/out, merge-multiple: true}
       - name: Join and keep
-        env: {ID: '${{ needs.prepare.outputs.id }}', GH_TOKEN: '${{ github.token }}', T: '${{ inputs.test }}'}
+        env: {ID: '${{ needs.prepare.outputs.id }}', GH_TOKEN: '${{ github.token }}', T: '${{ inputs.test }}', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
         run: |
           npm ci --no-audit --no-fund; ln -sfn ../node_modules blox/node_modules; pip install -q numpy
           which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)

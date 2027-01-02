@@ -136,6 +136,20 @@ def write(i,mood,say=print):
             P=[*j['pictures_wrong'],j['confusing'],j['fix']]
         say('  repair:',' · '.join(map(str,P))[:300]);b=clean(W.js(W.ask(ask+'\n\nYOUR STORY SO FAR:\n\n'+b+'\n\nCHANGE THIS AND KEEP EVERYTHING THAT IS GOOD:\n- '+'\n- '.join(str(p) for p in P if p),temp=.7,fmt=FMT))['story'],i)
     return None
+def remake(i,n,say=print):
+    """the same story again, after the judge of the finished film sent it back with commands"""
+    b=next(b for b,J in stories() if J['id']==i);ex=random.choice([x for x,J in stories() if J['id']<'p100' and J['id']!=i]);w=n.get('new') or {}
+    ask=RULES+'\n\n'+guide()+'\n\nA FINISHED ONE in the exact format, reuse nothing:\n\n'+ex+f"\n\nTHIS FILM WAS MADE AND SENT BACK. The judge gave {n['score']} of 100, it needs 90.\n\n"+b+f"\n\nA stranger leaves: {n.get('leaves','')}\nHIS COMMANDS, follow every one that can be done with words, order, cuts, pictures, labels, cover or sounds:\n- "+'\n- '.join(n['commands'])+f"\nHis ideas, use them if they are better than now: on the screen \"{w.get('hook_on_screen','')}\", first line \"{w.get('first_line','')}\", cover \"{w.get('cover_text','')}\", ending \"{w.get('ending','')}\".\n\nKeep the rule of the town and everything that works. Something stronger has to happen at the second where people leave. Line 1 still begins with In this town,. 78 to 105 spoken words, 22 to 29 cuts. Give the complete story in the same format, first line #{i}|TITLE."
+    x=clean(W.js(W.ask(ask,temp=.8,fmt=FMT))['story'],i)
+    for go in range(4):
+        P=problems(x)
+        if not P:
+            open('bank/zz_try.txt','w').write(x)
+            try: err,_=sheet(i)
+            finally: os.remove('bank/zz_try.txt')
+            if not err: say('REMADE\n'+x);return x
+            P=[err]
+        say('  repair:',' · '.join(map(str,P))[:300]);x=clean(W.js(W.ask(ask+'\n\nYOUR NEW VERSION:\n\n'+x+'\n\nTHE PICTURE MACHINE CANNOT READ THIS, repair it and change nothing else:\n- '+'\n- '.join(map(str,P)),temp=.5,fmt=FMT))['story'],i)
 def ask_judge(b,told,pic):
     K=('hook','escalation','turn','ending','pictures','overall');F=dict(type='object',properties={**dict(seen=dict(type='array',items=dict(type='string')),pictures_wrong=dict(type='array',items=dict(type='string')),confusing=dict(type='string'),same_as=dict(type='string'),fix=dict(type='string')),**{k:dict(type='integer') for k in K}},required=['seen','pictures_wrong','confusing','same_as','fix',*K])
     return W.js(W.ask('You are the strictest editor of a channel with a billion views. Here is a finished short: its words, and a sheet with the middle of every cut in order, left to right, top to bottom.\n\n'+b+f"""
@@ -150,7 +164,7 @@ def main():
         for b in tell.blocks():
             q=problems(b);bad+=bool(q);print(b.split('\n')[0],q or 'ok')
         sys.exit(bad)
-    W.END[0]=time.time()+a.minutes*60;made={f['id'] for f in robot.films()};S=stories();left=[J for _,J in S if J['id'] not in made];print(len(left),'stories wait for their film')
+    W.END[0]=time.time()+a.minutes*60;made={f['id'] for f in robot.films()}|set(robot.notes());S=stories();left=[J for _,J in S if J['id'] not in made];print(len(left),'stories wait for their film')
     if len(left)>=a.keep: return
     n=max(100,*(int(J['id'][1:]) for _,J in S));got=0;count={m:sum(J['mood']==m for J in left) for m in robot.ROUND}
     for t in range(a.max*2):

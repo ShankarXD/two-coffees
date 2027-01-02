@@ -6,7 +6,7 @@ import numpy as np
 SR=24000;MOOD={'motivation':['phonk','stad'],'comedy':['fun','play'],'serious':['tense','heart']}
 def files(): return ['stories.txt',*sorted(glob.glob('bank/*.txt'))]
 def blocks():
-    return [b.strip() for f in files() if os.path.exists(f) for b in re.split(r'\n(?=#)','\n'+open(f).read()) if b.strip().startswith('#')]
+    L=[b.strip() for f in files() if os.path.exists(f) for b in re.split(r'\n(?=#)','\n'+open(f).read()) if b.strip().startswith('#')];return list({b.split('|')[0]:b for b in L}.values())   # a remade story (bank/zz_remade.txt) takes the place of its first version
 def parse(b):
     L=b.split('\n');i,t=L[0][1:].split('|',1);J=dict(id=i,js='blox',page='paysoff1',title=t.strip(),seed=int(re.sub(r'\D','',i) or 1),fps=60,cast={},beats=[],mood='comedy')
     for l in L[1:]:
