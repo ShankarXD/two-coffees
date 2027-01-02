@@ -456,5 +456,52 @@
 },
 "score": 98,
 "judged": "2027-01-02T08:59Z"
+},
+{
+"id": "p013",
+"title": "EVERYBODY IS PAID 1,440 COINS",
+"mood": "motivation",
+"rule": [
+"1,440 COINS",
+"EVERY MORNING"
+],
+"caption": "A motivational animation about a town where money vanishes at midnight.\n\nEveryone gets 1,440 coins every morning, but at midnight they vanish into thin air.\n\nThese 3d animated stories use life lesson stories to teach the value of time.",
+"cover": [
+"1,440 COINS",
+"EVERY DAY"
+],
+"dur": 53.6,
+"voice": "gemini",
+"made": "2027-01-02T09:23Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p013.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p013.jpg",
+"tags": [
+"#lifelessons",
+"#valueoftime",
+"#motivationalanimation",
+"#3danimatedstories",
+"#animation"
+],
+"search": {
+"main": "motivational animation",
+"more": [
+"3d animated stories",
+"life lesson stories",
+"value of time",
+"animated moral stories"
+],
+"tags": [
+"#lifelessons",
+"#valueoftime",
+"#motivationalanimation",
+"#3danimatedstories",
+"#animation"
+],
+"line": "A motivational animation about a town where money vanishes at midnight.",
+"about": "These 3d animated stories use life lesson stories to teach the value of time.",
+"searched": 64
+},
+"score": 96,
+"judged": "2027-01-02T09:26Z"
 }
 ]
