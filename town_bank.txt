@@ -54,7 +54,7 @@ N The spade hit wood. / And then Sam looked at the key / and told me what it ope
 #t501b|THE BOX BURIED ON THE HILL
 cast: tom=kid:1 sam=man:2 dad=dad:3 mayor=mayor:4
 note: Sam gets the house|And Tom gets the key|Fair is not equal
-cover: 0|0.5|OPEN IT|NOW
+cover: 0|0.5|THE LOCKED|BOX
 say: I thought my brother got the house and I got nothing. Then we dug up the hill and found what the key was for.
 ask: What would you find inside an old wooden box?
 N My brother Sam stood on the hill / holding a wooden box / with a rusty iron lock.
