@@ -512,44 +512,43 @@
 "NOBODY OPENS",
 "THE PURPLE DOOR"
 ],
-"caption": "One of the scary animated stories about a town where the purple door is forbidden.\n\nThey told me never to look. They didn't say what was looking back.\n\nExperience this creepy 3d animation and see what lies behind the purple door.",
+"caption": "A scary animated story about a town where nobody is allowed to open the purple door.\n\nThey told me never to look. They didn't say what was looking back.\n\nThis 3d animated short film explores a forbidden door mystery that changes everything.",
 "cover": [
 "KEEP OUT",
 "PURPLE DOOR"
 ],
-"dur": 53.69,
+"dur": 55.89,
 "voice": "gemini",
-"made": "2027-01-02T09:48Z",
+"made": "2027-01-02T10:15Z",
 "mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p015.mp4",
 "jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p015.jpg",
 "tags": [
 "#purpledoor",
-"#scarystories",
+"#doppelganger",
+"#scaryanimation",
 "#3danimation",
-"#animation",
 "#storytelling"
 ],
 "search": {
-"main": "scary animated stories",
+"main": "scary animated story",
 "more": [
-"creepy 3d animation",
-"weird 3d animation",
-"purple door",
-"scary short stories"
+"3d animated short film",
+"doppelganger short film",
+"forbidden door mystery",
+"horror animation story"
 ],
 "tags": [
 "#purpledoor",
-"#scarystories",
+"#doppelganger",
+"#scaryanimation",
 "#3danimation",
-"#animation",
 "#storytelling"
 ],
-"line": "One of the scary animated stories about a town where the purple door is forbidden.",
-"about": "Experience this creepy 3d animation and see what lies behind the purple door.",
-"searched": 49
+"line": "A scary animated story about a town where nobody is allowed to open the purple door.",
+"about": "This 3d animated short film explores a forbidden door mystery that changes everything.",
+"searched": 45
 },
-"score": 81,
-"judged": "2027-01-02T09:52Z",
-"spare": 1
+"score": 92,
+"judged": "2027-01-02T10:19Z"
 }
 ]
