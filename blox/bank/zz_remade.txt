@@ -39,3 +39,46 @@ N He failed more than anyone. / That's why he runs / this town.
 > town day xcu@mayor a0 | mayor:talk:proud@0,0!#9,000 | s=ding
 > dark night mid@mayor out | mayor:laugh:happy@0,0#9,000 |
 > town day two@mayor,me | mayor:give:happy@-.7,0,30#9,000 me:stand:shock@.7,0,-30#1,205 |
+
+#p008|THE TALLEST IS THE MAYOR
+mood: comedy
+rule: THE TALLEST|IS THE MAYOR
+cast: me=hero mayor=mayor kid=boy:4 friend=friend cop=cop
+music: 0=fun
+cover: 16|0.5|OUR NEW|MAYOR
+caption: We needed a new mayor. The tape measure decided.
+N In this town, / the tallest one is the mayor.
+> town day wide@crowd in | crowd9:stand:calm@0,0 mayor:hipshand:proud@0,2%tall=1.4 |
+> town day low@mayor a10 in | mayor:hipshand:proud@0,0%tall=1.5#MAYOR |
+N So everyone cheats. / My neighbor wears six hats.
+> town day cu@cop a8 | cop:cross:suspect@0,0 | s=scratch
+> street day full@friend a10 y.5 | friend:stand:smirk@0,0 *hats@0,0%y=1.9 | s=pop
+N A kid stood on a ladder. / We called him "Mr. Mayor" until lunch.
+> street day wide@kid a12 d.72 | kid:hipshand:proud@0,0%y=2.14#MR._MAYOR *ladder@0,0 | s=cheer
+> office day two@me,kid | me:down:worry@-.7,0,35 kid:point:proud@.7,0,-35%y=.5#MR._MAYOR *boxes@.75,0 |
+N I ate thirty carrots. / Still four foot two.
+> home day mid@me a10 | me:hold:calm@0,0+carrot#30_CARROTS | s=ding
+> home day cu@me in | me:stand:sad@0,0#4FT_2IN%tall=1 | s=fail
+N Then election day came. / Officer Dan pulled out the tape measure.
+> town day wide@cop a10 | cop:walk:calm@0,2 crowd8:stand:worry@0,0,0,1.2,8 | s=whistle
+> town day mid@cop a0 in | cop:hold:suspect@0,0+paper |
+N He measured the mayor. / He measured the kid.
+> town day two@cop,mayor a-10 | cop:point:calm@-.6,0,30 mayor:stand:proud@.6,0,-30%tall=1.5 |
+> town day two@cop,kid a10 | cop:point:suspect@-.6,0,30 kid:stand:proud@.6,0,-30 *ladder@.6,0%y=1.5 |
+N Then he stopped. / He looked straight up.
+> town day cu@cop a8 | cop:stand:shock@0,0 | s=scratch
+> town day xcu@cop | cop:stand:shock@0,0%nod=0>-30 | flash=1 s=ding
+N "We have a winner."
+> town day low@cop a0 | cop:shout:happy@0,0!#WINNER | s=cheer
+N It was an oak tree. / Our new mayor is a tree.
+> town day full@tree a0 rise | *tree@0,0#MAYOR | confetti s=ding
+> town day wide@tree in | *tree@0,0#MAYOR crowd8:cheer:happy@0,3.4,180 | s=cheer
+N Zero taxes. / Zero speeches. / Free shade on Tuesdays.
+> town day cu@me a10 | me:stand:happy@0,0+cash#TAXES_$0 | s=cash
+> town day mid@mayor a-10 | mayor:sitsad:sad@0,0#SPEECHES_0 | s=no
+> town sunset two@me,friend a8 | me:sit:happy@-.7,0 friend:sit:happy@.7,0 *tree@0,-2 | s=twinkle
+N Best leader we ever had. / Until my neighbor bought a ladder / for her bush / in this town.
+> town day low@tree a0 in | *tree@0,0#MAYOR | s=twinkle
+> street night mid@friend a10 | friend:sneak:suspect@0,0%z=-1>0 | s=sub
+> street night wide@friend a10 d.9 | *ladder@0,0 *bush@0,0%y=2.1#MAYOR? friend:hipshand:smirk@1.5,.3,-15 | s=sting
+> town day est@crowd out | crowd12:walk:calm@0,0 |
