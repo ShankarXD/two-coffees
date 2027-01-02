@@ -103,7 +103,7 @@ HOWTO='\n\nThe answer is JSON: title, mood, rule (two lines), cast, music, cover
 def build(a,i):
     """the parts of the answer -> the text the picture machine reads; every piece of a line gets exactly one picture"""
     if a.get('story'): return a['story']
-    f=lambda k:re.sub(r'^(title|mood|rule|cast|music|cover|caption)\s*:\s*','',str(a.get(k,'')).replace('\n',' ').strip(),flags=re.I);o=[f"#{i}|{f('title').upper()}",'mood: '+f('mood').lower(),'rule: '+'|'.join(str(x).strip() for x in a['rule'][:2]),'cast: '+f('cast'),'music: '+f('music'),'cover: '+f('cover'),'caption: '+f('caption')]
+    f=lambda k:re.sub(r'^(title|mood|rule|cast|music|cover|caption)\s*:\s*','',str(a.get(k,'')).replace('\n',' ').strip(),flags=re.I);o=[f"#{i}|{f('title').split('|')[-1].strip(' #').upper()}",'mood: '+f('mood').lower(),'rule: '+'|'.join(str(x).strip() for x in a['rule'][:2]),'cast: '+f('cast'),'music: '+f('music'),'cover: '+f('cover'),'caption: '+f('caption')]
     for l in a['lines']:
         P=[q.strip(' /') for x in l.get('pieces',[]) for q in re.split(r'\s+/\s+',re.sub(r'^N\s+','',str(x).replace('\n',' ').strip())) if q.strip(' /')];G=[re.sub(r'^>\s*','',str(x).replace('\n',' ').strip()) for x in l.get('pictures',[]) if str(x).strip()]
         if not P: continue
