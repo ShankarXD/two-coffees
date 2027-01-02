@@ -221,5 +221,52 @@
 },
 "score": 91,
 "judged": "2027-01-02T06:21Z"
+},
+{
+"id": "p006",
+"title": "THE BUTTON THAT PAYS",
+"mood": "serious",
+"rule": [
+"ONE PRESS =",
+"$1,000"
+],
+"caption": "A sad animated story about a button that trades your memories for wealth.\n\nThe sign had two lines. I only read the first one.\n\nA deep moral story about the choice of money vs family.",
+"cover": [
+"$1,000",
+"EACH PRESS"
+],
+"dur": 46.53,
+"voice": "gemini",
+"made": "2027-01-02T06:41Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p006.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p006.jpg",
+"tags": [
+"#sadstory",
+"#moneyvsfamily",
+"#3danimatedstories",
+"#animatedshortfilm",
+"#animation"
+],
+"search": {
+"main": "sad animated story",
+"more": [
+"money vs family",
+"deep moral story",
+"3d animated stories",
+"animated short film"
+],
+"tags": [
+"#sadstory",
+"#moneyvsfamily",
+"#3danimatedstories",
+"#animatedshortfilm",
+"#animation"
+],
+"line": "A sad animated story about a button that trades your memories for wealth.",
+"about": "A deep moral story about the choice of money vs family.",
+"searched": 59
+},
+"score": 91,
+"judged": "2027-01-02T06:45Z"
 }
 ]

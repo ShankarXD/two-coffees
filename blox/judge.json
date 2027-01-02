@@ -16,23 +16,6 @@
 "ending": "That is why he runs this town."
 }
 },
-"p006": {
-"tries": 1,
-"score": 82,
-"leaves": "00:15.000, because the pacing slows down significantly and the emotional shift feels abrupt and disconnected from the initial premise.",
-"commands": [
-"Fix the text formatting error at 00:02.000 to read '$1,000'.",
-"Adjust the pacing so the transition to the girl's appearance feels more connected to the button mechanic.",
-"Change the music to be more ominous or mysterious to match the 'strange town' theme.",
-"Shorten the flashback sequence to keep the focus on the current mystery."
-],
-"new": {
-"hook_on_screen": "ONE PRESS = $1,000",
-"first_line": "In this town, there is a button that pays one thousand dollars.",
-"cover_text": "$1,000 EACH PRESS",
-"ending": "She says she's my mom."
-}
-},
 "p008": {
 "tries": 2,
 "score": 81,
