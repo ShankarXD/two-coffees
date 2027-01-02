@@ -15,22 +15,5 @@
 "cover_text": "9,000 FAILS",
 "ending": "That is why he runs this town."
 }
-},
-"p008": {
-"tries": 2,
-"score": 81,
-"leaves": "00:06.667, because the rapid-fire introduction of multiple unrelated characters and rules starts to feel chaotic and confusing before the central election plot is clearly established.",
-"commands": [
-"Reduce the number of side characters shown in the first 5 seconds to focus solely on the mayor and the election premise.",
-"Synchronize the text overlays more precisely with the spoken dialogue to prevent visual clutter.",
-"Add a clear visual transition or title card to signal the start of the election process to help the viewer follow the plot.",
-"Simplify the ending sequence to emphasize the absurdity of the tree mayor more effectively."
-],
-"new": {
-"hook_on_screen": "Who is the tallest mayor?",
-"first_line": "In this town, the tallest person is always the mayor.",
-"cover_text": "OUR NEW MAYOR",
-"ending": "Our new mayor is a tree."
-}
 }
 }

@@ -268,5 +268,52 @@
 },
 "score": 91,
 "judged": "2027-01-02T06:45Z"
+},
+{
+"id": "p008",
+"title": "THE TALLEST IS THE MAYOR",
+"mood": "comedy",
+"rule": [
+"THE TALLEST",
+"IS THE MAYOR"
+],
+"caption": "A funny 3d animation about a town where the tallest person is the mayor.\n\nWe needed a new mayor. The tape measure decided.\n\nThis weird town cartoon is one of our strange animated stories.",
+"cover": [
+"OUR NEW",
+"MAYOR"
+],
+"dur": 51.32,
+"voice": "gemini",
+"made": "2027-01-02T07:15Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p008.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p008.jpg",
+"tags": [
+"#3danimation",
+"#animatedstories",
+"#shortcomedy",
+"#funnyanimation",
+"#animation"
+],
+"search": {
+"main": "funny 3d animation",
+"more": [
+"strange animated stories",
+"funny short comedy",
+"weird town cartoon",
+"funny animation stories"
+],
+"tags": [
+"#3danimation",
+"#animatedstories",
+"#shortcomedy",
+"#funnyanimation",
+"#animation"
+],
+"line": "A funny 3d animation about a town where the tallest person is the mayor.",
+"about": "This weird town cartoon is one of our strange animated stories.",
+"searched": 46
+},
+"score": 90,
+"judged": "2027-01-02T07:17Z"
 }
 ]
