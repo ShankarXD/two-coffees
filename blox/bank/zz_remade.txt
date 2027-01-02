@@ -628,3 +628,81 @@ N Now I am / inside the white. / I knock on the wood / and wait for someone / in
 > dark grey full@me a180 | me:hammer:worry@0,0,180 | s=door
 > dark grey mid@me a180 | me:hammer:worry@0,0,180 | s=tap
 > town night wide@door a10 out | *door@0,0 | s=no
+
+#p014|THE GRAVITY OF TEARS
+mood: comedy
+rule: SADNESS LIFTS YOU UP|CRYING MAKES YOU FLOAT
+cast: me=hero mom=mom friend=friend boss=boss
+music: 0=fun 6=tense 8=fun
+cover: 2|0.6|THE HEAVIEST|TEARS
+caption: Do not peel onions in this town. Just do not.
+N In this town, / if you cry, you float straight / up to the clouds.
+> town day est@me a10 | me:stand:calm@0,0 | s=no
+> street day cu@friend a10 | friend:fall:cry@0,0%y=0>1.5 | s=riser1
+> sky day wide@friend | friend:fall:cry@0,0,0,2.0%y=5 *cloud@0,-3%y=6 | s=no
+N So everybody / walks around / smiling like a maniac.
+> street day wide@crowd | crowd8:walk:happy@0,0,0,1.8 | s=steps
+> street day cu@crowd a-10 | crowd3:stand:happy@0,0,0,1.2,2 | s=ding
+> street day mid@me a10 | me:stand:happy@0,0 | s=no
+N Even when you stub your toe / on a block, / you have to laugh.
+> street day low@me a10 | me:walk:happy@0,0 *box@.5,0 | s=no
+> street day xcu@me a-8 | me:gasp:shock@0,0 | s=boom
+> street day mid@me a10 | me:laugh:happy@0,0! | s=laugh_one
+N Weddings are terrifying / and funerals / require heavy ropes.
+> town day wide@crowd | crowd4:stand:happy@0,0,0,1.5+flowers | s=ding
+> town day mid@crowd a8 | crowd6:stand:sad@0,0,0,1.5 *fence@0,0 | s=sub
+> town day low@crowd a10 | *fence@0,0 crowd6:stand:sad@0,0 | s=no
+N My neighbor / lost his favorite / golden trophy yesterday.
+> street day mid@friend a10 | friend:stand:calm@0,0 | s=no
+> street day cu@friend a-10 | friend:stand:sad@0,0 | s=fail
+> street day xcu@friend a8 | friend:look:sad@0,0+trophy | s=no
+N He shed one tiny tear / and drifted / past the ceiling fan.
+> street day xcu@friend a10 | friend:stand:cry@0,0#~1& | s=ding_soft
+> street day full@friend a14 rise | friend:fall:cry@0,0%y=0>1.5 | s=riser1
+> home day high@friend | friend:fall:cry@0,0%y=2.5 *button@0,3 | s=no
+N I jumped to grab him / but my shoe fell off / and I got sad too.
+> town day low@me a10 | me:jump:worry@0,0 | s=poof
+> town day cu@me a10 | me:gasp:shock@0,0 | s=no
+> town day mid@me a-10 | me:fall:cry@0,0%y=0>1.5 | s=riser1
+N Now we are both stuck / in the branches / of a tall tree.
+> town day wide@me | me:sit:cry@-.5,0 friend:sit:cry@.5,0 | s=no
+> town day mid@me a10 | me:sit:cry@0,0 | s=no
+> town day est@me | me:sit:cry@-.5,0 friend:sit:cry@.5,0 *tree@0,-5 | s=no
+N My mom saw us / and brought / a giant bag of onions.
+> home day mid@mom a10 | mom:look:shock@0,0 | s=no
+> home day cu@mom a-10 | mom:walk:calm@0,0 | s=steps
+> home day mid@mom a10 | mom:hold:happy@0,0+box | s=no
+N She started chopping them / and her feet / left the rug.
+> home day mid@mom a10 | mom:hammer:happy@0,0 *desk@0,.7 | s=no
+> home day low@mom a10 | mom:fall:cry@0,0%y=0>.5 | s=riser1
+> home day full@mom a-10 rise | mom:fall:cry@0,0%y=.5>1.5 | s=no
+N We were a family / of balloons / drifting toward the moon.
+> sky day wide@me | me:fall:cry@-1,0 friend:fall:cry@0,0 mom:fall:cry@1,0 | s=no
+> sky day cu@me a10 | me:fall:cry@0,0 | s=no
+> sky night wide@me | me:fall:cry@-1,0 friend:fall:cry@0,0 mom:fall:cry@1,0 | s=no
+N But then mom opened / her massive / leather wallet.
+> sky night mid@mom a10 | mom:hold:cry@0,0+box | s=no
+> sky night cu@mom a-10 | mom:hold:cry@0,0+box | s=no
+> sky night xcu@mom a10 | mom:look:cry@0,0 | s=no
+N She showed us / the property tax / and the price of milk.
+> sky night mid@mom a10 | mom:hold:cry@0,0+box#-$2,000 | s=page
+> sky night cu@mom a-10 | mom:look:cry@0,0#-$2,000 | s=no
+> sky night mid@mom a10 | mom:hold:cry@0,0+box#$8.00 | s=page
+N The bills were so depressing / that she dropped / onto the sofa.
+> sky night xcu@mom a10 | mom:look:sad@0,0 | s=fail
+> town night full@mom a10 drop | mom:fall:sad@0,0%y=6>0 | s=faller
+> home night mid@mom a-10 | mom:sit:sad@0,0 *bed@0,0 | s=big
+N I remembered my broken bike / and landed / on the grass.
+> sky night mid@me a10 | me:look:sad@0,0 | s=no
+> town night full@me a10 drop | me:fall:sad@0,0%y=6>0 | s=faller
+> town night mid@me a-10 | me:stand:sad@0,0 | s=big
+N The mayor stays down / because he / reads the news.
+> town day mid@boss a10 | boss:hold:sad@0,0+paper | s=no
+> town day cu@boss a-10 | boss:look:sad@0,0 | s=no
+> town day xcu@boss a10 | boss:look:sad@0,0 | s=clock
+N So if you visit, / bring a receipt / and never cut onions.
+> town day est@me a10 | me:stand:calm@0,0 | s=no
+> town day cu@me a-10 | me:hold:proud@0,0+paper | s=page
+> town day mid@me a10 | me:stand:calm@0,0 | s=no
+N In this town.
+> town day est@me a10 | me:stand:calm@0,0 | s=no
