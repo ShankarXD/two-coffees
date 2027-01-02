@@ -15,22 +15,5 @@
 "cover_text": "9,000 FAILS",
 "ending": "That is why he runs this town."
 }
-},
-"p010": {
-"tries": 1,
-"score": 88,
-"leaves": "00:12",
-"commands": [
-"Increase the speed of the transition between step 900 and 999 to maintain higher engagement.",
-"Ensure the text color contrast remains high against the changing background colors throughout the video.",
-"Add a subtle sound effect for the 'scratching' of names on the sign to emphasize the emotional weight.",
-"Length 27 s: make it 46 to 62 s."
-],
-"new": {
-"hook_on_screen": "NOBODY EVER FINISHED THE STAIRS",
-"first_line": "In this town, nobody has ever finished the stairs.",
-"cover_text": "STEP 999",
-"ending": "So if you're tired right now, count again."
-}
 }
 }

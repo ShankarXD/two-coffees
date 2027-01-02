@@ -318,48 +318,49 @@
 },
 {
 "id": "p010",
-"title": "ONE STEP BELOW",
+"title": "THE LAST STEP",
 "mood": "motivation",
 "rule": [
 "NOBODY EVER",
 "FINISHED THE STAIRS"
 ],
-"caption": "A motivational 3d animation about a town where everyone quits at the same step.\n\n\n\nThis is one of many animated life lessons about pushing through hard times.",
+"caption": "These motivational short stories explore a town where no one ever reaches the top.\n\nEveryone quits at the same step. I wanted to know why.\n\nWatch our 3d animated stories for a dose of inspirational animation when you feel like giving up.",
 "cover": [
-"STEP 999"
+"STEP 999",
+"LAVA"
 ],
-"dur": 27.41,
+"dur": 46.39,
 "voice": "gemini",
-"made": "2027-01-02T07:31Z",
+"made": "2027-01-02T07:53Z",
 "mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p010.mp4",
 "jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p010.jpg",
 "tags": [
-"#motivation",
-"#success",
+"#motivationalstory",
+"#inspiration",
 "#3danimation",
-"#shortstories",
-"#lifelessons"
+"#animatedstories",
+"#storytelling"
 ],
 "search": {
-"main": "motivational 3d animation",
+"main": "motivational short stories",
 "more": [
-"animated life lessons",
-"pushing through hard times",
-"success mindset"
+"3d animated stories",
+"inspirational animation",
+"keep going motivation",
+"why people quit"
 ],
 "tags": [
-"#motivation",
-"#success",
+"#motivationalstory",
+"#inspiration",
 "#3danimation",
-"#shortstories",
-"#lifelessons"
+"#animatedstories",
+"#storytelling"
 ],
-"line": "A motivational 3d animation about a town where everyone quits at the same step.",
-"about": "This is one of many animated life lessons about pushing through hard times.",
-"searched": 64
+"line": "These motivational short stories explore a town where no one ever reaches the top.",
+"about": "Watch our 3d animated stories for a dose of inspirational animation when you feel like giving up.",
+"searched": 70
 },
-"score": 88,
-"judged": "2027-01-02T07:33Z",
-"spare": 1
+"score": 91,
+"judged": "2027-01-02T07:56Z"
 }
 ]
