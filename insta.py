@@ -1,6 +1,7 @@
 """Several 3D stories a day on the owner's own Instagram profile. Its key is separate from the Two Coffees page and never touches it.
 python3 insta.py --check | --prepare [--dry ID | --now ID] | --id ID --finish 8 [--dry]"""
 import os,sys,json,re,random,subprocess,datetime,urllib.parse,time,hashlib
+import jury,sendback
 from zoneinfo import ZoneInfo
 for k in('FB_PAGE_ID','FB_PAGE_TOKEN','FB_USER_TOKEN'): os.environ.pop(k,None);os.environ['TOWN_FILES']='ads.txt night.txt night_bank.txt usa.txt usa_bank.txt'
 import run,tvoice,viral
@@ -16,7 +17,7 @@ def key():
     if k and os.environ.get('GITHUB_ACTIONS'): print('::add-mask::'+k,flush=True)
     return k
 mark=lambda k:hashlib.sha256(k.encode()).hexdigest()[:12]
-SLOTS=[(21,0),(11,0),(16,0)];LEAD=80;GAP=run.GAP   # New York time, best hours first; per_day says how many are used
+SLOTS=[(21,0),(11,0),(16,0)];LEAD=140;GAP=run.GAP   # New York time, best hours first; per_day says how many are used
 TOK=run.TOK=key();API='https://graph.'+('facebook' if TOK.startswith('EA') else 'instagram')+'.com/v25.0'   # two kinds of key, two addresses
 def blocks(): return [b for f in BANKS if os.path.exists(f) for b in tvoice.blocks(f)]
 def moods(): return {ident(b):m[1] for b in blocks() for m in [re.search(r'(?m)^mood:\s*(\w+)',b)] if m}
@@ -44,7 +45,7 @@ def best():
     M=moods();P=power();last=[M[i] for i in S['used'] if i in M][::-1];far=lambda m:last.index(m) if m in last else 9;turn=lambda i:{0:.35,1:.5,2:.8,3:.9}.get(far(M.get(i)),1.1);print('moods so far:',last[:6],{m:round(v,2) for m,v in P.items()})
     return sorted(Q,key=lambda i:(S['bad'].get(i,0),-viral.score(S.get('viral',{}),i)*P.get(M.get(i),1)*turn(i)))   # one that failed before waits behind all others
 def queue(): # a story whose pictures did not fit its words waits until its text has been repaired
-    return [ident(b) for b in blocks() if grown(ident(b)) and ident(b) not in S['used'] and ident(b) not in {p['story'] for p in S.get('pending',[])} and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b)]
+    return [ident(b) for b in blocks() if grown(ident(b)) and ident(b) not in S['used'] and ident(b) not in {p['story'] for p in S.get('pending',[])} and S['bad'].get(ident(b),0)<3 and S.get('wrong',{}).get(ident(b),{}).get('text')!=sha(b) and not sendback.waits(S.get('judge',{}),ident(b),b)]
 def look(i,mp4):
     """somebody watches the finished film with the script in hand: do the pictures contradict the words? Two looks must agree"""
     import base64,pathlib,town_write as W
@@ -83,6 +84,8 @@ def caption(J):
     """hook, question, what it is about in plain search words, and five exact hashtags (Instagram allows five)"""
     t=(' '.join(' '.join(q['parts']) for q in J['beats'])+' '+J['title']+' '+J.get('about','')).lower();hit=sorted(((len(re.findall(r'\b(?:'+k+')',t)),g,w) for k,g,w in TOPIC),reverse=True);hit=[(g,w) for n,g,w in hit if n]
     about=J.get('about') or ' and '.join([w for _,w in hit[:2]] or ['a small town']);tag=[g for g,_ in hit[:2]]+['#animatedstory','#shortstory','#3danimation','#storytime']
+    k=S.get('search',{}).get(J['id'])   # the words people search for, chosen with the judge
+    if k: return jury.dress(J['say']+'\n\n'+J['ask'],k)+'\n\n'+' '.join(k['tags'])
     return '\n\n'.join([J['say'],J['ask'],f'A 3D short drama with a twist, about {about}.',' '.join(tag[:5])])
 def make(i):
     J=tvoice.load(i);subprocess.run([sys.executable,'tvoice.py',i],check=True,timeout=1500);d=json.load(open(f'out/{i}.json'))['dur']
@@ -231,6 +234,13 @@ def main():
         k=due();print('connected',ready(),'| due',k,'| waiting',len(queue()));run.out(go=int(bool(k and ready() and queue())));return
     os.makedirs('out',exist_ok=True);want=arg('--dry') or arg('--now')
     if '--prepare' in A:
+        if not want:   # first what the judge sent back: it is written again by his commands
+            B={ident(b):b for b in blocks()};q=sendback.again(S.get('judge',{}),lambda i:B.get(i) if i not in S['used'] and i not in {p['story'] for p in S.get('pending',[])} else None)
+            if q:
+                print('written again after the judge:',q,S['judge'][q]['score'])
+                try:
+                    if sendback.remake(q,S['judge'][q]): subprocess.run(['git','add',*NEW]);store(f'{q}: written again after the judge');S.setdefault('viral',{})[q]=[97,0]
+                except Exception as e: print('not written again:',run.clean(repr(e))[:200])
         for i in [want] if want else best():
             try: make(i);json.dump(want and f"{datetime.date.today()}-x-{i}" or due(),open(f'out/{i}.slot.json','w'));run.out(id=i);return
             except Exception as e:
@@ -245,7 +255,10 @@ def main():
         raise
     try: wrong=look(i,mp4) if os.environ.get('GEMINI_API_KEY') else None
     except Exception as e: wrong=None;print('picture check skipped:',run.clean(repr(e))[:160])
+    J=tvoice.load(i);b0=next(b for b in blocks() if ident(b)==i);m=dict(page='@shankarxd__',niche='short 3D dramas with a twist for grown-ups of 18 to 35',title=J['title'],caption=J['say']+'\n\n'+J['ask'],tags=[],script=' '.join(' '.join(q['parts']) for q in J['beats']),min=30,max=75,proof=(json.load(open('insta_learn.json')).get('lessons') or '') if os.path.exists('insta_learn.json') else '')
+    good=sendback.gate(S.setdefault('judge',{}),S.setdefault('search',{}),i,mp4,jpg,b0,m) if os.environ.get('GEMINI_API_KEY') else None
     if '--test' in A: print('Test only, nothing was posted.');return
+    if not good: store(f"{i}: "+('the judge had no time' if good is None else f"judge {S['judge'][i]['score']}, sent back"));return
     k=json.load(open(f'out/{i}.slot.json'))
     if i in S['used'] or k in S['posted']: print('Already posted.');return
     if S.get('sending')==i: S['used'].append(i);S.pop('sending');store(f'{i} was sent before a crash');return

@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 from parse import parse
 import cast as CAST
 import tvoice as TOWN
-import viral
+import viral,jury,sendback
 isT=lambda i:i[0]=='t' # Little Town: narrated 3D stories with many characters
 BASE=lambda i:i[:-1] if i[0] in'pqt' else i
 PART=lambda i:{'a':1,'b':2}[i[-1]] if i[0] in'pqt' else 0
@@ -75,6 +75,9 @@ def queue():
 def pitch(b):
     """what a viewer gets to know in the first seconds"""
     L=b.split('\n');g=lambda k:next((l[len(k):].strip() for l in L if l.startswith(k)),'');return f"{L[0].split('|')[1]}. First words: \"{g('N ').replace(' / ',' ')}\" {g('say:')}"
+def proof():
+    try: import learn;L=learn.ranked(learn.load());return learn.table(L[:5]+L[-5:] if len(L)>9 else L)
+    except Exception: return ''
 def rate():
     """score the stories that wait, with what earlier ones really did on the page"""
     try: import learn;L=learn.ranked(learn.load());proof=learn.table(L[:5]+L[-5:] if len(L)>9 else L)
@@ -82,7 +85,7 @@ def rate():
     if viral.rate([(BASE(b[1:].split('|')[0]),pitch(b)) for b in queue() if b[1]=='t' and PART(b[1:].split('|')[0])==1],state.setdefault('viral',{}),'"Two Coffees", emotional 3D stories about love and family on Facebook',proof): save('Viral scores')
 def ordered(slot):
     """Part 2 always follows its Part 1 in the very next slot. New two-part stories start in slots 1, 2 and 4; slots 3 and 5 carry a complete story unless a Part 2 is waiting. Little Town stories come first in every slot; the older style only fills in when none is left."""
-    Q=queue();I={b[1:].split('|')[0]:b for b in Q};n=len(CFG['slots'][:CFG['per_day']]);two=[i for i in I if PART(i)==2 and BASE(i)+'a' in state['used']]
+    Q=[b for b in queue() if not sendback.waits(state.get('judge',{}),b[1:].split('|')[0],b)];I={b[1:].split('|')[0]:b for b in Q};n=len(CFG['slots'][:CFG['per_day']]);two=[i for i in I if PART(i)==2 and BASE(i)+'a' in state['used']]
     town=sorted([i for i in I if isT(i) and PART(i)==1 and BASE(i)+'b' in I],key=lambda i:-viral.score(state.get('viral',{}),BASE(i)))[:3]   # the highest viral score first
     one=[i for i in I if PART(i)==1 and BASE(i)+'b' in I and not isT(i)];sg=[i for i in I if not PART(i)];rest=one[:3]+sg[:3] if slot in(1,2,4) else sg[:3]+one[:3]
     return [I[i] for i in two[:1]+town+rest]
@@ -92,6 +95,13 @@ def town_caption(s):
     if p==2: o=state.get('series',{}).get(BASE(s['id']));more=f"Part 1: https://www.facebook.com/reel/{o['video']}" if o and o.get('video') else ''
     return dict(title=f"{h} (Part {p})"[:90],text='\n\n'.join(x for x in(s.get('say') or h+'.',s.get('ask'),more,'An original animated story by Two Coffees.') if x),tags=' '.join(['#lovestory',*r.sample(['#marriage','#relationships','#couple','#truelove'],2),*r.sample(['#animatedstory','#shortstory','#storytime'],2)]))
 def caption(s):
+    c=caption0(s);k=state.get('search',{}).get(s['id'])   # the words people search for, chosen with the judge
+    if k: c.update(text=jury.dress(c['text'],k),tags=' '.join(k['tags']))
+    return c
+def judged(s,mp4,jpg):
+    idn=s['id'];W=json.load(open(f'out/{idn}.json'));c=caption(s);b0=next((b for b in queue() if b[1:].startswith(idn+'|')),'')
+    return sendback.gate(state.setdefault('judge',{}),state.setdefault('search',{}),idn,mp4,jpg,b0,dict(page='Two Coffees',niche='emotional 3D stories about love and family, often in two parts',title=c['title'],caption=c['text'],tags=c['tags'],script=' '.join(p for q in TOWN.load(idn)['beats'] for p in q['parts']) if isT(idn) else '',min=24,max=66,proof=proof()))
+def caption0(s):
     if isT(s['id']): return town_caption(s)
     r=random.Random(s['id']);h=s['title'];p=s.get('part');h+='' if h[-1] in '?!' else '.'
     kind='family' if re.search('BROTHER|SISTER|MOTHER|FATHER|FAMILY|MUM|DAD|SON|DAUGHTER',s['chip']) else 'friends' if 'FRIEND' in s['chip'] else 'sad' if s['solo'] else 'warm'
@@ -106,6 +116,11 @@ def prepare(want=None,slot=1):
     if not want:
         try: rate()
         except Exception as e: print('no viral scores:',clean(repr(e))[:100],flush=True)
+        B={b[1:].split('|')[0]:b for b in TOWN.blocks()};q=sendback.again(state.get('judge',{}),lambda i:B.get(i) if i not in state['used'] and isT(i) else None)
+        if q:   # first what the judge sent back: it is written again by his commands
+            try:
+                if sendback.remake(q,state['judge'][q]): subprocess.run(['git','add','town_bank.txt','town.txt']);state.setdefault('viral',{})[BASE(q)]=[97,0];save(f'{q}: written again after the judge')
+            except Exception as e: print('not written again:',clean(repr(e))[:200],flush=True)
     todo=ordered(slot) if not want else [x for x in queue() if x[1:].startswith(want+'|')]
     for b in todo:
         idn=b[1:].split('|')[0]
@@ -200,7 +215,7 @@ def main():
         idn=arg('--dry')
         if '--prepare' in sys.argv: out(id=prepare(idn));return
         if '--finish' not in sys.argv: prepare(idn)
-        s,f,_=film(idn,int(arg('--finish') or 0));c=caption(s);print(c['title'],'\n---\n'+c['text']+'\n\n'+c['tags']);return
+        s,f,j=film(idn,int(arg('--finish') or 0));print('would go out:',judged(s,f,j)) if os.environ.get('GEMINI_API_KEY') else None;c=caption(s);print(c['title'],'\n---\n'+c['text']+'\n\n'+c['tags']);return
     if '--check' in sys.argv:
         n=len(due(datetime.datetime.now(TZ))) if state['start'] else 1;ok=bool(PAGE and TOK or USER);go=int(ok and n>0);print('due',n,'ready',ok);open(os.environ.get('GITHUB_OUTPUT','/dev/null'),'a').write(f'go={go}\n');return
     connect()
@@ -224,6 +239,8 @@ def main():
         try: s,mp4,jpg=film(idn,int(arg('--finish')))
         except Exception as e: print('film failed:',clean(repr(e))[:300],flush=True);failed(idn,2 if PART(idn)!=2 else 3);save(f'{idn} given up');raise SystemExit('Film failed.')
     else: idn=prepare(slot=i);s,mp4,jpg=film(idn)
+    good=judged(s,mp4,jpg)
+    if not good: save(f"{idn}: "+('the judge had no time' if good is None else f"judge {state['judge'][idn]['score']}, sent back"));return
     # Facebook only: a linked Instagram may be somebody's own profile
     if isinstance(i,int) and i and '--dry' not in sys.argv: hold(clock(CFG['slots'][i-1],datetime.datetime.combine(datetime.date.fromisoformat(state['start'])+datetime.timedelta(days=d-1),datetime.time(12),TZ)));now=datetime.datetime.now(TZ)
     ig=retry(ig_id) if CFG.get('instagram') else None;c=caption(s);rec=dict(story=idn,at=now.isoformat(timespec='minutes'));err=[]
