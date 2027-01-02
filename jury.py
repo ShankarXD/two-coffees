@@ -168,6 +168,6 @@ if __name__=='__main__' and sys.argv[1]=='--lab':
     sys.exit()
 if __name__=='__main__':
     f=sys.argv[1];m=json.load(open(sys.argv[2]))
-    try: v=judge(f,m,sys.argv[3] if len(sys.argv)>3 else None)
+    try: v,k=one(f,m,sys.argv[3] if len(sys.argv)>3 else None);v.update(caption=m.get('caption',''),tags=m.get('tags',[]))
     except NoVerdict as e: print('NO VERDICT:',e);sys.exit(4)
     json.dump(v,open(re.sub(r'\.\w+$','',f)+'.verdict.json','w'),ensure_ascii=False,indent=1);print(show(v));sys.exit(0 if v['passed'] else 3)
