@@ -37,25 +37,6 @@
 "jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p004.jpg"
 },
 {
-"id": "p008",
-"title": "THE TALLEST IS THE MAYOR",
-"mood": "comedy",
-"rule": [
-"THE TALLEST",
-"IS THE MAYOR"
-],
-"caption": "We needed a new mayor. The tape measure decided.",
-"cover": [
-"OUR NEW",
-"MAYOR"
-],
-"dur": 24.01,
-"voice": "gemini",
-"made": "2027-01-01T19:14Z",
-"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p008.mp4",
-"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p008.jpg"
-},
-{
 "id": "p007",
 "title": "PLUS ONE",
 "mood": "motivation",
