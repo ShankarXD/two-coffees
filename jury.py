@@ -63,7 +63,7 @@ Choose the search words for this video. Only words that are honestly true for wh
 main: the one phrase with the most searches that fits exactly (2 to 5 words, no brand or game name the video does not show).
 more: 3 to 5 further phrases, different from each other.
 tags: exactly 5 hashtags, small letters, with #: two that say the subject, two for the type of video, one broad. Never #fyp, #viral, #foryou, #explore.
-line: the first line of the caption, at most 110 letters, a real sentence a person would write, makes curious, holds the main phrase word for word, gives no ending away, never asks for likes, shares, saves, tags or comments.
+line: the first line of the caption, at most 110 letters, a real sentence a person would write, makes curious without hype words (never: speechless, mind-blowing, you won't believe), it takes the place of the first sentence of CAPTION NOW, holds the main phrase word for word where it reads naturally (a good pattern: "A sad animated story about a town where crying is illegal."), gives no ending away, never asks for likes, shares, saves, tags or comments.
 about: one more natural sentence for the end of the caption, at most 130 letters, that says what kind of video this is and holds two of the phrases from more word for word.""")],_o(main=_s,more=_l,tags=_l,line=_s,about=_s),.4)[0]
         r['tags']=list(dict.fromkeys('#'+re.sub(r'\W','',t).lower() for t in r['tags'] if re.sub(r'\W','',t) and not re.fullmatch(r'#?(fyp|viral|foryou|foryoupage|explore|trending)',t.strip().lower())))[:5];r['more']=r['more'][:5]
         if r['main'].lower() not in r['line'].lower(): r['line']=r['main'][:1].upper()+r['main'][1:]+': '+r['line']
@@ -72,7 +72,9 @@ about: one more natural sentence for the end of the caption, at most 130 letters
 def dress(text,k):
     """the caption with the search words in natural sentences: first line, then the old text without doubling"""
     if not k: return text
-    b=text.strip();b=(k['line'].strip()+'\n\n'+b) if k['main'].lower() not in b.split('\n')[0].lower() else b
+    b=text.strip();P=b.split('\n\n');W=lambda t:{w for w in re.findall(r'[a-z]{4,}',t.lower())}
+    if len(W(P[0])&W(k['line']))>=.45*max(1,len(W(P[0]))): b='\n\n'.join(P[1:])   # it says the same again
+    b=(k['line'].strip()+'\n\n'+b) if k['main'].lower() not in b.split('\n')[0].lower() else b
     return b if k.get('about','')[:30] in b or not k.get('about') else b+'\n\n'+k['about'].strip()
 # ---- what can be measured
 def sh(*a): return subprocess.run(a,capture_output=True,text=True)
@@ -151,6 +153,19 @@ def judge(f,m,cover=None):
 def show(v):
     """what may stand in a public log: points and orders, no private numbers"""
     return f"JUDGE {v['score']}/100 {'GOES OUT' if v['passed'] else 'NOT YET'} | "+' '.join(f"{k} {a:g}/{b}" for k,(a,b) in v['parts'].items())+f" | {v['facts']} | {v['judges']}"+('' if v['passed'] else '\n  leaves: '+v['leaves_at']+'\n  - '+'\n  - '.join(v['commands']))
+def one(f,m,cover=None):
+    """search words, caption, verdict. Returns (verdict, search words)"""
+    k=m.get('search') or keywords(m)
+    if k: m.update(caption=dress(m.get('caption',''),k),tags=k['tags'],main=k['main'],more=k['more'])
+    return judge(f,m,cover),k
+if __name__=='__main__' and sys.argv[1]=='--lab':
+    import glob
+    for g in sorted(glob.glob(sys.argv[2]+'/*.meta.json')):
+        f=g[:-10];m=json.load(open(g));print('=====',os.path.basename(f),m['page'],'|',m['title'],flush=True)
+        try: v,k=one(f+'.mp4',m,f+'.jpg')
+        except NoVerdict as e: print('NO VERDICT:',e);break
+        print(show(v),'\nCAPTION:',m['caption'].replace('\n',' / '),m['tags'],'\nNEW:',v['new'],flush=True);json.dump(v,open(f+'.verdict.json','w'),ensure_ascii=False,indent=1)
+    sys.exit()
 if __name__=='__main__':
     f=sys.argv[1];m=json.load(open(sys.argv[2]))
     try: v=judge(f,m,sys.argv[3] if len(sys.argv)>3 else None)
