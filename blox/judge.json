@@ -14,5 +14,23 @@
 "cover_text": "1,204 FAILS",
 "ending": "That is why he runs this town."
 }
+},
+"p005": {
+"tries": 1,
+"score": 86,
+"leaves": "00:04.000, because the repetitive sequence of characters falling asleep becomes predictable and loses momentum.",
+"commands": [
+"Shorten the sequence of characters falling asleep to keep the pacing faster.",
+"Increase the urgency in the classroom scene by showing the exam timer more prominently.",
+"Add a subtle visual cue for the phone ringing to emphasize the conflict.",
+"Ensure the text overlays are always centered and never obscured by character movements.",
+"Write the search phrase \"zero percent battery\" into the first line of the caption."
+],
+"new": {
+"hook_on_screen": "0% BATTERY = YOU FALL ASLEEP",
+"first_line": "In this town, when your phone hits zero, you fall asleep.",
+"cover_text": "ONE PERCENT LEFT",
+"ending": "She has been awake since nineteen sixty-two."
+}
 }
 }
