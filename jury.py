@@ -65,7 +65,9 @@ more: 3 to 5 further phrases, different from each other.
 tags: exactly 5 hashtags, small letters, with #: two that say the subject, two for the type of video, one broad. Never #fyp, #viral, #foryou, #explore.
 line: the first line of the caption, at most 110 letters, a real sentence a person would write, makes curious, holds the main phrase word for word, gives no ending away, never asks for likes, shares, saves, tags or comments.
 about: one more natural sentence for the end of the caption, at most 130 letters, that says what kind of video this is and holds two of the phrases from more word for word.""")],_o(main=_s,more=_l,tags=_l,line=_s,about=_s),.4)[0]
-        r['tags']=list(dict.fromkeys('#'+re.sub(r'\W','',t).lower() for t in r['tags'] if re.sub(r'\W','',t) and not re.fullmatch(r'#?(fyp|viral|foryou|foryoupage|explore|trending)',t.strip().lower())))[:5];r['more']=r['more'][:5];r['searched']=len(real);return r if len(r['tags'])>2 and 1<len(r['main'].split())<8 else {}
+        r['tags']=list(dict.fromkeys('#'+re.sub(r'\W','',t).lower() for t in r['tags'] if re.sub(r'\W','',t) and not re.fullmatch(r'#?(fyp|viral|foryou|foryoupage|explore|trending)',t.strip().lower())))[:5];r['more']=r['more'][:5]
+        if r['main'].lower() not in r['line'].lower(): r['line']=r['main'][:1].upper()+r['main'][1:]+': '+r['line']
+        r['searched']=len(real);return r if len(r['tags'])>2 and 1<len(r['main'].split())<8 else {}
     except Exception as e: print('no search words:',safe(repr(e))[:140],flush=True);return {}
 def dress(text,k):
     """the caption with the search words in natural sentences: first line, then the old text without doubling"""

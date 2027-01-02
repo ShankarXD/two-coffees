@@ -92,7 +92,7 @@ if __name__=='__main__':
     elif a[0]=='--prepare':
         n=notes().get(a[1])
         if n:   # the judge sent it back: the writer follows his commands first
-            import write
+            import importlib.util as U;q=U.spec_from_file_location('blox_write',HERE+'/write.py');write=U.module_from_spec(q);q.loader.exec_module(write)   # the folder above has a write.py too
             write.W.END[0]=time.time()+1500
             try: b=write.remake(a[1],n)
             except Exception as x: b=None;print('not remade:',write.W.safe(repr(x))[:200])
