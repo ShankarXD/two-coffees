@@ -19,7 +19,8 @@
 "come early stay late",
 "slow evenings with the right person",
 "you talk to strangers i fell for one",
-"not every love is loud some just save you a seat"
+"not every love is loud some just save you a seat",
+"my day starts here mine ends beside you"
 ],
 "posted": {
 "2026-12-26-extra0": {
@@ -141,6 +142,12 @@
 "kind": "S",
 "at": "2027-01-01T07:00-05:00",
 "facebook": "1596053073580738_122099928105606816"
+},
+"2027-01-02-1": {
+"line": "My day starts here. Mine ends beside you.",
+"kind": "P",
+"at": "2027-01-02T06:30-05:00",
+"facebook": "1596053073580738_122100827577606816"
 }
 },
 "looks": [
@@ -529,7 +536,28 @@
 "v": "Zubenelgenubi"
 }
 }
+},
+{
+"set": "station",
+"c": {
+"M": {
+"key": "AvatarSample_A/Vivi/coffee",
+"h": "Vivi",
+"hc": "coffee",
+"s": 2,
+"n": "Audrey",
+"v": "Aoede"
+},
+"L": {
+"key": "HairSample_Male/AvatarSample_C/brown",
+"h": "AvatarSample_C",
+"hc": "brown",
+"s": 1,
+"n": "David",
+"v": "Enceladus"
+}
+}
 }
 ],
-"n": 20
+"n": 21
 }
