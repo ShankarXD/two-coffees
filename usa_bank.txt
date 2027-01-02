@@ -1079,7 +1079,7 @@ N into the cold empty frame. / The lights in the hallway click off one by one. /
 #u522|GRANDMA'S SECRET TIN
 voice: Aoede
 cast: mia=girl:12 rose=grandma:84
-note: Dear Mom, I baked toda|They taste just like y|I miss you so much.
+note: Dear Mom, I baked|They taste like yours|I miss you so much.
 wear: mia=yellow-shirt rose=red-dress
 cover: 1|0.5|THE LOCKED TIN|NO RECIPE INSIDE
 say: My grandma guards her recipe tin like a dragon, but the truth inside broke my heart.
@@ -1781,7 +1781,7 @@ N She didn't hate my bad jokes / she just wanted me / to get paid for them.
 #u536|MY GRANDPA'S THIRD HAND
 cast: max=grandpa:74 leo=teen:18
 wear: max=grey-cardigan leo=blue-shirt
-note: Royal flush beats ever|Play until dawn.|Miss you brother.
+note: Royal flush wins all|Play until dawn.|Miss you brother.
 cover: 1|0.5|GHOST CARDS|SECRET METAL
 say: A teenager discovers a strange extra hand dealing cards at his grandpa's kitchen table.
 ask: Would you keep playing or run away?
@@ -1821,7 +1821,7 @@ N He winked and folded his cards / like he owned the whole table. / He never was
 
 #u537|MY DORM PRIVACY TICKET
 cast: max=teen:1 leo=gamer:2
-note: $-20.00 SCREEN GLANCE|$-20.00 LOOKING AT COD|FLIGHT TO ATLANTA PAID
+note: $-20.00 SCREEN GLANCE|$-20.00 LOOKING AWAY|FLIGHT TO ATLANTA PAID
 cover: 1|0.5|TWENTY DOLLARS|PER GLANCE.
 say: My roommate started fining me twenty dollars every time I looked at his laptop screen.
 ask: Would you pay your roommate for looking at their monitor?
@@ -1865,7 +1865,7 @@ voice: Aoede
 cast: leo=man:1 mia=woman:2
 wear: leo=blue-shirt mia=red-dress
 about: a silent dinner, a coin jar and a secret puppy
-note: you look funny when yo|puppy fund|still owe me fifty wor
+note: you look funny asleep|puppy fund|still owe me fifty
 cover: 2|0.5|SILENT DINNER|TEN CENTS A WORD
 say: Every spoken word during dinner costs ten cents in our apartment.
 ask: Would you survive a silent meal with your partner?

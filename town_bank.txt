@@ -1,6 +1,6 @@
 #t501a|MY FATHER GAVE ME A USELESS KEY
 cast: tom=kid:1 sam=man:2 dad=dad:3 mayor=mayor:4
-note: Sam got the house to k|And Tom got the key be|Fair is not always equ
+note: Sam gets the house|And Tom gets the key|Fair is not equal
 cover: 1|0.5|THE HOUSE|OR THE KEY
 say: My dad gave my brother a big house and gave me a key that opens nothing at all. Everyone in town says he loved him more.
 ask: Would you keep a key that opens nothing?
@@ -53,7 +53,7 @@ N The spade hit wood. / And then Sam looked at the key / and told me what it ope
 
 #t501b|THE BOX BURIED ON THE HILL
 cast: tom=kid:1 sam=man:2 dad=dad:3 mayor=mayor:4
-note: Sam got the house to k|And Tom got the key be|Fair is not always equ
+note: Sam gets the house|And Tom gets the key|Fair is not equal
 cover: 5|0.5|OPEN IT|NOW
 say: I thought my brother got the house and I got nothing. Then we dug up the hill and found what the key was for.
 ask: What would you find inside an old wooden box?
@@ -205,7 +205,7 @@ N Mom looked at us. / She picked up a fork. / Town thinks she is not hungry. / B
 
 #t503a|HE PLAYS CHESS AGAINST AN EMPTY CHAIR
 cast: sam=grandpa:1 mia=girl:2 leo=baker:3 sara=mayor:4
-note: You let me win the las|Now it is your turn to|Your loving wife.
+note: You let me win|Now it is your turn|Your loving wife.
 cover: 1|0.5|OLD MAN|LITTLE CHAIR
 say: Every day an old man plays chess against nobody. The town thinks he is losing his mind.
 ask: Why does he keep losing to an empty chair?
@@ -261,7 +261,7 @@ N Then I looked down at the board / before he wiped it clean.
 
 #t503b|THE SECRET MOVE HE LEARNED TOO LATE
 cast: sam=grandpa:1 mia=girl:2 leo=baker:3 sara=mayor:4
-note: You let me win the las|Now it is your turn to|Your loving wife.
+note: You let me win|Now it is your turn|Your loving wife.
 cover: 0|0.5|THE MOVE|HE COPIED
 say: The game in the square was never what it looked like. One girl found out the truth.
 ask: What did the old man's board really show?
@@ -327,7 +327,7 @@ N Sam wiped a tear, / moved his white pawn forward, / and finally won.
 
 #t504a|SHE COUNTS THE SPOONS EVERY VISIT
 cast: mia=girl:1 rose=woman:2 leo=man:3
-note: One silver spoon missi|Table set for four.|Always count the famil
+note: One spoon is missing|Table set for four.|Count the family
 cover: 0|0.5|SHE COUNTS|THE SPOONS
 say: Every week she comes over and counts the silver. We thought she was just being mean.
 ask: Why would a mother-in-law count the spoons every single time she visits?
@@ -388,7 +388,7 @@ N And the older woman started crying / right there by the table.
 
 #t504b|WHY SHE COUNTS THE SILVER SPOONS
 cast: mia=girl:1 rose=woman:2 leo=man:3
-note: One silver spoon missi|Table set for four.|Always count the famil
+note: One spoon is missing|Table set for four.|Count the family
 cover: 0|0.5|THE HIDDEN|TRUE REASON
 say: We thought we knew why she checked the silver. We were completely wrong.
 ask: What was she actually counting when she lined up those spoons?

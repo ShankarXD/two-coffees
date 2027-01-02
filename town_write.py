@@ -190,7 +190,7 @@ def skeleton(j,n):
         for k,q in K.items():
             if not k: continue
             like=re.sub(r'\W|_','',str(q.get('same_skin_as') or '')).lower();c.append(f"{k}={str(q['role']).strip().lower()}:{abs(int(q.get('number') or 1))}"+(f'~{like}' if like in K and like!=k else ''))
-        note=[flat(x)[:22] for x in(j.get('paper') or []) if str(x).strip()];o=[]
+        note=[q if len(q:=flat(x))<=22 else q[:23].rsplit(' ',1)[0].strip(' ,') for x in(j.get('paper') or []) if str(x).strip()];o=[]
         for p,s in((1,'a'),(2,'b')):
             x=j[f'part{p}'];L=[re.sub(r'\s*/\s*',' / ',re.sub(r'^(N|-)\s+','',flat(l))).strip(' /') for l in x['lines'] if str(l).strip()]
             o.append('\n'.join([f"#{n}{s}|{flat(x['title']).upper()}",'cast: '+' '.join(c)]+(['note: '+'|'.join(note[:3])] if len(note)>=3 else [])+[f"cover: 0|0.5|{flat(x['cover_line_1']).upper()}|{flat(x['cover_line_2']).upper()}",'say: '+flat(x['say']),'ask: '+flat(x['ask'])]+(['next: is next on this page'] if p==1 else [])+['N '+l for l in L]))
