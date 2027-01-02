@@ -175,5 +175,51 @@
 },
 "score": 91,
 "judged": "2027-01-02T03:22Z"
+},
+{
+"id": "p005",
+"title": "#P005|ZERO PERCENT",
+"mood": "comedy",
+"rule": [
+"0% BATTERY =",
+"YOU FALL ASLEEP"
+],
+"caption": "A 3d animated story about a town where everyone falls asleep when their phone hits zero percent.\n\nZero percent battery. I had one percent left and the whole exam to go.\n\nThis strange town story explores life without phones in a world where screens control everything.",
+"cover": [
+"ONE PERCENT LEFT"
+],
+"dur": 48.67,
+"voice": "gemini",
+"made": "2027-01-02T06:18Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p005.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p005.jpg",
+"tags": [
+"#zeropercentbattery",
+"#strangetown",
+"#3danimatedstory",
+"#animatedstorytime",
+"#animation"
+],
+"search": {
+"main": "3d animated story",
+"more": [
+"strange town story",
+"zero percent battery",
+"life without phones",
+"3d animated storytelling"
+],
+"tags": [
+"#zeropercentbattery",
+"#strangetown",
+"#3danimatedstory",
+"#animatedstorytime",
+"#animation"
+],
+"line": "A 3d animated story about a town where everyone falls asleep when their phone hits zero percent.",
+"about": "This strange town story explores life without phones in a world where screens control everything.",
+"searched": 51
+},
+"score": 91,
+"judged": "2027-01-02T06:21Z"
 }
 ]
