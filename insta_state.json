@@ -451,5 +451,49 @@
    ],
    "at": "2027-01-01T11:20-05:00"
   }
- ]
+ ],
+ "judge": {
+  "u602": {
+   "tries": 1,
+   "score": 82,
+   "leaves": "00:19",
+   "commands": [
+    "Increase the facial expression contrast during the bar realization scene at 00:30 to heighten comedic tension.",
+    "Add a brief split-screen text bubble graphic at 00:50 to make the double-ghostwriting reveal even more instant for silent viewers.",
+    "Refine the audio mixing on the bar background ambient sounds so the voiceover remains crystal clear.",
+    "Change the picture more often: the longest time without a new view is 4.8 s. Nothing longer than 4 seconds.",
+    "Sound: bring the whole film to -14 LUFS without gaps (now -14.0 LUFS, silent 5.1 s).",
+    "Length 66 s: make it 48 to 62 s.",
+    "Build the chain of questions: now only 4 questions are opened and answered. Every 6 to 10 seconds an answer that opens the next, bigger question, 6 or more links."
+   ],
+   "new": {
+    "hook_on_screen": "HE WRITES ALL MY TEXTS",
+    "first_line": "I have never written a text to a woman.",
+    "cover_text": "MY TEXT GHOSTWRITER",
+    "ending": "Who writes your texts when it really matters?"
+   },
+   "text": "c78256aa7c2d"
+  }
+ },
+ "search": {
+  "u602": {
+   "main": "3d animation story",
+   "more": [
+    "funny dating stories",
+    "texting love story",
+    "relationship plot twist",
+    "animated drama shorts"
+   ],
+   "tags": [
+    "#datingstories",
+    "#textinglove",
+    "#3danimation",
+    "#animateddrama",
+    "#storytelling"
+   ],
+   "line": "A 3d animation story about a man who lets his best friend write his texts.",
+   "about": "It is one of those funny dating stories that becomes a texting love story.",
+   "searched": 50
+  }
+ }
 }
