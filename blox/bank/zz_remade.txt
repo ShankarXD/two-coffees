@@ -283,3 +283,76 @@ N Now the bush / is the mayor.
 > town day cu@cop a-10 | cop:stand:shock@0,0 | s=scratch
 N In this town.
 > town day wide@crowd out | crowd12:walk:calm@0,0 | s=no
+
+#p010|THE LAST STEP
+mood: motivation
+rule: NOBODY EVER|FINISHED THE STAIRS
+cast: me=hero dad=dad old=oldman rival=rival
+music: 0=tense 15=play 30=stad 50=stad
+cover: 1|0.5|STEP 999|LAVA
+caption: Everyone quits at the same step. I wanted to know why.
+N In this town, / nobody / has ever / finished / the stairs.
+> sky day est@me a70 in | me:stand:shock@0,2,180 |
+> sky day cu@me a10 | me:stand:worry@0,0 |
+> sky day wide@me a150 | me:climb:worry@0,0,180%z=0>-2 | s=steps
+> sky day full@me a110 | me:stop:shock@0,-3,180 | s=no
+> sky day high@me a160 rise | me:stand:worry@0,1,180 |
+N One thousand steps. / A golden cup / sits on the very top. / Everyone starts. / My dad stopped at four hundred. / My teacher stopped at eight hundred.
+> sky day wide@me a150 | me:climb:happy@0,0,180%z=0>-2#STEP_1>10 |
+> stage night full@trophy a10 in | *trophy@0,0%size=3.4 | s=twinkle
+> stage night cu@trophy a0 | *trophy@0,0%size=4 | s=twinkle
+> sky day full@rival a100 | rival:run:smirk@0,0,180%z=1>-4#STEP_60 |
+> sky day mid@dad a80 | dad:sitsad:sad@0,-4,90#STEP_400 |
+> sky day mid@old a80 | old:sitsad:sad@0,-8,90#STEP_800 |
+N I wanted to know / what was / so scary. / I started / on a Tuesday morning.
+> town day cu@me a10 | me:cross:calm@0,0 |
+> town day full@me a20 | me:walk:happy@0,0+book |
+> sky day low@me a10 | me:stand:worry@0,0 |
+> sky day est@me a70 in | me:climb:happy@0,0,180#STEP_1 | s=steps
+> sky day wide@me a10 | me:climb:happy@0,0,180#STEP_20 |
+N Step one hundred. / Step four hundred. / My legs / felt like heavy stones. / Step six hundred. / All my friends / turned back.
+> sky day mid@me a80 | me:climb:worry@0,-2,180%z=-2>-3#STEP_100 |
+> sky day mid@me a80 | me:climb:angry@0,-4,180%z=-4>-5#STEP_400 | s=heart
+> sky day cu@me a10 | me:gasp:shock@0,-4 |
+> sky day mid@me a20 | me:climb:angry@0,-4,180%tall=1>1.2 |
+> sky day mid@me a80 | me:climb:angry@0,-8,180%z=-8>-9#STEP_600 |
+> sky day full@rival a80 | rival:walk:sad@0,-8%z=-8>-5 |
+> sky day wide@me a120 | me:stand:worry@0,-8,180 rival:walk:sad@0,-5,0 |
+N At step nine hundred / the thick clouds came. / I couldn't see my feet. / I found a wooden sign.
+> sky grey mid@me a80 | me:climb:worry@0,-12,180%z=-12>-13#STEP_900 *cloud@1.6,-14%y=8.4 | rain
+> sky grey wide@me a120 | me:stand:worry@0,-14,180 *cloud@0,-16.4%y=9.9%size=1.4 | s=thunder
+> sky grey xcu@me a8 | me:stand:cry@0,-14 |
+> sky grey full@me a10 | me:point:shock@0,-14,180 *sign@1,-14 |
+N It had / a thousand names / scratched into the wood. / They all stopped / at the same place. / Step nine hundred / ninety-nine.
+> dark night cu@sign a0 | *sign=ADAM@0,0 | s=write
+> dark night mid@sign a0 | *sign=ADAM/MIA/LEO@0,0 | s=write
+> dark night full@sign a0 | *sign=ADAM/MIA/LEO/NOAH@0,0 | s=write
+> sky grey cu@me a70 | me:kneel:sad@0,-14,150 |
+> sky grey mid@me a80 | me:stand:sad@0,-14#STEP_900 |
+> sky grey cu@me a10 | me:stand:sad@0,-14#STEP_999 | s=heart
+> sky grey high@me a30 | me:sitsad:sad@0,-14,90#STEP_999 | s=no
+N I was ready / to quit too. / But then / I saw / one name / was different. / It said / Almost.
+> sky grey mid@me a10 | me:sitsad:sad@0,-14,90 |
+> sky grey xcu@me a0 | me:look:sad@0,-14 |
+> sky grey cu@me a10 | me:hands:worry@0,-14 |
+> dark night cu@sign a0 | *sign=ALMOST@0,0 | s=twinkle
+> dark night mid@sign a0 | *sign=ALMOST@0,0 |
+> sky grey cu@me a10 | me:shout:shock@0,-14! |
+> sky grey mid@me a10 | me:stand:shock@0,-14 |
+> dark night full@sign a0 | *sign=ALMOST@0,0 | s=riser1
+N I took / one more step. / The clouds / broke open. / There was / the golden cup.
+> sky grey low@me a150 in | me:climb:angry@0,-14,180%z=-14>-15.2#STEP_999/^STEP_1,000 | s=riser1
+> sky grey full@me a150 | me:climb:angry@0,-15.2,180 |
+> hill sunset wide@me a10 | me:stand:shock@0,1.8 *trophy@1.5,1%size=3 | flash s=big
+> hill sunset low@me a14 orbit | me:cheer:laugh@0,1.8+trophy | confetti s=win
+> hill sunset cu@me a10 | me:stand:happy@0,1.8 |
+> hill sunset est@me a10 | me:stand:happy@0,1.8 *trophy@1.5,1 |
+N I didn't take it. / I just / scratched my name / and went back down. / So if you're tired / right now, / count again / in this town.
+> hill sunset xcu@me a0 | me:look:tender@0,1.8 |
+> hill sunset cu@me a10 | me:talk:tender@0,1.8! |
+> dark night cu@sign a0 | *sign=ME@0,0 | s=write
+> sky day wide@me a10 | me:walk:happy@0,-8%z=-8>-4 | s=steps
+> sky day cu@me a10 | me:stand:happy@0,0 |
+> sky day full@me a10 | me:stand:happy@0,0 |
+> sky day est@me a70 out | me:stand:happy@0,2 | s=ding
+> sky sunset wide@me a10 | me:stand:happy@0,2 | s=sub
