@@ -97,7 +97,21 @@ def stories():
         try: o.append((b,tell.parse(b)))
         except Exception: pass
     return o
-FMT=dict(type='object',properties=dict(story=dict(type='string')),required=['story'])
+_S=dict(type='string');_L=dict(type='array',items=_S)
+FMT=dict(type='object',properties=dict(title=_S,mood=_S,rule=_L,cast=_S,music=_S,cover=_S,caption=_S,lines=dict(type='array',items=dict(type='object',properties=dict(pieces=_L,pictures=_L),required=['pieces','pictures']))),required=['title','mood','rule','cast','music','cover','caption','lines'])
+HOWTO='\n\nThe answer is JSON: title, mood, rule (two lines), cast, music, cover, caption (each the text that stands behind its word in the examples), and lines, one entry for each spoken line N: pieces = the words between the cuts, pictures = exactly one picture for each piece, in the same order, written as in the examples without the leading >.'
+def build(a,i):
+    """the parts of the answer -> the text the picture machine reads; every piece of a line gets exactly one picture"""
+    if a.get('story'): return a['story']
+    f=lambda k:re.sub(r'^(title|mood|rule|cast|music|cover|caption)\s*:\s*','',str(a.get(k,'')).replace('\n',' ').strip(),flags=re.I);o=[f"#{i}|{f('title').upper()}",'mood: '+f('mood').lower(),'rule: '+'|'.join(str(x).strip() for x in a['rule'][:2]),'cast: '+f('cast'),'music: '+f('music'),'cover: '+f('cover'),'caption: '+f('caption')]
+    for l in a['lines']:
+        P=[q.strip(' /') for x in l.get('pieces',[]) for q in re.split(r'\s+/\s+',re.sub(r'^N\s+','',str(x).replace('\n',' ').strip())) if q.strip(' /')];G=[re.sub(r'^>\s*','',str(x).replace('\n',' ').strip()) for x in l.get('pictures',[]) if str(x).strip()]
+        if not P: continue
+        G=G[:len(P)] or [o[-1][2:] if o[-1].startswith('>') else 'town day wide@crowd | crowd8:stand:calm@0,0,0']
+        while len(G)<len(P):   # the same people again, closer or wider
+            h=G[-1].split('|');c=h[0].split();c=c[:2]+[('cu' if c[2].startswith('mid') else 'mid')+c[2][c[2].index('@'):]] if len(c)>2 and re.match(r'(xcu|cu|mid|full|low)@',c[2]) else c[:3];G.append('|'.join([' '.join(c)+' ',*h[1:]]))
+        o+=['N '+' / '.join(P)]+['> '+g for g in G]
+    return '\n'.join(o)
 def clean(t,i):
     t=t.replace('\r','').strip();t=re.sub(r'^```\w*\n|\n```$','',t);L=[l.strip() for l in t.split('\n') if l.strip()];L[0]=f"#{i}|"+re.sub(r'^#?\w*\|','',L[0]).upper();t='\n'.join(L);t=re.sub(r'@crowd\d+',lambda m:'@crowd',t);t=re.sub(r'\*wall(?=[@%\s])','*wallp',t);t=re.sub(r'(?m)^(>.*\|[^|]*?)\s#\S+(?=[^|]*$)',lambda m:m[1] if m[0].count('|')>1 else m[0],t);return t.replace('“','"').replace('”','"').replace('’',"'")
 def sheet(i):
@@ -120,7 +134,7 @@ def write(i,mood,say=print):
     learn=liked()
     ideas=W.js(W.ask(RULES+f"\n\nALREADY TOLD, think of something far away: {told}\n{learn}\nGive 12 new rules for a {mood} story, each in one sentence with its hidden turn and its last line. Then choose the best: would a stranger stop scrolling at the rule, and send the ending to one certain friend? It must be easy to SHOW with block people, labels over heads, growing, shrinking, floating, signs, boxes, doors, coins.",temp=1.1,fmt=dict(type='object',properties=dict(ideas=dict(type='array',items=dict(type='string')),best=dict(type='string'),why=dict(type='string')),required=['ideas','best','why'])))
     say('  idea:',ideas['best'][:160]);ask=RULES+'\n\n'+guide()+'\n\nTWO FINISHED ONES, learn the craft and the exact format, reuse nothing:\n\n'+'\n\n'.join(ex)+f"\n\nNOW WRITE THIS {mood} STORY: {ideas['best']}\nFormat exactly like the two: first line #{i}|TITLE, then mood, rule (two short lines), cast (me=hero is the boy; roles: {' '.join(sorted(set(ROLES)))}; kid=girl:4, the number changes the look; friend, mom, gal, woman, girl, oldwoman and teacher are she, all others he), music (0=fun or play or tense or phonk, N=heart or stad or phonk from spoken line N), cover (number of the strongest picture, counted from 0|0.5|LINE|LINE), caption (one dry sentence without the ending), then 28 to 36 spoken lines N, cut with \" / \", 160 to 195 spoken words and 42 to 55 cuts in total, each followed by its pictures. The picture shows exactly what is said at that moment."
-    b=clean(W.js(W.ask(ask,temp=.95,fmt=FMT))['story'],i);note=''
+    ask+=HOWTO;b=clean(build(W.js(W.ask(ask,temp=.95,fmt=FMT)),i),i);note=''
     for go in range(4):
         P=problems(b);pic=None
         if not P:
@@ -135,17 +149,17 @@ def write(i,mood,say=print):
             if m>=7.6 and j['pictures']>=7 and len(j['pictures_wrong'])<=1 and min(j['hook'],j['turn'],j['ending'])>=7: return b
             if go==3 or m<5: return None
             P=[*j['pictures_wrong'],j['confusing'],j['fix']]
-        say('  repair:',' · '.join(map(str,P))[:300]);b=clean(W.js(W.ask(ask+'\n\nYOUR STORY SO FAR:\n\n'+b+'\n\nCHANGE THIS AND KEEP EVERYTHING THAT IS GOOD:\n- '+'\n- '.join(str(p) for p in P if p),temp=.7,fmt=FMT))['story'],i)
+        say('  repair:',' · '.join(map(str,P))[:300]);b=clean(build(W.js(W.ask(ask+'\n\nYOUR STORY SO FAR:\n\n'+b+'\n\nCHANGE THIS AND KEEP EVERYTHING THAT IS GOOD:\n- '+'\n- '.join(str(p) for p in P if p),temp=.7,fmt=FMT)),i),i)
     return None
-def think(p,temp):
+def think(p,temp,i='p0'):
     """the big models first; when their free questions are gone the small ones, which have many more"""
-    import jury;a,m=jury.ask([dict(text=p)],FMT,temp,big=True,wait=600);print('  written by',m,flush=True);return a['story']
+    import jury;a,m=jury.ask([dict(text=p+HOWTO)],FMT,temp,big=True,wait=600);print('  written by',m,flush=True);return build(a,i)
 def remake(i,n,say=print):
     """the same story again, after the judge of the finished film sent it back with commands"""
     b=next(b for b,J in stories() if J['id']==i);ex=random.choice([x for x,J in stories() if J['id']<'p100' and J['id']!=i]);w=n.get('new') or {}
     ask=RULES+'\n\n'+guide()+'\n\nA FINISHED ONE in the exact format, reuse nothing:\n\n'+ex+f"\n\n{'THIS FILM WAS MADE AND SENT BACK. The judge gave '+str(n['score'])+' of 100, it needs 90.' if n['score'] else 'THIS IS A SHORT VERSION OF 25 SECONDS. It was never filmed.'}\n\n"+b+f"\n\nA stranger leaves: {n.get('leaves','')}\nHIS COMMANDS, follow every one that can be done with words, order, cuts, pictures, labels, cover or sounds:\n- "+'\n- '.join(n['commands'])+f"\nHis ideas, use them if they are better than now: on the screen \"{w.get('hook_on_screen','')}\", first line \"{w.get('first_line','')}\", cover \"{w.get('cover_text','')}\", ending \"{w.get('ending','')}\".\n\nKeep the rule of the town and everything that works. Something stronger has to happen at the second where people leave. Line 1 still begins with In this town,. 160 to 195 spoken words, 42 to 55 cuts, so a film of 50 to 60 seconds: if it is shorter now, give it more turns, not more words for the same thing. The two examples are shorter than yours has to be. Give the complete story in the same format, first line #{i}|TITLE."
-    x=clean(think(ask,.8),i)
-    for go in range(4):
+    x=clean(think(ask,.8,i),i)
+    for go in range(6):
         P=problems(x)
         if not P:
             open('bank/zz_try.txt','w').write(x)
@@ -153,7 +167,7 @@ def remake(i,n,say=print):
             finally: os.remove('bank/zz_try.txt')
             if not err: say('REMADE\n'+x);return x
             P=[err]
-        say('  repair:',' · '.join(map(str,P))[:300]);x=clean(think(ask+'\n\nYOUR NEW VERSION:\n\n'+x+'\n\nTHE PICTURE MACHINE CANNOT READ THIS, repair it and change nothing else:\n- '+'\n- '.join(map(str,P)),.5),i)
+        say('  repair:',' · '.join(map(str,P))[:300]);x=clean(think(ask+'\n\nYOUR NEW VERSION:\n\n'+x+'\n\nTHE PICTURE MACHINE CANNOT READ THIS, repair it and change nothing else:\n- '+'\n- '.join(map(str,P)),.5,i),i)
 def ask_judge(b,told,pic):
     K=('hook','escalation','turn','ending','pictures','overall');F=dict(type='object',properties={**dict(seen=dict(type='array',items=dict(type='string')),pictures_wrong=dict(type='array',items=dict(type='string')),confusing=dict(type='string'),same_as=dict(type='string'),fix=dict(type='string')),**{k:dict(type='integer') for k in K}},required=['seen','pictures_wrong','confusing','same_as','fix',*K])
     return W.js(W.ask('You are the strictest editor of a channel with a billion views. Here is a finished short: its words, and a sheet with the middle of every cut in order, left to right, top to bottom.\n\n'+b+f"""
