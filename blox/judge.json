@@ -15,5 +15,21 @@
 "cover_text": "9,000 FAILS",
 "ending": "That is why he runs this town."
 }
+},
+"p015": {
+"tries": 1,
+"score": 81,
+"leaves": "00:14, when narration mentions a cat crawling under the door but the visual shows a human boy instead.",
+"commands": [
+"Replace the character model at 00:13 with a cat to match the spoken narration.",
+"Change the void background at 00:37 to bright white to match the line 'total white light'.",
+"Show the lock actually being turned visually when the boy inserts the key at 00:35."
+],
+"new": {
+"hook_on_screen": "Never open the purple door.",
+"first_line": "Our town has one rule: never touch the purple door.",
+"cover_text": "The Forbidden Door",
+"ending": "Now I am the shadow knocking from inside."
+}
 }
 }

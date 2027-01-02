@@ -503,5 +503,53 @@
 },
 "score": 96,
 "judged": "2027-01-02T09:26Z"
+},
+{
+"id": "p015",
+"title": "NOBODY OPENS THE PURPLE DOOR",
+"mood": "serious",
+"rule": [
+"NOBODY OPENS",
+"THE PURPLE DOOR"
+],
+"caption": "One of the scary animated stories about a town where the purple door is forbidden.\n\nThey told me never to look. They didn't say what was looking back.\n\nExperience this creepy 3d animation and see what lies behind the purple door.",
+"cover": [
+"KEEP OUT",
+"PURPLE DOOR"
+],
+"dur": 53.69,
+"voice": "gemini",
+"made": "2027-01-02T09:48Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p015.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p015.jpg",
+"tags": [
+"#purpledoor",
+"#scarystories",
+"#3danimation",
+"#animation",
+"#storytelling"
+],
+"search": {
+"main": "scary animated stories",
+"more": [
+"creepy 3d animation",
+"weird 3d animation",
+"purple door",
+"scary short stories"
+],
+"tags": [
+"#purpledoor",
+"#scarystories",
+"#3danimation",
+"#animation",
+"#storytelling"
+],
+"line": "One of the scary animated stories about a town where the purple door is forbidden.",
+"about": "Experience this creepy 3d animation and see what lies behind the purple door.",
+"searched": 49
+},
+"score": 81,
+"judged": "2027-01-02T09:52Z",
+"spare": 1
 }
 ]
