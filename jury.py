@@ -25,6 +25,7 @@ def ask(parts,fmt,temp=.3,big=False,wait=240):
     while True:
         L=models();L=sorted(L,key=lambda m:('lite' in m)==big) if big else L
         if not any('inlineData' in p for p in parts): L=([m for m in L if 'lite' not in m and 'helium' not in m] if big else [])+_G+[m for m in L if 'lite' in m or 'helium' in m or not big]
+        else: L=[m for m in L if re.search(r'gemini-(3|4)',m)] or L   # the old small one finds everything wonderful (96 where the others say 84)
         for m in L:
             if REST.get(m,0)>time.time(): continue
             d=dict(contents=[dict(role='user',parts=parts)],generationConfig=dict(temperature=temp,maxOutputTokens=16000,responseMimeType='application/json',responseJsonSchema=fmt))
