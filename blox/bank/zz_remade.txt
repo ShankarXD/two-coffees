@@ -416,3 +416,83 @@ N The blocks / turned into clouds. / When you stop / carrying a lie, / your pock
 > town day mid@me a10 | me:talk:happy@0,0! | s=no
 > town day cu@me a-8 | me:stand:happy@0,0 | s=heart
 > town day est@me a0 | me:stand:happy@0,0 crowd8:walk:happy@0,2 | s=no
+
+#p011|YOU MUST OBEY THE SIGN
+mood: comedy
+rule: YOU MUST OBEY|EVERY SIGN
+cast: me=hero cop=cop baker=baker mayor=mayor friend=friend
+music: 0=fun 25=tense 45=tense
+cover: 7|0.5|WHY IS|EVERYONE DANCING?
+caption: Every sign in this town is the law. So I bought a bucket of paint.
+N In this town, / you must obey / every sign you see.
+> town day wide@crowd in | crowd8:stand:calm@0,0 *sign=STAND_HERE@2,1.2,-20 |
+> street day mid@cop a10 | cop:point:angry@0,0 *sign=NO_RUNNING@1.5,-1 | s=ding
+> street day full@sign a0 in | *sign=OBEY_ALL_SIGNS@0,0 |
+N "Do not breathe." / Everyone holds their breath / until they flip over.
+> town day low@sign a10 | *sign=DO_NOT_BREATHE@0,0 | s=sub
+> town day wide@crowd a8 | crowd8:gasp:shock@0,0#HOLD_BREATH | s=heart
+> town day high@crowd out | crowd8:fall:sad@0,0%spin=1 | s=fail
+N "Give the mayor your lunch." / We ate crusts / every single day.
+> school day mid@sign a0 in | *sign=GIVE_MAYOR_LUNCH@0,0 |
+> school day two@me,friend | me:sit:sad@-.6,0,20+bread friend:sit:sad@.6,0,-20+bread |
+> home grey high@me | me:sitsad:sad@0,0#DAY_40 | rain
+N I was sick of it. / So at midnight, / I grabbed a bucket / of white paint.
+> home night cu@me a10 in | me:stand:angry@0,0! |
+> street night mid@me a-10 | me:sneak:smirk@0,0%z=2>0 | s=steps
+> street night low@me a10 | me:hold:smirk@0,0+box |
+> street night cu@me a0 | me:stand:smirk@0,0 | s=twinkle
+N I didn't destroy / the main sign. / I changed / just one word.
+> town night two@me,sign a150 | me:stand:calm@.8,1.2,180 *sign=GIVE_MAYOR_LUNCH@-.8,0 |
+> town night low@sign a0 in | *sign=GIVE_MAYOR_LUNCH@0,0 |
+> town night xcu@me a10 | me:hammer:smirk@0,0! | s=scratch
+> town night cu@sign a0 | *sign=GIVE_BOY_LUNCH@0,0 | s=ding
+N "GIVE THE MAYOR LUNCH" / became / "GIVE THE BOY LUNCH".
+> town day low@sign a-10 | *sign=GIVE_MAYOR_LUNCH@0,0 |
+> town day mid@sign a0 crash | *sign=GIVE_BOY_LUNCH@0,0%size=1>1.4 | s=boom
+> town day wide@me a10 | me:hipshand:proud@0,0 *sign=GIVE_BOY_LUNCH@1.5,-1 |
+N At breakfast, / the baker brought me / forty glazed donuts.
+> street day mid@baker a10 | baker:walk:happy@0,0%z=-2>0+cake | s=steps
+> street day two@me,baker a0 | baker:give:happy@.7,0,-30+cake me:held:happy@-.7,0,30 | s=ding
+> street day low@me a8 | me:cheer:laugh@0,0+cake#40_DONUTS | confetti
+N The cop gave me / his whole pizza. / I was full. / I was king.
+> town day two@cop,me a10 | cop:give:calm@.7,0,-20+pizza me:held:happy@-.7,0,20 | s=cash
+> town day mid@me a-10 | me:hold:laugh@0,0+pizza | s=win
+> town day cu@me a0 in | me:sit:happy@0,0#FULL! |
+> town day low@me a0 | me:cheer:laugh@0,0#KING | coins
+N Then the mayor / walked over. / He wasn't mad. / He was grinning.
+> town day wide@mayor a150 | mayor:walk:calm@0,2,180%z=2>0 | s=steps
+> town day mid@mayor a10 in | mayor:stand:calm@0,0 |
+> town day cu@mayor a-10 | mayor:stand:smirk@0,0 |
+> town day xcu@mayor a10 | mayor:laugh:smirk@0,0! | s=sub
+N He flipped the sign / upside down.
+> town day two@mayor,sign a10 | mayor:hammer:smirk@.8,0,-30 *sign=GIVE_BOY_LUNCH@-.8,0%spin=2 | s=scratch
+> town day low@sign a0 in | *sign=BACK_OF_SIGN@0,0 | s=boom
+N The back / had faded letters: / "ANYONE WHO REWRITES THIS / BECOMES THE NEW / MAYOR."
+> town day cu@sign a0 | *sign=SECRET_RULE@0,0 |
+> town day xcu@sign a0 in | *sign=OLD_PAINT@0,0 | s=twinkle
+> town day full@sign a10 | *sign=REWRITE_SIGN@0,0 |
+> town day low@sign a-10 | *sign=BECOME_MAYOR@0,0 |
+> town day mid@sign a0 crash | *sign=FOREVER@0,0 | s=boom
+N I cheered. / "I win!" / Then he handed me / a heavy hammer / and ten thousand blank boards.
+> town day cu@me a10 | me:cheer:laugh@0,0! | s=win
+> town day low@me a-10 | me:cheer:laugh@0,0!#MAYOR_ME | confetti
+> town day two@mayor,me a0 | mayor:give:smirk@.7,0,-30+box me:held:shock@-.7,0,30 | s=ding
+> town day mid@me a10 in | me:hold:shock@0,0+box |
+> town day wide@me a8 | me:stand:shock@0,0 *boxes@2,1 *boxes@-2,1#10,000_SIGNS | s=scratch
+N "If a sign isn't written / before sunrise, / the town clock explodes."
+> town sunset low@mayor a10 | mayor:point:smirk@0,0! |
+> town sunset mid@clock a0 in | *clock@0,0#05:59 | s=clock
+> town sunset wide@clock a0 crash | *clock@0,0! | s=boom
+N I haven't slept / in three days. / I paint rules / until my fingers bleed.
+> home night high@me | me:dig:sad@0,0+broom#DAY_1 | s=write
+> home night mid@me a10 | me:dig:cry@0,0+broom#DAY_3 | s=write
+> street grey wide@me a-10 | me:dig:cry@0,0+broom *boxes@1.5,0 | s=write
+> street grey cu@me a10 in | me:dig:sad@0,0!+broom | s=fail
+N And my favorite sign / is the big one / right at the town gate:
+> wall day low@me a10 | me:point:smirk@0,0+broom |
+> wall day wide@sign a0 in | *sign=TOWN_GATE_RULE@0,0 | s=sub
+> wall day est@me a-10 out | me:stand:smirk@0,0 *sign=BIG_RULE@2,1 |
+N "YOU MUST OBEY / EVERY SIGN / IN THIS TOWN."
+> wall day full@sign a0 | *sign=YOU_MUST_OBEY@0,0 | s=ding
+> wall day low@sign a0 in | *sign=EVERY_SIGN@0,0 | s=riser1
+> wall day est@crowd out | crowd8:stand:calm@0,0 *sign=IN_THIS_TOWN@0,-2 | s=boom
