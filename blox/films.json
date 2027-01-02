@@ -37,25 +37,6 @@
 "jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p004.jpg"
 },
 {
-"id": "p007",
-"title": "PLUS ONE",
-"mood": "motivation",
-"rule": [
-"EVERY KID GETS",
-"ONE POWER"
-],
-"caption": "They got fire, ice and gold. I got the smallest power in the book.",
-"cover": [
-"WORST",
-"POWER EVER"
-],
-"dur": 22.97,
-"voice": "gemini",
-"made": "2027-01-01T21:14Z",
-"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p007.mp4",
-"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p007.jpg"
-},
-{
 "id": "p009",
 "title": "IT IS ILLEGAL TO CRY",
 "mood": "serious",
@@ -119,5 +100,52 @@
 },
 "score": 94,
 "judged": "2027-01-02T03:20Z"
+},
+{
+"id": "p007",
+"title": "PLUS ONE",
+"mood": "motivation",
+"rule": [
+"EVERY KID GETS",
+"ONE POWER"
+],
+"caption": "They got fire, ice and gold, but I chose to get better every day with the smallest power in the book.\n\nThey got fire, ice and gold. I got the smallest power in the book.\n\nThis motivational short story shows how a simple animated story time can teach you the real power of consistency.",
+"cover": [
+"WORST",
+"POWER EVER"
+],
+"dur": 22.97,
+"voice": "gemini",
+"made": "2027-01-01T21:14Z",
+"mp4": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p007.mp4",
+"jpg": "https://github.com/ShankarXD/two-coffees/releases/download/blox/p007.jpg",
+"tags": [
+"#motivation",
+"#growth",
+"#animation",
+"#storytime",
+"#inspiration"
+],
+"search": {
+"main": "better every day",
+"more": [
+"motivational short story",
+"short story animation",
+"compounding wealth",
+"animated story time"
+],
+"tags": [
+"#motivation",
+"#growth",
+"#animation",
+"#storytime",
+"#inspiration"
+],
+"line": "They got fire, ice and gold, but I chose to get better every day with the smallest power in the book.",
+"about": "This motivational short story shows how a simple animated story time can teach you the real power of consistency.",
+"searched": 56
+},
+"score": 90,
+"judged": "2027-01-02T03:21Z"
 }
 ]
