@@ -356,3 +356,63 @@ N I didn't take it. / I just / scratched my name / and went back down. / So if y
 > sky day full@me a10 | me:stand:happy@0,0 |
 > sky day est@me a70 out | me:stand:happy@0,2 | s=ding
 > sky sunset wide@me a10 | me:stand:happy@0,2 | s=sub
+
+#p012|THE LIE BLOCKS
+mood: serious
+rule: EVERY TIME YOU LIE|A BLOCK DROPS
+cast: me=hero mayor=mayor old=oldman dad=dad girl=girl
+music: 0=tense 5=heart
+cover: 3|0.5|HEAVY TRUTH
+caption: I thought my pockets were heavy because of my own lies. I was wrong.
+N In this town, / every time you lie, / a heavy block / drops from your pocket.
+> town day est@me a0 | me:stand:calm@0,0 crowd8:walk:happy@0,2 |
+> town day mid@me a10 | me:talk:calm@0,0! | s=no
+> town day cu@me a-8 | me:stand:shock@0,0 *boxes@0.5,-0.5 | s=boom
+> town day low@me a12 | me:stand:shock@0,0 *boxes@0.5,-0.5 | s=hit
+N The mayor dropped three / for a soup lie. / My teacher lied about grades / and smashed his desk. / My dad said he was fine / and a block broke his foot.
+> shop day two@mayor,old a10 | mayor:talk:smirk@-.6,0,35! old:stand:happy@.6,0,-35 | s=no
+> shop day low@mayor a-8 | mayor:stand:shock@0,0 *boxes@0,-0.5 | s=hit
+> school day two@old,me a12 | old:talk:angry@-.6,0,30! me:sitsad:sad@.6,0,-30 | s=no
+> school day cu@old a-10 | old:stand:shock@0,0 *desk@0,-0.5%y=1>0 | s=boom shake=1
+> home day two@dad,me a10 | dad:talk:happy@-.6,0,30! me:stand:worry@.6,0,-30 | s=no
+> home day low@dad a-8 | dad:kneel:cry@0,0 *boxes@0,-0.4 | s=hit
+N I have a problem. / My mom left. / I never talk about it. / But my pockets / get heavier every day.
+> home grey mid@me a10 | me:stand:sad@0,0 | s=sub
+> home grey cu@me a-10 | me:stand:sad@0,0 *heart@0.5,1 |
+> home grey xcu@me a6 | me:talk:worry@0,0! | s=no
+> home grey low@me a12 | me:stand:worry@0,0 *boxes@-0.4,-0.4 | s=hit
+> home grey cu@me a10 | me:stand:sad@0,0 | s=clock
+N I tried to stop. / I locked my lips. / But when I ate, / two huge blocks / dropped anyway.
+> home night mid@me a10 | me:cross:angry@0,0 |
+> home night cu@me a-8 | me:stop:calm@0,0 | s=clock
+> home day full@me a160 | me:sit:sad@0,0 |
+> home day mid@me a10 | me:sit:shock@0,0 *boxes@0.4,-0.5 | s=pop
+> home day low@me a-10 | me:sit:cry@0,0 *boxes@-0.4,-0.5 | s=boom
+N I visited the old man. / "You aren't lying to people," / he said. / "You are lying to yourself."
+> shop day est@me a10 | me:walk:worry@0,0,0%z=2>0 old:stand:calm@1,0,180 | s=steps
+> shop day wide@old a8 | old:stand:calm@0,0 *boxes@0,-2 |
+> shop day cu@old a-10 | old:talk:tender@0,0! | s=no
+> shop day xcu@me a8 in | me:stand:shock@0,0 | s=sub
+N I ran to the square. / I yelled, "I don't miss her!" / A giant block / smashed the statue. / I screamed, "I don't care!" / Ten more blocks / trapped the town.
+> town day est@me a20 follow | me:run:angry@0,0%z=-4>1 | s=steps
+> town day low@me a-8 | me:shout:angry@0,0! | s=no
+> town day est@me a0 | me:stand:shock@0,0 *statue@0,0 *boxes@0,0%y=4>0 | s=boom shake=1
+> town day cu@me a10 | me:stand:shock@0,0 *boxes@0,0 *statue@0,0 | s=scratch
+> town day low@me a8 | me:shout:cry@0,0! | s=no
+> town day wide@crowd a0 | crowd8:shout:shock@0,0 *boxes@0,-1%size=1>2 | s=boom shake=1
+> town day est@me a0 | me:stand:shock@0,0 crowd8:stand:worry@0,2 *boxes@0,0 | gray=1 s=fail
+N Then I saw my sister / under the blocks. / She wasn't crying. / She held a tiny picture. / "Dad told you mom left," / she said. / "That was his lie, not yours."
+> town day low@girl a10 | girl:sit:calm@0,0 *boxes@0,-1 |
+> town day cu@girl a-8 | girl:stand:calm@0,0 | s=heart
+> town day cu@girl a8 | girl:hold:tender@0,0+paper | s=twinkle
+> town day xcu@girl a0 | girl:give:tender@0,0+paper |
+> town day two@girl,me a10 | girl:talk:tender@-.6,0,30! me:hold:shock@.6,0,-30 | s=no
+> town day cu@me a10 | me:stand:cry@0,0 | s=sub
+> town day xcu@girl a0 | girl:talk:tender@0,0! | s=no
+N The blocks / turned into clouds. / When you stop / carrying a lie, / your pocket stays light / in this town.
+> town day wide@crowd a8 | crowd8:stand:happy@0,0 *boxes@0,0%tint=ghost | s=twinkle
+> town day high@me a0 | me:stand:happy@0,0 crowd8:cheer:happy@0,1 *cloud@0,3 | confetti
+> town day est@me a0 out | me:stand:happy@0,0 crowd8:dance:happy@0,0 | confetti s=win@.3
+> town day mid@me a10 | me:talk:happy@0,0! | s=no
+> town day cu@me a-8 | me:stand:happy@0,0 | s=heart
+> town day est@me a0 | me:stand:happy@0,0 crowd8:walk:happy@0,2 | s=no
