@@ -21,6 +21,11 @@ jobs:
       - if: inputs.lab == 'models'
         env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
         run: python3 models.py
+      - if: inputs.lab == 'remake'
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', IDS: '${{ inputs.ids }}', PYTHONUNBUFFERED: '1'}
+        run: |
+          [[ "$IDS" =~ ^[tu][0-9]+[ab]?$ ]] || exit 1
+          pip install -q numpy; python3 remake_test.py "$IDS"
       - if: inputs.lab == ''
         env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', IDS: '${{ inputs.ids }}', SAVE: '1', PYTHONUNBUFFERED: '1'}
         run: |
